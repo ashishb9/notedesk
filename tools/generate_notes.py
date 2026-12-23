@@ -235,6 +235,8 @@ def footer(prefix):
       <a href="{prefix}notes.html">Notes</a>
       <a href="{prefix}about.html">About</a>
       <a href="{prefix}contact.html">Contact</a>
+      <a href="{prefix}privacy.html">Privacy</a>
+      <a href="{prefix}terms.html">Terms</a>
     </nav>
     <div class="footer-contact">
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>

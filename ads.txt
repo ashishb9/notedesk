@@ -1,0 +1,5 @@
+# ads.txt for notedeskapp.com
+# No advertising is running yet. After Google AdSense approval, replace
+# this comment with the publisher line Google provides, in this form:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Do not invent a publisher ID. A comment-only ads.txt is valid until then.

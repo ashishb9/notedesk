@@ -127,3 +127,39 @@ Each file is its own commit there:
 4. Go back to the repository root file list and click `ticker.js`.
 5. Click the trash icon (Delete this file) at the top right of the file
    view, then click Commit changes and confirm the commit.
+
+## Monetization readiness
+
+The site is prepared for advertising later, but no ad code is running yet.
+Traffic comes first: ads on a site with no visitors earn nothing and make
+tools harder to use.
+
+Already in place:
+
+- `privacy.html` and `terms.html`, linked from every footer, describing
+  actual behaviour (browser-side tools, Cloudflare DNS lookups, Google
+  Fonts, Web3Forms contact form, cookieless GoatCounter when enabled) and
+  disclosing future AdSense advertising.
+- `ads.txt` with a comment placeholder. After AdSense approval, replace
+  the comment with the publisher line Google provides. Never invent a
+  publisher ID.
+- About and contact pages interlinked with privacy and terms.
+
+AdSense application checklist (apply only when traffic is steady):
+
+1. GoatCounter analytics enabled and showing regular real visitors.
+2. Search Console showing indexed pages and growing impressions.
+3. Privacy, terms, about and contact pages live and linked (done).
+4. Original, useful content on every page, no broken links, https on
+   both the bare domain and www.
+5. Apply at google.com/adsense with notedeskapp.com, add the verification
+   code Google gives you exactly where it asks, then wait for review.
+6. After approval, put the real publisher line in `ads.txt`, update the
+   privacy page advertising section if Google asks for specific wording,
+   and add ad units in tasteful spots only: below the tool output, at the
+   end of guide sections, or in the footer area. Never popups, never
+   covering buttons or inputs, never above the tool itself.
+7. Keep page speed and repeat visits ahead of ad density. One extra ad
+   unit is not worth losing the bookmark.
+
+See `TRAFFIC.md` for the traffic plan that has to come first.

@@ -65,7 +65,7 @@
     </div>
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Enter a domain and pick a record type. A records point a name to an IPv4 address, AAAA to IPv6, MX controls where email goes, TXT holds verification and SPF or DKIM data, CNAME aliases one name to another, and NS lists the authoritative nameservers. TTL is how many seconds other resolvers may cache the answer.</p><p>This tool makes a network request: the name you enter is sent to Cloudflare's public DNS over HTTPS resolver, which is how the answer is fetched. The email authentication checker does the same. Like the rest of the site, this page also loads its fonts from Google Fonts. Nothing else you type here is sent anywhere.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>I changed a record but see the old value. Why?</h3><p>Caching. Resolvers keep the old answer until its TTL expires. Lower the TTL before a planned change, then raise it again after.</p><h3>What is the difference between A and CNAME?</h3><p>An A record points directly to an IP address. A CNAME points to another name, which is then resolved. A CNAME cannot sit next to other records at the same name.</p></section>
+      <section class="note-section"><h2>Guide: checking DNS records</h2><p>DNS records decide where a domain's website, email and verification checks point. A records map a name to an IPv4 address, CNAME records alias one name to another, MX records route email, and TXT records carry verification and policy data such as SPF. This checker queries a public resolver directly, so you see what the internet sees, not what your local cache remembers.</p><p>Common mistakes: checking only the bare domain when the problem is on www, forgetting that changes take time to propagate based on TTL, and leaving old records behind after a migration. Example: if a site loads on the bare domain but not on www, compare the A records of one with the CNAME of the other.</p></section><section class="note-section"><h2>Common questions</h2><h3>I changed a record but see the old value. Why?</h3><p>Caching. Resolvers keep the old answer until its TTL expires. Lower the TTL before a planned change, then raise it again after.</p><h3>What is the difference between A and CNAME?</h3><p>An A record points directly to an IP address. A CNAME points to another name, which is then resolved. A CNAME cannot sit next to other records at the same name.</p></section>
       <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/dns-resolves-internally-but-not-externally.html">DNS Resolves Internally but Not Externally</a></li><li><a href="../notes/wifi-connected-but-no-internet.html">WiFi Connected but No Internet</a></li></ul></section>
     </article>
   </div></section>
@@ -83,6 +83,8 @@
       <a href="../notes.html">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
     </nav>
     <div class="footer-contact">
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>

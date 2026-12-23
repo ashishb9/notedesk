@@ -62,7 +62,7 @@
     </div>
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Type any IPv4 address, then the prefix length (like 24) or the full mask (like 255.255.255.0). The result shows the network and broadcast addresses, the first and last usable host, how many hosts fit, and the binary view that helps when you are checking subnetting by hand.</p><p>Try 10.0.0.5 with prefix 8 for a large private network, or 192.168.1.10 with 30 for a small point to point style block.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>What does /24 mean?</h3><p>The first 24 bits of the address are the network part. That leaves 8 bits for hosts, so 256 addresses in total and 254 usable hosts.</p><h3>Why are two addresses not usable?</h3><p>The first address names the network itself and the last is the broadcast address. Hosts use everything in between. The exceptions are /31 links between two routers and /32 single host routes.</p><h3>What is a wildcard mask?</h3><p>It is the inverse of the subnet mask, used in some Cisco access lists and OSPF configuration. This calculator shows it next to the mask.</p></section>
+      <section class="note-section"><h2>Guide: subnetting without the headache</h2><p>A subnet calculator answers the questions that come up whenever you plan or debug an IP network: which network does this address belong to, how many hosts fit, and where does the range start and end. Support and network engineers use it when setting up a new office VLAN, checking whether two servers should be able to talk directly, or working out if an address a user reports is even in the right subnet.</p><p>Common mistakes: treating the network or broadcast address as a usable host, picking a /24 out of habit when the segment only needs a handful of addresses, and forgetting that a /31 is valid for router to router links. Example: 192.168.10.50 with /26 sits in network 192.168.10.0, hosts run .1 to .62, and .63 is broadcast, so a gateway at .65 would be in the next subnet and unreachable without routing.</p></section><section class="note-section"><h2>Common questions</h2><h3>What does /24 mean?</h3><p>The first 24 bits of the address are the network part. That leaves 8 bits for hosts, so 256 addresses in total and 254 usable hosts.</p><h3>Why are two addresses not usable?</h3><p>The first address names the network itself and the last is the broadcast address. Hosts use everything in between. The exceptions are /31 links between two routers and /32 single host routes.</p><h3>What is a wildcard mask?</h3><p>It is the inverse of the subnet mask, used in some Cisco access lists and OSPF configuration. This calculator shows it next to the mask.</p></section>
       <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/wifi-connected-but-no-internet.html">WiFi Connected but No Internet</a></li><li><a href="../notes/using-wireshark-for-network-analysis.html">Using Wireshark for Network Analysis</a></li></ul></section>
     </article>
   </div></section>
@@ -80,6 +80,8 @@
       <a href="../notes.html">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
     </nav>
     <div class="footer-contact">
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
