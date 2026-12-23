@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Service Stuck in Stopping State | NoteDesk</title>
+<meta name="description" content="A Windows service shows Stopping in services.msc for a long time and will not start, stop, or restart, blocking maintenance or an application update.">
+<link rel="canonical" href="https://notedeskapp.com/notes/windows-service-stuck-in-stopping-state.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows Service Stuck in Stopping State | NoteDesk">
+<meta property="og:description" content="A Windows service shows Stopping in services.msc for a long time and will not start, stop, or restart, blocking maintenance or an application update.">
+<meta property="og:url" content="https://notedeskapp.com/notes/windows-service-stuck-in-stopping-state.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta property="og:image:alt" content="Ashish B, Application Support Engineer, NoteDesk">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html" class="active">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="note-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=windows">Windows and System</a></nav>
+      <h1>Windows Service Stuck in Stopping State</h1>
+      <p class="lede">A Windows service shows Stopping in services.msc for a long time and will not start, stop, or restart, blocking maintenance or an application update.</p>
+      <div class="meta-tiles">
+        <div class="meta-tile"><span>Category</span><strong>Windows and System</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
+        <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
+        <div class="meta-tile"><span>Note</span><strong>#37</strong></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap note-layout">
+    <aside class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Identify the Process and Wait Safely</a></li><li><a href="#method-2">Method 2: Terminate the Hung Process as a Last Resort</a></li><li><a href="#related">Related notes</a></li>
+      </ul>
+      <a class="toc-back" href="../notes.html?category=windows">More Windows and System notes</a>
+    </aside>
+    <article class="note-body">
+      <section class="note-section" id="problem">
+        <h2><span class="section-num">00</span> Problem</h2>
+        <div class="callout"><p>A Windows service shows Stopping in services.msc for a long time and will not start, stop, or restart, blocking maintenance or an application update.</p></div>
+      </section>
+      <section class="note-section" id="method-1">
+        <h2><span class="section-num">01</span> Method 1: Identify the Process and Wait Safely</h2>
+        <ol class="steps">
+          <li>Find the process ID for the service. Run <code>sc.exe queryex SERVICENAME</code> in an elevated Command Prompt and note the PID value.</li>
+          <li>Check whether the process is actually busy or hung. In Task Manager, look at its CPU and memory use over a minute or two. Some services finish shutdown work slowly, and killing them mid-write can corrupt application data.</li>
+          <li>Check the Application and System event logs for errors from the service around the time it was asked to stop. The log often names the dependency, database, or file it is waiting on.</li>
+          <li>If the service has dependencies, stop dependent services first in the correct order. The Dependencies tab in services.msc shows what relies on it.</li>
+        </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>sc.exe queryex SERVICENAME</code></pre>
+        </div>
+      </section>
+      <section class="note-section" id="method-2">
+        <h2><span class="section-num">02</span> Method 2: Terminate the Hung Process as a Last Resort</h2>
+        <ol class="steps">
+          <li>Only do this when the process is confirmed hung, you have approval for the downtime, and you understand what the service was doing. Forcing a database or queue service down can lose in-flight work.</li>
+          <li>Terminate the process by PID with <code>taskkill /PID 1234 /F</code>, replacing 1234 with the real PID from Method 1. Confirm the PID belongs to the stuck service before pressing Enter.</li>
+          <li>Wait a few seconds, then confirm the service state with <code>sc.exe query SERVICENAME</code>. It should now show STOPPED.</li>
+          <li>Start the service normally and watch it come up cleanly. Then record what happened and check vendor guidance, because a service that hangs on stop usually has an underlying cause worth fixing.</li>
+        </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>taskkill /PID 1234 /F
+sc.exe query SERVICENAME</code></pre>
+        </div>
+      </section>
+      <section class="note-section" id="related">
+        <h2>Related notes</h2>
+        <div class="related-grid">
+        <a class="related-card" href="task-manager-not-opening.html"><span class="tag">Windows and System</span><strong>Task Manager Not Opening</strong><span>Clicking Task Manager shows nothing or crashes.</span></a>
+        <a class="related-card" href="wifi-connected-but-no-internet.html"><span class="tag">Windows and System</span><strong>WiFi Connected but No Internet</strong><span>WiFi shows connected but websites don&#x27;t load.</span></a>
+        <a class="related-card" href="blue-screen-of-death-bsod.html"><span class="tag">Windows and System</span><strong>Blue Screen of Death (BSOD)</strong><span>System crashes unexpectedly with a blue screen.</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+</body>
+</html>

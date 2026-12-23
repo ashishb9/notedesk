@@ -29,6 +29,18 @@
   function plain(s) { return String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); }
   function noteUrl(note, prefix) { return (prefix || "") + "notes/" + slugify(note.title) + ".html"; }
 
+  /* Analytics (GoatCounter, privacy friendly, no cookies).
+     Set GOATCOUNTER_CODE to your GoatCounter site code to enable.
+     While it is empty, nothing is loaded and no requests are made. */
+  var GOATCOUNTER_CODE = "";
+  if (GOATCOUNTER_CODE) {
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter", "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
+
   /* Theme */
   function applyThemeLabel() {
     var dark = document.documentElement.dataset.theme !== "light";

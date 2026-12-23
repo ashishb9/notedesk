@@ -69,7 +69,9 @@ def head(title, description, canonical, prefix):
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}/img/your-profile-pic.jpg">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}/img/your-profile-pic.jpg">
+<meta property="og:image:alt" content="Ashish B, Application Support Engineer, NoteDesk">
 <link rel="icon" type="image/png" href="{prefix}img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

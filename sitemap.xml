@@ -39,4 +39,8 @@
   <url><loc>https://notedeskapp.com/notes/scanning-for-vulnerabilities-with-nmap.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/notes/mastering-the-command-line-with-aliases.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/notes/using-dism-to-repair-windows-image.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/notes/powershell-remoting-access-denied-checklist.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/notes/windows-service-stuck-in-stopping-state.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/notes/dns-resolves-internally-but-not-externally.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/notes/application-support-triage-reproduce-isolate-escalate.html</loc><priority>0.8</priority></url>
 </urlset>

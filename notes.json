@@ -810,5 +810,109 @@
         ]
       }
     ]
+  },
+  {
+    "id": 36,
+    "category": "windows",
+    "title": "PowerShell Remoting Access Denied Checklist",
+    "problem": "Enter-PSSession or Invoke-Command fails with Access is denied, even though the target server is online and ping works.",
+    "fixes": [
+      {
+        "title": "Method 1: Check the Basics on the Target",
+        "steps": [
+          "Confirm WinRM is running on the target server. In an elevated PowerShell session run <code>Get-Service WinRM</code> and, if needed, <code>Enable-PSRemoting -Force</code>. Safety note: enabling remoting changes firewall rules, so follow your change process on production servers.",
+          "Test the listener from your machine with <code>Test-WSMan -ComputerName SERVERNAME</code>. If this fails, the problem is reachability or the WinRM service, not your credentials.",
+          "Check that TCP 5985 (HTTP) or 5986 (HTTPS) is allowed through the Windows Firewall and any network firewall between you and the server. Ping succeeding only proves ICMP, not WinRM.",
+          "Verify you are using an account with local administrator rights on the target. Standard users cannot open a remote session by default, and group policy may restrict it further."
+        ]
+      },
+      {
+        "title": "Method 2: Fix TrustedHosts and Authentication",
+        "steps": [
+          "If you connect by IP address or to a workgroup machine, Kerberos cannot be used and you may need TrustedHosts. Check the current value first with <code>Get-Item WSMan:\\localhost\\Client\\TrustedHosts</code>.",
+          "Add only the specific server you need, for example <code>Set-Item WSMan:\\localhost\\Client\\TrustedHosts -Value \"SERVERNAME\" -Concatenate -Force</code>. Avoid a wildcard value, because it lets your machine send credentials to any host that asks.",
+          "In a domain, prefer connecting by fully qualified domain name so Kerberos works, and check for clock skew between your machine and the domain controller. A difference of more than five minutes breaks Kerberos authentication.",
+          "Read the exact error before changing more settings. Run <code>Enter-PSSession -ComputerName SERVERNAME -Verbose</code> and check the Microsoft-Windows-WinRM/Operational event log on the target for the matching failure."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "category": "windows",
+    "title": "Windows Service Stuck in Stopping State",
+    "problem": "A Windows service shows Stopping in services.msc for a long time and will not start, stop, or restart, blocking maintenance or an application update.",
+    "fixes": [
+      {
+        "title": "Method 1: Identify the Process and Wait Safely",
+        "steps": [
+          "Find the process ID for the service. Run <code>sc.exe queryex SERVICENAME</code> in an elevated Command Prompt and note the PID value.",
+          "Check whether the process is actually busy or hung. In Task Manager, look at its CPU and memory use over a minute or two. Some services finish shutdown work slowly, and killing them mid-write can corrupt application data.",
+          "Check the Application and System event logs for errors from the service around the time it was asked to stop. The log often names the dependency, database, or file it is waiting on.",
+          "If the service has dependencies, stop dependent services first in the correct order. The Dependencies tab in services.msc shows what relies on it."
+        ]
+      },
+      {
+        "title": "Method 2: Terminate the Hung Process as a Last Resort",
+        "steps": [
+          "Only do this when the process is confirmed hung, you have approval for the downtime, and you understand what the service was doing. Forcing a database or queue service down can lose in-flight work.",
+          "Terminate the process by PID with <code>taskkill /PID 1234 /F</code>, replacing 1234 with the real PID from Method 1. Confirm the PID belongs to the stuck service before pressing Enter.",
+          "Wait a few seconds, then confirm the service state with <code>sc.exe query SERVICENAME</code>. It should now show STOPPED.",
+          "Start the service normally and watch it come up cleanly. Then record what happened and check vendor guidance, because a service that hangs on stop usually has an underlying cause worth fixing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "category": "windows",
+    "title": "DNS Resolves Internally but Not Externally",
+    "problem": "A hostname works inside the office network but fails for users outside, or the reverse. This split DNS behaviour usually means internal and public records do not match.",
+    "fixes": [
+      {
+        "title": "Method 1: Compare Internal and Public Answers",
+        "steps": [
+          "Query your internal DNS server directly: <code>nslookup app.example.com 10.0.0.53</code>, using your real internal DNS server address.",
+          "Query a public resolver for the same name: <code>nslookup app.example.com 8.8.8.8</code>. Compare the answers side by side.",
+          "If the public query returns NXDOMAIN, the record probably exists only in the internal zone. If it returns a private address such as 10.x or 192.168.x, a private record has leaked into the public zone and external users cannot route to it.",
+          "Check which DNS server the affected client is actually using with <code>ipconfig /all</code> on Windows or <code>cat /etc/resolv.conf</code> on Linux. VPN clients often change this without making it obvious."
+        ]
+      },
+      {
+        "title": "Method 2: Fix the Zone and Clear Caches",
+        "steps": [
+          "Decide where the name should resolve. Public services need a public A or CNAME record pointing to a public address. Internal-only systems should stay internal, and external users should reach them through VPN or a published gateway, not by exposing private addresses.",
+          "Make the record change in the correct zone only. Editing the internal zone will never fix external users, and the reverse is also true.",
+          "Respect the TTL. Lower the TTL ahead of planned changes, and after the change wait for the old value to expire before declaring it broken.",
+          "Clear the client cache and retest: <code>ipconfig /flushdns</code> on Windows. Then repeat both nslookup queries from Method 1 to confirm internal and external answers now match your design."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "category": "productivity",
+    "title": "Application Support Triage: Reproduce, Isolate, Escalate",
+    "problem": "A user reports that the application is broken, but the report has no error message, no steps, and no evidence, so the ticket bounces between teams without progress.",
+    "fixes": [
+      {
+        "title": "Method 1: Reproduce and Isolate Before Touching Anything",
+        "steps": [
+          "Get the exact facts first: who is affected, since when, which screen or action fails, and the full error message. A screenshot of the error is worth more than a summary of it.",
+          "Reproduce the issue yourself, ideally with a test account and the same steps. If you cannot reproduce it, note exactly what differs: user role, browser, network location, data being used.",
+          "Isolate the layer. Test whether it affects one user or everyone, one machine or all machines, and whether related functions still work. Each answer cuts the search space in half.",
+          "Check the obvious recent changes: deployments, patches, certificate expiry, disk space, and service status. Many application incidents start right after a change nobody connected to the symptom."
+        ]
+      },
+      {
+        "title": "Method 2: Gather Logs and Escalate With Evidence",
+        "steps": [
+          "Collect logs for the exact time window of a reproduced failure, not the whole day. Note the timestamp, user, and any correlation or request ID the application shows.",
+          "Record what you already ruled out. This stops the next team repeating your checks and shows the problem is understood, not just forwarded.",
+          "Write the escalation as a short brief: symptom, impact, who is affected, steps to reproduce, evidence attached, checks already done, and what you need from the receiving team.",
+          "Keep the user updated while it is escalated, even if the update is only that it is with the vendor or development team. Silence is what turns a technical issue into a complaint."
+        ]
+      }
+    ]
   }
 ]

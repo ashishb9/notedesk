@@ -44,3 +44,27 @@ The contact form posts to Web3Forms from the browser.
 ## License
 
 See `LICENSE`.
+
+## Analytics (optional, off by default)
+
+Visitor counting uses GoatCounter: free for personal sites, privacy
+friendly, no cookies and no consent banner needed. It is disabled
+until a site code is set, and while disabled the site makes no
+analytics requests at all.
+
+To enable it:
+
+1. Create a free account at https://www.goatcounter.com and choose a
+   site code, for example `notedesk`. Your dashboard will be at
+   `https://notedesk.goatcounter.com`.
+2. In `script.js`, set `GOATCOUNTER_CODE` to that code:
+   `var GOATCOUNTER_CODE = "notedesk";`
+3. Commit and push `script.js`. Counting starts on the next page load.
+
+## Repository tidy
+
+`img/tech-pattern.jpg` (about 1.4 MB) and `ticker.js` are leftovers
+from the previous design and are not referenced by any page. They are
+safe to delete. Deletion cannot be done through the snapshot push
+route, so remove them in the GitHub web UI: open the file, click the
+trash icon, and commit the deletion to `main`.

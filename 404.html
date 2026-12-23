@@ -11,7 +11,9 @@
 <meta property="og:description" content="That page could not be found on NoteDesk. Head back to the homepage or browse the notes index instead.">
 <meta property="og:url" content="https://notedeskapp.com/404.html">
 <meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta property="og:image:alt" content="Ashish B, Application Support Engineer, NoteDesk">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +46,19 @@
         <a class="btn btn-primary" href="index.html">Go home</a>
         <a class="btn btn-ghost" href="notes.html">Browse notes</a>
       </div>
+      <form class="search-box" action="notes.html" method="get" role="search" style="margin-top:1.5rem">
+        <label for="notFoundSearch">Search the notes instead</label>
+        <div class="search-row">
+          <input id="notFoundSearch" name="search" type="search" placeholder="Try WiFi, PowerShell, DNS">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+      </form>
+      <p class="muted" style="margin-top:1.5rem">Popular notes:
+        <a href="notes/wifi-connected-but-no-internet.html">WiFi Connected but No Internet</a> ·
+        <a href="notes/windows-update-stuck-on-checking-for-updates.html">Windows Update Stuck</a> ·
+        <a href="notes/powershell-remoting-access-denied-checklist.html">PowerShell Remoting Access Denied</a> ·
+        <a href="notes/application-support-triage-reproduce-isolate-escalate.html">Application Support Triage</a>
+      </p>
     </div>
   </section>
 </main>
