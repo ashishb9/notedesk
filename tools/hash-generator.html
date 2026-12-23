@@ -11,7 +11,10 @@
 <meta property="og:description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text, right in your browser.">
 <meta property="og:url" content="https://notedeskapp.com/tools/hash-generator.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hash Generator | NoteDesk">
+<meta name="twitter:description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text, right in your browser.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -61,30 +64,29 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Type or paste text and press Generate hashes. SHA-1, SHA-256, SHA-384 and SHA-512 results appear together, each with its own copy button, so comparing against a checksum from a download page or a log line is quick.</p><p>The same text always produces the same hash, and changing one character changes the whole result. That is what makes hashes useful for spotting whether two files or values are identical.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Why is MD5 not offered?</h3><p>MD5 is broken for security use. Collisions can be produced on purpose, so it should not be used to verify downloads or store anything sensitive. SHA-256 is the safe default for checksums. SHA-1 is included only for comparing against older systems that still print it.</p><h3>Can I hash a password with this?</h3><p>No. Fast hashes like SHA-256 are the wrong tool for passwords. Password storage needs a slow, salted function such as bcrypt, scrypt or Argon2, handled by the application, not a web page.</p><h3>Why does my hash not match the expected one?</h3><p>Check for a trailing space or newline in the pasted text, and confirm the other side hashed the same thing, for example the file contents rather than the file name. One invisible character is enough to change everything.</p></section>
+      <section class="note-section tool-guide"><h2>What a hash proves</h2><p>A hash is a fingerprint of data. Change one character and the fingerprint changes completely, so matching hashes prove two copies are identical. Hashes cannot be reversed, which is why they are used to verify downloads and store password checks.</p><p>Example: download a file, hash it with SHA-256, and compare with the value the publisher lists. A match means the file arrived intact.</p><p>Common mistake: using MD5 or SHA-1 for anything security related. Both are broken for collision resistance. SHA-256 is the safe default.</p></section>
+
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="encoding-tools.html">Base64 and URL Encoding Tools</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="../quiz/cybersecurity-basics.html">Cybersecurity Basics Quiz</a></li></ul></section>
     </article>
   </div></section>
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>

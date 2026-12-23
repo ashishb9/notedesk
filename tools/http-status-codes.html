@@ -11,7 +11,10 @@
 <meta property="og:description" content="Searchable list of common HTTP status codes with a plain meaning and the first thing to check for each one.">
 <meta property="og:url" content="https://notedeskapp.com/tools/http-status-codes.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HTTP Status Codes Reference | NoteDesk">
+<meta name="twitter:description" content="Searchable list of common HTTP status codes with a plain meaning and the first thing to check for each one.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -115,30 +118,29 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Type a code you saw in a browser, a log or an API response, or search by a word like timeout or permission. Each entry gives the plain meaning first, then the usual cause or the first check worth doing.</p><p>The first digit sets the family: 2xx worked, 3xx moved, 4xx means the request needs fixing, and 5xx means the server side needs attention.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>What is the difference between 401 and 403?</h3><p>401 means the server does not know who you are, or rejected your credentials. 403 means it knows enough and still says no, usually a permission or firewall rule. Signing in again fixes 401, not 403.</p><h3>What is the difference between 502 and 504?</h3><p>Both come from a proxy in front of an app. 502 means the app gave a bad response or none at all, often because it is down. 504 means the app took too long to answer.</p><h3>Should I retry after a 429 or 503?</h3><p>Yes, but wait first. Both may include a Retry-After header that says how long. Retrying immediately usually makes rate limiting worse.</p></section>
+      <section class="note-section tool-guide"><h2>Reading status codes by family</h2><p>The first digit tells the story: 2xx means success, 3xx means go elsewhere, 4xx means the request was wrong, 5xx means the server failed. Start troubleshooting by family, then look at the exact code.</p><p>Example: 403 means the server understood you and refused, usually permissions. 404 means the address does not exist. They look similar in a browser and mean opposite things.</p><p>Common mistake: treating 502 and 503 as the same. 502 is a bad reply from an upstream server, 503 is the service being unavailable, often maintenance or overload.</p></section>
+
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/debugging-a-500-internal-server-error.html">Debugging a 500 Internal Server Error</a></li><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="common-ports.html">Common Ports Reference</a></li></ul></section>
     </article>
   </div></section>
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>

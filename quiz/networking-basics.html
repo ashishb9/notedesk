@@ -11,7 +11,10 @@
 <meta property="og:description" content="Ten questions on IP addressing, DNS, DHCP, ports and protocols.">
 <meta property="og:url" content="https://notedeskapp.com/quiz/networking-basics.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Networking Basics Quiz | NoteDesk">
+<meta name="twitter:description" content="Ten questions on IP addressing, DNS, DHCP, ports and protocols.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -52,25 +55,22 @@
 </main>
 <script type="application/json" id="quizData">{"title": "Networking Basics", "questions": [{"question": "Which address is private, not routable on the public internet?", "options": ["8.8.8.8", "192.168.1.50", "1.1.1.1", "9.9.9.9"], "answer": 1, "explanation": "192.168.0.0/16, 10.0.0.0/8 and 172.16.0.0/12 are the private ranges defined for local networks. 8.8.8.8, 1.1.1.1 and 9.9.9.9 are public addresses."}, {"question": "A /24 network has how many usable host addresses?", "options": ["256", "254", "128", "24"], "answer": 1, "explanation": "256 total addresses, minus the network and broadcast addresses, leaves 254 usable hosts."}, {"question": "What does DHCP do?", "options": ["Resolves names", "Assigns IP addresses and settings automatically", "Encrypts traffic", "Routes between networks"], "answer": 1, "explanation": "DHCP hands a device its IP address, subnet mask, gateway and DNS servers when it joins the network."}, {"question": "A device shows an address starting 169.254. What happened?", "options": ["It got a public IP", "It failed to get an address from DHCP and self assigned one", "It is on a VPN", "Its DNS is wrong"], "answer": 1, "explanation": "169.254.x.x is link local self assignment. It means no DHCP server answered."}, {"question": "Which port does HTTPS use by default?", "options": ["80", "443", "8080", "22"], "answer": 1, "explanation": "HTTPS is 443. HTTP is 80, SSH is 22, and 8080 is a common alternate web port."}, {"question": "Ping works to 8.8.8.8 but websites do not load by name. Likely problem?", "options": ["No internet at all", "DNS resolution", "Monitor cable", "Expired TLS certificate on every site"], "answer": 1, "explanation": "Reaching an IP but not a name means connectivity is fine and name resolution is broken."}, {"question": "TCP or UDP for a live video call, and why?", "options": ["TCP, because it resends lost packets", "UDP, because a late packet is useless and speed matters", "Either, they are identical", "Neither, use ICMP"], "answer": 1, "explanation": "Real time media prefers UDP. A resent video frame arrives too late to help."}, {"question": "What is a default gateway?", "options": ["The DNS server", "The router address used to reach other networks", "The firewall admin page", "The first host in the subnet"], "answer": 1, "explanation": "Traffic for other networks goes to the default gateway, usually your router."}, {"question": "Which record type tells senders where email for a domain goes?", "options": ["A", "MX", "TXT", "NS"], "answer": 1, "explanation": "MX records name the mail servers for a domain, with priorities. TXT holds things like SPF and verification data."}, {"question": "Two devices have the same IP address. What happens?", "options": ["Nothing, they share it", "Intermittent connectivity for both, as ARP answers conflict", "The network gets faster", "DNS fixes it automatically"], "answer": 1, "explanation": "An IP conflict makes both devices flaky, because traffic keeps landing on the wrong one."}]}</script>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>

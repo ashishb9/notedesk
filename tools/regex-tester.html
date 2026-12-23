@@ -11,7 +11,10 @@
 <meta property="og:description" content="Test a regular expression against sample text with highlighted matches, groups and clear error messages.">
 <meta property="og:url" content="https://notedeskapp.com/tools/regex-tester.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Regex Tester | NoteDesk">
+<meta name="twitter:description" content="Test a regular expression against sample text with highlighted matches, groups and clear error messages.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -65,30 +68,29 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Enter a pattern, set flags, paste sample text and press Test pattern. Matches are highlighted in the text, and each match is listed with its position and any capture groups, so you can see exactly what your pattern pulls out.</p><p>This uses the JavaScript regex engine, which matches what browsers and Node.js do. Most everyday patterns behave the same in Python, PowerShell and grep, but lookaheads and some escapes differ between engines.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>My pattern is valid but finds nothing. Why?</h3><p>Usually an escaping issue. In a pattern typed here, write \d for a digit, not double escaped. Also check the i flag if case might differ, and test against a short known sample before a whole log file.</p><h3>What is a capture group?</h3><p>Text inside parentheses is captured separately. The match list shows each group, which is how you extract the year, month and day from a date pattern instead of just finding the date.</p><h3>Can a regex hang the page?</h3><p>Yes, badly nested patterns on long text can take extremely long, which is called catastrophic backtracking. This tester limits input size, but if a pattern feels slow on small text, simplify it before using it anywhere real.</p></section>
+      <section class="note-section tool-guide"><h2>Testing patterns safely</h2><p>A regular expression describes a pattern to match. Small changes have big effects: a dot matches almost any character, a star repeats the thing before it, and anchors pin the match to the start or end of a line. Testing against real sample text first avoids surprises in production scripts.</p><p>Example: the pattern ^\d{4}$ matches exactly four digits and nothing else, useful for validating a year or a PIN field.</p><p>Common mistake: forgetting to escape dots when matching file names or IP addresses. An unescaped dot happily matches the wrong character.</p></section>
+
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="text-diff.html">Text Diff Checker</a></li><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
     </article>
   </div></section>
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>

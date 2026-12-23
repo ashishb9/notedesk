@@ -11,7 +11,10 @@
 <meta property="og:description" content="Paste JSON to format it neatly, minify it, or find exactly where it breaks. Runs entirely in your browser.">
 <meta property="og:url" content="https://notedeskapp.com/tools/json-formatter.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JSON Formatter and Validator | NoteDesk">
+<meta name="twitter:description" content="Paste JSON to format it neatly, minify it, or find exactly where it breaks. Runs entirely in your browser.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -67,30 +70,29 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Paste JSON from an API response, a config file or a log. Format spreads it out with indentation, minify squeezes it to one line, and invalid JSON gets an error with the line and column to look at. Nothing is uploaded.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>What are the most common JSON errors?</h3><p>Trailing commas, single quotes instead of double quotes, unquoted keys, and comments. JSON allows none of those.</p><h3>Is my data sent anywhere?</h3><p>No. Parsing happens in your browser with the built in JSON parser.</p></section>
+      <section class="note-section tool-guide"><h2>Why JSON breaks</h2><p>JSON is strict: keys need double quotes, strings need double quotes, and a trailing comma after the last item is an error. Most broken JSON comes from hand editing, copied log fragments, or a config file written in a looser format.</p><p>Example: {"name": "NoteDesk",} fails because of the comma before the closing brace. The validator points at the line and column so you can fix it fast.</p><p>Common mistake: single quotes around strings. That is valid JavaScript and invalid JSON.</p></section>
+
       <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="../notes/debugging-a-500-internal-server-error.html">Debugging a 500 Internal Server Error</a></li></ul></section>
     </article>
   </div></section>
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>

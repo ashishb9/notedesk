@@ -11,7 +11,10 @@
 <meta property="og:description" content="Estimate how long a download, upload or file copy will take at a given speed.">
 <meta property="og:url" content="https://notedeskapp.com/tools/bandwidth-calculator.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bandwidth and Transfer Time Calculator | NoteDesk">
+<meta name="twitter:description" content="Estimate how long a download, upload or file copy will take at a given speed.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -65,30 +68,29 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Enter the file size and the line or copy speed. Watch the units: internet plans are sold in megabits per second (Mbps), while file copies are shown in megabytes per second (MB/s). 100 Mbps is about 12.5 MB/s at best.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Why is my download slower than the estimate?</h3><p>Protocol overhead, Wi-Fi quality, a busy server and disk speed all eat into the headline number. Treat the result as a best case.</p><h3>MB or MiB?</h3><p>MB is 1,000,000 bytes, MiB is 1,048,576 bytes. Windows shows MiB sized numbers but labels them MB, which explains small mismatches.</p></section>
+      <section class="note-section tool-guide"><h2>Bandwidth and transfer time, explained</h2><p>Bandwidth is a rate, file size is an amount. Divide size by rate to get time, but watch the units: speeds are sold in megabits per second while files are measured in megabytes, and one byte is eight bits. That factor of eight is why a 100 Mbps line moves roughly 12.5 MB each second at best.</p><p>Example: a 4 GB file on a 50 Mbps connection takes about 11 minutes in ideal conditions, longer once overhead and a busy network are counted.</p><p>Common mistake: expecting the advertised speed end to end. The slowest link in the path, often Wi-Fi or a VPN, sets the real rate.</p></section>
+
       <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/optimizing-website-performance.html">Optimizing Website Performance</a></li></ul></section>
     </article>
   </div></section>
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>

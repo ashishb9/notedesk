@@ -235,6 +235,7 @@ def footer(prefix):
       <a href="{prefix}notes.html">Notes</a>
       <a href="{prefix}about.html">About</a>
       <a href="{prefix}contact.html">Contact</a>
+      <a href="{prefix}changelog.html">Changelog</a>
       <a href="{prefix}privacy.html">Privacy</a>
       <a href="{prefix}terms.html">Terms</a>
     </nav>

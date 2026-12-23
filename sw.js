@@ -6,7 +6,7 @@
    Bump CACHE_VERSION when core assets change in a breaking way. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v7";
+var CACHE_VERSION = "notedesk-v8";
 var CORE = [
   "/",
   "/index.html",

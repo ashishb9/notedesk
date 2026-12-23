@@ -166,6 +166,137 @@
     });
   }
 
+  /* Consistent line icons for tool cards (inline SVG, no icon font). */
+  var ICON_PATHS = {
+    "subnet-calculator": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/>',
+    "password-generator": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 4l3 3M14 7l3 3"/>',
+    "powershell-command-builder": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l4 3-4 3M13 15h4"/>',
+    "cron-expression-builder": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "chmod-calculator": '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "json-formatter": '<path d="M8 4c-2 0-3 1-3 3v3c0 1-1 2-2 2 1 0 2 1 2 2v3c0 2 1 3 3 3M16 4c2 0 3 1 3 3v3c0 1 1 2 2 2-1 0-2 1-2 2v3c0 2-1 3-3 3"/>',
+    "dns-lookup": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    "common-ports": '<path d="M9 3v6M15 3v6M6 9h12v3a6 6 0 0 1-12 0zM12 18v3"/>',
+    "raid-calculator": '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 4 3 8 3s8-1 8-3V6M4 12c0 2 4 3 8 3s8-1 8-3"/>',
+    "bandwidth-calculator": '<path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.6"/>',
+    "uuid-generator": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
+    "encoding-tools": '<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>',
+    "timestamp-converter": '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l-3 2"/>',
+    "http-status-codes": '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>',
+    "windows-event-ids": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',
+    "text-diff": '<path d="M7 4v16M17 4v16M7 8h6M11 16h6"/>',
+    "world-clock": '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    "certificate-expiry-checker": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/><circle cx="12" cy="17" r="2"/>',
+    "jwt-decoder": '<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>',
+    "hash-generator": '<path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/>',
+    "email-authentication-checker": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    "regex-tester": '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
+    "cidr-overlap-checker": '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+    "mac-address-tools": '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.6"/>'
+  };
+  function toolSlug(href) {
+    var m = String(href || "").match(/tools\/([a-z0-9-]+)\.html/);
+    return m ? m[1] : null;
+  }
+  document.querySelectorAll("[data-tool-card]").forEach(function (card) {
+    var slug = toolSlug(card.getAttribute("href"));
+    var icon = card.querySelector(".icon");
+    if (slug && icon && ICON_PATHS[slug]) {
+      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[slug] + "</svg>";
+    }
+  });
+
+  /* Favourites and recently used tools. localStorage only, no account,
+     nothing leaves the browser. Clear button wipes both lists. */
+  var FAV_KEY = "notedesk-favourites", RECENT_KEY = "notedesk-recent";
+  function readList(key) {
+    try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function writeList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list.slice(0, 12))); } catch (e) {}
+  }
+  /* Record a visit when on a tool page. */
+  var currentSlug = toolSlug(window.location.pathname);
+  if (currentSlug && ICON_PATHS[currentSlug]) {
+    var titleEl = document.querySelector("h1");
+    var recent = readList(RECENT_KEY).filter(function (t) { return t.slug !== currentSlug; });
+    recent.unshift({ slug: currentSlug, title: titleEl ? titleEl.textContent.trim() : currentSlug });
+    writeList(RECENT_KEY, recent);
+  }
+  function isFav(slug) { return readList(FAV_KEY).some(function (t) { return t.slug === slug; }); }
+  function toggleFav(slug, title) {
+    var favs = readList(FAV_KEY);
+    if (favs.some(function (t) { return t.slug === slug; })) {
+      favs = favs.filter(function (t) { return t.slug !== slug; });
+    } else {
+      favs.unshift({ slug: slug, title: title });
+    }
+    writeList(FAV_KEY, favs);
+    syncFavButtons(); renderPersonal();
+  }
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>';
+  function syncFavButtons() {
+    document.querySelectorAll("[data-fav-btn]").forEach(function (btn) {
+      var on = isFav(btn.getAttribute("data-fav-btn"));
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + btn.getAttribute("data-fav-title") + (on ? " from" : " to") + " favourites");
+    });
+  }
+  document.querySelectorAll("[data-tool-card]").forEach(function (card) {
+    var slug = toolSlug(card.getAttribute("href"));
+    if (!slug || card.querySelector("[data-fav-btn]")) return;
+    var h = card.querySelector("h3");
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "fav-btn";
+    btn.setAttribute("data-fav-btn", slug);
+    btn.setAttribute("data-fav-title", h ? h.textContent.trim() : slug);
+    btn.innerHTML = STAR;
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      toggleFav(slug, btn.getAttribute("data-fav-title"));
+    });
+    card.appendChild(btn);
+  });
+  function personalCards(list, prefix) {
+    return '<div class="tool-grid">' + list.map(function (t) {
+      var icon = ICON_PATHS[t.slug] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[t.slug] + "</svg>" : "";
+      return '<a class="tool-card" href="' + prefix + "tools/" + t.slug + '.html"><span class="icon" aria-hidden="true">' +
+        icon + "</span><h3>" + esc(t.title) + "</h3></a>";
+    }).join("") + "</div>";
+  }
+  function renderPersonal() {
+    var favs = readList(FAV_KEY), rec = readList(RECENT_KEY);
+    document.querySelectorAll("[data-personal]").forEach(function (section) {
+      var prefix = window.location.pathname.indexOf("/categories/") !== -1 ? "../" : "";
+      var favBox = section.querySelector("[data-favourites]");
+      var recBox = section.querySelector("[data-recent]");
+      if (favBox) favBox.innerHTML = favs.length ? '<h3 class="personal-label">Favourites</h3>' + personalCards(favs, prefix) : "";
+      if (recBox) recBox.innerHTML = rec.length ? '<h3 class="personal-label">Recently used</h3>' + personalCards(rec.slice(0, 6), prefix) : "";
+      section.hidden = !(favs.length || rec.length);
+    });
+  }
+  document.querySelectorAll("[data-clear-personal]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      try { localStorage.removeItem(FAV_KEY); localStorage.removeItem(RECENT_KEY); } catch (e) {}
+      syncFavButtons(); renderPersonal();
+    });
+  });
+  syncFavButtons(); renderPersonal();
+
+  /* Keyboard: press / to jump to search, Esc clears it. */
+  document.addEventListener("keydown", function (ev) {
+    var tag = (ev.target && ev.target.tagName) || "";
+    var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ev.target && ev.target.isContentEditable);
+    if (ev.key === "/" && !typing && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+      var search = document.querySelector('input[type="search"]');
+      if (search) { ev.preventDefault(); search.focus(); search.select(); }
+    } else if (ev.key === "Escape" && tag === "INPUT" && ev.target.type === "search") {
+      ev.target.value = "";
+      ev.target.dispatchEvent(new Event("input", { bubbles: true }));
+      ev.target.blur();
+    }
+  });
+
   var needsNotes = document.querySelector("[data-notes-index]");
   if (!needsNotes) return;
 

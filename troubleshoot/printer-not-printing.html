@@ -11,7 +11,10 @@
 <meta property="og:description" content="You clicked Print and nothing happened. Check the queue, the connection and the driver, in that order.">
 <meta property="og:url" content="https://notedeskapp.com/troubleshoot/printer-not-printing.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Printer not printing | NoteDesk Troubleshooter">
+<meta name="twitter:description" content="You clicked Print and nothing happened. Check the queue, the connection and the driver, in that order.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -53,25 +56,22 @@
 </main>
 <script type="application/json" id="treeData">{"start": "power", "relatedNotes": [{"href": "../notes/printer-not-responding.html", "title": "Printer Not Responding"}, {"href": "../notes/windows-service-stuck-in-stopping-state.html", "title": "Windows Service Stuck in Stopping State"}], "nodes": {"power": {"question": "Is the printer on, with paper, and no error lights or messages on its screen?", "yes": "queue", "no": "physical"}, "physical": {"fix": {"title": "Sort the printer itself first", "steps": ["Check power, paper and ink or toner. Clear any paper jam fully, including small torn pieces.", "Read the printer's own screen or error lights. The manual or a search of the exact message beats guessing.", "Print a test page from the printer's own menu. If that fails, the problem is the printer, not the PC."]}}, "queue": {"question": "Are jobs stuck in the print queue on your PC?", "yes": "clear-queue", "no": "connection", "hint": "Settings, Bluetooth and devices, Printers and scanners, your printer, Open print queue."}, "clear-queue": {"fix": {"title": "Clear the stuck print queue", "steps": ["Cancel all documents in the queue. If a job will not cancel, clear the spool files as follows.", "Open an administrator terminal and stop the Print Spooler service with the first command below.", "Delete the files in C:\\Windows\\System32\\spool\\PRINTERS. Leave the folder itself in place. This removes stuck jobs that will not cancel.", "Start the Print Spooler again with the last command below.", "Print one small test page before sending the big document again."], "commands": ["net stop spooler", "del /Q C:\\Windows\\System32\\spool\\PRINTERS\\*.*", "net start spooler"]}}, "connection": {"question": "Is the printer connected by Wi-Fi or network, rather than a USB cable?", "yes": "network", "no": "usb"}, "usb": {"fix": {"title": "Check the USB connection", "steps": ["Reseat the cable at both ends, and try a different USB port, avoiding hubs.", "Try a different cable if you have one. Printer USB cables fail quietly.", "In Printers and scanners, check the printer is not set to Use printer offline. Right click it in the queue window to toggle that."]}}, "network": {"question": "Can other people or devices print to it?", "yes": "pc-side", "no": "printer-network"}, "printer-network": {"fix": {"title": "The printer has fallen off the network", "steps": ["Restart the printer, then wait two minutes.", "Print a network configuration page from the printer menu and check it has an IP address on your network.", "If it shows 169.254 or 0.0.0.0, reconnect it to Wi-Fi from its own settings. Routers sometimes change bands or passwords.", "Give the printer a reserved IP in the router if this keeps happening, so its address never changes."]}}, "pc-side": {"question": "Does a test page from Windows print, even if your document does not?", "yes": "document", "no": "driver"}, "document": {"fix": {"title": "It is the document or app, not the printer", "steps": ["Try printing a simple page from another app.", "If a PDF fails, print it as image from the PDF reader's advanced print options, or re-export it.", "Check the app is sending to the right printer, not an old or virtual one."]}}, "driver": {"fix": {"title": "Reinstall the printer cleanly", "steps": ["Remove the printer in Settings, Printers and scanners.", "Download the current driver from the printer maker's site for your exact model. Avoid driver updater sites.", "Add the printer again and print a Windows test page.", "Set it as default only after the test page works."]}}}}</script>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>

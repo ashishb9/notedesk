@@ -11,7 +11,10 @@
 <meta property="og:description" content="The PC was fine, Windows updated, now everything crawls. Separate normal post update work from a real problem.">
 <meta property="og:url" content="https://notedeskapp.com/troubleshoot/windows-pc-slow-after-update.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Windows PC slow after an update | NoteDesk Troubleshooter">
+<meta name="twitter:description" content="The PC was fine, Windows updated, now everything crawls. Separate normal post update work from a real problem.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#062a2a">
@@ -53,25 +56,22 @@
 </main>
 <script type="application/json" id="treeData">{"start": "recent", "relatedNotes": [{"href": "../notes/windows-update-stuck-on-checking-for-updates.html", "title": "Windows Update Stuck on Checking for Updates"}, {"href": "../notes/slow-startup-time.html", "title": "Slow Startup Time"}], "nodes": {"recent": {"question": "Did the update finish within the last few hours?", "yes": "settling", "no": "taskmgr", "hint": "Windows does indexing and cleanup work after a big update."}, "settling": {"question": "Is the disk or CPU busy in Task Manager, with processes like Windows Modules Installer or Search Indexer near the top?", "yes": "wait", "no": "taskmgr", "hint": "Press Ctrl+Shift+Esc to open Task Manager, then sort by CPU and Disk."}, "wait": {"fix": {"title": "This is probably normal post update work", "steps": ["Leave the PC plugged in and awake for a few hours, ideally overnight.", "Restart once when Windows asks, rather than postponing repeatedly.", "Check again after that. If it is still slow the next day, come back and answer No at the first question."]}}, "taskmgr": {"question": "Is one process using most of the CPU, memory or disk?", "yes": "process", "no": "startup"}, "process": {"question": "Is that process your antivirus, a browser, or an app you recognise?", "yes": "app", "no": "system-proc"}, "app": {"fix": {"title": "One app is eating the resources", "steps": ["Update the app first. Post update slowness is often an old app version fighting new Windows.", "If it is a browser, close unused tabs and check extensions. Test with extensions disabled.", "If it is antivirus, let its first full scan after the update finish, then check again.", "Reinstalling the app cleanly is the last resort, after noting your settings."]}}, "system-proc": {"fix": {"title": "A Windows process is stuck", "steps": ["Restart the PC fully (Restart, not Shut down) and check again.", "Run Windows Update again. A second smaller update often fixes the first.", "Run the system file check below in an administrator terminal.", "Update chipset and graphics drivers from the PC maker's site."], "commands": ["sfc /scannow", "DISM /Online /Cleanup-Image /RestoreHealth"]}}, "startup": {"question": "Is the PC mainly slow to start and sign in, then fine later?", "yes": "startup-fix", "no": "disk"}, "startup-fix": {"fix": {"title": "Too much starting with Windows", "steps": ["Open Task Manager, Startup apps tab. Disable things you do not need at sign in, like game launchers and updaters.", "Leave security software enabled.", "Restart and time it. Re-enable anything you actually miss."]}}, "disk": {"question": "Is your system drive nearly full, under about 15% free?", "yes": "disk-fix", "no": "hardware"}, "disk-fix": {"fix": {"title": "Free up disk space", "steps": ["Open Settings, System, Storage and run Cleanup recommendations. Temporary files and the previous Windows installation can be several GB.", "Only delete the previous Windows installation if you are sure you will not roll back the update.", "Move large downloads and videos off the system drive.", "Aim for at least 15 to 20 percent free on the system drive."], "note": "Deleting Windows.old removes the option to go back to the previous version. Decide first."}}, "hardware": {"question": "Does the PC have a spinning hard disk (HDD) rather than an SSD, or 4 GB of RAM or less?", "yes": "hardware-fix", "no": "rollback"}, "hardware-fix": {"fix": {"title": "The hardware is the bottleneck now", "steps": ["An SSD upgrade is the single biggest speed fix for an older PC, and they are cheap.", "8 GB of RAM is a practical minimum for Windows 11 with a browser open.", "Until then, keep startup apps lean and close heavy apps you are not using."]}}, "rollback": {"fix": {"title": "Consider rolling back or repairing Windows", "steps": ["Check for newer updates first. Microsoft often ships a fix within days.", "Update drivers from the PC maker, especially graphics and chipset.", "If the PC is unusable and the update was within the rollback window, Settings, Windows Update, Update history, Uninstall updates.", "Back up your files before any rollback or reset."], "note": "If this is a work PC, stop here and contact your IT team instead of rolling back."}}}}</script>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="../tools.html">Tools</a>
-      <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html">Notes</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
