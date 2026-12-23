@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troubleshooting a Failed Systemd Service | NoteDesk</title>
+<meta name="description" content="A crucial service failed to start or is not running correctly.">
+<link rel="canonical" href="https://notedeskapp.com/notes/troubleshooting-a-failed-systemd-service.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Troubleshooting a Failed Systemd Service | NoteDesk">
+<meta property="og:description" content="A crucial service failed to start or is not running correctly.">
+<meta property="og:url" content="https://notedeskapp.com/notes/troubleshooting-a-failed-systemd-service.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html" class="active">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="note-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=linux">Linux and Commands</a></nav>
+      <h1>Troubleshooting a Failed Systemd Service</h1>
+      <p class="lede">A crucial service failed to start or is not running correctly.</p>
+      <div class="meta-tiles">
+        <div class="meta-tile"><span>Category</span><strong>Linux and Commands</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
+        <div class="meta-tile"><span>Note</span><strong>#12</strong></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap note-layout">
+    <aside class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check the Service Status and Logs</a></li><li><a href="#method-2">Method 2: Debug with Systemd&#x27;s &#x27;Blame&#x27; Command</a></li><li><a href="#related">Related notes</a></li>
+      </ul>
+      <a class="toc-back" href="../notes.html?category=linux">More Linux and Commands notes</a>
+    </aside>
+    <article class="note-body">
+      <section class="note-section" id="problem">
+        <h2><span class="section-num">00</span> Problem</h2>
+        <div class="callout"><p>A crucial service failed to start or is not running correctly.</p></div>
+      </section>
+      <section class="note-section" id="method-1">
+        <h2><span class="section-num">01</span> Method 1: Check the Service Status and Logs</h2>
+        <ol class="steps">
+          <li>Use <code>systemctl status service_name.service</code> to get a detailed status report, including error messages.</li>
+          <li>Examine the service's logs for clues with <code>journalctl -u service_name.service</code>. The <code>-f</code> flag can be used to follow the logs in real-time.</li>
+        </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>systemctl status service_name.service
+journalctl -u service_name.service</code></pre>
+        </div>
+      </section>
+      <section class="note-section" id="method-2">
+        <h2><span class="section-num">02</span> Method 2: Debug with Systemd&#x27;s &#x27;Blame&#x27; Command</h2>
+        <ol class="steps">
+          <li>To identify slow-starting services that might be causing a cascade of failures, use <code>systemd-analyze blame</code>.</li>
+          <li>This command lists all services and their startup times, helping you pinpoint the root cause of a slow or failed boot.</li>
+        </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>systemd-analyze blame</code></pre>
+        </div>
+      </section>
+      <section class="note-section" id="related">
+        <h2>Related notes</h2>
+        <div class="related-grid">
+        <a class="related-card" href="permission-denied-error.html"><span class="tag">Linux and Commands</span><strong>Permission Denied Error</strong><span>Cannot write or execute files even as root.</span></a>
+        <a class="related-card" href="apt-get-not-working.html"><span class="tag">Linux and Commands</span><strong>Apt-Get Not Working</strong><span>Cannot install or update packages using apt-get.</span></a>
+        <a class="related-card" href="building-and-installing-from-source.html"><span class="tag">Linux and Commands</span><strong>Building and Installing from Source</strong><span>Software is not available in official repositories; how do I install it?</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+</body>
+</html>

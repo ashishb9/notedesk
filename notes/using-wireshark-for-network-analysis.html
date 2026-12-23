@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Using Wireshark for Network Analysis | NoteDesk</title>
+<meta name="description" content="How to capture and analyze network traffic to debug issues or find vulnerabilities.">
+<link rel="canonical" href="https://notedeskapp.com/notes/using-wireshark-for-network-analysis.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Using Wireshark for Network Analysis | NoteDesk">
+<meta property="og:description" content="How to capture and analyze network traffic to debug issues or find vulnerabilities.">
+<meta property="og:url" content="https://notedeskapp.com/notes/using-wireshark-for-network-analysis.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html" class="active">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="note-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=cybersecurity">Cybersecurity</a></nav>
+      <h1>Using Wireshark for Network Analysis</h1>
+      <p class="lede">How to capture and analyze network traffic to debug issues or find vulnerabilities.</p>
+      <div class="meta-tiles">
+        <div class="meta-tile"><span>Category</span><strong>Cybersecurity</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
+        <div class="meta-tile"><span>Note</span><strong>#21</strong></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap note-layout">
+    <aside class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Capture Packets</a></li><li><a href="#method-2">Method 2: Filter the Traffic</a></li><li><a href="#related">Related notes</a></li>
+      </ul>
+      <a class="toc-back" href="../notes.html?category=cybersecurity">More Cybersecurity notes</a>
+    </aside>
+    <article class="note-body">
+      <section class="note-section" id="problem">
+        <h2><span class="section-num">00</span> Problem</h2>
+        <div class="callout"><p>How to capture and analyze network traffic to debug issues or find vulnerabilities.</p></div>
+      </section>
+      <section class="note-section" id="method-1">
+        <h2><span class="section-num">01</span> Method 1: Capture Packets</h2>
+        <ol class="steps">
+          <li>Open Wireshark and select the network interface you want to monitor (e.g., Ethernet, WiFi).</li>
+          <li>Click the 'Start capturing packets' button.</li>
+          <li>Perform the actions on your computer that you want to analyze (e.g., visit a website, run a command).</li>
+        </ol>
+      </section>
+      <section class="note-section" id="method-2">
+        <h2><span class="section-num">02</span> Method 2: Filter the Traffic</h2>
+        <ol class="steps">
+          <li>Wireshark captures a lot of data, so you'll need to filter it. Use the filter bar at the top.</li>
+          <li>Examples: `ip.addr == 192.168.1.1` to filter by IP, or `tcp.port == 80` to filter by a specific port.</li>
+          <li>You can also use protocols like `http`, `dns`, or `ssl` to narrow your search.</li>
+        </ol>
+      </section>
+      <section class="note-section" id="related">
+        <h2>Related notes</h2>
+        <div class="related-grid">
+        <a class="related-card" href="understanding-public-key-encryption.html"><span class="tag">Cybersecurity</span><strong>Understanding Public Key Encryption</strong><span>How to use public/private key pairs for secure communication.</span></a>
+        <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
+        <a class="related-card" href="scanning-for-vulnerabilities-with-nmap.html"><span class="tag">Cybersecurity</span><strong>Scanning for Vulnerabilities with Nmap</strong><span>How to use Nmap to discover open ports and services on a network.</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setting Up a Secure VPN with WireGuard | NoteDesk</title>
+<meta name="description" content="How to create a fast and secure personal VPN on your own server.">
+<link rel="canonical" href="https://notedeskapp.com/notes/setting-up-a-secure-vpn-with-wireguard.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Setting Up a Secure VPN with WireGuard | NoteDesk">
+<meta property="og:description" content="How to create a fast and secure personal VPN on your own server.">
+<meta property="og:url" content="https://notedeskapp.com/notes/setting-up-a-secure-vpn-with-wireguard.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html" class="active">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="note-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=cybersecurity">Cybersecurity</a></nav>
+      <h1>Setting Up a Secure VPN with WireGuard</h1>
+      <p class="lede">How to create a fast and secure personal VPN on your own server.</p>
+      <div class="meta-tiles">
+        <div class="meta-tile"><span>Category</span><strong>Cybersecurity</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
+        <div class="meta-tile"><span>Note</span><strong>#27</strong></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap note-layout">
+    <aside class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Server and Client Configuration</a></li><li><a href="#method-2">Method 2: Use a Setup Script</a></li><li><a href="#related">Related notes</a></li>
+      </ul>
+      <a class="toc-back" href="../notes.html?category=cybersecurity">More Cybersecurity notes</a>
+    </aside>
+    <article class="note-body">
+      <section class="note-section" id="problem">
+        <h2><span class="section-num">00</span> Problem</h2>
+        <div class="callout"><p>How to create a fast and secure personal VPN on your own server.</p></div>
+      </section>
+      <section class="note-section" id="method-1">
+        <h2><span class="section-num">01</span> Method 1: Server and Client Configuration</h2>
+        <ol class="steps">
+          <li>Install WireGuard on your Linux server.</li>
+          <li>Generate public/private keys for both the server and your client device.</li>
+          <li>Configure the server's `wg0.conf` file with the server's IP, port, and the client's public key.</li>
+          <li>Configure the client's `wg0.conf` with the client's private key, the server's public key, and the server's IP address.</li>
+        </ol>
+      </section>
+      <section class="note-section" id="method-2">
+        <h2><span class="section-num">02</span> Method 2: Use a Setup Script</h2>
+        <ol class="steps">
+          <li>There are many community-driven scripts that can automate the entire WireGuard setup process.</li>
+          <li>These scripts handle key generation, firewall rules, and the initial configuration for you, making the process much easier.</li>
+        </ol>
+      </section>
+      <section class="note-section" id="related">
+        <h2>Related notes</h2>
+        <div class="related-grid">
+        <a class="related-card" href="understanding-public-key-encryption.html"><span class="tag">Cybersecurity</span><strong>Understanding Public Key Encryption</strong><span>How to use public/private key pairs for secure communication.</span></a>
+        <a class="related-card" href="using-wireshark-for-network-analysis.html"><span class="tag">Cybersecurity</span><strong>Using Wireshark for Network Analysis</strong><span>How to capture and analyze network traffic to debug issues or find vulnerabilities.</span></a>
+        <a class="related-card" href="scanning-for-vulnerabilities-with-nmap.html"><span class="tag">Cybersecurity</span><strong>Scanning for Vulnerabilities with Nmap</strong><span>How to use Nmap to discover open ports and services on a network.</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+</body>
+</html>

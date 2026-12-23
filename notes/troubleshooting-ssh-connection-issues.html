@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troubleshooting SSH Connection Issues | NoteDesk</title>
+<meta name="description" content="Cannot connect to a remote server via SSH.">
+<link rel="canonical" href="https://notedeskapp.com/notes/troubleshooting-ssh-connection-issues.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Troubleshooting SSH Connection Issues | NoteDesk">
+<meta property="og:description" content="Cannot connect to a remote server via SSH.">
+<meta property="og:url" content="https://notedeskapp.com/notes/troubleshooting-ssh-connection-issues.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html" class="active">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="note-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=linux">Linux and Commands</a></nav>
+      <h1>Troubleshooting SSH Connection Issues</h1>
+      <p class="lede">Cannot connect to a remote server via SSH.</p>
+      <div class="meta-tiles">
+        <div class="meta-tile"><span>Category</span><strong>Linux and Commands</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
+        <div class="meta-tile"><span>Note</span><strong>#30</strong></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap note-layout">
+    <aside class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Use Verbose Mode</a></li><li><a href="#method-2">Method 2: Check Firewall Settings</a></li><li><a href="#related">Related notes</a></li>
+      </ul>
+      <a class="toc-back" href="../notes.html?category=linux">More Linux and Commands notes</a>
+    </aside>
+    <article class="note-body">
+      <section class="note-section" id="problem">
+        <h2><span class="section-num">00</span> Problem</h2>
+        <div class="callout"><p>Cannot connect to a remote server via SSH.</p></div>
+      </section>
+      <section class="note-section" id="method-1">
+        <h2><span class="section-num">01</span> Method 1: Use Verbose Mode</h2>
+        <ol class="steps">
+          <li>Run your SSH command with the `-v` flag: <code>ssh -v user@host</code>.</li>
+          <li>The verbose output will show you exactly where the connection is failing, such as a permissions issue or a firewall block.</li>
+        </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>ssh -v user@host</code></pre>
+        </div>
+      </section>
+      <section class="note-section" id="method-2">
+        <h2><span class="section-num">02</span> Method 2: Check Firewall Settings</h2>
+        <ol class="steps">
+          <li>On the server, ensure that the SSH port (default 22) is open and not blocked by a firewall like `ufw` or `firewalld`.</li>
+          <li>On the client, check if a local firewall is blocking the outbound connection.</li>
+        </ol>
+      </section>
+      <section class="note-section" id="related">
+        <h2>Related notes</h2>
+        <div class="related-grid">
+        <a class="related-card" href="permission-denied-error.html"><span class="tag">Linux and Commands</span><strong>Permission Denied Error</strong><span>Cannot write or execute files even as root.</span></a>
+        <a class="related-card" href="apt-get-not-working.html"><span class="tag">Linux and Commands</span><strong>Apt-Get Not Working</strong><span>Cannot install or update packages using apt-get.</span></a>
+        <a class="related-card" href="troubleshooting-a-failed-systemd-service.html"><span class="tag">Linux and Commands</span><strong>Troubleshooting a Failed Systemd Service</strong><span>A crucial service failed to start or is not running correctly.</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+</body>
+</html>

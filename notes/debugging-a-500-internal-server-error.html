@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debugging a 500 Internal Server Error | NoteDesk</title>
+<meta name="description" content="The server returns an unspecified error, making it hard to debug.">
+<link rel="canonical" href="https://notedeskapp.com/notes/debugging-a-500-internal-server-error.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Debugging a 500 Internal Server Error | NoteDesk">
+<meta property="og:description" content="The server returns an unspecified error, making it hard to debug.">
+<meta property="og:url" content="https://notedeskapp.com/notes/debugging-a-500-internal-server-error.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html" class="active">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="note-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=web">Web Development</a></nav>
+      <h1>Debugging a 500 Internal Server Error</h1>
+      <p class="lede">The server returns an unspecified error, making it hard to debug.</p>
+      <div class="meta-tiles">
+        <div class="meta-tile"><span>Category</span><strong>Web Development</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
+        <div class="meta-tile"><span>Note</span><strong>#25</strong></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap note-layout">
+    <aside class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check Server Logs</a></li><li><a href="#method-2">Method 2: Enable Verbose Error Reporting</a></li><li><a href="#related">Related notes</a></li>
+      </ul>
+      <a class="toc-back" href="../notes.html?category=web">More Web Development notes</a>
+    </aside>
+    <article class="note-body">
+      <section class="note-section" id="problem">
+        <h2><span class="section-num">00</span> Problem</h2>
+        <div class="callout"><p>The server returns an unspecified error, making it hard to debug.</p></div>
+      </section>
+      <section class="note-section" id="method-1">
+        <h2><span class="section-num">01</span> Method 1: Check Server Logs</h2>
+        <ol class="steps">
+          <li>The first place to look is always the server's error logs.</li>
+          <li>For Apache, check the `error.log`. For Nginx, check the `error.log`. For Node.js, check the console output or a log file.</li>
+          <li>The logs will almost always provide a specific error message and line number.</li>
+        </ol>
+      </section>
+      <section class="note-section" id="method-2">
+        <h2><span class="section-num">02</span> Method 2: Enable Verbose Error Reporting</h2>
+        <ol class="steps">
+          <li>In a development environment, temporarily enable verbose error reporting (e.g., `display_errors` in PHP).</li>
+          <li>This will show the full error message in the browser, which can be invaluable for debugging.</li>
+        </ol>
+      </section>
+      <section class="note-section" id="related">
+        <h2>Related notes</h2>
+        <div class="related-grid">
+        <a class="related-card" href="cors-policy-blocked.html"><span class="tag">Web Development</span><strong>CORS Policy Blocked</strong><span>API calls fail with &#x27;Access-Control-Allow-Origin&#x27; error.</span></a>
+        <a class="related-card" href="layout-breaks-in-mobile.html"><span class="tag">Web Development</span><strong>Layout Breaks in Mobile</strong><span>Website looks fine on desktop but is broken on mobile.</span></a>
+        <a class="related-card" href="implementing-a-service-worker.html"><span class="tag">Web Development</span><strong>Implementing a Service Worker</strong><span>How to make a web app work offline and be a Progressive Web App (PWA).</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,36 +1,46 @@
 # NoteDesk
 
-NoteDesk is a personal tech reference site by Ashish B, an application support engineer. It collects short, practical troubleshooting notes for Windows, Linux, PowerShell, networking, dev tools, productivity and cybersecurity, written from real support experience.
+Personal tech reference site of Ashish B, Application Support Engineer.
+Live at https://notedeskapp.com
 
-Live site: https://notedeskapp.com
+Short, tested fixes for Windows, Linux, networking and everyday support
+work. Problem first, then the fix in numbered steps. No filler.
 
 ## Structure
 
-- `index.html`: homepage with topic links and featured notes
-- `notes.html`: searchable, filterable list of all notes
-- `notes.json`: the note data (title, category, problem, fixes)
-- `about.html` and `contact.html`: about the author and a contact form
-- `404.html`: custom not found page
-- `style.css`: all styles, including dark and light themes
-- `script.js`: theme toggle, featured notes, notes search, filters and the note modal
-- `ticker.js`: homepage news ticker
-- `img/`: favicon, background pattern and profile photo
-- `sitemap.xml` and `robots.txt`: search engine discovery
+- `index.html` homepage
+- `notes.html` searchable, filterable notes index
+- `notes/<slug>.html` one generated page per note
+- `notes.json` the source data for every note
+- `about.html`, `contact.html`, `404.html`
+- `style.css` and `script.js` shared design system and behavior
+- `tools/generate_notes.py` builds note pages and `sitemap.xml`
+- `img/` images (favicon, profile photo)
 
-## How to add a note
+## Adding a note
 
-1. Open `notes.json`.
-2. Add a new object to the list with a unique `id`, a `category` (one of `windows`, `linux`, `web`, `productivity`, `dev`, `cybersecurity`), a `title`, a short `problem` description, and a `fixes` list.
-3. Each fix has a `title` and a `steps` list of plain text steps.
-4. Check the JSON is valid before committing (for example with `python3 -m json.tool notes.json`).
-5. Commit and push. The notes page and homepage pick the new note up automatically.
+1. Add an entry to `notes.json` with a unique `id`, `title`, `category`,
+   `problem`, and `fixes` (each fix has a `title` and `steps`).
+   Categories: windows, linux, web, dev, productivity, cybersecurity.
+   Steps may contain simple HTML such as `<code>` and `<kbd>`.
+2. Run the generator from the repository root:
 
-Notes can be linked directly with `notes.html#note-<id>`, and searched with `notes.html?search=<term>`.
+   ```
+   python3 tools/generate_notes.py
+   ```
+
+   This writes `notes/<slug>.html` for every note and refreshes
+   `sitemap.xml`.
+3. Commit `notes.json`, the generated files in `notes/`, and
+   `sitemap.xml`. The homepage, index, search and topic counts update
+   automatically from `notes.json`.
 
 ## Deployment
 
-The site is plain static HTML, CSS and JavaScript with no build step. Any static host works: publish the repository root and point the domain at it. After deploying, submit `https://notedeskapp.com/sitemap.xml` in Google Search Console so new pages get indexed.
+Plain static HTML, CSS and JavaScript. No build step at deploy time.
+Pushing to `main` publishes the site through the existing static host.
+The contact form posts to Web3Forms from the browser.
 
 ## License
 
-MIT. See `LICENSE`.
+See `LICENSE`.

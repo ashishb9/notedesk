@@ -1,184 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notes | NoteDesk</title>
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://notedeskapp.com/notes.html" />
-
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  
-  <!-- Phase 4: Highlight.js CSS Theme -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/night-owl.min.css">
-  
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
-
-  <link rel="icon" href="img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="img/favicon.png">
-  <meta name="msapplication-TileImage" content="img/favicon.png">
-  <meta name="description" content="Browse searchable troubleshooting notes for Windows, Linux, PowerShell, networking, dev tools and cybersecurity, with step by step fixes that work.">
-
-  <!-- Open Graph / Facebook / LinkedIn -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://notedeskapp.com/notes.html">
-  <meta property="og:title" content="Tech Notes Collection | NoteDesk">
-  <meta property="og:description" content="Instant access to categorized, real-world tech fixes and step-by-step guides.">
-  <meta property="og:image" content="https://notedeskapp.com/img/tech-pattern.jpg">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://notedeskapp.com/notes.html">
-  <meta name="twitter:title" content="Tech Notes Collection | NoteDesk">
-  <meta name="twitter:description" content="Instant access to categorized, real-world tech fixes and step-by-step guides.">
-  <meta name="twitter:image" content="https://notedeskapp.com/img/tech-pattern.jpg">
-
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "NoteDesk Tech Topics",
-    "description": "Categories of tech fixes, snippets, and documentation.",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Windows", "url": "https://notedeskapp.com/notes.html?category=windows" },
-      { "@type": "ListItem", "position": 2, "name": "Linux", "url": "https://notedeskapp.com/notes.html?category=linux" },
-      { "@type": "ListItem", "position": 3, "name": "Web Development", "url": "https://notedeskapp.com/notes.html?category=web" },
-      { "@type": "ListItem", "position": 4, "name": "Dev Tools", "url": "https://notedeskapp.com/notes.html?category=dev" },
-      { "@type": "ListItem", "position": 5, "name": "Productivity", "url": "https://notedeskapp.com/notes.html?category=productivity" },
-      { "@type": "ListItem", "position": 6, "name": "Cybersecurity", "url": "https://notedeskapp.com/notes.html?category=cybersecurity" }
-    ]
-  }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes | NoteDesk</title>
+<meta name="description" content="Browse categorized tech notes and solutions for Windows, Linux, networking, Dev Tools, productivity and cybersecurity, written by a support engineer.">
+<link rel="canonical" href="https://notedeskapp.com/notes.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Notes | NoteDesk">
+<meta property="og:description" content="Browse categorized tech notes and solutions for Windows, Linux, networking, Dev Tools, productivity and cybersecurity, written by a support engineer.">
+<meta property="og:url" content="https://notedeskapp.com/notes.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="back-to-top" id="backToTop" title="Back to Top" aria-label="Back to Top">↑</button>
-
-  <div class="page-loader">
-    <div class="loader-logo">
-      <i class="fa-solid fa-laptop"></i> NoteDesk
-    </div>
-  </div>
-
-  <header class="hero notes-hero">
-    <nav>
-      <a href="index.html" class="logo"><i class="fa-solid fa-laptop"></i> NoteDesk</a>
-      <button class="hamburger-menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="notes.html" class="active">Notes</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <div class="theme-toggle">
-        <i id="theme-icon" class="fas fa-moon"></i>
-        <div class="toggle-switch">
-          <input type="checkbox" id="theme-switch" aria-label="Toggle light and dark theme">
-          <label for="theme-switch"></label>
-        </div>
-      </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="notes.html" class="active">Notes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <div class="hero-content">
-      <h1>Tech Notes Collection</h1>
-      <p>Instant access to categorized solutions and step-by-step guides</p>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+
+<main id="main" data-notes-index>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">The library</span>
+      <h1>Notes index</h1>
+      <p class="lede">Every note is a real problem with a tested fix. Search by symptom, tool or command, or filter by topic.</p>
     </div>
-  </header>
-  
-  <main>
-    <section class="notes-container js-scroll">
-      <div class="notes-controls">
-        <div class="search-wrapper">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <label class="visually-hidden" for="notes-search">Search notes by topic, command, or issue</label>
-          <input type="text" id="notes-search" placeholder="Search by topic, command, or issue..." class="search-bar">
-        </div>
-        <div class="category-filters" id="categoryFilters">
-          <button class="category-btn active" data-category="all">All</button>
-          <button class="category-btn" data-category="windows">Windows</button>
-          <button class="category-btn" data-category="linux">Linux</button>
-          <button class="category-btn" data-category="web">Web</button>
-          <button class="category-btn" data-category="dev">Dev Setup</button>
-          <button class="category-btn" data-category="productivity">Productivity</button>
-          <button class="category-btn" data-category="cybersecurity">Cybersecurity</button>
-        </div>
+  </section>
+  <div class="wrap notes-layout">
+    <aside class="filters" aria-label="Filter notes by topic">
+      <h2>Topics</h2>
+      <div data-filters></div>
+    </aside>
+    <section aria-label="Notes">
+      <div class="notes-search">
+        <label for="noteSearch">Search notes</label>
+        <input id="noteSearch" type="search" placeholder="Try WiFi, disk, lockout, PowerShell" autocomplete="off">
       </div>
-      <div class="notes-grid" id="notesGrid"></div>
+      <p class="muted" data-result-count aria-live="polite"></p>
+      <div class="note-rows" data-note-list data-notes-fallback></div>
     </section>
-  </main>
-
-  <footer>
-    <div class="footer-content">
-      <div>
-        <h3>About NoteDesk</h3>
-        <p>A personal space to share hands-on tech learnings, fixes, and tools.<br />
-        No fluff. Just useful, real-world notes.</p>
-      </div>
-      <div>
-        <h3>Useful Pages</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="notes.html">Notes</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <p><i class="fas fa-envelope"></i> b9.ashish@gmail.com</p>
-        <div class="socials">
-          <a href="https://www.linkedin.com/in/ashishb9" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        </div>
-      </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
     </div>
-    <div class="footer-bottom">
-      &copy; <span class="copyright-year">2025</span> NoteDesk. All rights reserved.
-    </div>
-  </footer>
-
-  <div class="modal-overlay" id="noteModalOverlay">
-    <div class="modal-content note-modal-card" id="noteModalContent">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <span class="note-badge" id="modalCategoryBadge">Category</span>
-          <h3 id="modalTitle">Note Title</h3>
-        </div>
-        <button class="close-modal-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="problem-box">
-          <p id="modalProblem"></p>
-        </div>
-        
-        <!-- Phase 4: Copy All Steps Header Added Here -->
-        <div class="modal-fixes-header" style="display: flex; justify-content: space-between; align-items: center; margin: 25px 0 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
-          <h4 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Solutions</h4>
-          <button id="copyAllStepsBtn" class="copy-all-btn"><i class="fa-regular fa-copy"></i> Copy All Steps</button>
-        </div>
-        
-        <div class="modal-fixes" id="modalFixesContainer"></div>
-        
-        <!-- Phase 4: Related Notes Container -->
-        <div class="modal-related-notes" id="modalRelatedNotesContainer" style="display: none;">
-          <h4 class="related-notes-title">Related Notes</h4>
-          <div class="related-notes-grid" id="relatedNotesGrid"></div>
-        </div>
-      </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="notes.html">Notes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
     </div>
   </div>
-
-  <script src="script.js"></script>
-  <!-- Phase 4: Highlight.js Script -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="script.js"></script>
 </body>
 </html>

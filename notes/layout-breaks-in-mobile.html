@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layout Breaks in Mobile | NoteDesk</title>
+<meta name="description" content="Website looks fine on desktop but is broken on mobile.">
+<link rel="canonical" href="https://notedeskapp.com/notes/layout-breaks-in-mobile.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Layout Breaks in Mobile | NoteDesk">
+<meta property="og:description" content="Website looks fine on desktop but is broken on mobile.">
+<meta property="og:url" content="https://notedeskapp.com/notes/layout-breaks-in-mobile.html">
+<meta property="og:image" content="https://notedeskapp.com/img/your-profile-pic.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html" class="active">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="note-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=web">Web Development</a></nav>
+      <h1>Layout Breaks in Mobile</h1>
+      <p class="lede">Website looks fine on desktop but is broken on mobile.</p>
+      <div class="meta-tiles">
+        <div class="meta-tile"><span>Category</span><strong>Web Development</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
+        <div class="meta-tile"><span>Note</span><strong>#8</strong></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap note-layout">
+    <aside class="toc" aria-label="Contents">
+      <p class="toc-title">Contents</p>
+      <ul>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check Media Queries</a></li><li><a href="#method-2">Method 2: Use Modern Layouts</a></li><li><a href="#related">Related notes</a></li>
+      </ul>
+      <a class="toc-back" href="../notes.html?category=web">More Web Development notes</a>
+    </aside>
+    <article class="note-body">
+      <section class="note-section" id="problem">
+        <h2><span class="section-num">00</span> Problem</h2>
+        <div class="callout"><p>Website looks fine on desktop but is broken on mobile.</p></div>
+      </section>
+      <section class="note-section" id="method-1">
+        <h2><span class="section-num">01</span> Method 1: Check Media Queries</h2>
+        <ol class="steps">
+          <li>Ensure you have a viewport meta tag in your HTML: <code>&lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;</code>.</li>
+          <li>In your CSS, check for proper media query breakpoints, such as <code>@media (max-width: 768px)</code>, to apply mobile-specific styles.</li>
+        </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>&lt;meta name=&#x27;viewport&#x27; content=&#x27;width=device-width, initial-scale=1.0&#x27;&gt;
+@media (max-width: 768px)</code></pre>
+        </div>
+      </section>
+      <section class="note-section" id="method-2">
+        <h2><span class="section-num">02</span> Method 2: Use Modern Layouts</h2>
+        <ol class="steps">
+          <li>Prefer using CSS Flexbox or CSS Grid for layout, as they are designed for responsive and flexible design.</li>
+          <li>Avoid using older techniques like floats and fixed widths, which are not mobile-friendly.</li>
+        </ol>
+      </section>
+      <section class="note-section" id="related">
+        <h2>Related notes</h2>
+        <div class="related-grid">
+        <a class="related-card" href="cors-policy-blocked.html"><span class="tag">Web Development</span><strong>CORS Policy Blocked</strong><span>API calls fail with &#x27;Access-Control-Allow-Origin&#x27; error.</span></a>
+        <a class="related-card" href="implementing-a-service-worker.html"><span class="tag">Web Development</span><strong>Implementing a Service Worker</strong><span>How to make a web app work offline and be a Progressive Web App (PWA).</span></a>
+        <a class="related-card" href="troubleshooting-webpack-configuration.html"><span class="tag">Web Development</span><strong>Troubleshooting Webpack Configuration</strong><span>Webpack build fails or bundles are not being created correctly.</span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">NoteDesk</p>
+      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+</body>
+</html>
