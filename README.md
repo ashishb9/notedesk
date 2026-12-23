@@ -9,8 +9,9 @@ JavaScript only, no build step.
 
 - `index.html` homepage: tool grid, troubleshooters, quizzes, notes link
 - `tools.html` plus `tools/*.html`: 24 tools. Subnet calculator, password
-  generator, PowerShell command builder, cron expression builder, chmod
-  calculator, JSON formatter, DNS record checker, common ports reference,
+  generator (with character exclusions and a passphrase mode), PowerShell
+  command builder, cron expression builder, chmod calculator, JSON
+  formatter, DNS record checker, common ports reference,
   RAID calculator, bandwidth calculator, UUID generator, Base64 and URL
   encoding tools, Unix timestamp converter, HTTP status codes reference,
   Windows event ID lookup, text diff checker, world clock and time
@@ -54,6 +55,41 @@ in `tools.js` keyed by the page's `data-tool` attribute. Troubleshooters
 and quizzes only need their JSON data block edited. Then run
 `python3 tools/generate_notes.py` once to refresh the sitemap.
 
+## Domain, HTTPS and www (one time user fix)
+
+The apex domain works, but `www` and the http to https redirect need these
+one time steps, in this order. They can only be done by the account owner.
+
+1. Add the www record at Porkbun. Sign in at https://porkbun.com, open
+   Domain Management, find `notedeskapp.com` and open its DNS records.
+   Add a new record with exactly these values, then save it:
+   - Type: `CNAME`
+   - Host: `www`
+   - Answer: `ashishb9.github.io`
+   - TTL: leave the default
+   Leave the existing apex records for `notedeskapp.com` as they are. Do
+   not add `www` as an A record.
+2. Confirm the custom domain in GitHub. Open the `ashishb9/notedesk`
+   repository, go to Settings, then Pages. Under Custom domain it must say
+   `notedeskapp.com`. If it is empty or different, type `notedeskapp.com`
+   and click Save. If it already says that, leave it alone.
+3. Wait for DNS and the certificate. GitHub checks the DNS records and
+   provisions an HTTPS certificate for the domain. This can take a few
+   minutes and sometimes longer. The Enforce HTTPS checkbox on the same
+   Settings, Pages screen stays unavailable or shows a warning until the
+   certificate is ready.
+4. Re-toggle Enforce HTTPS once the certificate has provisioned. On
+   Settings, Pages, tick Enforce HTTPS. If it was already ticked from
+   before, untick it, wait a few seconds, then tick it again, so GitHub
+   applies the redirect with the new certificate in place.
+5. Test all three addresses. `https://notedeskapp.com` loads the site,
+   and `http://notedeskapp.com`, `http://www.notedeskapp.com` and
+   `https://www.notedeskapp.com` should all redirect to it. The http
+   redirect follows from Enforce HTTPS, so no extra redirect rule is
+   needed at Porkbun or anywhere else. If www does not resolve yet, the
+   DNS change is still propagating; wait and test again before changing
+   anything else.
+
 ## Analytics (optional, off by default)
 
 Analytics uses GoatCounter, which is free and does not use cookies. Nothing
@@ -64,11 +100,30 @@ is loaded until a code is set.
 2. In `script.js`, set `GOATCOUNTER_CODE` to that code.
 3. Commit and push. Page views start appearing in your GoatCounter dashboard.
 
+## Search Console
+
+After changes that add, remove or rename pages, resubmit the sitemap so
+Google picks the new list up:
+
+1. Open Google Search Console and select the `notedeskapp.com` property.
+2. In the left menu, under Indexing, click Sitemaps.
+3. In the "Add a new sitemap" box, enter `sitemap.xml` and click Submit.
+   The full address is https://notedeskapp.com/sitemap.xml.
+4. Check the submitted sitemaps list shows status Success. The discovered
+   pages count updates after Google next reads the file, so it may lag
+   behind the 81 URLs currently in `sitemap.xml`.
+
 ## Housekeeping
 
-`img/tech-pattern.jpg` (about 1.4 MB) is no longer referenced by any page
-and is safe to delete. The push route used for site updates cannot delete
-files, so delete it in the GitHub web UI: open the repository, go to the
-`img` folder, click `tech-pattern.jpg`, click the trash icon (Delete this
-file), then Commit changes. `ticker.js` is also unused and can be deleted
-the same way.
+`img/tech-pattern.jpg` (about 1.4 MB) and `ticker.js` are no longer
+referenced by any page and are safe to delete. The push route used for
+site updates cannot delete files, so delete them in the GitHub web UI.
+Each file is its own commit there:
+
+1. Open the `ashishb9/notedesk` repository on GitHub.
+2. Click the `img` folder, then click `tech-pattern.jpg`.
+3. Click the trash icon (Delete this file) at the top right of the file
+   view, then click Commit changes and confirm the commit.
+4. Go back to the repository root file list and click `ticker.js`.
+5. Click the trash icon (Delete this file) at the top right of the file
+   view, then click Commit changes and confirm the commit.

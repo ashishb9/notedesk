@@ -71,7 +71,7 @@
         <h2><span class="section-num">01</span> Method 1: Check Health</h2>
         <ol class="steps">
           <li>Open Command Prompt as an administrator.</li>
-          <li>Run <code>DISM /Online /Cleanup-Image /CheckHealth</code> to check for component store corruption.</li>
+          <li>Run <code>DISM /Online /Cleanup-Image /CheckHealth</code>. This only reports whether component store corruption has already been flagged; it does not scan the image and does not repair anything, so a clean result here does not prove the image is healthy.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
@@ -81,12 +81,13 @@
       <section class="note-section" id="method-2">
         <h2><span class="section-num">02</span> Method 2: Restore Health</h2>
         <ol class="steps">
-          <li>If issues are found, run <code>DISM /Online /Cleanup-Image /RestoreHealth</code>.</li>
+          <li>To repair the image, run <code>DISM /Online /Cleanup-Image /RestoreHealth</code>. (Optionally run <code>DISM /Online /Cleanup-Image /ScanHealth</code> first for a fuller check that reports whether corruption is present.)</li>
           <li>This command uses Windows Update to repair the local system image. After it completes, run <code>sfc /scannow</code> again.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
           <pre><code>DISM /Online /Cleanup-Image /RestoreHealth
+DISM /Online /Cleanup-Image /ScanHealth
 sfc /scannow</code></pre>
         </div>
       </section>
@@ -94,8 +95,8 @@ sfc /scannow</code></pre>
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="task-manager-not-opening.html"><span class="tag">Windows and System</span><strong>Task Manager Not Opening</strong><span>Clicking Task Manager shows nothing or crashes.</span></a>
-        <a class="related-card" href="wifi-connected-but-no-internet.html"><span class="tag">Windows and System</span><strong>WiFi Connected but No Internet</strong><span>WiFi shows connected but websites don&#x27;t load.</span></a>
-        <a class="related-card" href="blue-screen-of-death-bsod.html"><span class="tag">Windows and System</span><strong>Blue Screen of Death (BSOD)</strong><span>System crashes unexpectedly with a blue screen.</span></a>
+        <a class="related-card" href="fixing-corrupted-user-profiles.html"><span class="tag">Windows and System</span><strong>Fixing Corrupted User Profiles</strong><span>Cannot log in or user profile is a temporary profile.</span></a>
+        <a class="related-card" href="windows-update-stuck-on-checking-for-updates.html"><span class="tag">Windows and System</span><strong>Windows Update Stuck on &#x27;Checking for Updates&#x27;</strong><span>Windows Update seems to hang indefinitely without finding updates.</span></a>
         </div>
       </section>
     </article>

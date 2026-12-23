@@ -82,21 +82,21 @@
       <section class="note-section" id="method-2">
         <h2><span class="section-num">02</span> Method 2: Use Docker Compose</h2>
         <ol class="steps">
-          <li>Create a `docker-compose.yml` file to define and run multi-container Docker applications.</li>
+          <li>Create a `compose.yaml` file to define and run multi-container Docker applications. Older projects may call this file `docker-compose.yml`, which still works.</li>
           <li>Use this file to link services (e.g., a web server and a database) and manage their configuration.</li>
-          <li>Run everything with a single command: <code>docker-compose up</code>.</li>
+          <li>Run everything with a single command: <code>docker compose up</code>. Current Docker uses this two-word form; the old standalone `docker-compose` command is deprecated.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>docker-compose up</code></pre>
+          <pre><code>docker compose up</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="setting-up-ssh-with-vs-code-remote-development.html"><span class="tag">Dev Tools and Setup</span><strong>Setting up SSH with VS Code Remote Development</strong><span>How to connect VS Code to a remote Linux server for coding.</span></a>
-        <a class="related-card" href="using-nvm-for-node-js-version-management.html"><span class="tag">Dev Tools and Setup</span><strong>Using `nvm` for Node.js Version Management</strong><span>Need to switch between different Node.js versions for various projects.</span></a>
-        <a class="related-card" href="using-git-hooks-for-automated-tasks.html"><span class="tag">Dev Tools and Setup</span><strong>Using Git Hooks for Automated Tasks</strong><span>How to run scripts automatically before a commit or after a push.</span></a>
+        <a class="related-card" href="cors-policy-blocked.html"><span class="tag">Web Development</span><strong>CORS Policy Blocked</strong><span>API calls fail with &#x27;Access-Control-Allow-Origin&#x27; error.</span></a>
+        <a class="related-card" href="implementing-a-service-worker.html"><span class="tag">Web Development</span><strong>Implementing a Service Worker</strong><span>How to make a web app work offline and be a Progressive Web App (PWA).</span></a>
         </div>
       </section>
     </article>

@@ -48,41 +48,43 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <div class="form-group"><label for="httpSearch">Search by code, name or keyword</label>
 <input id="httpSearch" type="search" placeholder="Try 502, redirect, permission, timeout" autocomplete="off"></div>
 <p class="muted" id="httpCount" aria-live="polite"></p>
 <div data-http-section>
 <h2>1xx Informational</h2>
-<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<div class="table-scroll"><table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
 <tbody>
 <tr data-http-row><td><strong>100</strong></td><td>Continue</td><td>The server has the request headers and the client can send the body.</td><td>Large uploads using an Expect header. Rarely seen directly.</td></tr>
 <tr data-http-row><td><strong>101</strong></td><td>Switching Protocols</td><td>The server agrees to switch to another protocol, such as WebSocket.</td><td>Check the upgrade request and any proxy in between.</td></tr>
-</tbody></table>
+</tbody></table></div>
 </div>
 <div data-http-section>
 <h2>2xx Success</h2>
-<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<div class="table-scroll"><table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
 <tbody>
 <tr data-http-row><td><strong>200</strong></td><td>OK</td><td>The request worked and the response holds the result.</td><td>Nothing to fix. Check the body if the content looks wrong.</td></tr>
 <tr data-http-row><td><strong>201</strong></td><td>Created</td><td>A new resource was created, often with its address in the Location header.</td><td>Confirm the new record exists where you expect it.</td></tr>
 <tr data-http-row><td><strong>202</strong></td><td>Accepted</td><td>The request was accepted but not finished yet, usually queued work.</td><td>Look for a job or status endpoint to poll.</td></tr>
 <tr data-http-row><td><strong>204</strong></td><td>No Content</td><td>The request worked and there is no body to return.</td><td>Common after deletes and some updates. Do not expect JSON.</td></tr>
-</tbody></table>
+</tbody></table></div>
 </div>
 <div data-http-section>
 <h2>3xx Redirection</h2>
-<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<div class="table-scroll"><table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
 <tbody>
 <tr data-http-row><td><strong>301</strong></td><td>Moved Permanently</td><td>The address has permanently moved. Browsers and search engines update their records.</td><td>Check the Location header points where you intend.</td></tr>
 <tr data-http-row><td><strong>302</strong></td><td>Found</td><td>A temporary redirect to another address.</td><td>Check the Location header. Historically the method may change to GET.</td></tr>
 <tr data-http-row><td><strong>304</strong></td><td>Not Modified</td><td>Your cached copy is still current, so no body is sent.</td><td>Normal caching behaviour. Clear cache only if content looks stale.</td></tr>
 <tr data-http-row><td><strong>307</strong></td><td>Temporary Redirect</td><td>A temporary redirect that keeps the original method and body.</td><td>Used when a POST must stay a POST at the new address.</td></tr>
 <tr data-http-row><td><strong>308</strong></td><td>Permanent Redirect</td><td>A permanent redirect that keeps the original method and body.</td><td>Like 301, but the method is preserved.</td></tr>
-</tbody></table>
+</tbody></table></div>
 </div>
 <div data-http-section>
 <h2>4xx Client errors</h2>
-<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<div class="table-scroll"><table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
 <tbody>
 <tr data-http-row><td><strong>400</strong></td><td>Bad Request</td><td>The server could not understand the request, such as malformed JSON or a missing field.</td><td>Check the request body, headers and required parameters.</td></tr>
 <tr data-http-row><td><strong>401</strong></td><td>Unauthorized</td><td>Authentication is missing or was rejected. Despite the name, this is about proving who you are.</td><td>Check the login, token expiry and Authorization header.</td></tr>
@@ -96,17 +98,17 @@
 <tr data-http-row><td><strong>414</strong></td><td>URI Too Long</td><td>The URL itself is longer than the server accepts.</td><td>Look for data stuffed into the query string that belongs in a body.</td></tr>
 <tr data-http-row><td><strong>422</strong></td><td>Unprocessable Content</td><td>The request was readable but failed validation, such as a bad email format.</td><td>Read the error body. It usually names the field that failed.</td></tr>
 <tr data-http-row><td><strong>429</strong></td><td>Too Many Requests</td><td>You are being rate limited.</td><td>Slow down and check the Retry-After header before retrying.</td></tr>
-</tbody></table>
+</tbody></table></div>
 </div>
 <div data-http-section>
 <h2>5xx Server errors</h2>
-<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<div class="table-scroll"><table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
 <tbody>
 <tr data-http-row><td><strong>500</strong></td><td>Internal Server Error</td><td>Something failed inside the application. The response rarely says what.</td><td>Check the application logs at that time. This is a server side fault.</td></tr>
 <tr data-http-row><td><strong>502</strong></td><td>Bad Gateway</td><td>A proxy or gateway got an invalid response, or no response, from the upstream server.</td><td>Check whether the app behind the proxy is running and reachable.</td></tr>
 <tr data-http-row><td><strong>503</strong></td><td>Service Unavailable</td><td>The service is down, overloaded or under maintenance.</td><td>Check service health and any maintenance notice. Retry-After may say when.</td></tr>
 <tr data-http-row><td><strong>504</strong></td><td>Gateway Timeout</td><td>A proxy waited too long for the upstream server to respond.</td><td>Check slow queries or a hung app behind the proxy.</td></tr>
-</tbody></table>
+</tbody></table></div>
 </div>
 
     </div>

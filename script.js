@@ -48,7 +48,22 @@
     navigator.serviceWorker.register(swUrl).catch(function () {});
   }
 
-  /* Theme */
+  /* Theme: a saved value is only honoured if it is valid. With no valid
+     saved theme, follow the operating system preference. */
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("notedesk-theme"); } catch (e) {}
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.dataset.theme = saved;
+    } else {
+      if (saved !== null) { try { localStorage.removeItem("notedesk-theme"); } catch (e) {} }
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        document.documentElement.dataset.theme = "light";
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    }
+  })();
   function applyThemeLabel() {
     var dark = document.documentElement.dataset.theme !== "light";
     document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
@@ -70,18 +85,58 @@
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   var topBtn = document.querySelector("[data-back-top]");
   if (topBtn) {
-    window.addEventListener("scroll", function () {
-      topBtn.classList.toggle("show", window.scrollY > 600);
-    }, { passive: true });
+    var syncTopBtn = function () {
+      var show = window.scrollY > 600;
+      topBtn.classList.toggle("show", show);
+      /* Hidden means not focusable and not announced. */
+      topBtn.tabIndex = show ? 0 : -1;
+      if (show) topBtn.removeAttribute("aria-hidden");
+      else topBtn.setAttribute("aria-hidden", "true");
+    };
+    window.addEventListener("scroll", syncTopBtn, { passive: true });
+    syncTopBtn();
     topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
-  /* Copy buttons (note pages) */
+  /* Copy buttons (note pages). Only say Copied when a copy really worked.
+     On failure, try the older selection copy, then select the text and
+     say so honestly instead of claiming success. */
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var code = btn.closest(".terminal").querySelector("code");
-      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
-      if (navigator.clipboard && code) { navigator.clipboard.writeText(code.textContent).then(done, done); }
+      var terminal = btn.closest(".terminal");
+      var code = terminal ? terminal.querySelector("code") : null;
+      if (!code) return;
+      var reset = function () { setTimeout(function () { btn.textContent = "Copy"; }, 3000); };
+      var done = function () { btn.textContent = "Copied"; reset(); };
+      var fallback = function () {
+        var copied = false;
+        try {
+          var area = document.createElement("textarea");
+          area.value = code.textContent;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          copied = !!(document.execCommand && document.execCommand("copy"));
+          document.body.removeChild(area);
+        } catch (e) { copied = false; }
+        if (copied) { done(); return; }
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        } catch (e) {}
+        btn.textContent = "Copy failed, text selected for manual copy";
+        reset();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code.textContent).then(done, fallback);
+      } else {
+        fallback();
+      }
     });
   });
 
@@ -115,12 +170,19 @@
   if (!needsNotes) return;
 
   fetch("notes.json").then(function (r) { return r.json(); }).then(function (notes) {
-    /* Old deep links: notes.html#note-<id> goes to the note page. */
-    var hashMatch = window.location.hash.match(/^#note-(.+)$/);
-    if (hashMatch) {
-      var target = notes.filter(function (n) { return String(n.id) === hashMatch[1]; })[0];
-      if (target) { window.location.replace(noteUrl(target)); return; }
-    }
+    /* Old deep links: notes.html#note-<id> goes to the note page.
+       Zero padded ids such as #note-01 work, and changing the hash
+       while already on this page redirects too. */
+    var redirectFromHash = function () {
+      var hashMatch = window.location.hash.match(/^#note-0*(\d+)$/i);
+      if (!hashMatch) return false;
+      var target = notes.filter(function (n) { return Number(n.id) === Number(hashMatch[1]); })[0];
+      if (!target) return false;
+      window.location.replace(noteUrl(target));
+      return true;
+    };
+    window.addEventListener("hashchange", redirectFromHash);
+    if (redirectFromHash()) return;
     if (document.querySelector("[data-notes-index]")) renderIndex(notes);
   }).catch(function () {
     document.querySelectorAll("[data-notes-fallback]").forEach(function (el) {
@@ -143,7 +205,7 @@
       notes.forEach(function (n) { c[n.category] = (c[n.category] || 0) + 1; });
       return c;
     }
-    function renderFilters() {
+    function renderFilters(restoreFocus) {
       var c = counts();
       var keys = ["all"].concat(Object.keys(CATEGORIES));
       filterBox.innerHTML = keys.map(function (key) {
@@ -159,15 +221,30 @@
           if (activeCategory === "all") url.searchParams.delete("category");
           else url.searchParams.set("category", activeCategory);
           window.history.replaceState(null, "", url);
-          renderFilters(); renderList();
+          renderFilters(true); renderList();
         });
       });
+      if (restoreFocus) {
+        var activeBtn = filterBox.querySelector('[data-category="' + activeCategory + '"]');
+        if (activeBtn) activeBtn.focus();
+      }
+    }
+    /* Search normalisation: case, hyphens and spaces do not matter, so
+       wi-fi, wi fi and wifi all match each other. Word order does not
+       matter either, and a bare number, #2 or note 2 finds that note. */
+    function normalizeSearch(text) {
+      return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "");
     }
     function matches(note, q) {
       if (!q) return true;
-      var hay = (note.title + " " + plain(note.problem) + " " + (CATEGORIES[note.category] || "") + " " +
-        (note.fixes || []).map(function (f) { return f.title + " " + f.steps.map(plain).join(" "); }).join(" ")).toLowerCase();
-      return q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+      var numberMatch = q.trim().match(/^(?:note\s*)?#?\s*0*(\d+)$/i);
+      if (numberMatch) return Number(note.id) === Number(numberMatch[1]);
+      var hay = normalizeSearch(note.title + " " + plain(note.problem) + " " +
+        (CATEGORIES[note.category] || "") + " note " + note.id + " " +
+        ((note.keywords || []).concat(note.tags || []).join(" ")) + " " +
+        (note.fixes || []).map(function (f) { return f.title + " " + f.steps.map(plain).join(" "); }).join(" "));
+      var words = q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      return words.length > 0 && words.every(function (w) { return hay.indexOf(w) !== -1; });
     }
     function renderList() {
       var q = searchInput ? searchInput.value.trim() : "";

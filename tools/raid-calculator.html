@@ -48,11 +48,13 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="raidForm" onsubmit="return false">
   <div class="form-group"><label for="raidLevel">RAID level</label>
   <select id="raidLevel"><option>0</option><option>1</option><option selected>5</option><option>6</option><option>10</option></select></div>
   <div class="form-group"><label for="raidDisks">Number of disks</label>
-  <input id="raidDisks" type="number" value="4" min="1" max="100"></div>
+  <input id="raidDisks" type="number" value="4" min="1" max="100" step="1" inputmode="numeric"></div>
   <div class="form-group"><label for="raidSize">Size of each disk (GB)</label>
   <input id="raidSize" type="number" value="4000" min="1"></div>
 </form>

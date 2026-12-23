@@ -80,15 +80,15 @@
         <ol class="steps">
           <li>Wireshark captures a lot of data, so you'll need to filter it. Use the filter bar at the top.</li>
           <li>Examples: `ip.addr == 192.168.1.1` to filter by IP, or `tcp.port == 80` to filter by a specific port.</li>
-          <li>You can also use protocols like `http`, `dns`, or `ssl` to narrow your search.</li>
+          <li>You can also use protocols like `http`, `dns`, or `tls` to narrow your search. Older guides use `ssl` for encrypted web traffic; current Wireshark versions call that dissector `tls`, so use `tls` in the filter bar.</li>
         </ol>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
-        <a class="related-card" href="understanding-public-key-encryption.html"><span class="tag">Cybersecurity</span><strong>Understanding Public Key Encryption</strong><span>How to use public/private key pairs for secure communication.</span></a>
-        <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
         <a class="related-card" href="scanning-for-vulnerabilities-with-nmap.html"><span class="tag">Cybersecurity</span><strong>Scanning for Vulnerabilities with Nmap</strong><span>How to use Nmap to discover open ports and services on a network.</span></a>
+        <a class="related-card" href="wifi-connected-but-no-internet.html"><span class="tag">Windows and System</span><strong>WiFi Connected but No Internet</strong><span>WiFi shows connected but websites don&#x27;t load.</span></a>
+        <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
         </div>
       </section>
     </article>

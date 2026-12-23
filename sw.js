@@ -1,13 +1,16 @@
 /* NoteDesk service worker.
    HTML: network first, so pages never get trapped on a stale copy.
    CSS, JS and images: cache first, refreshed in the background.
+   Error responses are never cached. Offline, a page URL with a query
+   string falls back to the cached copy of that same page path.
    Bump CACHE_VERSION when core assets change in a breaking way. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v4";
+var CACHE_VERSION = "notedesk-v5";
 var CORE = [
   "/",
   "/index.html",
+  "/404.html",
   "/tools.html",
   "/troubleshoot.html",
   "/quiz.html",
@@ -51,12 +54,17 @@ self.addEventListener("fetch", function (event) {
   if (isHtml) {
     event.respondWith(
       fetch(request).then(function (response) {
-        var copy = response.clone();
-        caches.open(CACHE_VERSION).then(function (cache) { cache.put(request, copy); });
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(CACHE_VERSION).then(function (cache) { cache.put(request, copy); });
+        }
         return response;
       }).catch(function () {
-        return caches.match(request).then(function (cached) {
-          return cached || caches.match("/index.html");
+        return caches.match(request, { ignoreSearch: true }).then(function (cached) {
+          if (cached) return cached;
+          return caches.match(url.pathname).then(function (byPath) {
+            return byPath || caches.match("/404.html");
+          });
         });
       })
     );
@@ -64,7 +72,7 @@ self.addEventListener("fetch", function (event) {
   }
 
   event.respondWith(
-    caches.match(request).then(function (cached) {
+    caches.match(request, { ignoreSearch: true }).then(function (cached) {
       var network = fetch(request).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();

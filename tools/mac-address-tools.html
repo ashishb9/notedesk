@@ -48,6 +48,8 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="macForm">
   <div class="form-group"><label for="macInput">MAC address</label>
   <input id="macInput" type="text" autocomplete="off" spellcheck="false" placeholder="For example aa:bb:cc:dd:ee:ff, AA-BB-CC-DD-EE-FF or aabb.ccdd.eeff"></div>
@@ -56,7 +58,7 @@
 <div id="macOut" class="tool-output" aria-live="polite"></div>
 <form id="macGenForm" style="margin-top:28px">
   <div class="form-group"><label for="macCount">How many random addresses</label>
-  <input id="macCount" type="number" min="1" max="100" value="5"></div>
+  <input id="macCount" type="number" min="1" max="100" step="1" inputmode="numeric" value="5"></div>
   <button class="btn btn-primary" type="submit">Generate random MACs</button>
   <p class="muted">Generated addresses are locally administered and unicast, the safe kind for labs and virtual machines, so they will not clash with a real vendor address.</p>
 </form>

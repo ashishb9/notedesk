@@ -48,6 +48,8 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="cronForm" onsubmit="return false">
   <div class="cron-fields">
     <div class="form-group"><label for="cronMinute">Minute (0-59)</label><input id="cronMinute" type="text" value="0" autocomplete="off"></div>
@@ -71,7 +73,7 @@
 <div id="cronOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Each field accepts a single number, a range like 1-5, a list like 1,3,5, a step like */15, or * for every value. The description and next run times update as you type, in your local time.</p></section>
+      <section class="note-section"><h2>How to use it</h2><p>Each field accepts a single number, a range like 1-5, a list like 1,3,5, a step like */15 or 5/15 (which means 5, 20, 35, 50 in the minute field), or * for every value. Impossible dates such as 30 February are flagged instead of silently never running. The description and next run times update as you type, in your local time.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>What order are the fields in?</h3><p>Minute, hour, day of month, month, day of week. So 0 9 * * 1-5 means 9:00 on weekdays.</p><h3>What happens if both day fields are set?</h3><p>Standard cron runs the job when either the day of month or the day of week matches, not only when both do. This builder describes that case honestly.</p><h3>Does cron use my timezone?</h3><p>Cron uses the server's system time. Check the server timezone before trusting a schedule.</p></section>
       <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/automating-repetitive-tasks-with-scripts.html">Automating Repetitive Tasks with Scripts</a></li><li><a href="../notes/troubleshooting-a-failed-systemd-service.html">Troubleshooting a Failed Systemd Service</a></li></ul></section>
     </article>

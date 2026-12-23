@@ -70,6 +70,7 @@
       <section class="note-section" id="method-1">
         <h2><span class="section-num">01</span> Method 1: Simple Port Scan</h2>
         <ol class="steps">
+          <li>Only scan systems and networks you own or have explicit permission to test. Scanning other people's systems without authorization can break policy or law and may be treated as an attack.</li>
           <li>Run a basic scan with <code>nmap target_ip</code> to see what ports are open.</li>
           <li>Use the `-sV` flag to get service and version information for each open port.</li>
         </ol>
@@ -82,7 +83,7 @@
         <h2><span class="section-num">02</span> Method 2: Use Nmap Scripts</h2>
         <ol class="steps">
           <li>Nmap has a powerful scripting engine (NSE) for more advanced scans.</li>
-          <li>Use <code>nmap -sC -sV target_ip</code> to run default scripts and get detailed information about services, vulnerabilities, and more.</li>
+          <li>Use <code>nmap -sC -sV target_ip</code> to run the default NSE scripts alongside version detection. The output can hint at service configuration issues and some known vulnerabilities, but it is not a full vulnerability scan and the results still need manual verification.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
@@ -92,9 +93,9 @@
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
-        <a class="related-card" href="understanding-public-key-encryption.html"><span class="tag">Cybersecurity</span><strong>Understanding Public Key Encryption</strong><span>How to use public/private key pairs for secure communication.</span></a>
         <a class="related-card" href="using-wireshark-for-network-analysis.html"><span class="tag">Cybersecurity</span><strong>Using Wireshark for Network Analysis</strong><span>How to capture and analyze network traffic to debug issues or find vulnerabilities.</span></a>
         <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
+        <a class="related-card" href="powershell-remoting-access-denied-checklist.html"><span class="tag">Windows and System</span><strong>PowerShell Remoting Access Denied Checklist</strong><span>Enter-PSSession or Invoke-Command fails with Access is denied, even though the target server is online and ping works.</span></a>
         </div>
       </section>
     </article>

@@ -48,10 +48,12 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="certForm">
   <div class="form-group"><label for="certPem">PEM certificate</label>
   <textarea id="certPem" rows="8" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;Paste the certificate text here&#10;-----END CERTIFICATE-----"></textarea>
-  <p class="muted">The certificate is read in your browser only. Nothing you paste is sent anywhere.</p></div>
+  <p class="muted">The certificate is read in your browser only. Nothing you paste is sent anywhere. You can paste a whole chain: every certificate block is parsed and listed in order.</p></div>
   <button class="btn btn-primary" type="submit">Check expiry</button>
 </form>
 <div id="certOut" class="tool-output" aria-live="polite"></div>
@@ -64,7 +66,7 @@
 <div id="certHostOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste a certificate in PEM format, the text block that starts with BEGIN CERTIFICATE, and press Check expiry. You get the subject, issuer, the names it covers, the issued and expiry dates, and how many days are left. Under 30 days is flagged as expiring soon.</p><p>To check a live website, enter its hostname and run the OpenSSL commands shown. The first command downloads the certificate the server presents, the second prints its dates, and the third checks the expiry in a way scripts can use.</p></section>
+      <section class="note-section"><h2>How to use it</h2><p>Paste a certificate in PEM format, the text block that starts with BEGIN CERTIFICATE, and press Check expiry. A full chain with several blocks works too, and each certificate is listed separately. You get the subject, issuer, the names it covers, the issued and expiry dates, and how many days are left. Under 30 days is flagged as expiring soon.</p><p>To check a live website, enter its hostname and run the OpenSSL commands shown. The first command downloads the certificate the server presents, the second prints its dates, and the third checks the expiry in a way scripts can use.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Why can this page not just check a website for me?</h3><p>Browsers deliberately do not expose the TLS certificate of another site to page scripts. That is a security boundary, not a missing feature. The OpenSSL commands do the same job from your terminal, and you can paste the downloaded PEM back here to read it.</p><h3>Where do I get the PEM text?</h3><p>From your certificate files, your hosting panel, or the OpenSSL fetch command on this page. A .crt or .pem file opened in a text editor usually contains exactly this block.</p><h3>How early should I renew?</h3><p>Aim to renew with at least two to three weeks to spare. That leaves room for validation delays, DNS changes and a failed first attempt. Anything under 30 days deserves a calendar reminder today.</p></section>
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="dns-lookup.html">DNS Record Checker</a></li><li><a href="email-authentication-checker.html">Email Authentication Checker</a></li><li><a href="../quiz/cybersecurity-basics.html">Cybersecurity Basics Quiz</a></li></ul></section>
     </article>

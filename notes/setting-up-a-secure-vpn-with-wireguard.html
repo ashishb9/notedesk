@@ -48,7 +48,7 @@
       <p class="lede">How to create a fast and secure personal VPN on your own server.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Cybersecurity</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>3 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#27</strong></div>
       </div>
@@ -70,24 +70,40 @@
       <section class="note-section" id="method-1">
         <h2><span class="section-num">01</span> Method 1: Server and Client Configuration</h2>
         <ol class="steps">
-          <li>Install WireGuard on your Linux server.</li>
-          <li>Generate public/private keys for both the server and your client device.</li>
-          <li>Configure the server's `wg0.conf` file with the server's IP, port, and the client's public key.</li>
-          <li>Configure the client's `wg0.conf` with the client's private key, the server's public key, and the server's IP address.</li>
+          <li>Scope: this sets up one Linux server you control and one client device, using the tunnel network 10.0.0.0/24. You need administrator access on the server and the ability to open a UDP port in its firewall.</li>
+          <li>Install WireGuard on the server. On Debian or Ubuntu: <code>sudo apt install wireguard</code>. Use your distro package manager on other systems.</li>
+          <li>Generate the server key pair on the server: <code>wg genkey | sudo tee /etc/wireguard/server_private.key | wg pubkey | sudo tee /etc/wireguard/server_public.key</code>, then restrict the private key with <code>sudo chmod 600 /etc/wireguard/server_private.key</code>.</li>
+          <li>Generate the client key pair on the client device itself, for example <code>wg genkey | tee client_private.key | wg pubkey > client_public.key</code>. Private keys stay on the device that generated them and are never shared; only the public keys are exchanged.</li>
+          <li>Create `/etc/wireguard/wg0.conf` on the server. In the `[Interface]` section set `Address = 10.0.0.1/24`, `ListenPort = 51820` and `PrivateKey =` the server private key. Add a `[Peer]` section with `PublicKey =` the client public key and `AllowedIPs = 10.0.0.2/32`. Restrict the file with <code>sudo chmod 600 /etc/wireguard/wg0.conf</code>.</li>
+          <li>Create the client config (import it into the WireGuard app, or save it as `wg0.conf` on a Linux client). In `[Interface]` set `Address = 10.0.0.2/24` and `PrivateKey =` the client private key. In `[Peer]` set `PublicKey =` the server public key, `Endpoint =` your server public IP address or hostname followed by `:51820`, and `AllowedIPs = 10.0.0.0/24` to reach the server network only. Add `PersistentKeepalive = 25` if the client is behind NAT.</li>
+          <li>Open UDP port 51820 in the server firewall, and in the cloud security group as well if the server is hosted.</li>
+          <li>Start WireGuard on the server and enable it at boot: <code>sudo systemctl enable --now wg-quick@wg0</code>. Check it with <code>sudo wg show</code>.</li>
+          <li>Connect from the client, then test: ping 10.0.0.1 and confirm `sudo wg show` on the server shows a recent handshake for the client peer. No handshake usually means the UDP port is blocked or a key or endpoint value is wrong.</li>
+          <li>Routing all client internet traffic through the server (client `AllowedIPs = 0.0.0.0/0`) also needs IP forwarding and NAT or masquerade rules on the server, which depend on your distro and firewall. Set those up following your distro documentation before relying on a full tunnel.</li>
         </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>sudo apt install wireguard
+wg genkey | sudo tee /etc/wireguard/server_private.key | wg pubkey | sudo tee /etc/wireguard/server_public.key
+sudo chmod 600 /etc/wireguard/server_private.key
+wg genkey | tee client_private.key | wg pubkey &gt; client_public.key
+sudo chmod 600 /etc/wireguard/wg0.conf
+sudo systemctl enable --now wg-quick@wg0
+sudo wg show</code></pre>
+        </div>
       </section>
       <section class="note-section" id="method-2">
         <h2><span class="section-num">02</span> Method 2: Use a Setup Script</h2>
         <ol class="steps">
           <li>There are many community-driven scripts that can automate the entire WireGuard setup process.</li>
-          <li>These scripts handle key generation, firewall rules, and the initial configuration for you, making the process much easier.</li>
+          <li>These scripts handle key generation, firewall rules, and the initial configuration for you, making the process much easier. Only run a script you have read and trust, because it will run as root and generate your private keys.</li>
         </ol>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="understanding-public-key-encryption.html"><span class="tag">Cybersecurity</span><strong>Understanding Public Key Encryption</strong><span>How to use public/private key pairs for secure communication.</span></a>
-        <a class="related-card" href="using-wireshark-for-network-analysis.html"><span class="tag">Cybersecurity</span><strong>Using Wireshark for Network Analysis</strong><span>How to capture and analyze network traffic to debug issues or find vulnerabilities.</span></a>
+        <a class="related-card" href="powershell-remoting-access-denied-checklist.html"><span class="tag">Windows and System</span><strong>PowerShell Remoting Access Denied Checklist</strong><span>Enter-PSSession or Invoke-Command fails with Access is denied, even though the target server is online and ping works.</span></a>
         <a class="related-card" href="scanning-for-vulnerabilities-with-nmap.html"><span class="tag">Cybersecurity</span><strong>Scanning for Vulnerabilities with Nmap</strong><span>How to use Nmap to discover open ports and services on a network.</span></a>
         </div>
       </section>

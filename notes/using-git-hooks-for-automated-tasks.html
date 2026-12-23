@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Using Git Hooks for Automated Tasks | NoteDesk</title>
-<meta name="description" content="How to run scripts automatically before a commit or after a push.">
+<meta name="description" content="How to run scripts automatically before a commit or before a push.">
 <link rel="canonical" href="https://notedeskapp.com/notes/using-git-hooks-for-automated-tasks.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Using Git Hooks for Automated Tasks | NoteDesk">
-<meta property="og:description" content="How to run scripts automatically before a commit or after a push.">
+<meta property="og:description" content="How to run scripts automatically before a commit or before a push.">
 <meta property="og:url" content="https://notedeskapp.com/notes/using-git-hooks-for-automated-tasks.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +45,7 @@
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=dev">Dev Tools and Setup</a></nav>
       <h1>Using Git Hooks for Automated Tasks</h1>
-      <p class="lede">How to run scripts automatically before a commit or after a push.</p>
+      <p class="lede">How to run scripts automatically before a commit or before a push.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Dev Tools and Setup</strong></div>
         <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
@@ -65,7 +65,7 @@
     <article class="note-body">
       <section class="note-section" id="problem">
         <h2><span class="section-num">00</span> Problem</h2>
-        <div class="callout"><p>How to run scripts automatically before a commit or after a push.</p></div>
+        <div class="callout"><p>How to run scripts automatically before a commit or before a push.</p></div>
       </section>
       <section class="note-section" id="method-1">
         <h2><span class="section-num">01</span> Method 1: Configure a Pre-Commit Hook</h2>
@@ -73,6 +73,7 @@
           <li>Navigate to the `.git/hooks` directory in your repository.</li>
           <li>Create a file named `pre-commit` (without an extension) and add your script. Make it executable with <code>chmod +x pre-commit</code>.</li>
           <li>This script will run every time you run `git commit`.</li>
+          <li>Git has no client-side after-push hook, so a local hook cannot run after a push completes. To run checks before code leaves your machine, create a `pre-push` hook the same way. For work that must happen after code arrives, use a server-side hook or a CI job on the hosting service instead.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
@@ -89,9 +90,9 @@
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
-        <a class="related-card" href="setting-up-a-docker-development-environment.html"><span class="tag">Dev Tools and Setup</span><strong>Setting up a Docker Development Environment</strong><span>How to create a consistent and isolated development environment using Docker.</span></a>
-        <a class="related-card" href="setting-up-ssh-with-vs-code-remote-development.html"><span class="tag">Dev Tools and Setup</span><strong>Setting up SSH with VS Code Remote Development</strong><span>How to connect VS Code to a remote Linux server for coding.</span></a>
-        <a class="related-card" href="using-nvm-for-node-js-version-management.html"><span class="tag">Dev Tools and Setup</span><strong>Using `nvm` for Node.js Version Management</strong><span>Need to switch between different Node.js versions for various projects.</span></a>
+        <a class="related-card" href="advanced-git-rebase-workflow.html"><span class="tag">Productivity</span><strong>Advanced Git Rebase Workflow</strong><span>How to clean up your commit history before merging a branch.</span></a>
+        <a class="related-card" href="automating-repetitive-tasks-with-scripts.html"><span class="tag">Productivity</span><strong>Automating Repetitive Tasks with Scripts</strong><span>I have to do the same task every day; how can I automate it?</span></a>
+        <a class="related-card" href="using-powershell-for-system-administration.html"><span class="tag">Windows and System</span><strong>Using PowerShell for System Administration</strong><span>How to automate tasks and manage your system with PowerShell.</span></a>
         </div>
       </section>
     </article>

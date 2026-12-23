@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free IT Tools | NoteDesk</title>
-<meta name="description" content="Free browser based IT tools: subnet calculator, password generator, PowerShell command builder, cron expression builder, chmod calculator, JSON formatter, DNS c">
+<meta name="description" content="Free browser based IT tools: subnet calculator, password generator, PowerShell command builder, cron expression builder, chmod calculator, JSON formatter and DNS checker.">
 <link rel="canonical" href="https://notedeskapp.com/tools.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free IT Tools | NoteDesk">
-<meta property="og:description" content="Free browser based IT tools: subnet calculator, password generator, PowerShell command builder, cron expression builder, chmod calculator, JSON formatter, DNS c">
+<meta property="og:description" content="Free browser based IT tools: subnet calculator, password generator, PowerShell command builder, cron expression builder, chmod calculator, JSON formatter and DNS checker.">
 <meta property="og:url" content="https://notedeskapp.com/tools.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
 <meta name="twitter:card" content="summary">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
     <div class="wrap">
       <span class="eyebrow">Tools</span>
       <h1>Free IT tools</h1>
-      <p class="lede">Small tools for everyday IT work. Everything runs in your browser, so your inputs stay on your device. The DNS checker is the one exception, since it has to ask a DNS resolver.</p>
+      <p class="lede">Small tools for everyday IT work. Most run in your browser, so your inputs stay on your device. The DNS and email authentication checkers query Cloudflare to look up records, and fonts load from Google.</p>
       
     </div>
   </section>
@@ -82,6 +82,7 @@
         <a class="tool-card" href="tools/cidr-overlap-checker.html" data-tool-card data-search="cidr overlap and range checker do two networks overlap? check ranges, host counts and ip membership."><span class="icon" aria-hidden="true">🧭</span><h3>CIDR Overlap and Range Checker</h3><p>Do two networks overlap? Check ranges, host counts and IP membership.</p></a>
         <a class="tool-card" href="tools/mac-address-tools.html" data-tool-card data-search="mac address formatter and generator reformat a mac address in any style, or generate random test addresses."><span class="icon" aria-hidden="true">🏷️</span><h3>MAC Address Formatter and Generator</h3><p>Reformat a MAC address in any style, or generate random test addresses.</p></a>
       </div>
+      <noscript><div class="callout"><p>Tool search needs JavaScript, but the full list below works without it. Most individual tools also need JavaScript to run.</p></div></noscript>
       <div class="empty-state" data-tool-empty hidden>No tool matches that search. Try a shorter word.</div>
     </div>
   </section>
@@ -94,11 +95,17 @@
   var empty = document.querySelector("[data-tool-empty]");
   var params = new URLSearchParams(window.location.search);
   if (params.get("search")) input.value = params.get("search");
+  function normalize(text) {
+    return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "");
+  }
   function filter() {
-    var q = input.value.trim().toLowerCase();
+    /* Hyphens and spaces do not matter, and word order does not either:
+       "checker dns" and "dns-checker" both find the DNS checker. */
+    var words = input.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     var shown = 0;
     cards.forEach(function (card) {
-      var hit = !q || card.getAttribute("data-search").indexOf(q) !== -1;
+      var hay = normalize(card.getAttribute("data-search") + " " + card.textContent);
+      var hit = words.every(function (w) { return hay.indexOf(w) !== -1; });
       card.style.display = hit ? "" : "none";
       if (hit) shown++;
     });
@@ -130,7 +137,7 @@
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
-<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
 <script src="script.js"></script>
 </body>
 </html>

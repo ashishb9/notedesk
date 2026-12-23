@@ -51,21 +51,29 @@
   <url><loc>https://notedeskapp.com/quiz/windows-server-basics.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools.html</loc><priority>0.9</priority></url>
   <url><loc>https://notedeskapp.com/tools/bandwidth-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/certificate-expiry-checker.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/chmod-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/cidr-overlap-checker.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/common-ports.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/cron-expression-builder.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/dns-lookup.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/email-authentication-checker.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/encoding-tools.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/hash-generator.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/http-status-codes.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/json-formatter.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/jwt-decoder.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/mac-address-tools.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/password-generator.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/powershell-command-builder.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/raid-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/regex-tester.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/subnet-calculator.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/text-diff.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/timestamp-converter.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/uuid-generator.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/windows-event-ids.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/world-clock.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/outlook-not-sending-or-receiving.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/pc-will-not-turn-on.html</loc><priority>0.8</priority></url>
@@ -73,12 +81,4 @@
   <url><loc>https://notedeskapp.com/troubleshoot/vpn-connected-internal-sites-not-opening.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/wifi-connected-but-no-internet.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/windows-pc-slow-after-update.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/world-clock.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/certificate-expiry-checker.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/jwt-decoder.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/hash-generator.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/email-authentication-checker.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/regex-tester.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/cidr-overlap-checker.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/tools/mac-address-tools.html</loc><priority>0.8</priority></url>
 </urlset>

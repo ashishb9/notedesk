@@ -234,8 +234,8 @@
       {
         "title": "Method 1: Run the Windows Update Troubleshooter",
         "steps": [
-          "Go to Settings > Update & Security > Troubleshoot > Additional troubleshooters.",
-          "Select 'Windows Update' and click 'Run the troubleshooter'. This will automatically detect and fix common issues."
+          "On Windows 11, go to Settings > System > Troubleshoot > Other troubleshooters. (On Windows 10 the path is Settings > Update &amp; Security > Troubleshoot > Additional troubleshooters.)",
+          "Find 'Windows Update' in the list and click 'Run'. This will automatically detect and fix common issues."
         ]
       },
       {
@@ -323,9 +323,9 @@
       {
         "title": "Method 2: Use Docker Compose",
         "steps": [
-          "Create a `docker-compose.yml` file to define and run multi-container Docker applications.",
+          "Create a `compose.yaml` file to define and run multi-container Docker applications. Older projects may call this file `docker-compose.yml`, which still works.",
           "Use this file to link services (e.g., a web server and a database) and manage their configuration.",
-          "Run everything with a single command: <code>docker-compose up</code>."
+          "Run everything with a single command: <code>docker compose up</code>. Current Docker uses this two-word form; the old standalone `docker-compose` command is deprecated."
         ]
       }
     ]
@@ -384,10 +384,12 @@
       {
         "title": "Method 1: Registry Fix (Advanced)",
         "steps": [
-          "Boot into Safe Mode and open the Registry Editor (`regedit`).",
+          "Sign in with an administrator account that is not the affected profile (Safe Mode if a normal sign-in is not possible) and open the Registry Editor (`regedit`).",
           "Navigate to <code>HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList</code>.",
-          "Find the S-1-5 entry that has a `.bak` extension. Delete the entry without `.bak` and rename the `.bak` entry to remove the extension.",
-          "Restart your computer."
+          "Before changing anything, back up this key: right-click `ProfileList`, choose Export, and save the `.reg` file somewhere you can find it again. If the fix goes wrong, double-clicking that file restores the key.",
+          "Find the S-1-5 entry that has a `.bak` extension. Verify it belongs to the affected user before renaming or deleting anything: select the `.bak` entry and check that its `ProfileImagePath` value points to that user's folder (for example `C:\\Users\\username`). If it points to a different user, stop and do not change it.",
+          "Only then, if there is a matching entry without `.bak` for the same user, delete that entry, and rename the `.bak` entry to remove the `.bak` extension. In the renamed key, check the `State` and `RefCount` values and set them to 0 if they are not already.",
+          "Restart your computer and sign in as the affected user to confirm the original profile loads."
         ]
       },
       {
@@ -489,7 +491,7 @@
         "steps": [
           "Wireshark captures a lot of data, so you'll need to filter it. Use the filter bar at the top.",
           "Examples: `ip.addr == 192.168.1.1` to filter by IP, or `tcp.port == 80` to filter by a specific port.",
-          "You can also use protocols like `http`, `dns`, or `ssl` to narrow your search."
+          "You can also use protocols like `http`, `dns`, or `tls` to narrow your search. Older guides use `ssl` for encrypted web traffic; current Wireshark versions call that dissector `tls`, so use `tls` in the filter bar."
         ]
       }
     ]
@@ -618,17 +620,23 @@
       {
         "title": "Method 1: Server and Client Configuration",
         "steps": [
-          "Install WireGuard on your Linux server.",
-          "Generate public/private keys for both the server and your client device.",
-          "Configure the server's `wg0.conf` file with the server's IP, port, and the client's public key.",
-          "Configure the client's `wg0.conf` with the client's private key, the server's public key, and the server's IP address."
+          "Scope: this sets up one Linux server you control and one client device, using the tunnel network 10.0.0.0/24. You need administrator access on the server and the ability to open a UDP port in its firewall.",
+          "Install WireGuard on the server. On Debian or Ubuntu: <code>sudo apt install wireguard</code>. Use your distro package manager on other systems.",
+          "Generate the server key pair on the server: <code>wg genkey | sudo tee /etc/wireguard/server_private.key | wg pubkey | sudo tee /etc/wireguard/server_public.key</code>, then restrict the private key with <code>sudo chmod 600 /etc/wireguard/server_private.key</code>.",
+          "Generate the client key pair on the client device itself, for example <code>wg genkey | tee client_private.key | wg pubkey > client_public.key</code>. Private keys stay on the device that generated them and are never shared; only the public keys are exchanged.",
+          "Create `/etc/wireguard/wg0.conf` on the server. In the `[Interface]` section set `Address = 10.0.0.1/24`, `ListenPort = 51820` and `PrivateKey =` the server private key. Add a `[Peer]` section with `PublicKey =` the client public key and `AllowedIPs = 10.0.0.2/32`. Restrict the file with <code>sudo chmod 600 /etc/wireguard/wg0.conf</code>.",
+          "Create the client config (import it into the WireGuard app, or save it as `wg0.conf` on a Linux client). In `[Interface]` set `Address = 10.0.0.2/24` and `PrivateKey =` the client private key. In `[Peer]` set `PublicKey =` the server public key, `Endpoint =` your server public IP address or hostname followed by `:51820`, and `AllowedIPs = 10.0.0.0/24` to reach the server network only. Add `PersistentKeepalive = 25` if the client is behind NAT.",
+          "Open UDP port 51820 in the server firewall, and in the cloud security group as well if the server is hosted.",
+          "Start WireGuard on the server and enable it at boot: <code>sudo systemctl enable --now wg-quick@wg0</code>. Check it with <code>sudo wg show</code>.",
+          "Connect from the client, then test: ping 10.0.0.1 and confirm `sudo wg show` on the server shows a recent handshake for the client peer. No handshake usually means the UDP port is blocked or a key or endpoint value is wrong.",
+          "Routing all client internet traffic through the server (client `AllowedIPs = 0.0.0.0/0`) also needs IP forwarding and NAT or masquerade rules on the server, which depend on your distro and firewall. Set those up following your distro documentation before relying on a full tunnel."
         ]
       },
       {
         "title": "Method 2: Use a Setup Script",
         "steps": [
           "There are many community-driven scripts that can automate the entire WireGuard setup process.",
-          "These scripts handle key generation, firewall rules, and the initial configuration for you, making the process much easier."
+          "These scripts handle key generation, firewall rules, and the initial configuration for you, making the process much easier. Only run a script you have read and trust, because it will run as root and generate your private keys."
         ]
       }
     ]
@@ -665,7 +673,7 @@
         "title": "Method 1: Run a Simple Command",
         "steps": [
           "Open PowerShell as an administrator.",
-          "Use commands like <code>Get-Service</code> to list running services or <code>Get-Process</code> to see current processes."
+          "Use commands like <code>Get-Service</code> to list services (it lists stopped services too, so use <code>Get-Service | Where-Object Status -eq 'Running'</code> if you only want running ones) or <code>Get-Process</code> to see current processes."
         ]
       },
       {
@@ -726,14 +734,15 @@
     "id": 32,
     "category": "dev",
     "title": "Using Git Hooks for Automated Tasks",
-    "problem": "How to run scripts automatically before a commit or after a push.",
+    "problem": "How to run scripts automatically before a commit or before a push.",
     "fixes": [
       {
         "title": "Method 1: Configure a Pre-Commit Hook",
         "steps": [
           "Navigate to the `.git/hooks` directory in your repository.",
           "Create a file named `pre-commit` (without an extension) and add your script. Make it executable with <code>chmod +x pre-commit</code>.",
-          "This script will run every time you run `git commit`."
+          "This script will run every time you run `git commit`.",
+          "Git has no client-side after-push hook, so a local hook cannot run after a push completes. To run checks before code leaves your machine, create a `pre-push` hook the same way. For work that must happen after code arrives, use a server-side hook or a CI job on the hosting service instead."
         ]
       },
       {
@@ -754,6 +763,7 @@
       {
         "title": "Method 1: Simple Port Scan",
         "steps": [
+          "Only scan systems and networks you own or have explicit permission to test. Scanning other people's systems without authorization can break policy or law and may be treated as an attack.",
           "Run a basic scan with <code>nmap target_ip</code> to see what ports are open.",
           "Use the `-sV` flag to get service and version information for each open port."
         ]
@@ -762,7 +772,7 @@
         "title": "Method 2: Use Nmap Scripts",
         "steps": [
           "Nmap has a powerful scripting engine (NSE) for more advanced scans.",
-          "Use <code>nmap -sC -sV target_ip</code> to run default scripts and get detailed information about services, vulnerabilities, and more."
+          "Use <code>nmap -sC -sV target_ip</code> to run the default NSE scripts alongside version detection. The output can hint at service configuration issues and some known vulnerabilities, but it is not a full vulnerability scan and the results still need manual verification."
         ]
       }
     ]
@@ -799,13 +809,13 @@
         "title": "Method 1: Check Health",
         "steps": [
           "Open Command Prompt as an administrator.",
-          "Run <code>DISM /Online /Cleanup-Image /CheckHealth</code> to check for component store corruption."
+          "Run <code>DISM /Online /Cleanup-Image /CheckHealth</code>. This only reports whether component store corruption has already been flagged; it does not scan the image and does not repair anything, so a clean result here does not prove the image is healthy."
         ]
       },
       {
         "title": "Method 2: Restore Health",
         "steps": [
-          "If issues are found, run <code>DISM /Online /Cleanup-Image /RestoreHealth</code>.",
+          "To repair the image, run <code>DISM /Online /Cleanup-Image /RestoreHealth</code>. (Optionally run <code>DISM /Online /Cleanup-Image /ScanHealth</code> first for a fuller check that reports whether corruption is present.)",
           "This command uses Windows Update to repair the local system image. After it completes, run <code>sfc /scannow</code> again."
         ]
       }

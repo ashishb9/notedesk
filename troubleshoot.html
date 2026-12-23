@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,7 +48,7 @@
     </div>
   </section>
 
-  <section class="section"><div class="wrap"><h2 class="visually-hidden">All options</h2><div class="tool-grid">
+  <section class="section"><div class="wrap"><noscript><div class="callout"><p>The troubleshooter list below works without JavaScript, but each step by step troubleshooter needs JavaScript to run. You can still read the <a href="notes.html">notes</a>.</p></div></noscript><h2 class="visually-hidden">All options</h2><div class="tool-grid">
         <a class="tool-card" href="troubleshoot/wifi-connected-but-no-internet.html"><h3>Wi-Fi connected but no internet</h3><p>Answer a few yes or no questions and land on the fix that matches your case.</p></a>
         <a class="tool-card" href="troubleshoot/outlook-not-sending-or-receiving.html"><h3>Outlook not sending or receiving</h3><p>Work through account, connection and mailbox causes in a sensible order.</p></a>
         <a class="tool-card" href="troubleshoot/windows-pc-slow-after-update.html"><h3>Windows PC slow after an update</h3><p>Separate a busy update from a real problem, then fix the common causes.</p></a>
@@ -78,7 +78,7 @@
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
-<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
 <script src="script.js"></script>
 </body>
 </html>

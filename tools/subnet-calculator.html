@@ -48,12 +48,14 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="subnetForm">
   <div class="form-group"><label for="subnetIp">IP address</label>
   <input id="subnetIp" type="text" value="192.168.1.10" inputmode="decimal" autocomplete="off"></div>
   <div class="form-group"><label for="subnetCidr">Prefix or subnet mask</label>
   <input id="subnetCidr" type="text" value="24" autocomplete="off">
-  <p class="muted">Examples: 24, /24, or 255.255.255.0</p></div>
+  <p class="muted">Examples: 24, /24, or 255.255.255.0. Octets with leading zeros like 010 are rejected, because some tools read them as octal.</p></div>
   <button class="btn btn-primary" type="submit">Calculate</button>
 </form>
 <div id="subnetOut" class="tool-output" aria-live="polite"></div>

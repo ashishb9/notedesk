@@ -9,6 +9,7 @@
     var n = 0;
     for (var i = 0; i < 4; i++) {
       if (!/^\d{1,3}$/.test(parts[i])) return null;
+      if (parts[i].length > 1 && parts[i][0] === "0") return null; // leading zeros are ambiguous (octal in some tools)
       var v = Number(parts[i]);
       if (v > 255) return null;
       n = n * 256 + v;
@@ -51,25 +52,34 @@
   }
 
   function parseCronField(field, min, max) {
+    var text = String(field === null || field === undefined ? "" : field).trim();
+    if (!text) return null;
     var values = {};
-    var parts = String(field).split(",");
+    var parts = text.split(",");
     for (var i = 0; i < parts.length; i++) {
       var part = parts[i].trim();
+      if (!part) return null; // empty list item, as in 1,,2
       var step = 1, range = part;
       if (part.indexOf("/") !== -1) {
         var sp = part.split("/");
+        if (sp.length !== 2 || !sp[0] || !/^\d+$/.test(sp[1])) return null;
         range = sp[0]; step = Number(sp[1]);
-        if (!step || step < 1) return null;
+        if (step < 1) return null;
       }
       var lo, hi;
       if (range === "*") { lo = min; hi = max; }
-      else if (range.indexOf("-") !== -1) {
+      else if (/^\d+-\d+$/.test(range)) {
         var rp = range.split("-"); lo = Number(rp[0]); hi = Number(rp[1]);
-      } else { lo = hi = Number(range); }
-      if (isNaN(lo) || isNaN(hi) || lo < min || hi > max || lo > hi) return null;
+      } else if (/^\d+$/.test(range)) {
+        lo = Number(range);
+        // N/step means N through the field maximum, so 5/15 in minutes is 5,20,35,50.
+        hi = part.indexOf("/") !== -1 ? max : lo;
+      } else return null;
+      if (lo < min || lo > max || hi < min || hi > max || lo > hi) return null;
       for (var v = lo; v <= hi; v += step) values[v] = true;
     }
-    return Object.keys(values).map(Number).sort(function (a, b) { return a - b; });
+    var out = Object.keys(values).map(Number).sort(function (a, b) { return a - b; });
+    return out.length ? out : null;
   }
   function parseCron(expr) {
     var f = String(expr).trim().split(/\s+/);
@@ -82,8 +92,31 @@
     if (!minute || !hour || !dom || !month || !dowRaw) return null;
     var dow = [];
     dowRaw.forEach(function (d) { var v = d % 7; if (dow.indexOf(v) === -1) dow.push(v); });
+    dow.sort(function (a, b) { return a - b; });
     return { minute: minute, hour: hour, dom: dom, month: month, dow: dow,
       domRestricted: f[2] !== "*", dowRestricted: f[4] !== "*" };
+  }
+  var CRON_MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var CRON_MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function cronWarnings(expr) {
+    var c = parseCron(expr);
+    if (!c) return [];
+    var warnings = [];
+    // With both day fields restricted cron uses OR, so an impossible date can
+    // still run on the matching weekday. Only warn when the date must match.
+    if (c.domRestricted && !c.dowRestricted) {
+      var possible = c.month.some(function (m) {
+        return c.dom.some(function (d) { return d <= CRON_MONTH_DAYS[m - 1]; });
+      });
+      if (!possible) {
+        var monthText = c.month.map(function (m) { return CRON_MONTH_NAMES[m - 1]; }).join(", ");
+        var maxDay = Math.max.apply(null, c.month.map(function (m) { return CRON_MONTH_DAYS[m - 1]; }));
+        warnings.push("This can never run: day " + c.dom.join(", ") + " does not exist in " +
+          monthText + " (at most " + maxDay + " days). Check the day of month and month fields.");
+      }
+    }
+    return warnings;
   }
   function cronMatches(c, d) {
     if (c.minute.indexOf(d.getMinutes()) === -1) return false;
@@ -99,14 +132,30 @@
   function cronNext(expr, count, from) {
     var c = parseCron(expr);
     if (!c) return null;
+    var wanted = Math.max(0, Math.floor(Number(count) || 0));
     var out = [];
-    var d = new Date((from || new Date()).getTime());
-    d.setSeconds(0, 0);
-    d = new Date(d.getTime() + 60000);
-    var limit = 60 * 24 * 366 * 4;
-    for (var i = 0; i < limit && out.length < count; i++) {
-      if (cronMatches(c, d)) out.push(new Date(d.getTime()));
-      d = new Date(d.getTime() + 60000);
+    var start = new Date((from || new Date()).getTime());
+    start.setSeconds(0, 0);
+    var earliest = start.getTime() + 60000;
+    var firstDay = new Date(earliest);
+    // Walk day by day (not minute by minute) so rare dates such as Feb 29 can
+    // list 5 leap year occurrences. 40 years is far beyond any real schedule.
+    for (var offset = 0; offset < 366 * 40 && out.length < wanted; offset++) {
+      var day = new Date(firstDay.getFullYear(), firstDay.getMonth(), firstDay.getDate() + offset, 12, 0, 0, 0);
+      if (c.month.indexOf(day.getMonth() + 1) === -1) continue;
+      var domOk = c.dom.indexOf(day.getDate()) !== -1;
+      var dowOk = c.dow.indexOf(day.getDay()) !== -1;
+      var dayOk = c.domRestricted && c.dowRestricted ? (domOk || dowOk)
+        : c.domRestricted ? domOk : c.dowRestricted ? dowOk : true;
+      if (!dayOk) continue;
+      for (var hi = 0; hi < c.hour.length && out.length < wanted; hi++) {
+        for (var mi = 0; mi < c.minute.length && out.length < wanted; mi++) {
+          var cand = new Date(day.getFullYear(), day.getMonth(), day.getDate(), c.hour[hi], c.minute[mi], 0, 0);
+          // Skip local times that do not exist on a spring-forward day.
+          if (cand.getHours() !== c.hour[hi] || cand.getMinutes() !== c.minute[mi]) continue;
+          if (cand.getTime() >= earliest) out.push(cand);
+        }
+      }
     }
     return out;
   }
@@ -154,11 +203,29 @@
     };
   }
 
+  function parseWholeNumber(value, min, max, label) {
+    var text = String(value === null || value === undefined ? "" : value).trim();
+    var name = label || "Value";
+    if (!/^\d+$/.test(text)) {
+      return { error: name + " must be a whole number between " + min + " and " + max + "." };
+    }
+    var n = Number(text);
+    if (n < min || n > max) {
+      return { error: name + " must be a whole number between " + min + " and " + max + "." };
+    }
+    return { value: n };
+  }
   function raidCalc(level, disks, sizeGB) {
-    level = String(level); disks = Number(disks); sizeGB = Number(sizeGB);
-    if (!disks || disks < 1 || !sizeGB || sizeGB <= 0) return { error: "Enter a disk count and a disk size above zero." };
+    level = String(level);
+    var diskCheck = parseWholeNumber(disks, 1, 1000, "Disk count");
+    if (diskCheck.error) return { error: diskCheck.error };
+    disks = diskCheck.value; sizeGB = Number(sizeGB);
+    if (!isFinite(sizeGB) || sizeGB <= 0) return { error: "Enter a disk size above zero." };
     var usableDisks, tolerance, note;
-    if (level === "0") { usableDisks = disks; tolerance = 0; note = "Striped, no redundancy. One disk failure loses the array."; }
+    if (level === "0") { usableDisks = disks; tolerance = 0;
+      note = disks === 1
+        ? "Warning: a single disk is not really RAID 0. There is no striping benefit and no redundancy, so one failure loses everything."
+        : "Striped, no redundancy. One disk failure loses the array."; }
     else if (level === "1") {
       if (disks < 2) return { error: "RAID 1 needs at least 2 disks." };
       usableDisks = 1; tolerance = disks - 1; note = "Mirrored. Every disk holds a full copy.";
@@ -176,7 +243,8 @@
     return {
       rawGB: disks * sizeGB, usableGB: usableDisks * sizeGB,
       efficiency: Math.round((usableDisks / disks) * 100),
-      faultTolerance: tolerance, note: note
+      faultTolerance: tolerance, note: note,
+      warning: level === "0" && disks === 1 ? note : null
     };
   }
 
@@ -201,6 +269,212 @@
   function passwordEntropy(length, poolSize) {
     if (!length || poolSize < 2) return 0;
     return Math.round(length * (Math.log(poolSize) / Math.log(2)));
+  }
+
+
+  /* ---------- Password and passphrase generation ---------- */
+  var PASSWORD_SETS = {
+    lower: "abcdefghijklmnopqrstuvwxyz",
+    upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    digits: "0123456789",
+    symbols: "!@#$%^&*()-_=+[]{}<>?"
+  };
+  var PASSWORD_AMBIGUOUS = "0O1lI";
+  var PASSWORD_SHELL_UNFRIENDLY = "`$\\\"'!;&|<>()[]{}*?~#%^";
+  var PASSPHRASE_WORDS = [
+      "apple", "river", "stone", "cloud", "tiger", "ocean", "lemon", "garden",
+      "window", "bridge", "silver", "forest", "market", "pencil", "rocket", "velvet",
+      "harbor", "meadow", "thunder", "crystal", "breeze", "canyon", "desert", "ember",
+      "falcon", "glacier", "harvest", "island", "jungle", "kettle", "lagoon", "magnet",
+      "nectar", "orchard", "pebble", "quartz", "rainbow", "saddle", "timber", "umbrella",
+      "valley", "walnut", "yellow", "zephyr", "anchor", "beacon", "cactus", "dolphin",
+      "eagle", "feather", "granite", "horizon", "ivory", "jacket", "koala", "lantern",
+      "marble", "needle", "olive", "palace", "quiver", "ribbon", "sapphire", "temple",
+      "unicorn", "violet", "waterfall", "xenon", "yogurt", "zinnia", "almond", "bamboo",
+      "cedar", "dagger", "eclipse", "fabric", "garnet", "hammock", "indigo", "jasmine",
+      "kelp", "lighthouse", "mango", "nutmeg", "opal", "papaya", "quince", "raven",
+      "sunflower", "topaz", "urban", "vanilla", "willow", "yarn", "zenith", "apricot",
+      "birch", "comet", "dune", "elm", "flint", "grape", "hazel", "iris",
+      "juniper", "kiwi", "lilac", "maple", "pearl", "quill", "rosewood", "sorrel",
+      "tulip", "ursula", "vine", "wisteria", "yarrow", "zelda", "amber", "basalt",
+      "cobalt", "dahlia", "emerald", "fjord", "heather", "ironwood", "jasper", "kraken",
+      "linden", "onyx", "poppy", "rowan", "sage", "thistle", "umber", "verbena",
+      "wren", "yew", "zinc", "alder", "briar", "clover", "damson", "elder",
+      "fig", "grove", "holly", "jonquil", "kudzu", "laurel", "mint", "nettle",
+      "oak", "pine", "reed", "sedge", "tansy", "upland", "vetch", "woodbine",
+      "acorn", "basil", "chestnut", "fennel", "ginger", "hemlock", "jojoba", "kale",
+      "lavender", "marjoram", "oregano", "parsley", "quassia", "rosemary", "tarragon", "ursinia",
+      "wormwood", "atlas", "boreal", "cirrus", "delta", "equinox", "flora", "gale",
+      "halo", "ion", "jetstream", "karma", "lumen", "monsoon", "nebula", "orbit",
+      "pulsar", "quasar", "solstice", "tempest", "umbra", "vortex", "whirlwind", "xylem",
+      "yield", "aurora", "cascade", "drift", "frost", "glade", "hail", "inlet",
+      "jetty", "knoll", "ledge", "mist", "narrows", "oasis", "plateau", "quarry",
+      "reef", "shoal", "tide", "undertow", "vale", "wake", "yard", "zeal"
+  ];
+  function randomUint32() {
+    var buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0];
+  }
+  function randomIntBelow(n, nextUint32) {
+    // Rejection sampling: redraw values in the incomplete final block so
+    // every result from 0 to n-1 is equally likely. Plain modulo would bias
+    // small results when 2^32 is not a multiple of n.
+    n = Math.floor(Number(n));
+    if (!isFinite(n) || n < 1 || n > 4294967296) throw new Error("randomIntBelow needs a whole number from 1 to 4294967296.");
+    if (n === 1) return 0;
+    var limit = Math.floor(4294967296 / n) * n;
+    var draw = typeof nextUint32 === "function" ? nextUint32 : randomUint32;
+    var value;
+    do { value = draw() >>> 0; } while (value >= limit);
+    return value % n;
+  }
+  function clampWhole(value, min, max, fallback) {
+    var n = Number(value);
+    if (!isFinite(n)) n = fallback;
+    n = Math.round(n);
+    return Math.min(max, Math.max(min, n));
+  }
+  function buildPasswordPool(options) {
+    var opts = options || {};
+    var exclude = {};
+    String(opts.exclude || "").split("").forEach(function (c) { exclude[c] = true; });
+    var sets = [];
+    ["lower", "upper", "digits", "symbols"].forEach(function (name) {
+      if (!opts[name]) return;
+      var chars = PASSWORD_SETS[name].split("").filter(function (c) { return !exclude[c]; }).join("");
+      sets.push({ name: name, chars: chars });
+    });
+    var customRaw = String(opts.custom || "");
+    if (customRaw) {
+      var seenCustom = {}, custom = "";
+      customRaw.split("").forEach(function (c) {
+        if (!exclude[c] && !seenCustom[c]) { seenCustom[c] = true; custom += c; }
+      });
+      sets.push({ name: "custom", chars: custom });
+    }
+    var selected = sets.filter(function (set) {
+      return set.name === "custom" ? customRaw.length > 0 : !!opts[set.name];
+    });
+    var emptySet = selected.filter(function (set) { return !set.chars; })[0];
+    var seen = {}, pool = "";
+    sets.forEach(function (set) {
+      set.chars.split("").forEach(function (c) {
+        if (!seen[c]) { seen[c] = true; pool += c; }
+      });
+    });
+    return { pool: pool, sets: sets, emptySet: emptySet ? emptySet.name : null };
+  }
+  function strengthLabel(bits) {
+    if (bits < 40) return "weak";
+    if (bits < 60) return "fair";
+    if (bits < 80) return "strong";
+    if (bits < 100) return "very strong";
+    return "excellent";
+  }
+  function crackTimeEstimate(bits) {
+    // Assumption stated to the user: an offline attacker who has the hash and
+    // can try 10 billion guesses per second, needing half the space on average.
+    var guessesPerSecond = 10000000000;
+    var log10Seconds = (bits - 1) * Math.log10(2) - Math.log10(guessesPerSecond);
+    var seconds = Math.pow(10, log10Seconds);
+    var label;
+    if (seconds < 1) label = "under a second";
+    else if (seconds < 3600) label = "about " + Math.max(1, Math.round(seconds / 60)) + " minutes";
+    else if (seconds < 86400 * 2) label = "about " + Math.round(seconds / 3600) + " hours";
+    else if (seconds < 86400 * 730) label = "about " + Math.round(seconds / 86400) + " days";
+    else {
+      var yearsLog10 = log10Seconds - Math.log10(86400 * 365.25);
+      if (yearsLog10 < 6) label = "about " + Math.round(Math.pow(10, yearsLog10)).toLocaleString("en-IN") + " years";
+      else if (yearsLog10 < 10) label = "about " + Math.pow(10, yearsLog10 - 6).toFixed(1) + " million years";
+      else if (yearsLog10 < 13) label = "about " + Math.pow(10, yearsLog10 - 9).toFixed(1) + " billion years";
+      else label = "far longer than the age of the universe";
+    }
+    return { seconds: seconds, label: label, guessesPerSecond: guessesPerSecond,
+      assumption: "assuming an offline attacker with the password hash trying 10 billion guesses per second, and needing half the search space on average" };
+  }
+  function shuffleChars(chars, nextUint32) {
+    for (var i = chars.length - 1; i > 0; i--) {
+      var j = randomIntBelow(i + 1, nextUint32);
+      var t = chars[i]; chars[i] = chars[j]; chars[j] = t;
+    }
+    return chars;
+  }
+  function generatePassword(options, nextUint32) {
+    var opts = options || {};
+    if (opts.length !== undefined && String(opts.length).trim() !== "" &&
+        !/^-?\d+$/.test(String(opts.length).trim())) {
+      return { error: "Length must be a whole number between 4 and 128." };
+    }
+    var length = clampWhole(opts.length, 4, 128, 16);
+    var built = buildPasswordPool(opts);
+    if (!built.sets.length) {
+      return { error: "Pick at least one character set, or add some custom characters." };
+    }
+    if (built.emptySet) {
+      var names = { lower: "lowercase", upper: "uppercase", digits: "numbers",
+        symbols: "symbols", custom: "custom characters" };
+      return { error: "Your excluded characters remove every " + names[built.emptySet] +
+        " character. Remove some exclusions or untick that set." };
+    }
+    if (!built.pool) return { error: "Pick at least one character set, or add some custom characters." };
+    var requireEach = opts.requireEach !== false;
+    if (requireEach && length < built.sets.length) {
+      return { error: "Length " + length + " is too short to include one of each selected type. Use at least " +
+        built.sets.length + " characters, or turn off the guarantee." };
+    }
+    var chars = [];
+    if (requireEach) {
+      built.sets.forEach(function (set) {
+        chars.push(set.chars[randomIntBelow(set.chars.length, nextUint32)]);
+      });
+    }
+    while (chars.length < length) {
+      chars.push(built.pool[randomIntBelow(built.pool.length, nextUint32)]);
+    }
+    shuffleChars(chars, nextUint32);
+    var bits = Math.round(length * (Math.log(built.pool.length) / Math.log(2)) * 10) / 10;
+    return { password: chars.join(""), length: length, pool: built.pool,
+      poolSize: built.pool.length, entropyBits: bits, strength: strengthLabel(bits),
+      crackTime: crackTimeEstimate(bits) };
+  }
+  function generatePasswords(options, count, nextUint32) {
+    var n = clampWhole(count, 1, 50, 1);
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var r = generatePassword(options, nextUint32);
+      if (r.error) return r;
+      out.push(r);
+    }
+    return { passwords: out, count: n };
+  }
+  function generatePassphrase(options, nextUint32) {
+    var opts = options || {};
+    var wordCount = clampWhole(opts.wordCount, 3, 12, 5);
+    var separator = opts.separator === undefined ? "-" : String(opts.separator);
+    var words = [];
+    for (var i = 0; i < wordCount; i++) {
+      var w = PASSPHRASE_WORDS[randomIntBelow(PASSPHRASE_WORDS.length, nextUint32)];
+      if (opts.capitalize) w = w.charAt(0).toUpperCase() + w.slice(1);
+      words.push(w);
+    }
+    var phrase = words.join(separator);
+    var bits = wordCount * (Math.log(PASSPHRASE_WORDS.length) / Math.log(2));
+    if (opts.addNumber) {
+      var num = randomIntBelow(100, nextUint32);
+      phrase += (separator || "") + String(num).padStart(2, "0");
+      bits += Math.log(100) / Math.log(2);
+    }
+    bits = Math.round(bits * 10) / 10;
+    return { password: phrase, words: words, wordCount: wordCount,
+      poolSize: PASSPHRASE_WORDS.length, entropyBits: bits,
+      strength: strengthLabel(bits), crackTime: crackTimeEstimate(bits) };
+  }
+  function generatePassphrases(options, count, nextUint32) {
+    var n = clampWhole(count, 1, 50, 1);
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(generatePassphrase(options, nextUint32));
+    return { passwords: out, count: n };
   }
 
   function makeUuid(bytes) {
@@ -267,11 +541,20 @@
     var n = Number(value);
     if (!isFinite(n)) return null;
     var used = unit === "seconds" || unit === "milliseconds" ? unit : detectEpochUnit(n);
-    var ms = used === "milliseconds" ? n : n * 1000;
+    var rawMs = used === "milliseconds" ? n : n * 1000;
+    var ms = Math.round(rawMs);
     var d = new Date(ms);
     if (isNaN(d.getTime())) return null;
+    var hasFraction = Math.floor(Math.abs(n)) !== Math.abs(n);
+    var note = "";
+    if (hasFraction && used === "seconds") {
+      note = "The fractional part was kept and converted to milliseconds.";
+    } else if (hasFraction && used === "milliseconds") {
+      note = "Dates here hold whole milliseconds, so the fraction of a millisecond was rounded to the nearest millisecond.";
+    }
     return {
-      unit: used, milliseconds: Math.round(ms), seconds: Math.round(ms / 1000),
+      unit: used, milliseconds: ms, seconds: ms / 1000,
+      hasFraction: hasFraction, note: note,
       iso: d.toISOString(), utc: d.toUTCString(), local: d.toLocaleString()
     };
   }
@@ -319,7 +602,20 @@
     }
     while (p < n) { ops.push({ type: "remove", text: String(left[p]) }); removed++; p++; }
     while (q < m) { ops.push({ type: "add", text: String(right[q]) }); added++; q++; }
-    return { ops: ops, added: added, removed: removed, unchanged: unchanged };
+    var leftText = Array.isArray(a) ? null : String(a === null || a === undefined ? "" : a);
+    var rightText = Array.isArray(b) ? null : String(b === null || b === undefined ? "" : b);
+    var leftTrailing = leftText === null ? null : /\n$/.test(leftText.replace(/\r\n/g, "\n"));
+    var rightTrailing = rightText === null ? null : /\n$/.test(rightText.replace(/\r\n/g, "\n"));
+    var trailingDiffers = leftTrailing !== null && rightTrailing !== null && leftTrailing !== rightTrailing;
+    if (trailingDiffers) {
+      ops.push({ type: rightTrailing ? "add" : "remove", trailingNewline: true,
+        text: rightTrailing
+          ? "(trailing newline added at the end of the changed text)"
+          : "(trailing newline removed from the end of the changed text)" });
+      if (rightTrailing) added++; else removed++;
+    }
+    return { ops: ops, added: added, removed: removed, unchanged: unchanged,
+      trailingNewline: { left: leftTrailing, right: rightTrailing, differs: trailingDiffers } };
   }
 
 
@@ -354,16 +650,59 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder("utf-8").decode(bytes);
   }
+  function isPlainObject(v) {
+    return v !== null && typeof v === "object" && !Array.isArray(v);
+  }
   function decodeJwt(token) {
     var parts = String(token).trim().split(".");
     if (parts.length !== 3) return { error: "A JWT has three parts separated by dots. This has " + parts.length + "." };
+    var header, payload;
     try {
-      var header = JSON.parse(b64UrlDecodeText(parts[0]));
-      var payload = JSON.parse(b64UrlDecodeText(parts[1]));
+      header = JSON.parse(b64UrlDecodeText(parts[0]));
+      payload = JSON.parse(b64UrlDecodeText(parts[1]));
     } catch (e) {
       return { error: "Could not decode this token. The header or payload is not valid base64url JSON." };
     }
+    if (!isPlainObject(header)) {
+      return { error: "The JWT header decoded to " + (header === null ? "null" : Array.isArray(header) ? "an array" : "a " + typeof header) +
+        ", not a JSON object. A valid JWT header must be an object like {\"alg\":\"HS256\"}." };
+    }
+    if (!isPlainObject(payload)) {
+      return { error: "The JWT payload decoded to " + (payload === null ? "null" : Array.isArray(payload) ? "an array" : "a " + typeof payload) +
+        ", not a JSON object. A valid JWT payload (claims) must be an object." };
+    }
     return { header: header, payload: payload, signaturePresent: parts[2].length > 0 };
+  }
+  function jwtTimeClaim(value) {
+    // Returns {seconds, date, note} or {error} for exp/iat/nbf style claims.
+    if (value === undefined) return null;
+    var note = "";
+    var seconds;
+    if (typeof value === "number") seconds = value;
+    else if (typeof value === "string" && /^-?\d+(\.\d+)?$/.test(value.trim())) {
+      seconds = Number(value);
+      note = "This claim is a string, but the JWT standard expects a number (seconds since the epoch). It was read as a number here. The issuer should fix this.";
+    } else {
+      return { error: "This claim is " + (value === null ? "null" : "a " + typeof value) +
+        ", not a number of seconds since the epoch, so it cannot be read as a date." };
+    }
+    if (!isFinite(seconds)) return { error: "This claim is not a finite number, so it cannot be read as a date." };
+    if (Math.abs(seconds) > 8640000000000) {
+      return { error: "This value (" + seconds + ") is far outside the range of real dates. " +
+        "It may be in milliseconds or nanoseconds instead of seconds, or simply wrong. No date is shown because it would be meaningless." };
+    }
+    var date = new Date(seconds * 1000);
+    if (isNaN(date.getTime())) {
+      return { error: "This value (" + seconds + ") is outside the range of dates that can be shown." };
+    }
+    var year = date.getUTCFullYear();
+    var text = year > 9999 || year < 0
+      ? "Year " + year + " (far outside normal token lifetimes, check the units)"
+      : date.toUTCString();
+    if (seconds > 4102444800 && !note) {
+      note = "That is after the year 2100, which is unusual for a token. Check whether the issuer used milliseconds instead of seconds.";
+    }
+    return { seconds: seconds, date: date, text: text, note: note };
   }
 
   /* ---------- X.509 certificate (PEM) parsing ---------- */
@@ -445,6 +784,20 @@
     var off = (Number(tz.slice(1, 3)) * 60 + Number(tz.slice(3, 5))) * 60000;
     return new Date(utcMs - sign * off);
   }
+  function pemBlocks(pem) {
+    return String(pem || "").match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) || [];
+  }
+  function parseCertificates(pem) {
+    var blocks = pemBlocks(pem);
+    if (!blocks.length) {
+      return [{ error: "No PEM certificate block found. Paste the text including the BEGIN CERTIFICATE and END CERTIFICATE lines." }];
+    }
+    return blocks.map(function (block, i) {
+      var r = parseCertificate(block);
+      r.index = i;
+      return r;
+    });
+  }
   function parseCertificate(pem) {
     var bytes = pemToBytes(pem);
     if (!bytes) return { error: "No PEM certificate block found. Paste the text including the BEGIN CERTIFICATE and END CERTIFICATE lines." };
@@ -518,13 +871,24 @@
   function regexTest(pattern, flags, text) {
     if (String(text).length > 50000) return { error: "Test text is limited to 50,000 characters here. Trim it to a representative sample." };
     if (String(pattern).length > 1000) return { error: "Pattern is limited to 1,000 characters here." };
-    var cleanFlags = "";
+    var validFlags = "dgimsuvy";
+    var cleanFlags = "", invalid = [], duplicates = [];
     String(flags || "").split("").forEach(function (f) {
-      if ("gimsuy".indexOf(f) !== -1 && cleanFlags.indexOf(f) === -1) cleanFlags += f;
+      if (validFlags.indexOf(f) === -1) { if (invalid.indexOf(f) === -1) invalid.push(f); }
+      else if (cleanFlags.indexOf(f) !== -1) { if (duplicates.indexOf(f) === -1) duplicates.push(f); }
+      else cleanFlags += f;
     });
+    if (invalid.length) {
+      return { error: "Invalid flag" + (invalid.length === 1 ? "" : "s") + ": " + invalid.join(", ") +
+        ". Valid flags are d, g, i, m, s, u, v and y. Nothing was tested, so no flag is silently dropped." };
+    }
+    if (duplicates.length) {
+      return { error: "Duplicate flag" + (duplicates.length === 1 ? "" : "s") + ": " + duplicates.join(", ") +
+        ". Each flag may appear once." };
+    }
     var re;
     try { re = new RegExp(pattern, cleanFlags); }
-    catch (e) { return { error: "Invalid pattern: " + e.message }; }
+    catch (e) { return { error: "Invalid pattern or flag combination: " + e.message }; }
     var matches = [], m, guard = 0;
     if (cleanFlags.indexOf("g") === -1) {
       m = re.exec(text);
@@ -545,22 +909,40 @@
     if (!spf.length) return { status: "missing", detail: "No SPF record found. Receivers cannot verify which servers may send for this domain." };
     if (spf.length > 1) return { status: "warn", detail: "More than one SPF record found. That is invalid and can cause SPF to fail entirely. Merge them into one record.", record: spf.join("  |  ") };
     var rec = spf[0].trim();
-    if (/[+\-~?]all/i.test(rec) && /\+all/i.test(rec))
-      return { status: "warn", detail: "SPF ends with +all, which lets any server in the world send as this domain. That defeats the purpose. Use -all or ~all.", record: rec };
-    if (/-all/i.test(rec)) return { status: "pass", detail: "SPF present and ends with -all, so unlisted servers fail. Good.", record: rec };
-    if (/~all/i.test(rec)) return { status: "pass", detail: "SPF present and ends with ~all (soft fail). Acceptable, -all is stricter once you are sure the list is complete.", record: rec };
-    return { status: "warn", detail: "SPF present but has no clear all mechanism at the end, so receivers may treat unlisted servers as neutral.", record: rec };
+    var mechanisms = rec.split(/\s+/).slice(1);
+    var allMech = null, redirect = null;
+    mechanisms.forEach(function (m) {
+      var match = m.match(/^([+\-~?]?)(all)$/i);
+      if (match) allMech = match[1] || "";
+      var red = m.match(/^redirect=(.+)$/i);
+      if (red) redirect = red[1];
+    });
+    if (allMech === "" || allMech === "+") {
+      return { status: "warn", detail: "SPF " + (allMech === "" ? "ends with a bare all, which means the same as +all" : "ends with +all") +
+        ". That lets any server in the world send as this domain and defeats the purpose. Use -all or ~all.", record: rec };
+    }
+    if (allMech === "-") return { status: "pass", detail: "SPF present and ends with -all, so unlisted servers fail. Good.", record: rec };
+    if (allMech === "~") return { status: "pass", detail: "SPF present and ends with ~all (soft fail). Acceptable, -all is stricter once you are sure the list is complete.", record: rec };
+    if (allMech === "?") return { status: "warn", detail: "SPF ends with ?all (neutral), so receivers get no useful instruction for unlisted servers. Use -all or ~all.", record: rec };
+    if (redirect) {
+      return { status: "pass", detail: "SPF uses redirect=" + redirect + ", which delegates the whole policy to that domain. That is valid, as long as " + redirect + " publishes a good SPF record.", record: rec };
+    }
+    return { status: "warn", detail: "SPF present but has no all mechanism and no redirect, so receivers may treat unlisted servers as neutral.", record: rec };
   }
   function assessDmarc(records) {
-    var dm = (records || []).filter(function (r) { return /^v=DMARC1/i.test(r.trim()); });
+    var dm = (records || []).filter(function (r) { return /^v=DMARC1(\s|;|$)/i.test(r.trim()); });
     if (!dm.length) return { status: "missing", detail: "No DMARC record found at _dmarc. Receivers get no instruction for mail that fails SPF or DKIM, and you get no reports." };
+    if (dm.length > 1) {
+      return { status: "warn", detail: "More than one DMARC record found at _dmarc. That is invalid, and receivers may ignore DMARC entirely. Keep exactly one record.", record: dm.join("  |  ") };
+    }
     var rec = dm[0].trim();
-    var p = (rec.match(/(?:^|;)\s*p=([a-z]+)/i) || [])[1];
-    if (!p) return { status: "warn", detail: "DMARC record found but no p= policy tag, so it is not valid.", record: rec };
-    p = p.toLowerCase();
+    var pMatch = rec.match(/(?:^|;)\s*p=([^;\s]+)/i);
+    if (!pMatch) return { status: "warn", detail: "DMARC record found but no p= policy tag, so it is not valid.", record: rec };
+    var p = pMatch[1].toLowerCase();
     if (p === "reject") return { status: "pass", detail: "DMARC policy is p=reject. Failing mail is refused. This is the strongest setting.", record: rec };
     if (p === "quarantine") return { status: "pass", detail: "DMARC policy is p=quarantine. Failing mail goes to spam. Moving to p=reject is the next step.", record: rec };
-    return { status: "warn", detail: "DMARC policy is p=none, monitor only. Reports arrive but failing mail is still delivered. Plan a move to quarantine, then reject.", record: rec };
+    if (p === "none") return { status: "warn", detail: "DMARC policy is p=none, monitor only. Reports arrive but failing mail is still delivered. Plan a move to quarantine, then reject.", record: rec };
+    return { status: "warn", detail: "DMARC policy p=" + pMatch[1] + " is not a valid value. The only valid policies are p=none, p=quarantine and p=reject, so receivers may ignore this record.", record: rec };
   }
   function assessDkim(records) {
     var dk = (records || []).filter(function (r) { return /(^|;)\s*(v=DKIM1|p=)/i.test(r); });
@@ -570,6 +952,257 @@
     if (key === "") return { status: "warn", detail: "DKIM record found but the public key p= is empty, which means the key is revoked. Mail signed with it will fail.", record: rec };
     if (!key) return { status: "warn", detail: "DKIM record found but no p= public key tag could be read.", record: rec };
     return { status: "pass", detail: "DKIM public key published for this selector, so signed mail can be verified.", record: rec };
+  }
+
+  /* ---------- DNS names and answers ---------- */
+  function validateDnsName(input) {
+    var name = String(input === null || input === undefined ? "" : input).trim()
+      .replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+    var hadTrailingDot = /\.$/.test(name);
+    if (hadTrailingDot) name = name.slice(0, -1);
+    if (!name) return { error: "Enter a domain like example.com, without https or paths." };
+    if (name.length > 253) return { error: "That name is too long to be a DNS name." };
+    var labels = name.split(".");
+    if (labels.length < 2) return { error: "Enter a full domain like example.com." };
+    for (var i = 0; i < labels.length; i++) {
+      var label = labels[i];
+      if (!label) return { error: "That name has an empty part (two dots in a row, or a leading dot). Check it and try again." };
+      if (label.length > 63) return { error: "One part of that name is longer than 63 characters, which DNS does not allow." };
+      if (!/^[a-z0-9_-]+$/i.test(label)) return { error: "DNS names may only use letters, numbers, hyphens and underscores. Check for stray characters." };
+      if (/^-|-$/.test(label)) return { error: "A part of that name starts or ends with a hyphen, which DNS does not allow." };
+    }
+    if (!/^[a-z]{2,}$/i.test(labels[labels.length - 1]) && !/^xn--/i.test(labels[labels.length - 1])) {
+      return { error: "Enter a domain ending in a suffix like .com, .in or .org." };
+    }
+    return { name: name, hadTrailingDot: hadTrailingDot };
+  }
+  function stripTxtQuotes(data) {
+    var text = String(data === null || data === undefined ? "" : data).trim();
+    if (text.indexOf('"') === -1) return text;
+    var parts = [], re = /"((?:[^"\\]|\\.)*)"/g, m;
+    while ((m = re.exec(text)) !== null) parts.push(m[1].replace(/\\"/g, '"').replace(/\\\\/g, "\\"));
+    return parts.length ? parts.join("") : text.replace(/^"|"$/g, "");
+  }
+  function dnsResponseMessage(data, type, name) {
+    var status = data && typeof data.Status === "number" ? data.Status : null;
+    if (status === 3) {
+      return { kind: "nxdomain", message: name + " does not exist (NXDOMAIN). Check the spelling. This is different from a real domain with no " + type + " record." };
+    }
+    if (status !== null && status !== 0) {
+      var names = { 1: "FORMERR (the resolver rejected the query)", 2: "SERVFAIL (the resolver failed)",
+        4: "NOTIMP (not implemented)", 5: "REFUSED (the resolver refused)" };
+      return { kind: "error", message: "The resolver answered " + (names[status] || "status " + status) +
+        " for " + name + ". That is a lookup problem, not proof that the record is missing." };
+    }
+    return { kind: "nodata", message: name + " exists, but it has no " + type +
+      " record. The domain may simply not publish that record type." };
+  }
+
+  /* ---------- Search matching ---------- */
+  function normalizeSearchText(text) {
+    return String(text === null || text === undefined ? "" : text).toLowerCase()
+      .replace(/[-_/]+/g, " ").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function searchMatches(query, haystack) {
+    var q = normalizeSearchText(query);
+    if (!q) return true;
+    var hay = normalizeSearchText(haystack);
+    // People type lockout for text that says locked out, and the reverse.
+    if (hay.indexOf("locked out") !== -1 && hay.indexOf("lockout") === -1) hay += " lockout";
+    if (hay.indexOf("lockout") !== -1 && hay.indexOf("locked out") === -1) hay += " locked out";
+    return q.split(" ").every(function (token) { return hay.indexOf(token) !== -1; });
+  }
+
+  /* ---------- JSON helpers ---------- */
+  function jsonTypeLabel(data) {
+    if (data === null) return "null";
+    if (Array.isArray(data)) return "an array with " + data.length + (data.length === 1 ? " item" : " items");
+    if (typeof data === "object") {
+      var keys = Object.keys(data).length;
+      return "an object with " + keys + (keys === 1 ? " key" : " keys");
+    }
+    return "a " + typeof data;
+  }
+  function findJsonErrorIndex(text) {
+    // Small strict JSON scanner used only to locate the first syntax error
+    // when the browser error message carries no position.
+    var i = 0, n = text.length;
+    function fail() { throw i; }
+    function ws() { while (i < n && " \t\n\r".indexOf(text[i]) !== -1) i++; }
+    function value() {
+      ws();
+      if (i >= n) fail();
+      var c = text[i];
+      if (c === "{") return object();
+      if (c === "[") return array();
+      if (c === '"') return string();
+      if (c === "t") return literal("true");
+      if (c === "f") return literal("false");
+      if (c === "n") return literal("null");
+      return number();
+    }
+    function literal(word) {
+      for (var k = 0; k < word.length; k++) {
+        if (text[i + k] !== word[k]) { i = i + k; fail(); }
+      }
+      i += word.length;
+    }
+    function string() {
+      i++;
+      while (i < n) {
+        var c = text[i];
+        if (c === '"') { i++; return; }
+        if (c === "\\") {
+          var esc = text[i + 1];
+          if ('"\\/bfnrt'.indexOf(esc) !== -1) i += 2;
+          else if (esc === "u" && /^[0-9a-fA-F]{4}$/.test(text.slice(i + 2, i + 6))) i += 6;
+          else fail();
+        } else if (c < " ") fail();
+        else i++;
+      }
+      fail();
+    }
+    function number() {
+      var m = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(text.slice(i));
+      if (!m) fail();
+      i += m[0].length;
+    }
+    function array() {
+      i++; ws();
+      if (text[i] === "]") { i++; return; }
+      while (true) {
+        value(); ws();
+        if (text[i] === ",") { i++; continue; }
+        if (text[i] === "]") { i++; return; }
+        fail();
+      }
+    }
+    function object() {
+      i++; ws();
+      if (text[i] === "}") { i++; return; }
+      while (true) {
+        ws();
+        if (text[i] !== '"') fail();
+        string(); ws();
+        if (text[i] !== ":") fail();
+        i++; value(); ws();
+        if (text[i] === ",") { i++; continue; }
+        if (text[i] === "}") { i++; return; }
+        fail();
+      }
+    }
+    try {
+      value(); ws();
+      return i < n ? i : -1;
+    } catch (e) {
+      return typeof e === "number" ? Math.min(e, n) : -1;
+    }
+  }
+  function jsonErrorLocation(input, errorMessage) {
+    var text = String(input || "");
+    var pos = null;
+    var m = /position (\d+)/i.exec(String(errorMessage || ""));
+    if (m) pos = Number(m[1]);
+    if (pos === null) {
+      var lm = /line (\d+) column (\d+)/i.exec(String(errorMessage || ""));
+      if (lm) {
+        var lines = text.split("\n"), acc = 0;
+        for (var i = 0; i < Number(lm[1]) - 1 && i < lines.length; i++) acc += lines[i].length + 1;
+        pos = acc + Number(lm[2]) - 1;
+      }
+    }
+    if (pos === null || pos > text.length) pos = findJsonErrorIndex(text);
+    if (pos === null || pos < 0) return null;
+    pos = Math.min(pos, text.length);
+    var before = text.slice(0, pos);
+    return { position: pos, line: before.split("\n").length,
+      column: pos - before.lastIndexOf("\n") };
+  }
+  function parseJsonLocated(input) {
+    try {
+      return { data: JSON.parse(String(input)) };
+    } catch (e) {
+      return { error: e.message, location: jsonErrorLocation(input, e.message) };
+    }
+  }
+
+  /* ---------- PowerShell command builder ---------- */
+  function psQuote(value) {
+    return "'" + String(value).replace(/'/g, "''") + "'";
+  }
+  var PS_TASKS = {
+    service: { label: "Service name", placeholder: "Spooler" },
+    restart: { label: "Service name", placeholder: "Spooler" },
+    ping: { label: "Host name or IP", placeholder: "8.8.8.8" },
+    port: { label: "Host and port, like server01 443", placeholder: "server01 443" },
+    eventlog: { label: "Log name", placeholder: "System" },
+    largefiles: { label: "Folder path", placeholder: "C:\\Users" },
+    disk: { label: "Drive letter, or leave blank for all drives", placeholder: "C" },
+    process: { label: "Process name, or leave blank for top CPU", placeholder: "chrome" },
+    uptime: { label: "Computer name, or leave blank for this PC", placeholder: "" }
+  };
+  function buildPowerShellCommand(taskName, rawValue) {
+    var task = PS_TASKS[taskName];
+    if (!task) return { error: "Pick a task first." };
+    var v = String(rawValue === null || rawValue === undefined ? "" : rawValue).trim();
+    if (/[\r\n]/.test(v)) {
+      return { error: "Remove line breaks. This builder makes one command on one line." };
+    }
+    var nameTasks = { service: 1, restart: 1, ping: 1, port: 1, eventlog: 1, process: 1, uptime: 1, disk: 1 };
+    if (nameTasks[taskName] && v.indexOf(";") !== -1) {
+      return { error: "Semicolons are not allowed in a host or name here, because in PowerShell a semicolon starts a second command. Enter just the one name." };
+    }
+    var need = function (what) {
+      return { error: "Enter " + what + " first. The example in the box is only a placeholder, it is not used as a value." };
+    };
+    switch (taskName) {
+      case "service":
+        if (!v) return need("a service name, like Spooler");
+        return { command: "Get-Service -Name " + psQuote(v) };
+      case "restart":
+        if (!v) return need("a service name, like Spooler");
+        return { command: "Restart-Service -Name " + psQuote(v) + " -Force" };
+      case "ping":
+        if (!v) return need("a host name or IP, like 8.8.8.8");
+        if (/\s/.test(v)) return { error: "Enter one host name or IP, with no spaces." };
+        return { command: "Test-NetConnection -ComputerName " + psQuote(v) };
+      case "port": {
+        if (!v) return need("a host and a port, like server01 443");
+        var parts = v.split(/\s+/);
+        if (parts.length !== 2) return { error: "Enter a host and one port, like server01 443." };
+        var portCheck = parseWholeNumber(parts[1], 1, 65535, "Port");
+        if (portCheck.error) return { error: "Port must be a whole number between 1 and 65535." };
+        return { command: "Test-NetConnection -ComputerName " + psQuote(parts[0]) + " -Port " + portCheck.value };
+      }
+      case "eventlog":
+        if (!v) return need("a log name, like System");
+        return { command: "Get-WinEvent -LogName " + psQuote(v) +
+          " -MaxEvents 50 | Format-Table TimeCreated, Id, LevelDisplayName, Message -Wrap" };
+      case "largefiles":
+        if (!v) return need("a folder path, like C:\\Users");
+        return { command: "Get-ChildItem -Path " + psQuote(v) +
+          " -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 FullName, @{Name='SizeMB';Expression={[math]::Round($_.Length/1MB,1)}}" };
+      case "disk": {
+        var drive = v.replace(/:$/, "");
+        if (!drive) {
+          return { command: "Get-PSDrive -PSProvider FileSystem | Select-Object Name, @{Name='UsedGB';Expression={[math]::Round($_.Used/1GB,1)}}, @{Name='FreeGB';Expression={[math]::Round($_.Free/1GB,1)}}" };
+        }
+        if (!/^[A-Za-z]$/.test(drive)) return { error: "Enter one drive letter like C, or leave the box blank for all drives." };
+        return { command: "Get-PSDrive -Name " + psQuote(drive.toUpperCase()) +
+          " | Select-Object Name, @{Name='UsedGB';Expression={[math]::Round($_.Used/1GB,1)}}, @{Name='FreeGB';Expression={[math]::Round($_.Free/1GB,1)}}" };
+      }
+      case "process":
+        if (!v) {
+          return { command: "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Id, ProcessName, CPU, WorkingSet64" };
+        }
+        return { command: "Get-Process -Name " + psQuote(v) +
+          " | Sort-Object CPU -Descending | Select-Object -First 10 Id, ProcessName, CPU, WorkingSet64" };
+      case "uptime":
+        if (!v) return { command: "(Get-CimInstance Win32_OperatingSystem).LastBootUpTime" };
+        if (/\s/.test(v)) return { error: "Enter one computer name, with no spaces, or leave the box blank for this PC." };
+        return { command: "(Get-CimInstance Win32_OperatingSystem -ComputerName " + psQuote(v) + ").LastBootUpTime" };
+    }
+    return { error: "Pick a task first." };
   }
 
   /* ---------- Time zones ---------- */
@@ -582,16 +1215,53 @@
     var asUtc = Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute, v.second);
     return Math.round((asUtc - Math.floor(date.getTime() / 1000) * 1000) / 60000);
   }
-  function zonedWallToUtc(wall, zone) {
-    // wall: {y, mo, d, h, mi, s} as written in zone. Iterate to settle DST offset.
-    var guess = Date.UTC(wall.y, wall.mo - 1, wall.d, wall.h, wall.mi, wall.s || 0);
-    for (var i = 0; i < 3; i++) {
-      var off = tzOffsetMinutes(new Date(guess), zone);
-      var next = Date.UTC(wall.y, wall.mo - 1, wall.d, wall.h, wall.mi, wall.s || 0) - off * 60000;
-      if (next === guess) break;
-      guess = next;
+  function wallPartsInZone(date, zone) {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(date);
+    var v = {};
+    parts.forEach(function (part) { v[part.type] = Number(part.value); });
+    return { y: v.year, mo: v.month, d: v.day, h: v.hour % 24, mi: v.minute, s: v.second };
+  }
+  function resolveZonedWall(wall, zone) {
+    var wallUtc = Date.UTC(wall.y, wall.mo - 1, wall.d, wall.h, wall.mi, wall.s || 0);
+    // Try the offsets in force around that day. A normal time has exactly one
+    // candidate that formats back to the requested wall time. A spring-forward
+    // gap has none, a fall-back repeat has two.
+    var offsets = {};
+    [-36, -12, 0, 12, 36].forEach(function (hours) {
+      offsets[tzOffsetMinutes(new Date(wallUtc + hours * 3600000), zone)] = true;
+    });
+    var candidates = Object.keys(offsets).map(function (off) {
+      return new Date(wallUtc - Number(off) * 60000);
+    }).sort(function (a, b) { return a - b; });
+    var exact = candidates.filter(function (cand) {
+      var back = wallPartsInZone(cand, zone);
+      return back.y === wall.y && back.mo === wall.mo && back.d === wall.d &&
+        back.h === wall.h && back.mi === wall.mi && back.s === (wall.s || 0);
+    });
+    if (exact.length === 1) return { date: exact[0], status: "ok", warning: "" };
+    if (exact.length > 1) {
+      return { date: exact[0], status: "ambiguous",
+        warning: "That local time happens twice in " + zoneInfo(zone).label +
+          " because clocks go back that day. The first occurrence is shown. Add the time zone abbreviation when you share this time so nobody has to guess." };
     }
-    return new Date(guess);
+    // Gap: use the candidate whose local time is just after the requested one
+    // (clocks jump forward, so 2:30 becomes 3:30 in a one hour jump).
+    var after = candidates.filter(function (cand) {
+      var back = wallPartsInZone(cand, zone);
+      return Date.UTC(back.y, back.mo - 1, back.d, back.h, back.mi, back.s) > wallUtc;
+    })[0] || candidates[candidates.length - 1];
+    var shown = wallPartsInZone(after, zone);
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    return { date: after, status: "gap",
+      warning: "That local time does not exist in " + zoneInfo(zone).label +
+        " because clocks jump forward for daylight saving that day, skipping it. " +
+        "The result below uses " + pad(shown.h) + ":" + pad(shown.mi) +
+        " local time instead, the same distance past the jump. Pick a time outside the skipped hour if that is not what you meant." };
+  }
+  function zonedWallToUtc(wall, zone) {
+    return resolveZonedWall(wall, zone).date;
   }
   function offsetLabel(mins) {
     var sign = mins < 0 ? "-" : "+", abs = Math.abs(mins);
@@ -605,12 +1275,13 @@
     { zone: "Asia/Kolkata", abbr: "IST", label: "IST - India (Kolkata)", short: "IST (India)", aliases: "ist india kolkata calcutta indian standard time bharat" },
     { zone: "UTC", abbr: "UTC", label: "UTC - Coordinated Universal Time", short: "UTC", aliases: "utc gmt zulu coordinated universal time greenwich" },
     { zone: "America/New_York", abbr: "ET", label: "ET - Eastern Time (New York)", short: "ET (Eastern, New York)", aliases: "et est edt eastern new york nyc usa east coast" },
-    { zone: "America/Chicago", abbr: "CT", label: "CT - Central Time (Chicago)", short: "CT (Central, Chicago)", aliases: "ct cst cdt central chicago dallas houston texas usa central time" },
-    { zone: "America/Denver", abbr: "MT", label: "MT - Mountain Time (Denver)", short: "MT (Mountain, Denver)", aliases: "mt mst mdt mountain denver phoenix arizona colorado" },
+    { zone: "America/Chicago", abbr: "CT", label: "CT - Central Time (Chicago)", short: "CT (Central, Chicago)", aliases: "ct cdt central chicago dallas houston texas usa central time" },
+    { zone: "America/Phoenix", abbr: "MST", label: "MST - Arizona Time (Phoenix, no daylight saving)", short: "MST (Phoenix, Arizona)", aliases: "phoenix arizona arizona time mst no daylight saving" },
+    { zone: "America/Denver", abbr: "MT", label: "MT - Mountain Time (Denver)", short: "MT (Mountain, Denver)", aliases: "mt mdt mountain denver colorado salt lake city utah" },
     { zone: "America/Los_Angeles", abbr: "PT", label: "PT - Pacific Time (Los Angeles)", short: "PT (Pacific, Los Angeles)", aliases: "pt pst pdt pacific los angeles california san francisco seattle west coast" },
     { zone: "America/Anchorage", abbr: "AKT", label: "AKT - Alaska Time (Anchorage)", short: "AKT (Alaska, Anchorage)", aliases: "akt akst akdt alaska anchorage" },
     { zone: "Pacific/Honolulu", abbr: "HST", label: "HST - Hawaii Time (Honolulu)", short: "HST (Hawaii, Honolulu)", aliases: "hst hawaii honolulu" },
-    { zone: "Europe/London", abbr: "GMT/BST", label: "GMT/BST - London (United Kingdom)", short: "London time (United Kingdom)", aliases: "gmt bst london uk united kingdom england britain british" },
+    { zone: "Europe/London", abbr: "GMT/BST", label: "GMT/BST - London (United Kingdom)", short: "London time (United Kingdom)", aliases: "gmt london uk united kingdom england britain british" },
     { zone: "Europe/Berlin", abbr: "CET/CEST", label: "CET/CEST - Central Europe (Berlin)", short: "CET/CEST (Berlin)", aliases: "cet cest berlin germany central europe paris madrid rome amsterdam" },
     { zone: "Europe/Athens", abbr: "EET/EEST", label: "EET/EEST - Eastern Europe (Athens)", short: "EET/EEST (Athens)", aliases: "eet eest athens greece eastern europe bucharest" },
     { zone: "Asia/Dubai", abbr: "GST", label: "GST - Gulf Time (Dubai)", short: "GST (Dubai)", aliases: "gst dubai uae emirates gulf abu dhabi" },
@@ -625,7 +1296,7 @@
     { zone: "Australia/Sydney", abbr: "AEST/AEDT", label: "AEST/AEDT - Sydney (Australia)", short: "Sydney time (Australia)", aliases: "aest aedt sydney australia melbourne canberra" },
     { zone: "Pacific/Auckland", abbr: "NZST/NZDT", label: "NZST/NZDT - Auckland (New Zealand)", short: "Auckland time (New Zealand)", aliases: "nzst nzdt auckland new zealand wellington" },
     { zone: "America/Toronto", abbr: "ET", label: "ET - Eastern Time (Toronto, Canada)", short: "ET (Eastern, Toronto)", aliases: "toronto canada eastern ontario" },
-    { zone: "America/Mexico_City", abbr: "CST", label: "CST - Mexico City (Mexico)", short: "CST (Mexico City)", aliases: "mexico city mexico central" },
+    { zone: "America/Mexico_City", abbr: "CST", label: "CST - Mexico City (Mexico)", short: "CST (Mexico City)", aliases: "mexico city mexico" },
     { zone: "America/Sao_Paulo", abbr: "BRT", label: "BRT - Sao Paulo (Brazil)", short: "BRT (Sao Paulo, Brazil)", aliases: "brt sao paulo brazil brasilia" },
     { zone: "Africa/Johannesburg", abbr: "SAST", label: "SAST - South Africa (Johannesburg)", short: "SAST (Johannesburg)", aliases: "sast south africa johannesburg cape town" },
     { zone: "Europe/Moscow", abbr: "MSK", label: "MSK - Moscow (Russia)", short: "MSK (Moscow)", aliases: "msk moscow russia" }
@@ -705,20 +1376,35 @@
   }
 
   var api = { ipToInt: ipToInt, intToIp: intToIp, maskToCidr: maskToCidr,
-    subnetCalc: subnetCalc, parseCron: parseCron, cronNext: cronNext,
-    cronDescribe: cronDescribe, chmodCalc: chmodCalc, raidCalc: raidCalc,
+    subnetCalc: subnetCalc, parseCron: parseCron, parseCronField: parseCronField,
+    cronNext: cronNext, cronDescribe: cronDescribe, cronWarnings: cronWarnings,
+    chmodCalc: chmodCalc, raidCalc: raidCalc, parseWholeNumber: parseWholeNumber,
     transferCalc: transferCalc, humanTime: humanTime, passwordEntropy: passwordEntropy,
+    PASSWORD_SETS: PASSWORD_SETS, PASSWORD_AMBIGUOUS: PASSWORD_AMBIGUOUS,
+    PASSWORD_SHELL_UNFRIENDLY: PASSWORD_SHELL_UNFRIENDLY,
+    PASSPHRASE_WORDS: PASSPHRASE_WORDS, randomIntBelow: randomIntBelow,
+    clampWhole: clampWhole, buildPasswordPool: buildPasswordPool,
+    strengthLabel: strengthLabel, crackTimeEstimate: crackTimeEstimate,
+    generatePassword: generatePassword, generatePasswords: generatePasswords,
+    generatePassphrase: generatePassphrase, generatePassphrases: generatePassphrases,
     makeUuid: makeUuid, uuidV4: uuidV4, base64Encode: base64Encode,
     base64Decode: base64Decode, urlEncode: urlEncode, urlDecode: urlDecode,
     detectEpochUnit: detectEpochUnit, epochToParts: epochToParts,
     splitLines: splitLines, diffLines: diffLines, parseCidr: parseCidr,
-    cidrOverlap: cidrOverlap, decodeJwt: decodeJwt, parseCertificate: parseCertificate,
+    cidrOverlap: cidrOverlap, decodeJwt: decodeJwt, jwtTimeClaim: jwtTimeClaim,
+    parseCertificate: parseCertificate, parseCertificates: parseCertificates,
     parseMac: parseMac, formatMac: formatMac, randomMacBytes: randomMacBytes,
     regexTest: regexTest, assessSpf: assessSpf, assessDmarc: assessDmarc,
-    assessDkim: assessDkim, tzOffsetMinutes: tzOffsetMinutes,
-    zonedWallToUtc: zonedWallToUtc, offsetLabel: offsetLabel,
-    COMMON_ZONES: COMMON_ZONES, zoneInfo: zoneInfo, searchZones: searchZones,
-    tzAbbreviation: tzAbbreviation };
+    assessDkim: assessDkim, validateDnsName: validateDnsName,
+    stripTxtQuotes: stripTxtQuotes, dnsResponseMessage: dnsResponseMessage,
+    normalizeSearchText: normalizeSearchText, searchMatches: searchMatches,
+    jsonTypeLabel: jsonTypeLabel, jsonErrorLocation: jsonErrorLocation,
+    parseJsonLocated: parseJsonLocated, psQuote: psQuote, PS_TASKS: PS_TASKS,
+    buildPowerShellCommand: buildPowerShellCommand,
+    tzOffsetMinutes: tzOffsetMinutes, zonedWallToUtc: zonedWallToUtc,
+    resolveZonedWall: resolveZonedWall, wallPartsInZone: wallPartsInZone,
+    offsetLabel: offsetLabel, COMMON_ZONES: COMMON_ZONES, zoneInfo: zoneInfo,
+    searchZones: searchZones, tzAbbreviation: tzAbbreviation };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -729,23 +1415,56 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-  function copyText(text, btn) {
-    var done = function () {
-      if (btn) { var old = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = old; }, 1500); }
+  function copyText(text, btn, fallbackEl) {
+    var original = btn ? btn.textContent : "";
+    var flash = function (label, ms) {
+      if (!btn) return;
+      btn.textContent = label;
+      setTimeout(function () { btn.textContent = original; }, ms || 1500);
     };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done);
-    else done();
+    var selectFallback = function () {
+      if (fallbackEl && fallbackEl.select) {
+        fallbackEl.focus();
+        fallbackEl.select();
+        return true;
+      }
+      return false;
+    };
+    var failed = function () {
+      var selected = selectFallback();
+      flash(selected ? "Copy failed, text selected" : "Copy failed", 3500);
+      if (btn) btn.title = "Automatic copy was blocked by the browser. " +
+        (selected ? "The text is selected, press Ctrl+C (or Cmd+C) to copy it."
+                  : "Select the text and copy it manually with Ctrl+C (or Cmd+C).");
+    };
+    var legacy = function () {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) flash("Copied"); else failed();
+      } catch (e) { failed(); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash("Copied"); }, legacy);
+    } else legacy();
   }
   document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var el = $(btn.getAttribute("data-copy-target"));
-      if (el) copyText(el.value !== undefined && el.tagName !== "DIV" ? el.value : el.textContent.trim(), btn);
+      if (el) copyText(el.value !== undefined && el.tagName !== "DIV" ? el.value : el.textContent.trim(), btn, el);
     });
   });
   function rows(pairs) {
-    return '<table class="result-table"><tbody>' + pairs.map(function (p) {
+    return '<div class="table-scroll"><table class="result-table"><tbody>' + pairs.map(function (p) {
       return "<tr><th scope=\"row\">" + esc(p[0]) + "</th><td>" + esc(p[1]) + "</td></tr>";
-    }).join("") + "</tbody></table>";
+    }).join("") + "</tbody></table></div>";
   }
   function fmt(n) { return Number(n).toLocaleString("en-IN"); }
 
@@ -760,7 +1479,7 @@
       var cidr = /^\d{1,2}$/.test(cidrText) ? Number(cidrText) : maskToCidr(cidrText);
       var out = $("subnetOut");
       var r = cidr === null ? null : subnetCalc(ip, cidr);
-      if (!r) { out.innerHTML = '<p class="form-error">Enter a valid IPv4 address and a prefix like 24, or a mask like 255.255.255.0.</p>'; return; }
+      if (!r) { out.innerHTML = '<p class="form-error">Enter a valid IPv4 address and a prefix like 24, or a mask like 255.255.255.0. Octets with leading zeros like 010 are rejected, because some tools read them as octal. Write 10 instead.</p>'; return; }
       out.innerHTML = rows([
         ["IP address", r.ip + " /" + r.cidr + (r.isPrivate ? " (private range)" : "")],
         ["Network address", r.network], ["Broadcast address", r.broadcast],
@@ -776,76 +1495,214 @@
   }
 
   if (kind === "password") {
-    var sets = {
-      lower: "abcdefghijkmnpqrstuvwxyz", upper: "ABCDEFGHJKLMNPQRSTUVWXYZ",
-      digits: "23456789", symbols: "!@#$%^&*()-_=+[]{}<>?"
+    var pwHistory = [];
+    var pwCurrent = [];
+    var pwMode = function () {
+      var checked = document.querySelector('input[name="pwMode"]:checked');
+      return checked ? checked.value : "password";
     };
-    var ambiguous = { lower: "lo", upper: "IO", digits: "01", symbols: "" };
-    var generate = function () {
-      var length = Math.min(128, Math.max(4, Number($("pwLength").value) || 16));
-      $("pwLength").value = length;
-      var pool = "", chosen = [];
-      ["lower", "upper", "digits", "symbols"].forEach(function (k) {
-        if ($("pw-" + k).checked) {
-          var s = sets[k] + ($("pwAmbiguous").checked ? "" : ambiguous[k]);
-          pool += s; chosen.push(s);
-        }
+    var setMode = function (mode) {
+      document.querySelectorAll('input[name="pwMode"]').forEach(function (radio) {
+        radio.checked = radio.value === mode;
       });
-      var out = $("pwOut"), meta = $("pwMeta");
-      if (!pool) { out.value = ""; meta.textContent = "Pick at least one character set."; return; }
-      var rand = new Uint32Array(length);
-      crypto.getRandomValues(rand);
-      var chars = [];
-      // Guarantee one character from each chosen set, then fill, then shuffle.
-      chosen.forEach(function (s, i) { chars.push(s[rand[i] % s.length]); });
-      for (var i = chars.length; i < length; i++) chars.push(pool[rand[i] % pool.length]);
-      var shuf = new Uint32Array(length); crypto.getRandomValues(shuf);
-      for (var j = length - 1; j > 0; j--) {
-        var k = shuf[j] % (j + 1); var t = chars[j]; chars[j] = chars[k]; chars[k] = t;
-      }
-      out.value = chars.join("");
-      var bits = passwordEntropy(length, pool.length);
-      var label = bits < 40 ? "weak" : bits < 60 ? "fair" : bits < 80 ? "strong" : "very strong";
-      meta.textContent = "About " + bits + " bits of entropy (" + label + "), from a pool of " + pool.length + " characters. Generated on this device only, nothing is sent anywhere.";
+      $("pwPasswordOptions").hidden = mode !== "password";
+      $("pwPassphraseOptions").hidden = mode !== "passphrase";
     };
+    var clampField = function (id, min, max, fallback) {
+      var el = $(id);
+      var value = clampWhole(el.value, min, max, fallback);
+      el.value = value;
+      return value;
+    };
+    var appendExclude = function (chars) {
+      var el = $("pwExclude");
+      chars.split("").forEach(function (c) {
+        if (el.value.indexOf(c) === -1) el.value += c;
+      });
+      updatePoolPreview();
+    };
+    var readOptions = function () {
+      return {
+        length: clampField("pwLength", 4, 128, 16),
+        lower: $("pw-lower").checked, upper: $("pw-upper").checked,
+        digits: $("pw-digits").checked, symbols: $("pw-symbols").checked,
+        exclude: $("pwExclude").value, custom: $("pwCustom").value,
+        requireEach: $("pwRequireEach").checked
+      };
+    };
+    var updatePoolPreview = function () {
+      var built = buildPasswordPool({
+        lower: $("pw-lower").checked, upper: $("pw-upper").checked,
+        digits: $("pw-digits").checked, symbols: $("pw-symbols").checked,
+        exclude: $("pwExclude").value, custom: $("pwCustom").value
+      });
+      $("pwPool").textContent = built.pool
+        ? "Character pool (" + built.pool.length + " characters): " + built.pool
+        : "Character pool is empty. Tick a character set or add custom characters.";
+    };
+    var renderHistory = function () {
+      var wrap = $("pwHistoryWrap");
+      wrap.hidden = !pwHistory.length;
+      $("pwHistory").innerHTML = pwHistory.map(function (item) {
+        return "<li><code>" + esc(item) + "</code></li>";
+      }).join("");
+    };
+    var generate = function () {
+      var count = clampField("pwCount", 1, 50, 1);
+      var result;
+      if (pwMode() === "passphrase") {
+        result = generatePassphrases({
+          wordCount: clampField("pwWords", 3, 12, 6),
+          separator: $("pwSeparator").value,
+          capitalize: $("pwCapitalize").checked,
+          addNumber: $("pwAddNumber").checked
+        }, count);
+      } else {
+        $("pwLengthRange").value = clampField("pwLength", 4, 128, 16);
+        result = generatePasswords(readOptions(), count);
+      }
+      var err = $("pwError"), meta = $("pwMeta");
+      if (result.error) {
+        err.textContent = result.error;
+        err.hidden = false;
+        $("pwOut").value = "";
+        $("pwList").innerHTML = "";
+        pwCurrent = [];
+        meta.textContent = "";
+        $("pwMeterBar").style.width = "0%";
+        return;
+      }
+      err.hidden = true;
+      err.textContent = "";
+      pwCurrent = result.passwords.map(function (r) { return r.password; });
+      $("pwOut").value = pwCurrent[0];
+      $("pwList").innerHTML = pwCurrent.map(function (pw, i) {
+        return '<div class="search-row" style="margin-top:8px">' +
+          '<input type="text" readonly autocomplete="off" aria-label="Generated password ' + (i + 1) +
+          '" id="pwItem' + i + '" value="' + esc(pw) + '">' +
+          '<button class="btn btn-ghost-dark" type="button" data-pw-copy="' + i + '">Copy</button></div>';
+      }).join("");
+      $("pwList").querySelectorAll("[data-pw-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = Number(btn.getAttribute("data-pw-copy"));
+          copyText(pwCurrent[idx], btn, $("pwItem" + idx));
+        });
+      });
+      var first = result.passwords[0];
+      var poolText = pwMode() === "passphrase"
+        ? first.wordCount + " words from a list of " + first.poolSize + " words"
+        : "a pool of " + first.poolSize + " characters";
+      meta.textContent = "About " + first.entropyBits + " bits of entropy (" + first.strength +
+        "), from " + poolText + ". Estimated crack time: " + first.crackTime.label + ", " +
+        first.crackTime.assumption + ". Generated on this device only. Passwords are not stored or sent anywhere.";
+      $("pwMeterBar").style.width = Math.min(100, Math.round(first.entropyBits / 128 * 100)) + "%";
+      $("pwMeter").setAttribute("aria-label",
+        "Strength " + first.strength + ", about " + first.entropyBits + " bits of entropy");
+      pwCurrent.forEach(function (pw) { pwHistory.unshift(pw); });
+      pwHistory = pwHistory.slice(0, 20);
+      renderHistory();
+      updatePoolPreview();
+    };
+    document.querySelectorAll('input[name="pwMode"]').forEach(function (radio) {
+      radio.addEventListener("change", function () { setMode(radio.value); generate(); });
+    });
+    document.querySelectorAll("[data-pw-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var preset = btn.getAttribute("data-pw-preset");
+        if (preset === "strong") {
+          setMode("password");
+          $("pwLength").value = 20; $("pwLengthRange").value = 20;
+          ["lower", "upper", "digits", "symbols"].forEach(function (k) { $("pw-" + k).checked = true; });
+          $("pwRequireEach").checked = true;
+        } else if (preset === "pin") {
+          setMode("password");
+          $("pwLength").value = 6; $("pwLengthRange").value = 6;
+          $("pw-lower").checked = false; $("pw-upper").checked = false;
+          $("pw-digits").checked = true; $("pw-symbols").checked = false;
+          $("pwCustom").value = "";
+          // A PIN needs every digit available, so clear digit exclusions.
+          $("pwExclude").value = $("pwExclude").value.replace(/[0-9]/g, "");
+        } else if (preset === "memorable") {
+          setMode("passphrase");
+          $("pwWords").value = 6;
+          $("pwCapitalize").checked = true;
+          $("pwAddNumber").checked = true;
+        }
+        generate();
+      });
+    });
+    $("pwExcludeAmbiguous").addEventListener("click", function () { appendExclude(PASSWORD_AMBIGUOUS); });
+    $("pwExcludeShell").addEventListener("click", function () { appendExclude(PASSWORD_SHELL_UNFRIENDLY); });
+    $("pwExcludeClear").addEventListener("click", function () {
+      $("pwExclude").value = ""; updatePoolPreview();
+    });
+    // Typing in the length box must not fight the user: clearing it stays
+    // cleared, and values are only clamped on blur or when generating.
+    $("pwLength").addEventListener("input", function () {
+      var v = $("pwLength").value.trim();
+      if (/^\d+$/.test(v)) {
+        var n = Number(v);
+        if (n >= 4 && n <= 128) $("pwLengthRange").value = n;
+      }
+    });
+    $("pwLength").addEventListener("blur", function () {
+      $("pwLengthRange").value = clampField("pwLength", 4, 128, 16);
+    });
+    $("pwLengthRange").addEventListener("input", function () {
+      $("pwLength").value = $("pwLengthRange").value;
+    });
+    $("pwCount").addEventListener("blur", function () { clampField("pwCount", 1, 50, 1); });
+    $("pwWords").addEventListener("blur", function () { clampField("pwWords", 3, 12, 6); });
+    ["pw-lower", "pw-upper", "pw-digits", "pw-symbols", "pwRequireEach"].forEach(function (id) {
+      $(id).addEventListener("change", updatePoolPreview);
+    });
+    ["pwExclude", "pwCustom"].forEach(function (id) {
+      $(id).addEventListener("input", updatePoolPreview);
+    });
     $("pwForm").addEventListener("submit", function (e) { e.preventDefault(); generate(); });
-    $("pwForm").addEventListener("input", generate);
+    $("pwRegenerate").addEventListener("click", generate);
+    $("pwCopyAll").addEventListener("click", function () {
+      copyText(pwCurrent.join("\n"), $("pwCopyAll"), $("pwOut"));
+    });
+    $("pwDownload").addEventListener("click", function () {
+      if (!pwCurrent.length) return;
+      var blob = new Blob([pwCurrent.join("\n") + "\n"], { type: "text/plain" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "passwords.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+    $("pwHistoryClear").addEventListener("click", function () {
+      pwHistory = [];
+      renderHistory();
+    });
+    setMode("password");
+    updatePoolPreview();
     generate();
   }
 
   if (kind === "powershell") {
-    var tasks = {
-      service: { label: "Service name", placeholder: "Spooler", build: function (v) { return "Get-Service -Name '" + v + "'"; } },
-      restart: { label: "Service name", placeholder: "Spooler", build: function (v) { return "Restart-Service -Name '" + v + "' -Force"; } },
-      ping: { label: "Host name or IP", placeholder: "8.8.8.8", build: function (v) { return "Test-NetConnection -ComputerName " + v; } },
-      port: { label: "Host and port, like server01 443", placeholder: "server01 443", build: function (v) {
-        var p = v.split(/\s+/); return "Test-NetConnection -ComputerName " + (p[0] || "server01") + " -Port " + (p[1] || "443");
-      } },
-      eventlog: { label: "Log name", placeholder: "System", build: function (v) {
-        return "Get-WinEvent -LogName " + v + " -MaxEvents 50 | Format-Table TimeCreated, Id, LevelDisplayName, Message -Wrap";
-      } },
-      largefiles: { label: "Folder path", placeholder: "C:\\Users", build: function (v) {
-        return "Get-ChildItem -Path '" + v + "' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 FullName, @{Name='SizeMB';Expression={[math]::Round($_.Length/1MB,1)}}";
-      } },
-      disk: { label: "Drive letter, or leave blank for all", placeholder: "C", build: function (v) {
-        return v ? "Get-PSDrive -Name " + v.replace(/:$/, "") + " | Select-Object Name, @{Name='UsedGB';Expression={[math]::Round($_.Used/1GB,1)}}, @{Name='FreeGB';Expression={[math]::Round($_.Free/1GB,1)}}"
-          : "Get-PSDrive -PSProvider FileSystem | Select-Object Name, @{Name='UsedGB';Expression={[math]::Round($_.Used/1GB,1)}}, @{Name='FreeGB';Expression={[math]::Round($_.Free/1GB,1)}}";
-      } },
-      process: { label: "Process name, or leave blank for top CPU", placeholder: "chrome", build: function (v) {
-        return v ? "Get-Process -Name '" + v + "' | Sort-Object CPU -Descending | Select-Object -First 10 Id, ProcessName, CPU, WorkingSet64"
-          : "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Id, ProcessName, CPU, WorkingSet64";
-      } },
-      uptime: { label: "Computer name, or leave blank for this PC", placeholder: "", build: function (v) {
-        return v ? "(Get-CimInstance Win32_OperatingSystem -ComputerName " + v + ").LastBootUpTime"
-          : "(Get-CimInstance Win32_OperatingSystem).LastBootUpTime";
-      } }
-    };
     var buildPs = function () {
-      var task = tasks[$("psTask").value];
+      var task = PS_TASKS[$("psTask").value];
       $("psLabel").textContent = task.label;
-      $("psValue").placeholder = task.placeholder;
-      var v = $("psValue").value.trim().replace(/'/g, "''");
-      $("psOut").textContent = task.build(v || task.placeholder || "");
+      $("psValue").placeholder = task.placeholder ? "For example " + task.placeholder : "Leave blank for this PC";
+      var result = buildPowerShellCommand($("psTask").value, $("psValue").value);
+      var out = $("psOut"), msg = $("psMsg"), copyBtnEl = $("psCopy");
+      if (result.error) {
+        out.textContent = "";
+        msg.textContent = result.error;
+        msg.className = "form-error";
+        if (copyBtnEl) copyBtnEl.disabled = true;
+      } else {
+        out.textContent = result.command;
+        msg.textContent = "";
+        msg.className = "muted";
+        if (copyBtnEl) copyBtnEl.disabled = false;
+      }
     };
     $("psTask").addEventListener("change", function () { $("psValue").value = ""; buildPs(); });
     $("psValue").addEventListener("input", buildPs);
@@ -855,15 +1712,38 @@
   if (kind === "cron") {
     var fields = ["cronMinute", "cronHour", "cronDom", "cronMonth", "cronDow"];
     var runCron = function () {
-      var expr = fields.map(function (id) { return $(id).value.trim() || "*"; }).join(" ");
+      var values = fields.map(function (id) { return $(id).value.trim(); });
+      var expr = values.map(function (v) { return v || "?"; }).join(" ");
       $("cronExpr").textContent = expr;
-      var desc = cronDescribe(expr);
       var out = $("cronOut");
-      if (!desc) { out.innerHTML = '<p class="form-error">That expression is not valid. Each field takes a number, a range like 1-5, a list like 1,3,5, a step like */15, or * for every.</p>'; return; }
+      if (values.some(function (v) { return !v; })) {
+        out.innerHTML = '<p class="form-error">Fill in every field. Use * for every value, a number, a range like 1-5, a list like 1,3,5, or a step like */15.</p>';
+        return;
+      }
+      var desc = cronDescribe(expr);
+      if (!desc) {
+        out.innerHTML = '<p class="form-error">That expression is not valid. Each field takes whole numbers in range, a range like 1-5, a list like 1,3,5 with no empty items, a step like */15 or 5/15, or * for every. Decimals, negatives and out of range numbers are not allowed.</p>';
+        return;
+      }
+      var warnings = cronWarnings(expr);
       var next = cronNext(expr, 5);
-      out.innerHTML = "<p><strong>" + esc(desc) + ".</strong></p>" +
-        "<p class=\"muted\">Next 5 runs, in your local time:</p><ul class=\"plain-list\">" +
-        next.map(function (d) { return "<li>" + esc(d.toLocaleString()) + "</li>"; }).join("") + "</ul>";
+      var html = "<p><strong>" + esc(desc) + ".</strong></p>";
+      warnings.forEach(function (w) {
+        html += '<p class="form-error">' + esc(w) + "</p>";
+      });
+      if (!next.length) {
+        html += '<p class="form-error">No run times found in the next 40 years, so this schedule effectively never runs. ' +
+          (warnings.length ? "See the warning above." : "Check the day of month and month combination.") + "</p>";
+      } else {
+        html += '<p class="muted">Next ' + next.length + " run" + (next.length === 1 ? "" : "s") +
+          ", in your local time:</p><ul class=\"plain-list\">" +
+          next.map(function (d) { return "<li>" + esc(d.toLocaleString()) + "</li>"; }).join("") + "</ul>";
+        if (next.length < 5) {
+          html += '<p class="muted">Only ' + next.length + " run" + (next.length === 1 ? "" : "s") +
+            " exist in the next 40 years, which is why the list is shorter than 5.</p>";
+        }
+      }
+      out.innerHTML = html;
     };
     fields.forEach(function (id) { $(id).addEventListener("input", runCron); });
     document.querySelectorAll("[data-cron-preset]").forEach(function (btn) {
@@ -903,28 +1783,21 @@
     var process = function (mode) {
       var input = $("jsonIn").value;
       var out = $("jsonOut"), msg = $("jsonMsg");
-      if (!input.trim()) { msg.textContent = "Paste some JSON first."; out.value = ""; return; }
-      try {
-        var data = JSON.parse(input);
-        out.value = mode === "minify" ? JSON.stringify(data) : JSON.stringify(data, null, 2);
-        msg.textContent = "Valid JSON. " + (Array.isArray(data) ? "Top level is an array with " + data.length + " items."
-          : data && typeof data === "object" ? "Top level is an object with " + Object.keys(data).length + " keys."
-          : "Top level is a " + typeof data + ".");
-        msg.className = "form-success";
-      } catch (e) {
+      if (!input.trim()) { msg.textContent = "Paste some JSON first."; msg.className = "form-error"; out.value = ""; return; }
+      var result = parseJsonLocated(input);
+      if (result.error) {
         out.value = "";
-        var m = /position (\d+)/.exec(e.message);
-        var where = "";
-        if (m) {
-          var pos = Number(m[1]);
-          var before = input.slice(0, pos);
-          var line = before.split("\n").length;
-          var col = pos - before.lastIndexOf("\n");
-          where = " Near line " + line + ", column " + col + ".";
-        }
-        msg.textContent = "Invalid JSON: " + e.message + where;
+        var where = result.location
+          ? " Near line " + result.location.line + ", column " + result.location.column + "."
+          : "";
+        msg.textContent = "Invalid JSON: " + result.error + where;
         msg.className = "form-error";
+        return;
       }
+      var data = result.data;
+      out.value = mode === "minify" ? JSON.stringify(data) : JSON.stringify(data, null, 2);
+      msg.textContent = "Valid JSON. Top level is " + jsonTypeLabel(data) + ".";
+      msg.className = "form-success";
     };
     $("jsonFormat").addEventListener("click", function () { process("format"); });
     $("jsonMinify").addEventListener("click", function () { process("minify"); });
@@ -937,28 +1810,33 @@
   if (kind === "dns") {
     $("dnsForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = $("dnsName").value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+      var checked = validateDnsName($("dnsName").value);
       var type = $("dnsType").value;
       var out = $("dnsOut");
-      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(name)) {
-        out.innerHTML = '<p class="form-error">Enter a domain like example.com, without https or paths.</p>';
+      if (checked.error) {
+        out.innerHTML = '<p class="form-error">' + esc(checked.error) + "</p>";
         return;
       }
-      out.innerHTML = '<p class="muted">Looking up ' + esc(type) + " records for " + esc(name) + "...</p>";
+      var name = checked.name;
+      out.innerHTML = '<p class="muted">Looking up ' + esc(type) + " records for " + esc(name) +
+        " via Cloudflare DNS over HTTPS...</p>";
       fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + type,
         { headers: { accept: "application/dns-json" } })
         .then(function (r) { if (!r.ok) throw new Error("resolver returned " + r.status); return r.json(); })
         .then(function (data) {
-          var answers = data.Answer || [];
+          var answers = (data.Answer || []).filter(function (a) { return a.data !== undefined; });
           if (!answers.length) {
-            out.innerHTML = "<p>No " + esc(type) + " records found for " + esc(name) +
-              ". The domain may not publish that record type, or it may not exist.</p>";
+            var info = dnsResponseMessage(data, type, name);
+            out.innerHTML = '<p class="' + (info.kind === "nodata" ? "" : "form-error") + '">' +
+              esc(info.message) + "</p>";
             return;
           }
-          out.innerHTML = '<table class="result-table"><thead><tr><th>Name</th><th>TTL</th><th>Value</th></tr></thead><tbody>' +
+          out.innerHTML = '<div class="table-scroll"><table class="result-table"><thead><tr><th>Name</th><th>TTL</th><th>Value</th></tr></thead><tbody>' +
             answers.map(function (a) {
-              return "<tr><td>" + esc(a.name) + "</td><td>" + esc(a.TTL) + "s</td><td>" + esc(a.data) + "</td></tr>";
-            }).join("") + "</tbody></table>";
+              var value = type === "TXT" ? stripTxtQuotes(a.data) : a.data;
+              return "<tr><td>" + esc(a.name) + "</td><td>" + esc(a.TTL) + "s</td><td>" + esc(value) + "</td></tr>";
+            }).join("") + "</tbody></table></div>" +
+            (checked.hadTrailingDot ? '<p class="muted">The trailing dot was accepted and removed for the lookup. It means the name is fully qualified.</p>' : "");
         })
         .catch(function (err) {
           out.innerHTML = '<p class="form-error">Lookup failed (' + esc(err.message) +
@@ -972,10 +1850,10 @@
     var rowsEls = Array.prototype.slice.call(document.querySelectorAll("[data-port-row]"));
     var count = $("portCount");
     var filter = function () {
-      var q = input.value.trim().toLowerCase();
+      var q = input.value;
       var shown = 0;
       rowsEls.forEach(function (row) {
-        var hit = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+        var hit = searchMatches(q, row.textContent);
         row.style.display = hit ? "" : "none";
         if (hit) shown++;
       });
@@ -996,7 +1874,7 @@
         ["Raw capacity", fmt(r.rawGB) + " GB" + tb(r.rawGB)],
         ["Storage efficiency", r.efficiency + "%"],
         ["Disks that can fail", String(r.faultTolerance)]
-      ]) + "<p>" + esc(r.note) + "</p>";
+      ]) + '<p class="' + (r.warning ? "form-error" : "") + '">' + esc(r.note) + "</p>";
     };
     ["raidLevel", "raidDisks", "raidSize"].forEach(function (id) { $(id).addEventListener("input", runRaid); });
     runRaid();
@@ -1020,13 +1898,14 @@
 
   if (kind === "uuid") {
     var runUuid = function () {
-      var count = Number($("uuidCount").value);
+      var check = parseWholeNumber($("uuidCount").value, 1, 100, "UUID count");
       var msg = $("uuidMsg");
-      if (!count || Math.floor(count) !== count || count < 1 || count > 100) {
-        msg.textContent = "Enter a whole number between 1 and 100.";
+      if (check.error) {
+        msg.textContent = check.error;
         msg.className = "form-error";
         return;
       }
+      var count = check.value;
       var list = [];
       for (var i = 0; i < count; i++) list.push(uuidV4());
       $("uuidOut").value = list.join("\n");
@@ -1095,11 +1974,11 @@
 
   if (kind === "timestamp") {
     var copyRows = function (pairs) {
-      return '<table class="result-table"><tbody>' + pairs.map(function (p) {
+      return '<div class="table-scroll"><table class="result-table"><tbody>' + pairs.map(function (p) {
         return "<tr><th scope=\"row\">" + esc(p[0]) + "</th><td>" + esc(p[1]) +
           '</td><td><button class="btn btn-ghost-dark" type="button" data-ts-copy="' +
           esc(p[1]) + '">Copy</button></td></tr>';
-      }).join("") + "</tbody></table>";
+      }).join("") + "</tbody></table></div>";
     };
     var wireCopyButtons = function (container) {
       container.querySelectorAll("[data-ts-copy]").forEach(function (btn) {
@@ -1120,7 +1999,8 @@
         out.innerHTML = '<p class="form-error">That value is outside the range a date can hold. Check the number and the unit.</p>';
         return;
       }
-      out.innerHTML = "<p class=\"muted\">Read as " + esc(r.unit) + ".</p>" + copyRows([
+      out.innerHTML = "<p class=\"muted\">Read as " + esc(r.unit) + "." +
+        (r.note ? " " + esc(r.note) : "") + "</p>" + copyRows([
         ["Your local time", r.local],
         ["UTC", r.utc],
         ["ISO format", r.iso],
@@ -1161,10 +2041,10 @@
     var rowEls = Array.prototype.slice.call(document.querySelectorAll("[" + rowAttr + "]"));
     var count = $(countId);
     var filter = function () {
-      var q = input.value.trim().toLowerCase();
+      var q = input.value;
       var shown = 0;
       rowEls.forEach(function (row) {
-        var hit = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+        var hit = searchMatches(q, row.textContent);
         row.style.display = hit ? "" : "none";
         if (hit) shown++;
       });
@@ -1202,7 +2082,10 @@
         return;
       }
       msg.textContent = r.added + " added, " + r.removed + " removed, " +
-        r.unchanged + " unchanged.";
+        r.unchanged + " unchanged." +
+        (r.trailingNewline && r.trailingNewline.differs
+          ? " The trailing newline at the end also differs, shown as the last line below."
+          : "");
       msg.className = "form-success";
       if (!r.ops.length) {
         out.innerHTML = '<p class="muted">Both sides are empty, so there is nothing to compare.</p>';
@@ -1211,7 +2094,8 @@
       out.innerHTML = '<div class="diff-lines">' + r.ops.map(function (op) {
         var sign = op.type === "add" ? "+ " : op.type === "remove" ? "- " : "  ";
         var cls = op.type === "add" ? "diff-add" : op.type === "remove" ? "diff-remove" : "diff-same";
-        return '<div class="' + cls + '">' + esc(sign + op.text) + "</div>";
+        var shown = op.text === "" && op.type !== "same" ? "(empty line)" : op.text;
+        return '<div class="' + cls + '">' + esc(sign + shown) + "</div>";
       }).join("") + "</div>";
     });
   }
@@ -1381,7 +2265,8 @@
         out.innerHTML = '<p class="form-error">Choose both time zones from the list. You can search by abbreviation like CT or IST, or by city name.</p>';
         return;
       }
-      var instant = zonedWallToUtc({ y: +m[1], mo: +m[2], d: +m[3], h: +m[4], mi: +m[5], s: +(m[6] || 0) }, from);
+      var resolved = resolveZonedWall({ y: +m[1], mo: +m[2], d: +m[3], h: +m[4], mi: +m[5], s: +(m[6] || 0) }, from);
+      var instant = resolved.date;
       var fmtIn = function (zone) {
         return new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short",
           day: "numeric", month: "short", year: "numeric", hour: "2-digit",
@@ -1405,7 +2290,9 @@
         dayDiff > 1 ? " " + dayDiff + " days later" : " the same day";
       var sentence = timeIn(from) + " " + zoneInfo(from).short + " is " +
         timeIn(to) + " " + zoneInfo(to).short + shift + ".";
-      out.innerHTML = '<p class="convert-sentence">' + esc(sentence) + "</p>" + rows([
+      out.innerHTML = (resolved.warning
+          ? '<p class="form-error">' + esc(resolved.warning) + "</p>" : "") +
+        '<p class="convert-sentence">' + esc(sentence) + "</p>" + rows([
         ["In " + zoneInfo(from).label, fmtIn(from) + " " + tzAbbreviation(instant, from) +
           " (" + offsetLabel(tzOffsetMinutes(instant, from)) + ")"],
         ["In " + zoneInfo(to).label, fmtIn(to) + " " + tzAbbreviation(instant, to) +
@@ -1417,33 +2304,41 @@
   if (kind === "cert") {
     $("certForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var out = $("certOut"), r = parseCertificate($("certPem").value);
-      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      var out = $("certOut");
+      var results = parseCertificates($("certPem").value);
       var now = new Date();
-      var days = Math.floor((r.notAfter - now) / 86400000);
-      var status = r.notAfter < now ? "Expired" :
-        r.notBefore > now ? "Not yet valid" :
-        days < 30 ? "Expiring soon" : "Valid";
-      var cls = status === "Valid" ? "form-success" : "form-error";
-      out.innerHTML = '<p class="' + cls + '">' + status + ": " +
-        (days >= 0 ? days + " days remaining." : "expired " + Math.abs(days) + " days ago.") + "</p>" +
-        rows([
-          ["Subject", r.subject || "Not set"],
-          ["Issuer", r.issuer || "Not set"],
-          ["Names covered (SAN)", r.sans.length ? r.sans.join(", ") : "None listed"],
-          ["Issued (not before)", r.notBefore.toUTCString()],
-          ["Expires (not after)", r.notAfter.toUTCString()],
-          ["Serial number", r.serial]
-        ]);
+      out.innerHTML = results.map(function (r, i) {
+        var heading = results.length > 1
+          ? "<h3>Certificate " + (i + 1) + " of " + results.length + "</h3>" : "";
+        if (r.error) return heading + '<p class="form-error">' + esc(r.error) + "</p>";
+        var days = Math.floor((r.notAfter - now) / 86400000);
+        var status = r.notAfter < now ? "Expired" :
+          r.notBefore > now ? "Not yet valid" :
+          days < 30 ? "Expiring soon" : "Valid";
+        var cls = status === "Valid" ? "form-success" : "form-error";
+        return heading + '<p class="' + cls + '">' + status + ": " +
+          (days >= 0 ? days + " days remaining." : "expired " + Math.abs(days) + " days ago.") + "</p>" +
+          rows([
+            ["Subject", r.subject || "Not set"],
+            ["Issuer", r.issuer || "Not set"],
+            ["Names covered (SAN)", r.sans.length ? r.sans.join(", ") : "None listed"],
+            ["Issued (not before)", r.notBefore.toUTCString()],
+            ["Expires (not after)", r.notAfter.toUTCString()],
+            ["Serial number", r.serial]
+          ]);
+      }).join("") + (results.length > 1
+        ? '<p class="muted">Every certificate in the pasted chain was parsed and listed above, in the order pasted.</p>'
+        : "");
     });
     $("certHostForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var host = $("certHost").value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/:\d+$/, "");
+      var checked = validateDnsName($("certHost").value);
       var out = $("certHostOut");
-      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host)) {
-        out.innerHTML = '<p class="form-error">Enter a hostname like example.com, without https or paths.</p>';
+      if (checked.error) {
+        out.innerHTML = '<p class="form-error">' + esc(checked.error) + "</p>";
         return;
       }
+      var host = checked.name;
       var fetchCmd = "openssl s_client -connect " + host + ":443 -servername " + host +
         " </dev/null 2>/dev/null | openssl x509 -outform PEM > " + host + ".pem";
       var datesCmd = "openssl x509 -in " + host + ".pem -noout -subject -issuer -dates";
@@ -1457,27 +2352,34 @@
         '<p class="muted">You can also open ' + esc(host) + ".pem and paste its contents into the checker above.</p>";
     });
   }
-
   if (kind === "jwt") {
     $("jwtForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var out = $("jwtOut"), r = decodeJwt($("jwtInput").value);
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
-      var p = r.payload, nowSec = Math.floor(Date.now() / 1000), lines = [];
+      var p = r.payload, nowSec = Math.floor(Date.now() / 1000), lines = [], notes = [];
       var timeRow = function (label, val) {
-        if (typeof val !== "number") return null;
-        return [label, new Date(val * 1000).toUTCString() + " (" + val + ")"];
+        var claim = jwtTimeClaim(val);
+        if (!claim) return;
+        if (claim.error) { notes.push(label + ": " + claim.error); return; }
+        lines.push([label, claim.text + " (" + claim.seconds + ")"]);
+        if (claim.note) notes.push(label + ": " + claim.note);
       };
-      [timeRow("Issued at (iat)", p.iat), timeRow("Not before (nbf)", p.nbf),
-       timeRow("Expires (exp)", p.exp)].forEach(function (row) { if (row) lines.push(row); });
+      timeRow("Issued at (iat)", p.iat);
+      timeRow("Not before (nbf)", p.nbf);
+      timeRow("Expires (exp)", p.exp);
       var status = "";
-      if (typeof p.exp === "number") {
-        status = p.exp < nowSec
-          ? '<p class="form-error">Expired ' + Math.floor((nowSec - p.exp) / 60) + " minutes ago.</p>"
-          : '<p class="form-success">Not expired. Valid for about ' + Math.floor((p.exp - nowSec) / 60) + " more minutes.</p>";
+      var expClaim = jwtTimeClaim(p.exp);
+      if (expClaim && !expClaim.error) {
+        status = expClaim.seconds < nowSec
+          ? '<p class="form-error">Expired ' + Math.floor((nowSec - expClaim.seconds) / 60) + " minutes ago.</p>"
+          : '<p class="form-success">Not expired. Valid for about ' + Math.floor((expClaim.seconds - nowSec) / 60) + " more minutes.</p>";
       }
       if (r.header.alg && String(r.header.alg).toLowerCase() === "none")
         status += '<p class="form-error">Warning: alg is none, meaning no signature. Servers should reject this.</p>';
+      notes.forEach(function (note) {
+        status += '<p class="form-error">' + esc(note) + "</p>";
+      });
       out.innerHTML = status +
         '<p class="muted">Signature ' + (r.signaturePresent ? "present but not verified here" : "missing") +
         ". Decoding is not verification.</p>" +
@@ -1486,7 +2388,6 @@
         (lines.length ? rows(lines) : "");
     });
   }
-
   if (kind === "hash") {
     $("hashForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -1523,23 +2424,24 @@
         .then(function (r) { if (!r.ok) throw new Error("resolver " + r.status); return r.json(); })
         .then(function (data) {
           return (data.Answer || []).filter(function (a) { return a.type === 16; })
-            .map(function (a) { return a.data.replace(/^"|"$/g, "").replace(/" "/g, ""); });
+            .map(function (a) { return stripTxtQuotes(a.data); });
         });
     };
     $("eaForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var domain = $("eaDomain").value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^@/, "");
+      var checkedDomain = validateDnsName($("eaDomain").value.trim().replace(/^@/, ""));
       var selector = $("eaSelector").value.trim();
       var out = $("eaOut");
-      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)) {
-        out.innerHTML = '<p class="form-error">Enter a domain like example.com, without https or paths.</p>';
+      if (checkedDomain.error) {
+        out.innerHTML = '<p class="form-error">' + esc(checkedDomain.error) + "</p>";
         return;
       }
+      var domain = checkedDomain.name;
       if (selector && !/^[a-z0-9._-]+$/i.test(selector)) {
         out.innerHTML = '<p class="form-error">Selector should be a short label like google or selector1.</p>';
         return;
       }
-      out.innerHTML = '<p class="muted">Checking records for ' + esc(domain) + "...</p>";
+      out.innerHTML = '<p class="muted">Checking records for ' + esc(domain) + " via Cloudflare DNS over HTTPS...</p>";
       var jobs = [dohTxt(domain), dohTxt("_dmarc." + domain)];
       if (selector) jobs.push(dohTxt(selector + "._domainkey." + domain));
       Promise.all(jobs).then(function (res) {
@@ -1594,7 +2496,7 @@
       var out = $("cidrOut");
       var a = parseCidr($("cidrA").value), b = parseCidr($("cidrB").value);
       if (!a || !b) {
-        out.innerHTML = '<p class="form-error">Enter networks like 10.0.0.0/16, or a network and a plain IP like 10.0.5.42.</p>';
+        out.innerHTML = '<p class="form-error">Enter networks like 10.0.0.0/16, or a network and a plain IP like 10.0.5.42. Octets with leading zeros like 010 are rejected, because some tools read them as octal.</p>';
         return;
       }
       var describe = function (label, r) {
@@ -1638,8 +2540,12 @@
     });
     $("macGenForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var count = Math.min(100, Math.max(1, Number($("macCount").value) || 5));
-      $("macCount").value = count;
+      var check = parseWholeNumber($("macCount").value, 1, 100, "MAC count");
+      if (check.error) {
+        $("macGenOut").innerHTML = '<p class="form-error">' + esc(check.error) + "</p>";
+        return;
+      }
+      var count = check.value;
       var list = [];
       for (var i = 0; i < count; i++) {
         var rand = new Uint8Array(6);

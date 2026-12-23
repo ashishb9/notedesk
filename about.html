@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
       </div>
       <p>Hi, I am Ashish. I work in application support, which mostly means finding out why something stopped working and fixing it or escalating it with evidence.</p>
       <h2>What this site is for</h2>
-      <p>NoteDesk started as my own notebook of fixes. It now also has the small tools I kept searching for: a subnet calculator, a cron builder, a DNS checker and similar. They run in your browser, they are free, and there is no sign up.</p>
+      <p>NoteDesk started as my own notebook of fixes. It now also has the small tools I kept searching for: a subnet calculator, a cron builder, a DNS checker and similar. Most run in your browser, they are free, and there is no sign up. The DNS and email checkers query Cloudflare to look up records, and fonts load from Google.</p>
       <ul>
         <li><a href="tools.html">Tools</a> for quick calculations and checks</li>
         <li><a href="troubleshoot.html">Troubleshooters</a> that walk through a problem step by step</li>
@@ -93,7 +93,7 @@
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
-<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
 <script src="script.js"></script>
 </body>
 </html>

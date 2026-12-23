@@ -48,6 +48,8 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="psForm" onsubmit="return false">
   <div class="form-group"><label for="psTask">Task</label>
   <select id="psTask">
@@ -65,12 +67,13 @@
   <input id="psValue" type="text" autocomplete="off"></div>
 </form>
 <div class="terminal"><div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-<span class="terminal-title">PowerShell</span><button class="copy-btn" type="button" data-copy-target="psOut">Copy</button></div>
+<span class="terminal-title">PowerShell</span><button class="copy-btn" type="button" id="psCopy" data-copy-target="psOut">Copy</button></div>
 <pre><code id="psOut"></code></pre></div>
-<p class="muted">Read the command before you run it, especially restart commands. Some need an elevated PowerShell window.</p>
+<p id="psMsg" aria-live="polite"></p>
+<p class="muted">Read the command before you run it, especially restart commands. Some need an elevated PowerShell window. Values you type are quoted safely for PowerShell, and semicolons or line breaks in a host or name are rejected because they would start a second command.</p>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Choose the task, type the service, host, folder or drive it applies to, and copy the command into PowerShell. Leaving the box empty uses the example value shown as placeholder text, so you can see the shape of the command first.</p></section>
+      <section class="note-section"><h2>How to use it</h2><p>Choose the task, type the service, host, folder or drive it applies to, and copy the command into PowerShell. Where the label says so, leaving the box empty is meaningful: disk space shows all drives, processes show the top CPU users, and uptime checks this PC. For other tasks the placeholder is only an example, and the builder asks you to enter a real value instead of silently using the example.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Do I need admin rights?</h3><p>Reading services, logs and disk space usually works without. Restarting a service normally needs PowerShell opened as administrator.</p><h3>Why does Test-NetConnection take a while?</h3><p>When a host does not reply, it waits for a timeout. A quick TcpTestSucceeded result of True or False is what you are looking for.</p></section>
       <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li><li><a href="../notes/powershell-remoting-access-denied-checklist.html">PowerShell Remoting Access Denied Checklist</a></li><li><a href="../notes/windows-service-stuck-in-stopping-state.html">Windows Service Stuck in Stopping State</a></li></ul></section>
     </article>

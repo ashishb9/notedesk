@@ -48,6 +48,8 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="jwtForm">
   <div class="form-group"><label for="jwtInput">JSON Web Token</label>
   <textarea id="jwtInput" rows="5" spellcheck="false" placeholder="eyJhbGciOi..."></textarea>
@@ -57,7 +59,7 @@
 <div id="jwtOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste the token and press Decode token. The header and payload are shown as readable JSON, and the issued, not-before and expiry times are converted to real dates with a clear expired or still valid status.</p><p>This only decodes. The signature is not checked, because checking it needs the signing key or public key, which this page does not have. A decoded token is not a trusted token.</p></section>
+      <section class="note-section"><h2>How to use it</h2><p>Paste the token and press Decode token. The header and payload are shown as readable JSON, and the issued, not-before and expiry times are converted to real dates with a clear expired or still valid status. A header or payload that is not a JSON object is called out, a string expiry is explained, and absurd values get a plain message instead of a meaningless date.</p><p>This only decodes. The signature is not checked, because checking it needs the signing key or public key, which this page does not have. A decoded token is not a trusted token.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Is a JWT encrypted?</h3><p>Usually not. A standard JWT is signed, not encrypted, so anyone holding it can read the payload, exactly like this page does. Never put secrets or personal data you would not show the user inside a token.</p><h3>The token looks fine but the API rejects it. Why?</h3><p>Common causes are expiry, a clock difference between systems, the wrong audience or issuer value, or a signature made with a different key. Compare the exp, iss and aud values here against what the API expects.</p><h3>What does alg none mean?</h3><p>It means the token claims to have no signature. Servers should reject that unless they were deliberately configured otherwise. Seeing it in a real system is worth raising with the team that owns it.</p></section>
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="encoding-tools.html">Base64 and URL Encoding Tools</a></li><li><a href="hash-generator.html">Hash Generator</a></li><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li></ul></section>
     </article>

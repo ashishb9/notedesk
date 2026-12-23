@@ -48,6 +48,8 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="tsEpochForm">
   <div class="form-group"><label for="tsEpoch">Epoch timestamp</label>
   <input id="tsEpoch" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 1700000000"></div>
@@ -72,7 +74,7 @@
 <div id="tsDateOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste a timestamp from a log, a database or an API response and press Convert. You get the same moment in your local time, in UTC and in ISO format. The unit is detected from the size of the number, and you can override it if needed.</p><p>Going the other way, pick a date and time to get its epoch value in seconds and milliseconds. The Use current time button fills in the present moment, which is handy when comparing against a server clock.</p></section>
+      <section class="note-section"><h2>How to use it</h2><p>Paste a timestamp from a log, a database or an API response and press Convert. You get the same moment in your local time, in UTC and in ISO format. The unit is detected from the size of the number, and you can override it if needed. Fractional seconds are kept and converted to milliseconds. A fraction of a millisecond is rounded, and the result says so.</p><p>Going the other way, pick a date and time to get its epoch value in seconds and milliseconds. The Use current time button fills in the present moment, which is handy when comparing against a server clock.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Seconds or milliseconds, how do I tell?</h3><p>Current epoch time in seconds has 10 digits, and in milliseconds it has 13. If a converted date lands far in the past or the future, the unit is probably wrong, so try the other one.</p><h3>What is epoch time?</h3><p>It is a count of seconds since the start of 1 January 1970 in UTC. It has no timezone of its own, which is why the same value converts to different local times in different places.</p><h3>Why does the local time differ from the UTC time?</h3><p>Local time applies your device timezone offset to the same moment. When comparing logs from two systems, UTC is the safer common reference.</p></section>
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="cron-expression-builder.html">Cron Expression Builder</a></li><li><a href="../notes/application-support-triage-reproduce-isolate-escalate.html">Application Support Triage: Reproduce, Isolate, Escalate</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
     </article>

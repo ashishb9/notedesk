@@ -48,12 +48,14 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <form id="rxForm">
   <div class="form-group"><label for="rxPattern">Pattern</label>
   <input id="rxPattern" type="text" autocomplete="off" spellcheck="false" placeholder="For example (\d{4})-(\d{2})-(\d{2})"></div>
   <div class="form-group"><label for="rxFlags">Flags</label>
-  <input id="rxFlags" type="text" autocomplete="off" spellcheck="false" value="g" placeholder="Any of g i m s u y">
-  <p class="muted">g finds all matches, i ignores case, m makes ^ and $ match per line, s lets . match new lines.</p></div>
+  <input id="rxFlags" type="text" autocomplete="off" spellcheck="false" value="g" placeholder="Any of d g i m s u v y">
+  <p class="muted">g finds all matches, i ignores case, m makes ^ and $ match per line, s lets . match new lines, u and v enable Unicode modes, y sticks to the last position, d reports match indices. An invalid or repeated flag is reported, never silently dropped.</p></div>
   <div class="form-group"><label for="rxText">Test text</label>
   <textarea id="rxText" rows="6" spellcheck="false" placeholder="Paste sample text, for example log lines with dates like 2026-12-23"></textarea></div>
   <button class="btn btn-primary" type="submit">Test pattern</button>

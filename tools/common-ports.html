@@ -48,10 +48,12 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <div class="form-group"><label for="portSearch">Search by port, protocol or service</label>
 <input id="portSearch" type="search" placeholder="Try 443, DNS, mail, SQL" autocomplete="off"></div>
 <p class="muted" id="portCount" aria-live="polite"></p>
-<table class="result-table"><thead><tr><th>Port</th><th>Protocol</th><th>Service</th></tr></thead>
+<div class="table-scroll"><table class="result-table"><thead><tr><th>Port</th><th>Protocol</th><th>Service</th></tr></thead>
 <tbody>
 <tr data-port-row><td><strong>20</strong></td><td>TCP</td><td>FTP data</td></tr>
 <tr data-port-row><td><strong>21</strong></td><td>TCP</td><td>FTP control</td></tr>
@@ -93,7 +95,7 @@
 <tr data-port-row><td><strong>8080</strong></td><td>TCP</td><td>HTTP alternate, proxies and dev servers</td></tr>
 <tr data-port-row><td><strong>8443</strong></td><td>TCP</td><td>HTTPS alternate</td></tr>
 <tr data-port-row><td><strong>27017</strong></td><td>TCP</td><td>MongoDB</td></tr>
-</tbody></table>
+</tbody></table></div>
     </div>
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Type a port number to see what normally uses it, or a service name to find its port. Handy when reading firewall rules, checking what a scan found, or working out which port to open for an application.</p></section>

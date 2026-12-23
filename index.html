@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NoteDesk | Free IT Tools, Troubleshooters and Quizzes</title>
-<meta name="description" content="Free IT tools that run in your browser: subnet calculator, password generator, PowerShell command builder, cron builder, DNS checker and more, plus step by step">
+<meta name="description" content="Free IT tools, most running in your browser: subnet calculator, password generator, PowerShell command builder, cron builder and DNS checker, plus step by step troubleshooters, quizzes and notes.">
 <link rel="canonical" href="https://notedeskapp.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NoteDesk | Free IT Tools, Troubleshooters and Quizzes">
-<meta property="og:description" content="Free IT tools that run in your browser: subnet calculator, password generator, PowerShell command builder, cron builder, DNS checker and more, plus step by step">
+<meta property="og:description" content="Free IT tools, most running in your browser: subnet calculator, password generator, PowerShell command builder, cron builder and DNS checker, plus step by step troubleshooters, quizzes and notes.">
 <meta property="og:url" content="https://notedeskapp.com/">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
 <meta name="twitter:card" content="summary">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "NoteDesk", "url": "https://notedeskapp.com/", "description": "Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes."}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>Free IT tools that just work.</h1>
-      <p class="lede">Calculators, generators and checkers for everyday IT work. No sign up, no installs. Everything runs in your browser.</p>
+      <p class="lede">Calculators, generators and checkers for everyday IT work. No sign up, no installs. Most tools run in your browser. The DNS and email checkers query Cloudflare to look up records, and fonts load from Google.</p>
       <form class="search-box" action="tools.html" method="get" role="search">
         <label for="homeToolSearch">Find a tool</label>
         <div class="search-row">
@@ -142,7 +142,7 @@
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
-<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
 <script src="script.js"></script>
 </body>
 </html>

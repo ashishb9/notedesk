@@ -48,10 +48,12 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <div class="form-group"><label for="eventSearch">Search by ID, source or keyword</label>
-<input id="eventSearch" type="search" placeholder="Try 4625, lockout, service, Kerberos" autocomplete="off"></div>
+<input id="eventSearch" type="search" placeholder="Try 4625, lockout, locked out, service, Kerberos" autocomplete="off"></div>
 <p class="muted" id="eventCount" aria-live="polite"></p>
-<table class="result-table"><thead><tr><th>Event ID</th><th>Source / log</th><th>Meaning</th><th>First check</th></tr></thead>
+<div class="table-scroll"><table class="result-table"><thead><tr><th>Event ID</th><th>Source / log</th><th>Meaning</th><th>First check</th></tr></thead>
 <tbody>
 <tr data-event-row><td><strong>41</strong></td><td>Kernel-Power (System)</td><td>The system rebooted without a clean shutdown: power loss, a crash or a forced reset.</td><td>This is a symptom, not a cause. Check errors just before it, plus power and drivers.</td></tr>
 <tr data-event-row><td><strong>1074</strong></td><td>User32 (System)</td><td>A user or process started a shutdown or restart.</td><td>The event details name the process and user. Start there.</td></tr>
@@ -102,10 +104,10 @@
 <tr data-event-row><td><strong>21</strong></td><td>TerminalServices-LocalSessionManager (Operational)</td><td>A Remote Desktop session logon succeeded.</td><td>Check the user and source address for remote access reviews.</td></tr>
 <tr data-event-row><td><strong>24</strong></td><td>TerminalServices-LocalSessionManager (Operational)</td><td>A Remote Desktop session was disconnected.</td><td>The user may still have programs running in that session.</td></tr>
 <tr data-event-row><td><strong>25</strong></td><td>TerminalServices-LocalSessionManager (Operational)</td><td>A Remote Desktop session was reconnected successfully.</td><td>Pair with 24 to see how long the session was away.</td></tr>
-</tbody></table>
+</tbody></table></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Type an event ID from Event Viewer, or a word like lockout, service or Kerberos. Each entry says where the event appears, what it means in plain terms, and the first check that usually narrows it down.</p><p>One event rarely tells the whole story. Read the events just before and after it, and always open the event details, since they hold the account, service or error code involved.</p></section>
+      <section class="note-section"><h2>How to use it</h2><p>Type an event ID from Event Viewer, or a word like lockout, locked out, service or Kerberos. Hyphens and spaces are treated the same, and word order does not matter. Each entry says where the event appears, what it means in plain terms, and the first check that usually narrows it down.</p><p>One event rarely tells the whole story. Read the events just before and after it, and always open the event details, since they hold the account, service or error code involved.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Why does the same ID mean different things on different systems?</h3><p>Event IDs are only unique within a source. ID 1000 from Application Error is a crash, while another source may use 1000 for something else. Always read the ID together with its source and log.</p><h3>Where do I find these events?</h3><p>Open Event Viewer and look under Windows Logs for System, Application and Security. Remote Desktop session events live under Applications and Services Logs, then Microsoft, Windows, TerminalServices-LocalSessionManager, Operational.</p><h3>Why is the Security log empty on my PC?</h3><p>Many security events need auditing to be turned on, and reading the Security log needs admin rights. On domain machines this is usually set by policy.</p></section>
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/windows-service-stuck-in-stopping-state.html">Windows Service Stuck in Stopping State</a></li><li><a href="../notes/blue-screen-of-death-bsod.html">Blue Screen of Death (BSOD)</a></li><li><a href="../notes/fixing-corrupted-user-profiles.html">Fixing Corrupted User Profiles</a></li></ul></section>
     </article>

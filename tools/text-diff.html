@@ -53,6 +53,8 @@
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
 <div class="form-group"><label for="diffOriginal">Original text</label>
 <textarea id="diffOriginal" rows="8" spellcheck="false" placeholder="Paste the first version"></textarea></div>
 <div class="form-group"><label for="diffChanged">Changed text</label>
@@ -65,7 +67,7 @@
 <div id="diffOut" class="tool-output"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste the original text in the first box and the changed text in the second, then press Compare. Lines only in the changed text are marked with a plus sign, lines only in the original with a minus sign, and the counts are shown above the result.</p><p>It works well for config files, log excerpts and lists. Tick Ignore whitespace differences if indentation changes are getting in the way. Each side can hold up to 2000 lines.</p></section>
+      <section class="note-section"><h2>How to use it</h2><p>Paste the original text in the first box and the changed text in the second, then press Compare. Lines only in the changed text are marked with a plus sign, lines only in the original with a minus sign, and the counts are shown above the result.</p><p>It works well for config files, log excerpts and lists. A difference in the trailing newline at the very end is shown as its own line, since that is easy to miss and some tools care about it. Tick Ignore whitespace differences if indentation changes are getting in the way. Each side can hold up to 2000 lines.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Does this compare word by word?</h3><p>No, it compares whole lines. A line with one word changed shows as one removed line and one added line, which is how most config and code diffs read too.</p><h3>Why is there a line limit?</h3><p>The comparison runs in your browser. Very large inputs would make the page slow, so each side is limited to 2000 lines. Split bigger files into sections and compare those.</p><h3>Is my text uploaded anywhere?</h3><p>No. The comparison happens on this device, so it is fine to paste internal configs.</p></section>
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/advanced-git-rebase-workflow.html">Advanced Git Rebase Workflow</a></li><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
     </article>

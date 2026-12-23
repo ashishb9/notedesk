@@ -53,6 +53,121 @@ def commands_in(fix):
     return cmds
 
 
+# Related notes are scored, not taken as the first few in the category.
+# Each note becomes a keyword vector: title and any tags/keywords fields
+# weigh most, then the problem text, fix titles and steps. Rare keywords
+# weigh more than common ones (inverse document frequency), and cosine
+# similarity keeps long notes from winning just by mentioning more words.
+# A small bonus goes to notes in the same category and to notes sharing a
+# topic below, so cross-category matches (for example DNS and Wi-Fi) can
+# still surface. Ties break towards the newer note, then by title, so the
+# output is deterministic and newer notes are never shut out.
+STOPWORDS = set(
+    "the a an and or to of in on for with you your is are be will can how "
+    "using use used if it this that from by as at not no do does when then "
+    "than into over after before every each like via per working error "
+    "issue cannot advanced setting method step click select".split()
+)
+TOPIC_KEYWORDS = {
+    "network": set("dns network wifi internet hostname port vpn wireguard "
+                   "wireshark nmap packet router ethernet tcp udp firewall "
+                   "subnet ping connectivity".split()),
+    "remote": set("ssh remoting remote vpn wireguard winrm session".split()),
+    "windows": set("windows powershell registry dism sfc profile bsod "
+                   "microsoft".split()),
+    "linux": set("linux apt systemd bash shell ubuntu debian chmod root "
+                 "wsl".split()),
+    "git": set("git commit branch rebase hook push merge repository".split()),
+    "web": set("website web css html javascript webpack cors api http "
+               "layout mobile browser".split()),
+    "security": set("encryption key password vulnerability secure vpn "
+                    "firewall denied permission".split()),
+    "automation": set("script automate automation hook alias powershell "
+                      "repetitive".split()),
+    "performance": set("slow startup performance disk speed boot".split()),
+    "service": set("service systemd stopping".split()),
+}
+
+
+def keywords(text):
+    words = []
+    for word in re.findall(r"[a-z0-9]+", plain(text).lower()):
+        if word in STOPWORDS or len(word) < 3:
+            continue
+        if len(word) > 4 and word.endswith("ies"):
+            word = word[:-3] + "y"
+        elif len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        words.append(word)
+    return words
+
+
+def note_keyword_weights(note):
+    weights = {}
+
+    def add(text, weight):
+        for word in set(keywords(text)):
+            weights[word] = max(weights.get(word, 0), weight)
+
+    add(note["title"], 5)
+    for field in ("tags", "keywords"):
+        value = note.get(field) or []
+        if isinstance(value, str):
+            value = [value]
+        for item in value:
+            add(str(item), 5)
+    add(note["problem"], 3)
+    for fix in note.get("fixes", []):
+        add(fix["title"], 2)
+        for step in fix["steps"]:
+            add(step, 1)
+    return weights
+
+
+def related_notes(note, notes, limit=3):
+    weights = {n["id"]: note_keyword_weights(n) for n in notes}
+    doc_freq = {}
+    for words in weights.values():
+        for word in words:
+            doc_freq[word] = doc_freq.get(word, 0) + 1
+    total = len(notes)
+    vectors = {
+        note_id: {
+            word: weight * (math.log((total + 1) / (doc_freq[word] + 0.5)) + 0.5)
+            for word, weight in words.items()
+        }
+        for note_id, words in weights.items()
+    }
+    norms = {
+        note_id: math.sqrt(sum(value * value for value in vector.values())) or 1.0
+        for note_id, vector in vectors.items()
+    }
+
+    def topics(note_id):
+        # Only title, problem and fix-title keywords (weight 2 or more)
+        # count towards a topic, so an incidental mention in a step does
+        # not pull in unrelated notes.
+        strong = {w for w, weight in weights[note_id].items() if weight >= 2}
+        return {name for name, terms in TOPIC_KEYWORDS.items() if strong & terms}
+
+    own_topics = topics(note["id"])
+    scored = []
+    for other in notes:
+        if other["id"] == note["id"]:
+            continue
+        shared = set(vectors[note["id"]]) & set(vectors[other["id"]])
+        score = sum(
+            vectors[note["id"]][word] * vectors[other["id"]][word]
+            for word in shared
+        ) / (norms[note["id"]] * norms[other["id"]])
+        score += 0.02 * len(own_topics & topics(other["id"]))
+        if other["category"] == note["category"]:
+            score += 0.015
+        scored.append((round(score, 6), other))
+    scored.sort(key=lambda item: (-item[0], -item[1]["id"], item[1]["title"]))
+    return [other for _score, other in scored[:limit]]
+
+
 def head(title, description, canonical, prefix, extra=""):
     t = html.escape(title)
     d = html.escape(description[:160])
@@ -142,7 +257,7 @@ def note_page(note, notes):
     cat = CATEGORIES.get(note["category"], note["category"].title())
     minutes = reading_minutes(note)
     methods = note.get("fixes", [])
-    related = [n for n in notes if n["category"] == note["category"] and n["id"] != note["id"]][:3]
+    related = related_notes(note, notes)
 
     toc = ['<li><a href="#problem">Problem</a></li>']
     for i, fix in enumerate(methods, 1):
@@ -172,7 +287,7 @@ def note_page(note, notes):
     related_html = ""
     if related:
         cards = "\n".join(
-            f'        <a class="related-card" href="{slugify(n["title"])}.html"><span class="tag">{html.escape(cat)}</span><strong>{html.escape(n["title"])}</strong><span>{html.escape(plain(n["problem"]))}</span></a>'
+            f'        <a class="related-card" href="{n.get("_slug") or slugify(n["title"])}.html"><span class="tag">{html.escape(CATEGORIES.get(n["category"], n["category"].title()))}</span><strong>{html.escape(n["title"])}</strong><span>{html.escape(plain(n["problem"]))}</span></a>'
             for n in related
         )
         related_html = f"""      <section class="note-section" id="related">
@@ -235,7 +350,8 @@ def main():
             slug = f"{slug}-{note['id']}"
         seen[slug] = note["id"]
         note["_slug"] = slug
-        with open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8") as fh:
+    for note in notes:
+        with open(os.path.join(out_dir, note["_slug"] + ".html"), "w", encoding="utf-8") as fh:
             fh.write(note_page(note, notes))
     # Sitemap covers every public page on disk, so tools, troubleshooters
     # and quizzes stay listed when notes are regenerated.
