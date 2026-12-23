@@ -599,6 +599,111 @@
   }
 
 
+  /* Friendly time zone names. People search by abbreviation (CT, IST) or
+     common name (Central, India), not by IANA names (America/Chicago). */
+  var COMMON_ZONES = [
+    { zone: "Asia/Kolkata", abbr: "IST", label: "IST - India (Kolkata)", short: "IST (India)", aliases: "ist india kolkata calcutta indian standard time bharat" },
+    { zone: "UTC", abbr: "UTC", label: "UTC - Coordinated Universal Time", short: "UTC", aliases: "utc gmt zulu coordinated universal time greenwich" },
+    { zone: "America/New_York", abbr: "ET", label: "ET - Eastern Time (New York)", short: "ET (Eastern, New York)", aliases: "et est edt eastern new york nyc usa east coast" },
+    { zone: "America/Chicago", abbr: "CT", label: "CT - Central Time (Chicago)", short: "CT (Central, Chicago)", aliases: "ct cst cdt central chicago dallas houston texas usa central time" },
+    { zone: "America/Denver", abbr: "MT", label: "MT - Mountain Time (Denver)", short: "MT (Mountain, Denver)", aliases: "mt mst mdt mountain denver phoenix arizona colorado" },
+    { zone: "America/Los_Angeles", abbr: "PT", label: "PT - Pacific Time (Los Angeles)", short: "PT (Pacific, Los Angeles)", aliases: "pt pst pdt pacific los angeles california san francisco seattle west coast" },
+    { zone: "America/Anchorage", abbr: "AKT", label: "AKT - Alaska Time (Anchorage)", short: "AKT (Alaska, Anchorage)", aliases: "akt akst akdt alaska anchorage" },
+    { zone: "Pacific/Honolulu", abbr: "HST", label: "HST - Hawaii Time (Honolulu)", short: "HST (Hawaii, Honolulu)", aliases: "hst hawaii honolulu" },
+    { zone: "Europe/London", abbr: "GMT/BST", label: "GMT/BST - London (United Kingdom)", short: "London time (United Kingdom)", aliases: "gmt bst london uk united kingdom england britain british" },
+    { zone: "Europe/Berlin", abbr: "CET/CEST", label: "CET/CEST - Central Europe (Berlin)", short: "CET/CEST (Berlin)", aliases: "cet cest berlin germany central europe paris madrid rome amsterdam" },
+    { zone: "Europe/Athens", abbr: "EET/EEST", label: "EET/EEST - Eastern Europe (Athens)", short: "EET/EEST (Athens)", aliases: "eet eest athens greece eastern europe bucharest" },
+    { zone: "Asia/Dubai", abbr: "GST", label: "GST - Gulf Time (Dubai)", short: "GST (Dubai)", aliases: "gst dubai uae emirates gulf abu dhabi" },
+    { zone: "Asia/Karachi", abbr: "PKT", label: "PKT - Pakistan (Karachi)", short: "PKT (Pakistan, Karachi)", aliases: "pkt pakistan karachi islamabad lahore" },
+    { zone: "Asia/Dhaka", abbr: "BST", label: "BST - Bangladesh (Dhaka)", short: "BST (Bangladesh, Dhaka)", aliases: "bangladesh dhaka bengal" },
+    { zone: "Asia/Kathmandu", abbr: "NPT", label: "NPT - Nepal (Kathmandu)", short: "NPT (Nepal, Kathmandu)", aliases: "npt nepal kathmandu" },
+    { zone: "Asia/Singapore", abbr: "SGT", label: "SGT - Singapore", short: "SGT (Singapore)", aliases: "sgt singapore" },
+    { zone: "Asia/Shanghai", abbr: "CST", label: "CST - China (Shanghai)", short: "CST (China, Shanghai)", aliases: "china shanghai beijing chinese" },
+    { zone: "Asia/Hong_Kong", abbr: "HKT", label: "HKT - Hong Kong", short: "HKT (Hong Kong)", aliases: "hkt hong kong" },
+    { zone: "Asia/Tokyo", abbr: "JST", label: "JST - Japan (Tokyo)", short: "JST (Japan, Tokyo)", aliases: "jst japan tokyo" },
+    { zone: "Asia/Seoul", abbr: "KST", label: "KST - South Korea (Seoul)", short: "KST (South Korea, Seoul)", aliases: "kst korea seoul south korea" },
+    { zone: "Australia/Sydney", abbr: "AEST/AEDT", label: "AEST/AEDT - Sydney (Australia)", short: "Sydney time (Australia)", aliases: "aest aedt sydney australia melbourne canberra" },
+    { zone: "Pacific/Auckland", abbr: "NZST/NZDT", label: "NZST/NZDT - Auckland (New Zealand)", short: "Auckland time (New Zealand)", aliases: "nzst nzdt auckland new zealand wellington" },
+    { zone: "America/Toronto", abbr: "ET", label: "ET - Eastern Time (Toronto, Canada)", short: "ET (Eastern, Toronto)", aliases: "toronto canada eastern ontario" },
+    { zone: "America/Mexico_City", abbr: "CST", label: "CST - Mexico City (Mexico)", short: "CST (Mexico City)", aliases: "mexico city mexico central" },
+    { zone: "America/Sao_Paulo", abbr: "BRT", label: "BRT - Sao Paulo (Brazil)", short: "BRT (Sao Paulo, Brazil)", aliases: "brt sao paulo brazil brasilia" },
+    { zone: "Africa/Johannesburg", abbr: "SAST", label: "SAST - South Africa (Johannesburg)", short: "SAST (Johannesburg)", aliases: "sast south africa johannesburg cape town" },
+    { zone: "Europe/Moscow", abbr: "MSK", label: "MSK - Moscow (Russia)", short: "MSK (Moscow)", aliases: "msk moscow russia" }
+  ];
+  function normalizeZoneText(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function zoneInfo(zone) {
+    for (var i = 0; i < COMMON_ZONES.length; i++) {
+      if (COMMON_ZONES[i].zone === zone) return COMMON_ZONES[i];
+    }
+    var parts = String(zone).split("/");
+    var city = parts[parts.length - 1].replace(/_/g, " ");
+    var region = parts.length > 1 ? parts[0].replace(/_/g, " ") : "";
+    var label = region ? city + ", " + region : city;
+    return { zone: zone, abbr: "", label: label, short: label,
+      aliases: normalizeZoneText(zone) };
+  }
+  function searchZones(query, allZones) {
+    var q = normalizeZoneText(query);
+    var seen = {}, pool = [];
+    COMMON_ZONES.forEach(function (z) { seen[z.zone] = true; pool.push(z); });
+    (allZones || []).forEach(function (z) {
+      if (!seen[z]) { seen[z] = true; pool.push(zoneInfo(z)); }
+    });
+    if (!q) return pool.slice(0, COMMON_ZONES.length);
+    var tokens = q.split(" ");
+    var scored = [];
+    pool.forEach(function (info, idx) {
+      var label = normalizeZoneText(info.label);
+      var aliases = normalizeZoneText(info.aliases);
+      var abbr = normalizeZoneText(info.abbr);
+      var iana = normalizeZoneText(info.zone);
+      var hay = label + " " + aliases + " " + abbr + " " + iana;
+      var score = 0, ok = true;
+      tokens.forEach(function (t) {
+        if (abbr.split(" ").indexOf(t) !== -1 || aliases.split(" ").indexOf(t) !== -1) score += 100;
+        else if (label.indexOf(t) === 0) score += 80;
+        else if (hay.indexOf(" " + t) !== -1) score += 60;
+        else if (hay.indexOf(t) !== -1) score += 30;
+        else ok = false;
+      });
+      if (!ok) return;
+      if (idx < COMMON_ZONES.length) score += 25 - Math.min(idx, 24);
+      scored.push({ info: info, score: score, idx: idx });
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+    return scored.slice(0, 30).map(function (s) { return s.info; });
+  }
+  function tzAbbreviation(date, zone) {
+    var locales = ["en-US", "en-GB"];
+    for (var l = 0; l < locales.length; l++) {
+      try {
+        var parts = new Intl.DateTimeFormat(locales[l], { timeZone: zone,
+          timeZoneName: "short" }).formatToParts(date);
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "timeZoneName") {
+            var v = parts[i].value;
+            if (!/^GMT[+-]/.test(v) && !/^UTC[+-]/.test(v)) return v;
+          }
+        }
+      } catch (e) {}
+    }
+    var abbr = zoneInfo(zone).abbr;
+    if (abbr.indexOf("/") !== -1) {
+      /* Pick standard or daylight variant by comparing with the January offset. */
+      var jan = new Date(Date.UTC(date.getUTCFullYear(), 0, 15, 12));
+      var jul = new Date(Date.UTC(date.getUTCFullYear(), 6, 15, 12));
+      var dstOffset = Math.max(tzOffsetMinutes(jan, zone), tzOffsetMinutes(jul, zone));
+      var southern = zone.indexOf("Australia/") === 0 || zone.indexOf("Pacific/Auckland") === 0;
+      var isDst = tzOffsetMinutes(date, zone) === dstOffset &&
+        tzOffsetMinutes(jan, zone) !== tzOffsetMinutes(jul, zone);
+      if (southern) isDst = tzOffsetMinutes(date, zone) === dstOffset;
+      return abbr.split("/")[isDst ? 1 : 0];
+    }
+    return abbr || offsetLabel(tzOffsetMinutes(date, zone));
+  }
+
   var api = { ipToInt: ipToInt, intToIp: intToIp, maskToCidr: maskToCidr,
     subnetCalc: subnetCalc, parseCron: parseCron, cronNext: cronNext,
     cronDescribe: cronDescribe, chmodCalc: chmodCalc, raidCalc: raidCalc,
@@ -611,7 +716,9 @@
     parseMac: parseMac, formatMac: formatMac, randomMacBytes: randomMacBytes,
     regexTest: regexTest, assessSpf: assessSpf, assessDmarc: assessDmarc,
     assessDkim: assessDkim, tzOffsetMinutes: tzOffsetMinutes,
-    zonedWallToUtc: zonedWallToUtc, offsetLabel: offsetLabel };
+    zonedWallToUtc: zonedWallToUtc, offsetLabel: offsetLabel,
+    COMMON_ZONES: COMMON_ZONES, zoneInfo: zoneInfo, searchZones: searchZones,
+    tzAbbreviation: tzAbbreviation };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -1123,27 +1230,24 @@
   }
 
   if (kind === "worldclock") {
-    var zones = [
-      ["India (IST)", "Asia/Kolkata"], ["UTC", "UTC"], ["London", "Europe/London"],
-      ["Berlin", "Europe/Berlin"], ["Dubai", "Asia/Dubai"], ["Singapore", "Asia/Singapore"],
-      ["Tokyo", "Asia/Tokyo"], ["Sydney", "Australia/Sydney"],
-      ["New York (Eastern)", "America/New_York"], ["Chicago (Central)", "America/Chicago"],
-      ["Denver (Mountain)", "America/Denver"], ["Los Angeles (Pacific)", "America/Los_Angeles"]
-    ];
+    var clockZones = ["Asia/Kolkata", "UTC", "Europe/London", "Europe/Berlin",
+      "Asia/Dubai", "Asia/Singapore", "Asia/Tokyo", "Australia/Sydney",
+      "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles"];
     var clocksEl = $("wcClocks");
-    clocksEl.innerHTML = zones.map(function (z, i) {
-      return '<div class="clock-card"><h3>' + esc(z[0]) + '</h3><p class="clock-time" id="wcClock' + i +
+    clocksEl.innerHTML = clockZones.map(function (z, i) {
+      return '<div class="clock-card"><h3>' + esc(zoneInfo(z).label) +
+        '</h3><p class="clock-time" id="wcClock' + i +
         '"></p><p class="muted" id="wcClockMeta' + i + '"></p></div>';
     }).join("");
     var tick = function () {
       var now = new Date();
-      zones.forEach(function (z, i) {
+      clockZones.forEach(function (z, i) {
         try {
           $("wcClock" + i).textContent = new Intl.DateTimeFormat("en-GB",
-            { timeZone: z[1], hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(now);
+            { timeZone: z, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(now);
           $("wcClockMeta" + i).textContent = new Intl.DateTimeFormat("en-GB",
-            { timeZone: z[1], weekday: "short", day: "numeric", month: "short" }).format(now) +
-            " · " + offsetLabel(tzOffsetMinutes(now, z[1]));
+            { timeZone: z, weekday: "short", day: "numeric", month: "short" }).format(now) +
+            " · " + tzAbbreviation(now, z) + " · " + offsetLabel(tzOffsetMinutes(now, z));
         } catch (e) { $("wcClock" + i).textContent = "Unavailable"; }
       });
     };
@@ -1153,18 +1257,113 @@
       if (document.hidden) { clearInterval(timer); timer = null; }
       else if (!timer) { tick(); timer = setInterval(tick, 1000); }
     });
+
     var allZones = [];
     try { allZones = Intl.supportedValuesOf("timeZone"); } catch (e) { allZones = []; }
-    if (!allZones.length) allZones = zones.map(function (z) { return z[1]; });
+    if (!allZones.length) allZones = COMMON_ZONES.map(function (z) { return z.zone; });
     if (allZones.indexOf("UTC") === -1) allZones.unshift("UTC");
-    var opts = allZones.map(function (z) {
-      return '<option value="' + esc(z) + '">' + esc(z.replace(/_/g, " ")) + "</option>";
-    }).join("");
-    $("wcFrom").innerHTML = opts; $("wcTo").innerHTML = opts;
-    var localZone = "UTC";
-    try { localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) {}
-    $("wcFrom").value = allZones.indexOf(localZone) !== -1 ? localZone : "Asia/Kolkata";
-    $("wcTo").value = "UTC";
+
+    /* Searchable zone picker: type CT, Central, Chicago, IST, London and so on. */
+    function makeZonePicker(inputId, listId, hiddenId, initialZone) {
+      var input = $(inputId), list = $(listId), hidden = $(hiddenId);
+      var results = [], active = -1, selectedLabel = "";
+      function setZone(info) {
+        hidden.value = info.zone;
+        input.value = info.label;
+        selectedLabel = info.label;
+        close();
+      }
+      function close() {
+        list.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        input.removeAttribute("aria-activedescendant");
+        active = -1;
+      }
+      function render(query) {
+        results = searchZones(query, allZones);
+        active = results.length ? 0 : -1;
+        var heading = normalizeZoneText(query) ? "Matching time zones" : "Common time zones";
+        var html = '<li class="zone-list-heading" role="presentation">' + heading + "</li>";
+        if (!results.length) {
+          html += '<li class="zone-empty" role="presentation">No match. Try CT, IST, London or a city name.</li>';
+        }
+        html += results.map(function (info, i) {
+          return '<li class="zone-option' + (i === active ? " active" : "") +
+            '" role="option" id="' + listId + "-opt-" + i + '" data-index="' + i +
+            '" aria-selected="' + (info.zone === hidden.value) + '">' +
+            '<span class="zone-option-label">' + esc(info.label) + "</span>" +
+            '<span class="zone-option-iana">' + esc(info.zone.replace(/_/g, " ")) + "</span></li>";
+        }).join("");
+        list.innerHTML = html;
+        list.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        markActive();
+      }
+      function markActive() {
+        var opts = list.querySelectorAll(".zone-option");
+        opts.forEach(function (el, i) {
+          el.classList.toggle("active", i === active);
+          if (i === active) {
+            input.setAttribute("aria-activedescendant", el.id);
+            el.scrollIntoView({ block: "nearest" });
+          }
+        });
+        if (active < 0) input.removeAttribute("aria-activedescendant");
+      }
+      input.addEventListener("focus", function () { render(input.value === selectedLabel ? "" : input.value); });
+      input.addEventListener("input", function () { render(input.value); });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          if (list.hidden) { render(input.value === selectedLabel ? "" : input.value); return; }
+          active = e.key === "ArrowDown"
+            ? Math.min(active + 1, results.length - 1)
+            : Math.max(active - 1, 0);
+          markActive();
+        } else if (e.key === "Enter") {
+          if (!list.hidden && active >= 0 && results[active]) {
+            e.preventDefault();
+            setZone(results[active]);
+          }
+        } else if (e.key === "Escape") {
+          close();
+        } else if (e.key === "Home" && !list.hidden) {
+          e.preventDefault(); active = 0; markActive();
+        } else if (e.key === "End" && !list.hidden) {
+          e.preventDefault(); active = results.length - 1; markActive();
+        }
+      });
+      list.addEventListener("mousedown", function (e) {
+        var li = e.target.closest ? e.target.closest(".zone-option") : null;
+        if (!li) return;
+        e.preventDefault();
+        var info = results[Number(li.getAttribute("data-index"))];
+        if (info) setZone(info);
+      });
+      input.addEventListener("blur", function () { setTimeout(close, 120); });
+      setZone(zoneInfo(initialZone));
+      return {
+        resolve: function () {
+          if (input.value === selectedLabel && hidden.value) return hidden.value;
+          var found = searchZones(input.value, allZones);
+          if (found.length) { setZone(found[0]); return hidden.value; }
+          return "";
+        },
+        set: function (zone) { setZone(zoneInfo(zone)); },
+        value: function () { return hidden.value; }
+      };
+    }
+
+    var localZone = "Asia/Kolkata";
+    try { localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || localZone; } catch (e) {}
+    var fromPicker = makeZonePicker("wcFromInput", "wcFromList", "wcFrom", localZone);
+    var toPicker = makeZonePicker("wcToInput", "wcToList", "wcTo", "America/Chicago");
+    var swapBtn = $("wcSwap");
+    if (swapBtn) swapBtn.addEventListener("click", function () {
+      var a = fromPicker.value(), b = toPicker.value();
+      fromPicker.set(b); toPicker.set(a);
+    });
+
     var setNow = function () {
       var d = new Date(), pad = function (n) { return String(n).padStart(2, "0"); };
       $("wcWhen").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
@@ -1177,21 +1376,44 @@
       var v = $("wcWhen").value, out = $("wcOut");
       var m = v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/);
       if (!m) { out.innerHTML = '<p class="form-error">Pick a date and time first.</p>'; return; }
-      var from = $("wcFrom").value, to = $("wcTo").value;
+      var from = fromPicker.resolve(), to = toPicker.resolve();
+      if (!from || !to) {
+        out.innerHTML = '<p class="form-error">Choose both time zones from the list. You can search by abbreviation like CT or IST, or by city name.</p>';
+        return;
+      }
       var instant = zonedWallToUtc({ y: +m[1], mo: +m[2], d: +m[3], h: +m[4], mi: +m[5], s: +(m[6] || 0) }, from);
       var fmtIn = function (zone) {
         return new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short",
           day: "numeric", month: "short", year: "numeric", hour: "2-digit",
           minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(instant);
       };
-      out.innerHTML = rows([
-        ["In " + from.replace(/_/g, " "), fmtIn(from) + " (" + offsetLabel(tzOffsetMinutes(instant, from)) + ")"],
-        ["In " + to.replace(/_/g, " "), fmtIn(to) + " (" + offsetLabel(tzOffsetMinutes(instant, to)) + ")"],
+      var timeIn = function (zone) {
+        return new Intl.DateTimeFormat("en-US", { timeZone: zone,
+          hour: "numeric", minute: "2-digit", hour12: true }).format(instant);
+      };
+      var datePartsIn = function (zone) {
+        var parts = new Intl.DateTimeFormat("en-US", { timeZone: zone,
+          year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(instant);
+        var v2 = {};
+        parts.forEach(function (p) { v2[p.type] = Number(p.value); });
+        return Date.UTC(v2.year, v2.month - 1, v2.day);
+      };
+      var dayDiff = Math.round((datePartsIn(to) - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 86400000);
+      var shift = dayDiff === -1 ? " the previous day" :
+        dayDiff === 1 ? " the next day" :
+        dayDiff < -1 ? " " + Math.abs(dayDiff) + " days earlier" :
+        dayDiff > 1 ? " " + dayDiff + " days later" : " the same day";
+      var sentence = timeIn(from) + " " + zoneInfo(from).short + " is " +
+        timeIn(to) + " " + zoneInfo(to).short + shift + ".";
+      out.innerHTML = '<p class="convert-sentence">' + esc(sentence) + "</p>" + rows([
+        ["In " + zoneInfo(from).label, fmtIn(from) + " " + tzAbbreviation(instant, from) +
+          " (" + offsetLabel(tzOffsetMinutes(instant, from)) + ")"],
+        ["In " + zoneInfo(to).label, fmtIn(to) + " " + tzAbbreviation(instant, to) +
+          " (" + offsetLabel(tzOffsetMinutes(instant, to)) + ")"],
         ["In UTC", instant.toISOString().replace("T", " ").replace(".000Z", " UTC")]
       ]);
     });
   }
-
   if (kind === "cert") {
     $("certForm").addEventListener("submit", function (e) {
       e.preventDefault();
