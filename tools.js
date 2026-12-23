@@ -322,6 +322,283 @@
     return { ops: ops, added: added, removed: removed, unchanged: unchanged };
   }
 
+
+  /* ---------- CIDR overlap ---------- */
+  function parseCidr(text) {
+    var m = String(text).trim().match(/^(\d{1,3}(?:\.\d{1,3}){3})(?:\/(\d{1,2}))?$/);
+    if (!m) return null;
+    var cidr = m[2] === undefined ? 32 : Number(m[2]);
+    if (cidr > 32) return null;
+    var r = subnetCalc(m[1], cidr);
+    if (!r) return null;
+    r.start = ipToInt(r.network); r.end = ipToInt(r.broadcast);
+    r.hasPrefix = m[2] !== undefined;
+    return r;
+  }
+  function cidrOverlap(aText, bText) {
+    var a = parseCidr(aText), b = parseCidr(bText);
+    if (!a || !b) return null;
+    var overlap = a.start <= b.end && b.start <= a.end;
+    return { a: a, b: b, overlap: overlap,
+      aContainsB: a.start <= b.start && b.end <= a.end,
+      bContainsA: b.start <= a.start && a.end <= b.end,
+      overlapStart: overlap ? intToIp(Math.max(a.start, b.start)) : null,
+      overlapEnd: overlap ? intToIp(Math.min(a.end, b.end)) : null };
+  }
+
+  /* ---------- JWT ---------- */
+  function b64UrlDecodeText(s) {
+    var b64 = String(s).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+  function decodeJwt(token) {
+    var parts = String(token).trim().split(".");
+    if (parts.length !== 3) return { error: "A JWT has three parts separated by dots. This has " + parts.length + "." };
+    try {
+      var header = JSON.parse(b64UrlDecodeText(parts[0]));
+      var payload = JSON.parse(b64UrlDecodeText(parts[1]));
+    } catch (e) {
+      return { error: "Could not decode this token. The header or payload is not valid base64url JSON." };
+    }
+    return { header: header, payload: payload, signaturePresent: parts[2].length > 0 };
+  }
+
+  /* ---------- X.509 certificate (PEM) parsing ---------- */
+  function pemToBytes(pem) {
+    var m = String(pem).match(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/);
+    if (!m) return null;
+    var b64 = m[1].replace(/[^A-Za-z0-9+/=]/g, "");
+    try {
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    } catch (e) { return null; }
+  }
+  function derRead(bytes, pos) {
+    if (pos >= bytes.length) throw new Error("unexpected end");
+    var tag = bytes[pos++], lenByte = bytes[pos++];
+    var len;
+    if (lenByte & 0x80) {
+      var n = lenByte & 0x7f;
+      if (n === 0 || n > 4) throw new Error("unsupported length");
+      len = 0;
+      for (var i = 0; i < n; i++) len = len * 256 + bytes[pos++];
+    } else len = lenByte;
+    if (pos + len > bytes.length) throw new Error("truncated");
+    return { tag: tag, start: pos, end: pos + len, next: pos + len };
+  }
+  function derChildren(bytes, node) {
+    var out = [], pos = node.start;
+    while (pos < node.end) { var c = derRead(bytes, pos); out.push(c); pos = c.next; }
+    return out;
+  }
+  function oidText(bytes, node) {
+    var first = bytes[node.start], parts = [Math.floor(first / 40), first % 40], val = 0;
+    for (var i = node.start + 1; i < node.end; i++) {
+      val = val * 128 + (bytes[i] & 0x7f);
+      if (!(bytes[i] & 0x80)) { parts.push(val); val = 0; }
+    }
+    return parts.join(".");
+  }
+  function derString(bytes, node) {
+    var slice = bytes.subarray(node.start, node.end);
+    if (node.tag === 0x1e) { // BMPString, UTF-16BE
+      var s = "";
+      for (var i = 0; i + 1 < slice.length; i += 2) s += String.fromCharCode(slice[i] * 256 + slice[i + 1]);
+      return s;
+    }
+    return new TextDecoder("utf-8").decode(slice);
+  }
+  var RDN_NAMES = { "2.5.4.3": "CN", "2.5.4.10": "O", "2.5.4.11": "OU", "2.5.4.6": "C",
+    "2.5.4.7": "L", "2.5.4.8": "ST", "2.5.4.5": "serialNumber" };
+  function nameText(bytes, node) {
+    var parts = [];
+    derChildren(bytes, node).forEach(function (set) {
+      derChildren(bytes, set).forEach(function (pair) {
+        var kv = derChildren(bytes, pair);
+        if (kv.length === 2) {
+          var oid = oidText(bytes, kv[0]);
+          parts.push((RDN_NAMES[oid] || oid) + "=" + derString(bytes, kv[1]));
+        }
+      });
+    });
+    return parts.join(", ");
+  }
+  function certTime(bytes, node) {
+    var s = derString(bytes, node), m;
+    if (node.tag === 0x17) { // UTCTime YYMMDDHHMM[SS]
+      m = s.match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?(Z|[+-]\d{4})?$/);
+      if (!m) return null;
+      var year = Number(m[1]) < 50 ? 2000 + Number(m[1]) : 1900 + Number(m[1]);
+      return applyTzOffset(Date.UTC(year, m[2] - 1, m[3], m[4], m[5], m[6] || 0), m[7]);
+    }
+    m = s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?(\.\d+)?(Z|[+-]\d{4})?$/);
+    if (!m) return null;
+    return applyTzOffset(Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6] || 0), m[8]);
+  }
+  function applyTzOffset(utcMs, tz) {
+    if (!tz || tz === "Z") return new Date(utcMs);
+    var sign = tz[0] === "+" ? 1 : -1;
+    var off = (Number(tz.slice(1, 3)) * 60 + Number(tz.slice(3, 5))) * 60000;
+    return new Date(utcMs - sign * off);
+  }
+  function parseCertificate(pem) {
+    var bytes = pemToBytes(pem);
+    if (!bytes) return { error: "No PEM certificate block found. Paste the text including the BEGIN CERTIFICATE and END CERTIFICATE lines." };
+    try {
+      var cert = derRead(bytes, 0);
+      if (cert.tag !== 0x30) throw new Error("not a sequence");
+      var tbs = derChildren(bytes, cert)[0];
+      var fields = derChildren(bytes, tbs);
+      var i = 0;
+      if (fields[0].tag === 0xa0) i = 1; // version [0]
+      var serialNode = fields[i];
+      var serial = Array.prototype.map.call(bytes.subarray(serialNode.start, serialNode.end),
+        function (b) { return b.toString(16).padStart(2, "0"); }).join(":").replace(/^00:/, "");
+      var issuer = nameText(bytes, fields[i + 2]);
+      var validity = derChildren(bytes, fields[i + 3]);
+      var notBefore = certTime(bytes, validity[0]);
+      var notAfter = certTime(bytes, validity[1]);
+      var subject = nameText(bytes, fields[i + 4]);
+      var sans = [];
+      for (var j = i + 5; j < fields.length; j++) {
+        if (fields[j].tag !== 0xa3) continue;
+        var extSeq = derChildren(bytes, fields[j])[0];
+        derChildren(bytes, extSeq).forEach(function (ext) {
+          var parts = derChildren(bytes, ext);
+          if (oidText(bytes, parts[0]) !== "2.5.29.17") return;
+          var valueNode = parts[parts.length - 1]; // OCTET STRING wrapping a SEQUENCE
+          var inner = derRead(bytes, valueNode.start);
+          derChildren(bytes, inner).forEach(function (gn) {
+            if (gn.tag === 0x82) sans.push(derString(bytes, gn)); // dNSName
+            else if (gn.tag === 0x87) { // iPAddress
+              var b = bytes.subarray(gn.start, gn.end);
+              if (b.length === 4) sans.push(Array.prototype.join.call(b, "."));
+            }
+          });
+        });
+      }
+      if (!notBefore || !notAfter) throw new Error("bad validity");
+      return { subject: subject, issuer: issuer, serial: serial, sans: sans,
+        notBefore: notBefore, notAfter: notAfter };
+    } catch (e) {
+      return { error: "Could not parse this certificate. Check that the full PEM block was pasted, without extra text inside it." };
+    }
+  }
+
+  /* ---------- MAC address ---------- */
+  function parseMac(text) {
+    var hex = String(text).trim().replace(/[:.\-\s]/g, "");
+    if (!/^[0-9a-fA-F]{12}$/.test(hex)) return null;
+    var bytes = [];
+    for (var i = 0; i < 12; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16));
+    return bytes;
+  }
+  function formatMac(bytes) {
+    var h = bytes.map(function (b) { return b.toString(16).padStart(2, "0"); });
+    var H = h.map(function (s) { return s.toUpperCase(); });
+    return {
+      colon: h.join(":"), hyphen: H.join("-"),
+      cisco: [h[0] + h[1], h[2] + h[3], h[4] + h[5]].join("."),
+      plain: h.join(""),
+      multicast: (bytes[0] & 1) === 1,
+      locallyAdministered: (bytes[0] & 2) === 2
+    };
+  }
+  function randomMacBytes(rand) {
+    var b = Array.prototype.slice.call(rand, 0, 6);
+    b[0] = (b[0] & 0xfc) | 0x02; // unicast, locally administered
+    return b;
+  }
+
+  /* ---------- Regex tester ---------- */
+  function regexTest(pattern, flags, text) {
+    if (String(text).length > 50000) return { error: "Test text is limited to 50,000 characters here. Trim it to a representative sample." };
+    if (String(pattern).length > 1000) return { error: "Pattern is limited to 1,000 characters here." };
+    var cleanFlags = "";
+    String(flags || "").split("").forEach(function (f) {
+      if ("gimsuy".indexOf(f) !== -1 && cleanFlags.indexOf(f) === -1) cleanFlags += f;
+    });
+    var re;
+    try { re = new RegExp(pattern, cleanFlags); }
+    catch (e) { return { error: "Invalid pattern: " + e.message }; }
+    var matches = [], m, guard = 0;
+    if (cleanFlags.indexOf("g") === -1) {
+      m = re.exec(text);
+      if (m) matches.push({ match: m[0], index: m.index, groups: m.slice(1) });
+    } else {
+      while ((m = re.exec(text)) !== null && guard < 1000) {
+        matches.push({ match: m[0], index: m.index, groups: m.slice(1) });
+        if (m[0] === "") re.lastIndex++;
+        guard++;
+      }
+    }
+    return { matches: matches, flags: cleanFlags, truncated: guard >= 1000 };
+  }
+
+  /* ---------- Email authentication record assessment ---------- */
+  function assessSpf(records) {
+    var spf = (records || []).filter(function (r) { return /^v=spf1(\s|$)/i.test(r.trim()); });
+    if (!spf.length) return { status: "missing", detail: "No SPF record found. Receivers cannot verify which servers may send for this domain." };
+    if (spf.length > 1) return { status: "warn", detail: "More than one SPF record found. That is invalid and can cause SPF to fail entirely. Merge them into one record.", record: spf.join("  |  ") };
+    var rec = spf[0].trim();
+    if (/[+\-~?]all/i.test(rec) && /\+all/i.test(rec))
+      return { status: "warn", detail: "SPF ends with +all, which lets any server in the world send as this domain. That defeats the purpose. Use -all or ~all.", record: rec };
+    if (/-all/i.test(rec)) return { status: "pass", detail: "SPF present and ends with -all, so unlisted servers fail. Good.", record: rec };
+    if (/~all/i.test(rec)) return { status: "pass", detail: "SPF present and ends with ~all (soft fail). Acceptable, -all is stricter once you are sure the list is complete.", record: rec };
+    return { status: "warn", detail: "SPF present but has no clear all mechanism at the end, so receivers may treat unlisted servers as neutral.", record: rec };
+  }
+  function assessDmarc(records) {
+    var dm = (records || []).filter(function (r) { return /^v=DMARC1/i.test(r.trim()); });
+    if (!dm.length) return { status: "missing", detail: "No DMARC record found at _dmarc. Receivers get no instruction for mail that fails SPF or DKIM, and you get no reports." };
+    var rec = dm[0].trim();
+    var p = (rec.match(/(?:^|;)\s*p=([a-z]+)/i) || [])[1];
+    if (!p) return { status: "warn", detail: "DMARC record found but no p= policy tag, so it is not valid.", record: rec };
+    p = p.toLowerCase();
+    if (p === "reject") return { status: "pass", detail: "DMARC policy is p=reject. Failing mail is refused. This is the strongest setting.", record: rec };
+    if (p === "quarantine") return { status: "pass", detail: "DMARC policy is p=quarantine. Failing mail goes to spam. Moving to p=reject is the next step.", record: rec };
+    return { status: "warn", detail: "DMARC policy is p=none, monitor only. Reports arrive but failing mail is still delivered. Plan a move to quarantine, then reject.", record: rec };
+  }
+  function assessDkim(records) {
+    var dk = (records || []).filter(function (r) { return /(^|;)\s*(v=DKIM1|p=)/i.test(r); });
+    if (!dk.length) return { status: "missing", detail: "No DKIM record found for that selector. Either the selector is wrong or DKIM is not set up." };
+    var rec = dk.join("").trim();
+    var key = (rec.match(/(?:^|;)\s*p=([A-Za-z0-9+/=]*)/) || [])[1];
+    if (key === "") return { status: "warn", detail: "DKIM record found but the public key p= is empty, which means the key is revoked. Mail signed with it will fail.", record: rec };
+    if (!key) return { status: "warn", detail: "DKIM record found but no p= public key tag could be read.", record: rec };
+    return { status: "pass", detail: "DKIM public key published for this selector, so signed mail can be verified.", record: rec };
+  }
+
+  /* ---------- Time zones ---------- */
+  function tzOffsetMinutes(date, zone) {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(date);
+    var v = {};
+    parts.forEach(function (p) { v[p.type] = Number(p.value); });
+    var asUtc = Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute, v.second);
+    return Math.round((asUtc - Math.floor(date.getTime() / 1000) * 1000) / 60000);
+  }
+  function zonedWallToUtc(wall, zone) {
+    // wall: {y, mo, d, h, mi, s} as written in zone. Iterate to settle DST offset.
+    var guess = Date.UTC(wall.y, wall.mo - 1, wall.d, wall.h, wall.mi, wall.s || 0);
+    for (var i = 0; i < 3; i++) {
+      var off = tzOffsetMinutes(new Date(guess), zone);
+      var next = Date.UTC(wall.y, wall.mo - 1, wall.d, wall.h, wall.mi, wall.s || 0) - off * 60000;
+      if (next === guess) break;
+      guess = next;
+    }
+    return new Date(guess);
+  }
+  function offsetLabel(mins) {
+    var sign = mins < 0 ? "-" : "+", abs = Math.abs(mins);
+    return "UTC" + sign + Math.floor(abs / 60) + (abs % 60 ? ":" + String(abs % 60).padStart(2, "0") : "");
+  }
+
+
   var api = { ipToInt: ipToInt, intToIp: intToIp, maskToCidr: maskToCidr,
     subnetCalc: subnetCalc, parseCron: parseCron, cronNext: cronNext,
     cronDescribe: cronDescribe, chmodCalc: chmodCalc, raidCalc: raidCalc,
@@ -329,7 +606,12 @@
     makeUuid: makeUuid, uuidV4: uuidV4, base64Encode: base64Encode,
     base64Decode: base64Decode, urlEncode: urlEncode, urlDecode: urlDecode,
     detectEpochUnit: detectEpochUnit, epochToParts: epochToParts,
-    splitLines: splitLines, diffLines: diffLines };
+    splitLines: splitLines, diffLines: diffLines, parseCidr: parseCidr,
+    cidrOverlap: cidrOverlap, decodeJwt: decodeJwt, parseCertificate: parseCertificate,
+    parseMac: parseMac, formatMac: formatMac, randomMacBytes: randomMacBytes,
+    regexTest: regexTest, assessSpf: assessSpf, assessDmarc: assessDmarc,
+    assessDkim: assessDkim, tzOffsetMinutes: tzOffsetMinutes,
+    zonedWallToUtc: zonedWallToUtc, offsetLabel: offsetLabel };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -824,6 +1106,326 @@
         var cls = op.type === "add" ? "diff-add" : op.type === "remove" ? "diff-remove" : "diff-same";
         return '<div class="' + cls + '">' + esc(sign + op.text) + "</div>";
       }).join("") + "</div>";
+    });
+  }
+
+  function copyBtn(text) {
+    return ' <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="' +
+      esc(text) + '">Copy</button>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-copy-text]") : null;
+    if (b) copyText(b.getAttribute("data-copy-text"), b);
+  });
+  function statusBadge(status) {
+    var label = status === "pass" ? "Looks good" : status === "warn" ? "Needs attention" : "Missing";
+    return '<span class="status-badge status-' + status + '">' + label + "</span>";
+  }
+
+  if (kind === "worldclock") {
+    var zones = [
+      ["India (IST)", "Asia/Kolkata"], ["UTC", "UTC"], ["London", "Europe/London"],
+      ["Berlin", "Europe/Berlin"], ["Dubai", "Asia/Dubai"], ["Singapore", "Asia/Singapore"],
+      ["Tokyo", "Asia/Tokyo"], ["Sydney", "Australia/Sydney"],
+      ["New York (Eastern)", "America/New_York"], ["Chicago (Central)", "America/Chicago"],
+      ["Denver (Mountain)", "America/Denver"], ["Los Angeles (Pacific)", "America/Los_Angeles"]
+    ];
+    var clocksEl = $("wcClocks");
+    clocksEl.innerHTML = zones.map(function (z, i) {
+      return '<div class="clock-card"><h3>' + esc(z[0]) + '</h3><p class="clock-time" id="wcClock' + i +
+        '"></p><p class="muted" id="wcClockMeta' + i + '"></p></div>';
+    }).join("");
+    var tick = function () {
+      var now = new Date();
+      zones.forEach(function (z, i) {
+        try {
+          $("wcClock" + i).textContent = new Intl.DateTimeFormat("en-GB",
+            { timeZone: z[1], hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(now);
+          $("wcClockMeta" + i).textContent = new Intl.DateTimeFormat("en-GB",
+            { timeZone: z[1], weekday: "short", day: "numeric", month: "short" }).format(now) +
+            " · " + offsetLabel(tzOffsetMinutes(now, z[1]));
+        } catch (e) { $("wcClock" + i).textContent = "Unavailable"; }
+      });
+    };
+    tick();
+    var timer = setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { clearInterval(timer); timer = null; }
+      else if (!timer) { tick(); timer = setInterval(tick, 1000); }
+    });
+    var allZones = [];
+    try { allZones = Intl.supportedValuesOf("timeZone"); } catch (e) { allZones = []; }
+    if (!allZones.length) allZones = zones.map(function (z) { return z[1]; });
+    if (allZones.indexOf("UTC") === -1) allZones.unshift("UTC");
+    var opts = allZones.map(function (z) {
+      return '<option value="' + esc(z) + '">' + esc(z.replace(/_/g, " ")) + "</option>";
+    }).join("");
+    $("wcFrom").innerHTML = opts; $("wcTo").innerHTML = opts;
+    var localZone = "UTC";
+    try { localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) {}
+    $("wcFrom").value = allZones.indexOf(localZone) !== -1 ? localZone : "Asia/Kolkata";
+    $("wcTo").value = "UTC";
+    var setNow = function () {
+      var d = new Date(), pad = function (n) { return String(n).padStart(2, "0"); };
+      $("wcWhen").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+        "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    };
+    setNow();
+    $("wcNow").addEventListener("click", setNow);
+    $("wcForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = $("wcWhen").value, out = $("wcOut");
+      var m = v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/);
+      if (!m) { out.innerHTML = '<p class="form-error">Pick a date and time first.</p>'; return; }
+      var from = $("wcFrom").value, to = $("wcTo").value;
+      var instant = zonedWallToUtc({ y: +m[1], mo: +m[2], d: +m[3], h: +m[4], mi: +m[5], s: +(m[6] || 0) }, from);
+      var fmtIn = function (zone) {
+        return new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short",
+          day: "numeric", month: "short", year: "numeric", hour: "2-digit",
+          minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(instant);
+      };
+      out.innerHTML = rows([
+        ["In " + from.replace(/_/g, " "), fmtIn(from) + " (" + offsetLabel(tzOffsetMinutes(instant, from)) + ")"],
+        ["In " + to.replace(/_/g, " "), fmtIn(to) + " (" + offsetLabel(tzOffsetMinutes(instant, to)) + ")"],
+        ["In UTC", instant.toISOString().replace("T", " ").replace(".000Z", " UTC")]
+      ]);
+    });
+  }
+
+  if (kind === "cert") {
+    $("certForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = $("certOut"), r = parseCertificate($("certPem").value);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      var now = new Date();
+      var days = Math.floor((r.notAfter - now) / 86400000);
+      var status = r.notAfter < now ? "Expired" :
+        r.notBefore > now ? "Not yet valid" :
+        days < 30 ? "Expiring soon" : "Valid";
+      var cls = status === "Valid" ? "form-success" : "form-error";
+      out.innerHTML = '<p class="' + cls + '">' + status + ": " +
+        (days >= 0 ? days + " days remaining." : "expired " + Math.abs(days) + " days ago.") + "</p>" +
+        rows([
+          ["Subject", r.subject || "Not set"],
+          ["Issuer", r.issuer || "Not set"],
+          ["Names covered (SAN)", r.sans.length ? r.sans.join(", ") : "None listed"],
+          ["Issued (not before)", r.notBefore.toUTCString()],
+          ["Expires (not after)", r.notAfter.toUTCString()],
+          ["Serial number", r.serial]
+        ]);
+    });
+    $("certHostForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var host = $("certHost").value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/:\d+$/, "");
+      var out = $("certHostOut");
+      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host)) {
+        out.innerHTML = '<p class="form-error">Enter a hostname like example.com, without https or paths.</p>';
+        return;
+      }
+      var fetchCmd = "openssl s_client -connect " + host + ":443 -servername " + host +
+        " </dev/null 2>/dev/null | openssl x509 -outform PEM > " + host + ".pem";
+      var datesCmd = "openssl x509 -in " + host + ".pem -noout -subject -issuer -dates";
+      var checkCmd = "openssl x509 -in " + host + ".pem -noout -checkend 2592000";
+      out.innerHTML = "<p>Run these in a terminal with OpenSSL. The last command succeeds silently if the certificate is valid for at least 30 more days, and prints a warning if not.</p>" +
+        rows([["1. Download the certificate", fetchCmd],
+              ["2. Show subject, issuer and dates", datesCmd],
+              ["3. Check 30 days of validity", checkCmd]]) +
+        '<p style="margin-top:14px">Copy step 1' + copyBtn(fetchCmd) + " step 2" + copyBtn(datesCmd) +
+        " step 3" + copyBtn(checkCmd) + "</p>" +
+        '<p class="muted">You can also open ' + esc(host) + ".pem and paste its contents into the checker above.</p>";
+    });
+  }
+
+  if (kind === "jwt") {
+    $("jwtForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = $("jwtOut"), r = decodeJwt($("jwtInput").value);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      var p = r.payload, nowSec = Math.floor(Date.now() / 1000), lines = [];
+      var timeRow = function (label, val) {
+        if (typeof val !== "number") return null;
+        return [label, new Date(val * 1000).toUTCString() + " (" + val + ")"];
+      };
+      [timeRow("Issued at (iat)", p.iat), timeRow("Not before (nbf)", p.nbf),
+       timeRow("Expires (exp)", p.exp)].forEach(function (row) { if (row) lines.push(row); });
+      var status = "";
+      if (typeof p.exp === "number") {
+        status = p.exp < nowSec
+          ? '<p class="form-error">Expired ' + Math.floor((nowSec - p.exp) / 60) + " minutes ago.</p>"
+          : '<p class="form-success">Not expired. Valid for about ' + Math.floor((p.exp - nowSec) / 60) + " more minutes.</p>";
+      }
+      if (r.header.alg && String(r.header.alg).toLowerCase() === "none")
+        status += '<p class="form-error">Warning: alg is none, meaning no signature. Servers should reject this.</p>';
+      out.innerHTML = status +
+        '<p class="muted">Signature ' + (r.signaturePresent ? "present but not verified here" : "missing") +
+        ". Decoding is not verification.</p>" +
+        "<h3>Header</h3><pre class=\"code-block\">" + esc(JSON.stringify(r.header, null, 2)) + "</pre>" +
+        "<h3>Payload</h3><pre class=\"code-block\">" + esc(JSON.stringify(p, null, 2)) + "</pre>" +
+        (lines.length ? rows(lines) : "");
+    });
+  }
+
+  if (kind === "hash") {
+    $("hashForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = $("hashOut"), text = $("hashInput").value;
+      if (!window.crypto || !crypto.subtle) {
+        out.innerHTML = '<p class="form-error">Web Crypto is not available in this browser context. It needs a secure https page.</p>';
+        return;
+      }
+      var data = new TextEncoder().encode(text);
+      var algos = ["SHA-1", "SHA-256", "SHA-384", "SHA-512"];
+      out.innerHTML = '<p class="muted">Hashing...</p>';
+      Promise.all(algos.map(function (a) { return crypto.subtle.digest(a, data); }))
+        .then(function (bufs) {
+          out.innerHTML = rows(algos.map(function (a, i) {
+            var hex = Array.prototype.map.call(new Uint8Array(bufs[i]),
+              function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+            return [a, hex];
+          })) + '<p style="margin-top:14px">' + algos.map(function (a, i) {
+            var hex = Array.prototype.map.call(new Uint8Array(bufs[i]),
+              function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+            return "Copy " + a + copyBtn(hex);
+          }).join(" ") + "</p>";
+        })
+        .catch(function () {
+          out.innerHTML = '<p class="form-error">Hashing failed in this browser. Try a shorter input.</p>';
+        });
+    });
+  }
+
+  if (kind === "emailauth") {
+    var dohTxt = function (name) {
+      return fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=TXT",
+        { headers: { accept: "application/dns-json" } })
+        .then(function (r) { if (!r.ok) throw new Error("resolver " + r.status); return r.json(); })
+        .then(function (data) {
+          return (data.Answer || []).filter(function (a) { return a.type === 16; })
+            .map(function (a) { return a.data.replace(/^"|"$/g, "").replace(/" "/g, ""); });
+        });
+    };
+    $("eaForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var domain = $("eaDomain").value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^@/, "");
+      var selector = $("eaSelector").value.trim();
+      var out = $("eaOut");
+      if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)) {
+        out.innerHTML = '<p class="form-error">Enter a domain like example.com, without https or paths.</p>';
+        return;
+      }
+      if (selector && !/^[a-z0-9._-]+$/i.test(selector)) {
+        out.innerHTML = '<p class="form-error">Selector should be a short label like google or selector1.</p>';
+        return;
+      }
+      out.innerHTML = '<p class="muted">Checking records for ' + esc(domain) + "...</p>";
+      var jobs = [dohTxt(domain), dohTxt("_dmarc." + domain)];
+      if (selector) jobs.push(dohTxt(selector + "._domainkey." + domain));
+      Promise.all(jobs).then(function (res) {
+        var block = function (title, r) {
+          return "<h3>" + title + " " + statusBadge(r.status) + "</h3><p>" + esc(r.detail) + "</p>" +
+            (r.record ? '<pre class="code-block">' + esc(r.record) + "</pre>" : "");
+        };
+        var html = block("SPF", assessSpf(res[0])) + block("DMARC", assessDmarc(res[1]));
+        html += selector ? block("DKIM (" + esc(selector) + ")", assessDkim(res[2]))
+          : "<h3>DKIM</h3><p>Not checked. Add the selector from a sent email header to check the DKIM key.</p>";
+        out.innerHTML = html;
+      }).catch(function () {
+        out.innerHTML = '<p class="form-error">DNS lookup failed. Check your connection and try again. The records may still be fine, this only means the lookup did not complete.</p>';
+      });
+    });
+  }
+
+  if (kind === "regex") {
+    $("rxForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = $("rxText").value, out = $("rxOut");
+      var r = regexTest($("rxPattern").value, $("rxFlags").value, text);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      if (!r.matches.length) {
+        out.innerHTML = '<p class="form-error">No matches in the test text.</p>';
+        return;
+      }
+      var highlighted = "", last = 0;
+      r.matches.forEach(function (mt) {
+        highlighted += esc(text.slice(last, mt.index)) + "<mark>" + esc(mt.match) + "</mark>";
+        last = mt.index + mt.match.length;
+      });
+      highlighted += esc(text.slice(last));
+      out.innerHTML = '<p class="form-success">' + r.matches.length + " match" +
+        (r.matches.length === 1 ? "" : "es") + " found" +
+        (r.truncated ? " (stopped at 1,000)" : "") + ".</p>" +
+        '<pre class="code-block regex-highlight">' + highlighted + "</pre>" +
+        rows(r.matches.slice(0, 50).map(function (mt, i) {
+          var groups = mt.groups.map(function (g, gi) {
+            return "$" + (gi + 1) + "=" + (g === undefined ? "(not set)" : g);
+          }).join(", ");
+          return ["Match " + (i + 1) + " at index " + mt.index,
+            mt.match + (groups ? "   [" + groups + "]" : "")];
+        })) +
+        (r.matches.length > 50 ? '<p class="muted">Showing the first 50 matches in the list. All are highlighted above.</p>' : "");
+    });
+  }
+
+  if (kind === "cidr") {
+    $("cidrForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = $("cidrOut");
+      var a = parseCidr($("cidrA").value), b = parseCidr($("cidrB").value);
+      if (!a || !b) {
+        out.innerHTML = '<p class="form-error">Enter networks like 10.0.0.0/16, or a network and a plain IP like 10.0.5.42.</p>';
+        return;
+      }
+      var describe = function (label, r) {
+        return [label, r.network + "/" + r.cidr + "  range " + r.network + " to " + r.broadcast +
+          ", " + fmt(r.totalAddresses) + " addresses, " + fmt(r.usableHosts) + " usable hosts"];
+      };
+      if (!b.hasPrefix) {
+        var inside = b.start >= a.start && b.start <= a.end;
+        out.innerHTML = '<p class="' + (inside ? "form-success" : "form-error") + '">' +
+          esc(b.ip) + (inside ? " is inside " : " is not inside ") + a.network + "/" + a.cidr + ".</p>" +
+          rows([describe("Network", a), ["IP tested", b.ip]]);
+        return;
+      }
+      var r = cidrOverlap($("cidrA").value, $("cidrB").value);
+      var verdict = !r.overlap ? "No overlap. These networks are separate."
+        : r.aContainsB && r.bContainsA ? "These are the same network range."
+        : r.aContainsB ? "Overlap: the second network sits fully inside the first."
+        : r.bContainsA ? "Overlap: the first network sits fully inside the second."
+        : "Partial overlap. The shared range is " + r.overlapStart + " to " + r.overlapEnd + ".";
+      out.innerHTML = '<p class="' + (r.overlap ? "form-error" : "form-success") + '">' + esc(verdict) + "</p>" +
+        rows([describe("First network", a), describe("Second network", b)]);
+    });
+  }
+
+  if (kind === "mac") {
+    $("macForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = $("macOut"), bytes = parseMac($("macInput").value);
+      if (!bytes) {
+        out.innerHTML = '<p class="form-error">Enter a MAC address with 12 hex digits, in colon, hyphen, Cisco dotted or plain style.</p>';
+        return;
+      }
+      var f = formatMac(bytes);
+      out.innerHTML = rows([
+        ["Colon style", f.colon], ["Hyphen style", f.hyphen],
+        ["Cisco dotted style", f.cisco], ["Plain hex", f.plain],
+        ["Type", (f.multicast ? "Multicast" : "Unicast") + ", " +
+          (f.locallyAdministered ? "locally administered" : "globally administered (vendor assigned)")]
+      ]) + '<p style="margin-top:14px">Copy colon' + copyBtn(f.colon) + " hyphen" + copyBtn(f.hyphen) +
+        " Cisco" + copyBtn(f.cisco) + "</p>";
+    });
+    $("macGenForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var count = Math.min(100, Math.max(1, Number($("macCount").value) || 5));
+      $("macCount").value = count;
+      var list = [];
+      for (var i = 0; i < count; i++) {
+        var rand = new Uint8Array(6);
+        crypto.getRandomValues(rand);
+        list.push(formatMac(randomMacBytes(rand)).colon);
+      }
+      $("macGenOut").innerHTML = '<pre class="code-block">' + esc(list.join("\n")) + "</pre>" +
+        '<p style="margin-top:14px">Copy all' + copyBtn(list.join("\n")) + "</p>";
     });
   }
 })();

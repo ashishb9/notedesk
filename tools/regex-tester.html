@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regex Tester | NoteDesk</title>
+<meta name="description" content="Test a regular expression against sample text with highlighted matches, groups and clear error messages.">
+<link rel="canonical" href="https://notedeskapp.com/tools/regex-tester.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regex Tester | NoteDesk">
+<meta property="og:description" content="Test a regular expression against sample text with highlighted matches, groups and clear error messages.">
+<meta property="og:url" content="https://notedeskapp.com/tools/regex-tester.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Regex Tester", "item": "https://notedeskapp.com/tools/regex-tester.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "My pattern is valid but finds nothing. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Usually an escaping issue. In a pattern typed here, write \\d for a digit, not double escaped. Also check the i flag if case might differ, and test against a short known sample before a whole log file."}}, {"@type": "Question", "name": "What is a capture group?", "acceptedAnswer": {"@type": "Answer", "text": "Text inside parentheses is captured separately. The match list shows each group, which is how you extract the year, month and day from a date pattern instead of just finding the date."}}, {"@type": "Question", "name": "Can a regex hang the page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, badly nested patterns on long text can take extremely long, which is called catastrophic backtracking. This tester limits input size, but if a pattern feels slow on small text, simplify it before using it anywhere real."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="regex">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Regex Tester</h1>
+    <p class="lede">Test a regular expression against sample text with highlighted matches, groups and clear error messages.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<form id="rxForm">
+  <div class="form-group"><label for="rxPattern">Pattern</label>
+  <input id="rxPattern" type="text" autocomplete="off" spellcheck="false" placeholder="For example (\d{4})-(\d{2})-(\d{2})"></div>
+  <div class="form-group"><label for="rxFlags">Flags</label>
+  <input id="rxFlags" type="text" autocomplete="off" spellcheck="false" value="g" placeholder="Any of g i m s u y">
+  <p class="muted">g finds all matches, i ignores case, m makes ^ and $ match per line, s lets . match new lines.</p></div>
+  <div class="form-group"><label for="rxText">Test text</label>
+  <textarea id="rxText" rows="6" spellcheck="false" placeholder="Paste sample text, for example log lines with dates like 2026-12-23"></textarea></div>
+  <button class="btn btn-primary" type="submit">Test pattern</button>
+</form>
+<div id="rxOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Enter a pattern, set flags, paste sample text and press Test pattern. Matches are highlighted in the text, and each match is listed with its position and any capture groups, so you can see exactly what your pattern pulls out.</p><p>This uses the JavaScript regex engine, which matches what browsers and Node.js do. Most everyday patterns behave the same in Python, PowerShell and grep, but lookaheads and some escapes differ between engines.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>My pattern is valid but finds nothing. Why?</h3><p>Usually an escaping issue. In a pattern typed here, write \d for a digit, not double escaped. Also check the i flag if case might differ, and test against a short known sample before a whole log file.</p><h3>What is a capture group?</h3><p>Text inside parentheses is captured separately. The match list shows each group, which is how you extract the year, month and day from a date pattern instead of just finding the date.</p><h3>Can a regex hang the page?</h3><p>Yes, badly nested patterns on long text can take extremely long, which is called catastrophic backtracking. This tester limits input size, but if a pattern feels slow on small text, simplify it before using it anywhere real.</p></section>
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="text-diff.html">Text Diff Checker</a></li><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

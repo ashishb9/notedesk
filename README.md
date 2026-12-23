@@ -8,12 +8,15 @@ JavaScript only, no build step.
 ## Site structure
 
 - `index.html` homepage: tool grid, troubleshooters, quizzes, notes link
-- `tools.html` plus `tools/*.html`: 16 tools. Subnet calculator, password
+- `tools.html` plus `tools/*.html`: 24 tools. Subnet calculator, password
   generator, PowerShell command builder, cron expression builder, chmod
   calculator, JSON formatter, DNS record checker, common ports reference,
   RAID calculator, bandwidth calculator, UUID generator, Base64 and URL
   encoding tools, Unix timestamp converter, HTTP status codes reference,
-  Windows event ID lookup, text diff checker. Logic lives in `tools.js`.
+  Windows event ID lookup, text diff checker, world clock and time
+  zone converter, certificate expiry checker, JWT decoder, hash
+  generator, email authentication checker, regex tester, CIDR overlap
+  checker, MAC address tools. Logic lives in `tools.js`.
 - `troubleshoot.html` plus `troubleshoot/*.html`: 6 interactive yes or no
   decision trees (Wi-Fi, Outlook, slow PC, printer, PC will not turn on,
   VPN internal sites). Data is a JSON block on each page, engine in
@@ -28,7 +31,7 @@ JavaScript only, no build step.
 - `notes.html`, `notes/*.html`, `notes.json`: the notes library. One static
   page per note, generated from `notes.json`.
 - `about.html`, `contact.html`, `404.html`. The notes library has 39 notes
-  and the sitemap lists 73 URLs.
+  and the sitemap lists 81 URLs.
 - `style.css` shared styles (dark and light themes), `script.js` shared
   behaviour (theme toggle, notes index, contact form, analytics switch).
 - `CNAME` tells GitHub Pages the custom domain. Do not remove it.

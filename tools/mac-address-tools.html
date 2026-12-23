@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAC Address Formatter and Generator | NoteDesk</title>
+<meta name="description" content="Format a MAC address in colon, hyphen, Cisco and plain styles, check its type, or generate random locally administered addresses.">
+<link rel="canonical" href="https://notedeskapp.com/tools/mac-address-tools.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MAC Address Formatter and Generator | NoteDesk">
+<meta property="og:description" content="Format a MAC address in colon, hyphen, Cisco and plain styles, check its type, or generate random locally administered addresses.">
+<meta property="og:url" content="https://notedeskapp.com/tools/mac-address-tools.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "MAC Address Formatter and Generator", "item": "https://notedeskapp.com/tools/mac-address-tools.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do systems want different MAC formats?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single standard. Windows tools tend to show hyphens, Linux shows colons, and Cisco gear uses dotted groups of four hex digits. They are the same address, just written differently."}}, {"@type": "Question", "name": "What does locally administered mean?", "acceptedAnswer": {"@type": "Answer", "text": "One bit in the first octet marks whether the address came from a manufacturer or was set locally. Locally administered addresses are meant for labs, virtual machines and privacy randomisation, which is what the generator produces."}}, {"@type": "Question", "name": "Can two devices share a MAC address?", "acceptedAnswer": {"@type": "Answer", "text": "On the same network, no. Duplicate MACs cause flapping connections and traffic going to the wrong device. It happens most often when virtual machines are cloned without regenerating their addresses."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="mac">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>MAC Address Formatter and Generator</h1>
+    <p class="lede">Format a MAC address in colon, hyphen, Cisco and plain styles, check its type, or generate random locally administered addresses.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<form id="macForm">
+  <div class="form-group"><label for="macInput">MAC address</label>
+  <input id="macInput" type="text" autocomplete="off" spellcheck="false" placeholder="For example aa:bb:cc:dd:ee:ff, AA-BB-CC-DD-EE-FF or aabb.ccdd.eeff"></div>
+  <button class="btn btn-primary" type="submit">Format address</button>
+</form>
+<div id="macOut" class="tool-output" aria-live="polite"></div>
+<form id="macGenForm" style="margin-top:28px">
+  <div class="form-group"><label for="macCount">How many random addresses</label>
+  <input id="macCount" type="number" min="1" max="100" value="5"></div>
+  <button class="btn btn-primary" type="submit">Generate random MACs</button>
+  <p class="muted">Generated addresses are locally administered and unicast, the safe kind for labs and virtual machines, so they will not clash with a real vendor address.</p>
+</form>
+<div id="macGenOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Paste a MAC address in any common style and press Format address. You get it back in colon, hyphen, Cisco dotted and plain hex styles, each ready to copy into whichever system is asking, plus whether it is unicast or multicast and globally or locally administered.</p><p>The generator creates random locally administered unicast addresses for lab virtual machines and testing. Those are the addresses set aside for exactly this use, so they do not impersonate a real manufacturer.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Why do systems want different MAC formats?</h3><p>There is no single standard. Windows tools tend to show hyphens, Linux shows colons, and Cisco gear uses dotted groups of four hex digits. They are the same address, just written differently.</p><h3>What does locally administered mean?</h3><p>One bit in the first octet marks whether the address came from a manufacturer or was set locally. Locally administered addresses are meant for labs, virtual machines and privacy randomisation, which is what the generator produces.</p><h3>Can two devices share a MAC address?</h3><p>On the same network, no. Duplicate MACs cause flapping connections and traffic going to the wrong device. It happens most often when virtual machines are cloned without regenerating their addresses.</p></section>
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="common-ports.html">Common Ports Reference</a></li><li><a href="subnet-calculator.html">Subnet Calculator</a></li><li><a href="../quiz/networking-basics.html">Networking Basics Quiz</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

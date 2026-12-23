@@ -73,4 +73,12 @@
   <url><loc>https://notedeskapp.com/troubleshoot/vpn-connected-internal-sites-not-opening.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/wifi-connected-but-no-internet.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/windows-pc-slow-after-update.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/world-clock.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/certificate-expiry-checker.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/jwt-decoder.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/hash-generator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/email-authentication-checker.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/regex-tester.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/cidr-overlap-checker.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/tools/mac-address-tools.html</loc><priority>0.8</priority></url>
 </urlset>

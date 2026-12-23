@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Clock and Time Zone Converter | NoteDesk</title>
+<meta name="description" content="See the current time in major cities and convert a date and time between any two time zones.">
+<link rel="canonical" href="https://notedeskapp.com/tools/world-clock.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="World Clock and Time Zone Converter | NoteDesk">
+<meta property="og:description" content="See the current time in major cities and convert a date and time between any two time zones.">
+<meta property="og:url" content="https://notedeskapp.com/tools/world-clock.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "World Clock and Time Zone Converter", "item": "https://notedeskapp.com/tools/world-clock.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the offset change during the year?", "acceptedAnswer": {"@type": "Answer", "text": "Many zones move their clocks for daylight saving. London is UTC+0 in winter and UTC+1 in summer, and US zones shift by an hour too. India, Dubai, Singapore and Tokyo do not change. The converter uses the offset that applies on the date you pick, not just today."}}, {"@type": "Question", "name": "What is the safest zone for logs and tickets?", "acceptedAnswer": {"@type": "Answer", "text": "UTC. It never shifts for daylight saving, so a UTC time means the same moment everywhere. When a vendor asks when something happened, giving UTC plus your local time avoids most confusion."}}, {"@type": "Question", "name": "A meeting invite shows the wrong time. What do I check?", "acceptedAnswer": {"@type": "Answer", "text": "Check the zone the invite was created in, and whether daylight saving starts or ends between now and the meeting date. Converting the exact meeting date here shows the offset that will apply then."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="worldclock">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>World Clock and Time Zone Converter</h1>
+    <p class="lede">See the current time in major cities and convert a date and time between any two time zones.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<div id="wcClocks" class="clock-grid" aria-live="off"></div>
+<form id="wcForm" style="margin-top:28px">
+  <div class="form-group"><label for="wcWhen">Date and time to convert</label>
+  <input id="wcWhen" type="datetime-local" step="1"></div>
+  <div class="form-group"><label for="wcFrom">From time zone</label><select id="wcFrom"></select></div>
+  <div class="form-group"><label for="wcTo">To time zone</label><select id="wcTo"></select></div>
+  <div class="tree-actions">
+    <button class="btn btn-primary" type="submit">Convert</button>
+    <button class="btn btn-ghost-dark" type="button" id="wcNow">Use current time</button>
+  </div>
+</form>
+<div id="wcOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>The clocks at the top update every second for India, UTC, London, Berlin, Dubai, Singapore, Tokyo, Sydney and the main US zones, with the UTC offset for each. That offset is worked out for today, so daylight saving is already included.</p><p>To convert, pick a date and time, choose the zone that time is written in, choose the zone you want it in, and press Convert. The full zone list comes from your browser, so it stays correct without updates from this site.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Why does the offset change during the year?</h3><p>Many zones move their clocks for daylight saving. London is UTC+0 in winter and UTC+1 in summer, and US zones shift by an hour too. India, Dubai, Singapore and Tokyo do not change. The converter uses the offset that applies on the date you pick, not just today.</p><h3>What is the safest zone for logs and tickets?</h3><p>UTC. It never shifts for daylight saving, so a UTC time means the same moment everywhere. When a vendor asks when something happened, giving UTC plus your local time avoids most confusion.</p><h3>A meeting invite shows the wrong time. What do I check?</h3><p>Check the zone the invite was created in, and whether daylight saving starts or ends between now and the meeting date. Converting the exact meeting date here shows the offset that will apply then.</p></section>
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="timestamp-converter.html">Unix Timestamp Converter</a></li><li><a href="cron-expression-builder.html">Cron Expression Builder</a></li><li><a href="../notes/application-support-triage-reproduce-isolate-escalate.html">Application Support Triage: Reproduce, Isolate, Escalate</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>
