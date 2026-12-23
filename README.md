@@ -1,70 +1,62 @@
 # NoteDesk
 
-Personal tech reference site of Ashish B, Application Support Engineer.
-Live at https://notedeskapp.com
+Free IT tools, step by step troubleshooters, practice quizzes and plain
+troubleshooting notes. Live at https://notedeskapp.com, hosted on GitHub
+Pages from the `main` branch of this repository. Static HTML, CSS and
+JavaScript only, no build step.
 
-Short, tested fixes for Windows, Linux, networking and everyday support
-work. Problem first, then the fix in numbered steps. No filler.
+## Site structure
 
-## Structure
-
-- `index.html` homepage
-- `notes.html` searchable, filterable notes index
-- `notes/<slug>.html` one generated page per note
-- `notes.json` the source data for every note
+- `index.html` homepage: tool grid, troubleshooters, quizzes, notes link
+- `tools.html` plus `tools/*.html`: subnet calculator, password generator,
+  PowerShell command builder, cron expression builder, chmod calculator,
+  JSON formatter, DNS record checker, common ports reference, RAID
+  calculator, bandwidth calculator. Logic lives in `tools.js`.
+- `troubleshoot.html` plus `troubleshoot/*.html`: interactive yes or no
+  decision trees. Data is a JSON block on each page, engine in
+  `troubleshoot.js`.
+- `quiz.html` plus `quiz/*.html`: practice quizzes. Data is a JSON block
+  on each page, engine in `quiz.js`.
+- `notes.html`, `notes/*.html`, `notes.json`: the notes library. One static
+  page per note, generated from `notes.json`.
 - `about.html`, `contact.html`, `404.html`
-- `style.css` and `script.js` shared design system and behavior
-- `tools/generate_notes.py` builds note pages and `sitemap.xml`
-- `img/` images (favicon, profile photo)
+- `style.css` shared styles (dark and light themes), `script.js` shared
+  behaviour (theme toggle, notes index, contact form, analytics switch).
+- `CNAME` tells GitHub Pages the custom domain. Do not remove it.
 
 ## Adding a note
 
-1. Add an entry to `notes.json` with a unique `id`, `title`, `category`,
-   `problem`, and `fixes` (each fix has a `title` and `steps`).
-   Categories: windows, linux, web, dev, productivity, cybersecurity.
-   Steps may contain simple HTML such as `<code>` and `<kbd>`.
-2. Run the generator from the repository root:
+1. Add the entry to `notes.json` following the existing shape.
+2. Run `python3 tools/generate_notes.py` from the repository root. This
+   regenerates every note page and `sitemap.xml` (the sitemap is built by
+   scanning the repository, so tool, troubleshooter and quiz pages stay
+   listed).
+3. Commit `notes.json`, the generated `notes/` files and `sitemap.xml`.
 
-   ```
-   python3 tools/generate_notes.py
-   ```
+## Adding a tool, troubleshooter or quiz
 
-   This writes `notes/<slug>.html` for every note and refreshes
-   `sitemap.xml`.
-3. Commit `notes.json`, the generated files in `notes/`, and
-   `sitemap.xml`. The homepage, index, search and topic counts update
-   automatically from `notes.json`.
-
-## Deployment
-
-Plain static HTML, CSS and JavaScript. No build step at deploy time.
-Pushing to `main` publishes the site through the existing static host.
-The contact form posts to Web3Forms from the browser.
-
-## License
-
-See `LICENSE`.
+Copy an existing page in `tools/`, `troubleshoot/` or `quiz/`, keep the
+header, footer and meta pattern, and add a card linking to it on the
+matching index page (and the homepage if it earns a spot). Tool logic goes
+in `tools.js` keyed by the page's `data-tool` attribute. Troubleshooters
+and quizzes only need their JSON data block edited. Then run
+`python3 tools/generate_notes.py` once to refresh the sitemap.
 
 ## Analytics (optional, off by default)
 
-Visitor counting uses GoatCounter: free for personal sites, privacy
-friendly, no cookies and no consent banner needed. It is disabled
-until a site code is set, and while disabled the site makes no
-analytics requests at all.
+Analytics uses GoatCounter, which is free and does not use cookies. Nothing
+is loaded until a code is set.
 
-To enable it:
+1. Sign up free at https://www.goatcounter.com and create a site. You get a
+   code like `notedesk` (your stats live at `https://notedesk.goatcounter.com`).
+2. In `script.js`, set `GOATCOUNTER_CODE` to that code.
+3. Commit and push. Page views start appearing in your GoatCounter dashboard.
 
-1. Create a free account at https://www.goatcounter.com and choose a
-   site code, for example `notedesk`. Your dashboard will be at
-   `https://notedesk.goatcounter.com`.
-2. In `script.js`, set `GOATCOUNTER_CODE` to that code:
-   `var GOATCOUNTER_CODE = "notedesk";`
-3. Commit and push `script.js`. Counting starts on the next page load.
+## Housekeeping
 
-## Repository tidy
-
-`img/tech-pattern.jpg` (about 1.4 MB) and `ticker.js` are leftovers
-from the previous design and are not referenced by any page. They are
-safe to delete. Deletion cannot be done through the snapshot push
-route, so remove them in the GitHub web UI: open the file, click the
-trash icon, and commit the deletion to `main`.
+`img/tech-pattern.jpg` (about 1.4 MB) is no longer referenced by any page
+and is safe to delete. The push route used for site updates cannot delete
+files, so delete it in the GitHub web UI: open the repository, go to the
+`img` folder, click `tech-pattern.jpg`, click the trash icon (Delete this
+file), then Commit changes. `ticker.js` is also unused and can be deleted
+the same way.

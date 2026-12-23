@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi connected but no internet | NoteDesk Troubleshooter</title>
+<meta name="description" content="Your device says it is connected to Wi-Fi, but nothing loads. Answer a few questions to find which layer is broken.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/wifi-connected-but-no-internet.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wi-Fi connected but no internet | NoteDesk Troubleshooter">
+<meta property="og:description" content="Your device says it is connected to Wi-Fi, but nothing loads. Answer a few questions to find which layer is broken.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/wifi-connected-but-no-internet.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a></nav>
+    <h1>Wi-Fi connected but no internet</h1>
+    <p class="lede">Your device says it is connected to Wi-Fi, but nothing loads. Answer a few questions to find which layer is broken.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout-single">
+    <div class="tool-panel" id="treeMount" aria-live="polite"></div>
+    <p class="muted">Work through it in order and answer honestly. Each path ends at a concrete fix. If a step asks you to restart something, save your work first.</p>
+  </div></section>
+</main>
+<script type="application/json" id="treeData">{"start": "others", "relatedNote": {"href": "../notes/wifi-connected-but-no-internet.html", "title": "WiFi Connected but No Internet"}, "nodes": {"others": {"question": "Do other devices on the same Wi-Fi have internet?", "yes": "device", "no": "router", "hint": "Check a phone or another laptop on the same network."}, "router": {"question": "Does the router or modem show a red or blinking internet light?", "yes": "isp", "no": "restart-router"}, "isp": {"fix": {"title": "This looks like an internet line or provider problem", "steps": ["Restart the modem or router once: unplug it, wait 30 seconds, plug it back in, and give it 3 to 5 minutes.", "Check the cable from the wall socket or fibre box is firmly seated.", "If the internet light stays red, contact your provider and tell them the light status and when it started. This is on their side to fix."], "note": "Repeated restarts do not help a line fault. One clean restart, then escalate."}}, "restart-router": {"fix": {"title": "Restart the router cleanly", "steps": ["Unplug the router from power for 30 seconds, then plug it back in.", "Wait until the Wi-Fi and internet lights are steady, usually 2 to 3 minutes.", "Reconnect your device and test a website.", "If it works now but drops again daily, note the times. That pattern helps your provider, and a firmware update or router replacement may be needed."]}}, "device": {"question": "Does your device have a valid IP address, not one starting with 169.254?", "yes": "gateway", "no": "dhcp", "hint": "On Windows run ipconfig. A 169.254 address means the device never got an address from the router."}, "dhcp": {"fix": {"title": "Your device is not getting an IP address (DHCP problem)", "steps": ["Turn Wi-Fi off and on again, then reconnect.", "Forget the network and join it again, entering the password fresh.", "Release and renew the address with the commands below.", "If it still gets 169.254, restart the router. If only this device fails after that, update or reinstall its Wi-Fi driver."], "commands": ["ipconfig /release", "ipconfig /renew", "ipconfig /flushdns"]}}, "gateway": {"question": "Can you ping your router, usually 192.168.1.1 or 192.168.0.1?", "yes": "dns", "no": "signal", "hint": "Run the ping command below. Check ipconfig for your Default Gateway if unsure."}, "signal": {"fix": {"title": "Weak signal or a stuck Wi-Fi connection", "steps": ["Move closer to the router and test again. Walls, floors and metal objects weaken Wi-Fi a lot.", "Turn Wi-Fi off and on, or restart the device.", "Forget the network and reconnect.", "If 5 GHz is weak where you sit, try the 2.4 GHz band, which travels further."]}}, "dns": {"question": "Does pinging 8.8.8.8 work, while websites by name do not load?", "yes": "dnsfix", "no": "vpn", "hint": "This separates a DNS problem from a general connection problem."}, "dnsfix": {"fix": {"title": "DNS is failing, the connection itself is fine", "steps": ["Flush the local DNS cache with the command below.", "Set your DNS servers to a public resolver: 8.8.8.8 and 8.8.4.4, or 1.1.1.1.", "Restart the browser and test again.", "If it keeps breaking, check whether security software or a VPN is overriding DNS."], "commands": ["ipconfig /flushdns", "nslookup example.com", "nslookup example.com 8.8.8.8"]}}, "vpn": {"question": "Is a VPN or company proxy turned on?", "yes": "vpnfix", "no": "browser"}, "vpnfix": {"fix": {"title": "The VPN or proxy is likely blocking traffic", "steps": ["Disconnect the VPN and test a normal website.", "If it works without the VPN, reconnect and check whether the VPN client needs an update or a different server.", "For a company VPN, report it to your IT team with the time it started. Do not change company proxy settings yourself."]}}, "browser": {"question": "Does the problem happen in every browser and app, not just one?", "yes": "reset", "no": "oneapp"}, "oneapp": {"fix": {"title": "It is one app, not your connection", "steps": ["Fully close and reopen the app or browser.", "Clear that browser's cache, or test in a private window.", "Check the app is not set to offline mode or a manual proxy.", "Update the app. If only one site fails, the site itself may be down."]}}, "reset": {"fix": {"title": "Reset the Windows network stack", "steps": ["Run the commands below in an administrator Command Prompt.", "Restart the PC when they finish.", "Reconnect to Wi-Fi and test.", "If it still fails, update the Wi-Fi driver from the laptop maker's site, not a driver updater tool."], "commands": ["netsh winsock reset", "netsh int ip reset", "ipconfig /flushdns"], "note": "The IP reset can clear manually set IP or DNS settings. Note them down first if you use any."}}}}</script>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../troubleshoot.js"></script>
+</body>
+</html>

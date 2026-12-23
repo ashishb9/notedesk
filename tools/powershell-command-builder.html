@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerShell Command Builder | NoteDesk</title>
+<meta name="description" content="Pick a common admin task, fill in one box, and copy a ready to run PowerShell command.">
+<link rel="canonical" href="https://notedeskapp.com/tools/powershell-command-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PowerShell Command Builder | NoteDesk">
+<meta property="og:description" content="Pick a common admin task, fill in one box, and copy a ready to run PowerShell command.">
+<meta property="og:url" content="https://notedeskapp.com/tools/powershell-command-builder.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="powershell">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>PowerShell Command Builder</h1>
+    <p class="lede">Pick a common admin task, fill in one box, and copy a ready to run PowerShell command.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<form id="psForm" onsubmit="return false">
+  <div class="form-group"><label for="psTask">Task</label>
+  <select id="psTask">
+    <option value="service">Check a service</option>
+    <option value="restart">Restart a service</option>
+    <option value="ping">Test connection to a host</option>
+    <option value="port">Test a TCP port</option>
+    <option value="eventlog">Read recent event log entries</option>
+    <option value="largefiles">Find large files in a folder</option>
+    <option value="disk">Check disk space</option>
+    <option value="process">Find heavy processes</option>
+    <option value="uptime">Check last boot time</option>
+  </select></div>
+  <div class="form-group"><label for="psValue"><span id="psLabel">Service name</span></label>
+  <input id="psValue" type="text" autocomplete="off"></div>
+</form>
+<div class="terminal"><div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+<span class="terminal-title">PowerShell</span><button class="copy-btn" type="button" data-copy-target="psOut">Copy</button></div>
+<pre><code id="psOut"></code></pre></div>
+<p class="muted">Read the command before you run it, especially restart commands. Some need an elevated PowerShell window.</p>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Choose the task, type the service, host, folder or drive it applies to, and copy the command into PowerShell. Leaving the box empty uses the example value shown as placeholder text, so you can see the shape of the command first.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Do I need admin rights?</h3><p>Reading services, logs and disk space usually works without. Restarting a service normally needs PowerShell opened as administrator.</p><h3>Why does Test-NetConnection take a while?</h3><p>When a host does not reply, it waits for a timeout. A quick TcpTestSucceeded result of True or False is what you are looking for.</p></section>
+      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li><li><a href="../notes/powershell-remoting-access-denied-checklist.html">PowerShell Remoting Access Denied Checklist</a></li><li><a href="../notes/windows-service-stuck-in-stopping-state.html">Windows Service Stuck in Stopping State</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

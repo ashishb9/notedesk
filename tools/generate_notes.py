@@ -68,10 +68,10 @@ def head(title, description, canonical, prefix):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}/img/your-profile-pic.jpg">
+<meta property="og:image" content="{SITE}/img/favicon.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}/img/your-profile-pic.jpg">
-<meta property="og:image:alt" content="Ashish B, Application Support Engineer, NoteDesk">
+<meta name="twitter:image" content="{SITE}/img/favicon.png">
+<meta property="og:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="{prefix}img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +91,9 @@ def header(prefix, active=""):
   <div class="wrap header-inner">
     <a class="brand" href="{prefix}index.html"><img class="brand-logo" src="{prefix}img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="{prefix}index.html"{cls('home')}>Home</a>
+      <a href="{prefix}tools.html"{cls('tools')}>Tools</a>
+      <a href="{prefix}troubleshoot.html"{cls('troubleshoot')}>Troubleshoot</a>
+      <a href="{prefix}quiz.html"{cls('quiz')}>Quizzes</a>
       <a href="{prefix}notes.html"{cls('notes')}>Notes</a>
       <a href="{prefix}about.html"{cls('about')}>About</a>
       <a href="{prefix}contact.html"{cls('contact')}>Contact</a>
@@ -107,10 +109,12 @@ def footer(prefix):
   <div class="wrap footer-inner">
     <div>
       <p class="footer-brand"><img class="brand-logo" src="{prefix}img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="{prefix}index.html">Home</a>
+      <a href="{prefix}tools.html">Tools</a>
+      <a href="{prefix}troubleshoot.html">Troubleshoot</a>
+      <a href="{prefix}quiz.html">Quizzes</a>
       <a href="{prefix}notes.html">Notes</a>
       <a href="{prefix}about.html">About</a>
       <a href="{prefix}contact.html">Contact</a>
@@ -225,8 +229,22 @@ def main():
         note["_slug"] = slug
         with open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8") as fh:
             fh.write(note_page(note, notes))
-    urls = [("/", "1.0"), ("/notes.html", "0.9"), ("/about.html", "0.7"), ("/contact.html", "0.6")]
-    urls += [(f"/notes/{n['_slug']}.html", "0.8") for n in notes]
+    # Sitemap covers every public page on disk, so tools, troubleshooters
+    # and quizzes stay listed when notes are regenerated.
+    priority = {"/": "1.0", "/tools.html": "0.9", "/notes.html": "0.9",
+                "/troubleshoot.html": "0.8", "/quiz.html": "0.8",
+                "/about.html": "0.7", "/contact.html": "0.6"}
+    paths = ["/"]
+    for dirpath, _dirs, files in os.walk(ROOT):
+        for name in sorted(files):
+            if not name.endswith(".html") or name == "404.html":
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
+            if rel == "index.html":
+                continue
+            paths.append("/" + rel)
+    urls = [(path, priority.get(path, "0.8")) for path in sorted(set(paths),
+            key=lambda x: (x != "/", x))]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, priority in urls:
         lines.append(f"  <url><loc>{SITE}{path}</loc><priority>{priority}</priority></url>")

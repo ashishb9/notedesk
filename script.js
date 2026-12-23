@@ -104,7 +104,7 @@
     });
   }
 
-  var needsNotes = document.querySelector("[data-home]") || document.querySelector("[data-notes-index]");
+  var needsNotes = document.querySelector("[data-notes-index]");
   if (!needsNotes) return;
 
   fetch("notes.json").then(function (r) { return r.json(); }).then(function (notes) {
@@ -114,53 +114,12 @@
       var target = notes.filter(function (n) { return String(n.id) === hashMatch[1]; })[0];
       if (target) { window.location.replace(noteUrl(target)); return; }
     }
-    if (document.querySelector("[data-home]")) renderHome(notes);
     if (document.querySelector("[data-notes-index]")) renderIndex(notes);
   }).catch(function () {
     document.querySelectorAll("[data-notes-fallback]").forEach(function (el) {
       el.innerHTML = '<div class="empty-state">Notes could not be loaded. Please refresh the page.</div>';
     });
   });
-
-  function renderHome(notes) {
-    var counts = {};
-    var methods = 0;
-    notes.forEach(function (n) { counts[n.category] = (counts[n.category] || 0) + 1; methods += (n.fixes || []).length; });
-    var latest = notes.slice().sort(function (a, b) { return b.id - a.id; })[0];
-
-    var stats = document.querySelector("[data-stats]");
-    if (stats) {
-      stats.innerHTML =
-        '<div class="stat"><strong>' + notes.length + '</strong><span>field notes</span></div>' +
-        '<div class="stat"><strong>' + Object.keys(counts).length + '</strong><span>topics</span></div>' +
-        '<div class="stat"><strong>' + methods + '</strong><span>fix methods</span></div>' +
-        '<div class="stat"><strong>100%</strong><span>from real support work</span></div>';
-    }
-    var latestEl = document.querySelector("[data-latest-note]");
-    if (latestEl && latest) {
-      latestEl.innerHTML =
-        '<span class="kicker">Latest note</span><h2>' + esc(latest.title) + "</h2><p>" + esc(plain(latest.problem)) + "</p>" +
-        '<p><span class="tag">' + esc(CATEGORIES[latest.category] || latest.category) + '</span><span class="tag">Note #' + latest.id + "</span></p>" +
-        '<a class="btn btn-primary" href="' + noteUrl(latest) + '">Read the note</a>' +
-        '<p><strong>How notes are written:</strong> problem first, then the fix in numbered steps. No filler.</p>';
-    }
-    var topics = document.querySelector("[data-topics]");
-    if (topics) {
-      topics.innerHTML = Object.keys(CATEGORIES).map(function (key) {
-        return '<a class="topic-tile" href="notes.html?category=' + key + '">' +
-          '<span class="icon" aria-hidden="true">' + ICONS[key] + '</span>' +
-          "<h3>" + CATEGORIES[key] + "</h3><p>" + BLURBS[key] + '</p>' +
-          '<span class="topic-count">' + (counts[key] || 0) + '</span> <span class="muted">notes</span></a>';
-      }).join("");
-    }
-    var recent = document.querySelector("[data-recent]");
-    if (recent) {
-      recent.innerHTML = notes.slice().sort(function (a, b) { return b.id - a.id; }).slice(0, 5).map(function (n) {
-        return '<a class="recent-item" href="' + noteUrl(n) + '"><span class="recent-num">#' + n.id + "</span><span><strong>" +
-          esc(n.title) + "</strong><span>" + esc(CATEGORIES[n.category] || n.category) + " · " + esc(plain(n.problem)) + "</span></span></a>";
-      }).join("");
-    }
-  }
 
   function renderIndex(notes) {
     var params = new URLSearchParams(window.location.search);

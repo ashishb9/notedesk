@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subnet Calculator | NoteDesk</title>
+<meta name="description" content="Enter an IPv4 address and a prefix or mask to get the network, broadcast, usable host range, host count and binary view.">
+<link rel="canonical" href="https://notedeskapp.com/tools/subnet-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subnet Calculator | NoteDesk">
+<meta property="og:description" content="Enter an IPv4 address and a prefix or mask to get the network, broadcast, usable host range, host count and binary view.">
+<meta property="og:url" content="https://notedeskapp.com/tools/subnet-calculator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="subnet">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Subnet Calculator</h1>
+    <p class="lede">Enter an IPv4 address and a prefix or mask to get the network, broadcast, usable host range, host count and binary view.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<form id="subnetForm">
+  <div class="form-group"><label for="subnetIp">IP address</label>
+  <input id="subnetIp" type="text" value="192.168.1.10" inputmode="decimal" autocomplete="off"></div>
+  <div class="form-group"><label for="subnetCidr">Prefix or subnet mask</label>
+  <input id="subnetCidr" type="text" value="24" autocomplete="off">
+  <p class="muted">Examples: 24, /24, or 255.255.255.0</p></div>
+  <button class="btn btn-primary" type="submit">Calculate</button>
+</form>
+<div id="subnetOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Type any IPv4 address, then the prefix length (like 24) or the full mask (like 255.255.255.0). The result shows the network and broadcast addresses, the first and last usable host, how many hosts fit, and the binary view that helps when you are checking subnetting by hand.</p><p>Try 10.0.0.5 with prefix 8 for a large private network, or 192.168.1.10 with 30 for a small point to point style block.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>What does /24 mean?</h3><p>The first 24 bits of the address are the network part. That leaves 8 bits for hosts, so 256 addresses in total and 254 usable hosts.</p><h3>Why are two addresses not usable?</h3><p>The first address names the network itself and the last is the broadcast address. Hosts use everything in between. The exceptions are /31 links between two routers and /32 single host routes.</p><h3>What is a wildcard mask?</h3><p>It is the inverse of the subnet mask, used in some Cisco access lists and OSPF configuration. This calculator shows it next to the mask.</p></section>
+      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/wifi-connected-but-no-internet.html">WiFi Connected but No Internet</a></li><li><a href="../notes/using-wireshark-for-network-analysis.html">Using Wireshark for Network Analysis</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

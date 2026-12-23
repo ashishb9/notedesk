@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Server Basics Quiz | NoteDesk</title>
+<meta name="description" content="Ten questions on services, roles, event logs and everyday Windows Server administration.">
+<link rel="canonical" href="https://notedeskapp.com/quiz/windows-server-basics.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Windows Server Basics Quiz | NoteDesk">
+<meta property="og:description" content="Ten questions on services, roles, event logs and everyday Windows Server administration.">
+<meta property="og:url" content="https://notedeskapp.com/quiz/windows-server-basics.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html" class="active">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../quiz.html">Quizzes</a></nav>
+    <h1>Windows Server Basics</h1>
+    <p class="lede">Ten questions on services, roles, event logs and everyday Windows Server administration.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout-single">
+    <div class="tool-panel" id="quizMount" aria-live="polite"></div>
+  </div></section>
+</main>
+<script type="application/json" id="quizData">{"title": "Windows Server Basics", "questions": [{"question": "A service is stuck in Stopping state and will not respond. What is the safest first check?", "options": ["Delete the service from the registry", "Check the event log and what depends on the service", "Reinstall Windows", "Format the system drive"], "answer": 1, "explanation": "The System and Application logs usually say why it is hanging, and dependent services tell you the blast radius before you force anything."}, {"question": "Which tool shows failed logons and service errors with timestamps?", "options": ["Disk Management", "Event Viewer", "Task Scheduler", "Device Manager"], "answer": 1, "explanation": "Event Viewer holds the Security, System and Application logs. Filter by level and time to find the incident window."}, {"question": "What does a domain controller mainly provide?", "options": ["File storage", "Active Directory authentication and directory services", "Web hosting", "Print services only"], "answer": 1, "explanation": "A domain controller runs Active Directory Domain Services: accounts, groups, Group Policy and Kerberos authentication."}, {"question": "Group Policy settings for computers apply at which point?", "options": ["Only when an admin logs in", "At startup and on policy refresh", "Never automatically", "Only after a reinstall"], "answer": 1, "explanation": "Computer policy applies at startup and refreshes in the background, roughly every 90 minutes by default. gpupdate /force triggers it now."}, {"question": "Which command forces a Group Policy refresh?", "options": ["gpupdate /force", "ipconfig /renew", "netstat -a", "chkdsk /f"], "answer": 0, "explanation": "gpupdate /force reapplies computer and user policy immediately."}, {"question": "A user cannot reach a file share by name but can by IP address. Most likely cause?", "options": ["Disk is full", "DNS resolution problem", "Printer driver", "Expired password only"], "answer": 1, "explanation": "Working by IP but not by name points at name resolution: DNS records, suffixes or cached bad answers."}, {"question": "What is the purpose of a service account?", "options": ["A shared login for the team", "An identity a service runs as, with only the rights it needs", "An admin account for emergencies", "A guest account"], "answer": 1, "explanation": "Services should run as dedicated accounts with least privilege, not as a person or a full domain admin."}, {"question": "Which RAID level survives two disk failures?", "options": ["RAID 0", "RAID 1 with two disks", "RAID 5", "RAID 6"], "answer": 3, "explanation": "RAID 6 uses double parity, so any two disks can fail. RAID 5 survives one, RAID 0 survives none."}, {"question": "Before patching a production server, what matters most?", "options": ["Patching at peak hours", "A tested backup or snapshot and a rollback plan", "Turning off monitoring", "Deleting old logs"], "answer": 1, "explanation": "Patches occasionally break things. A verified backup and a maintenance window turn a bad patch into a minor event."}, {"question": "What does the DNS Server role do on a Windows server?", "options": ["Assigns IP addresses", "Resolves names to addresses for clients", "Hosts websites", "Manages printers"], "answer": 1, "explanation": "DNS resolves names. DHCP is the role that assigns IP addresses, and the two are often confused in interviews."}]}</script>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../quiz.js"></script>
+</body>
+</html>

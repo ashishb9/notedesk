@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Support Interview Practice Quiz | NoteDesk</title>
+<meta name="description" content="Ten scenario questions on triage, escalation and incident handling, like a real application support interview.">
+<link rel="canonical" href="https://notedeskapp.com/quiz/application-support-interview.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Application Support Interview Practice Quiz | NoteDesk">
+<meta property="og:description" content="Ten scenario questions on triage, escalation and incident handling, like a real application support interview.">
+<meta property="og:url" content="https://notedeskapp.com/quiz/application-support-interview.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html" class="active">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../quiz.html">Quizzes</a></nav>
+    <h1>Application Support Interview Practice</h1>
+    <p class="lede">Ten scenario questions on triage, escalation and incident handling, like a real application support interview.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout-single">
+    <div class="tool-panel" id="quizMount" aria-live="polite"></div>
+  </div></section>
+</main>
+<script type="application/json" id="quizData">{"title": "Application Support Interview Practice", "questions": [{"question": "Users report the application is down. What is your first move?", "options": ["Restart the server immediately", "Confirm scope: who is affected, since when, and what exactly they see", "Blame the network team", "Wait for more tickets"], "answer": 1, "explanation": "Scope first. One user or everyone, one site or all sites, and the exact error decide everything after."}, {"question": "What makes a good escalation to the development team?", "options": ["It is broken, please fix", "Steps to reproduce, timestamps, logs, impact and what you already tried", "A screenshot with no context", "Copying the user email only"], "answer": 1, "explanation": "Developers act fastest on reproduction steps, exact times, relevant log lines and business impact."}, {"question": "An issue happens only for one user. Where do you look first?", "options": ["The database server", "That user's account, permissions, device and local cache", "The firewall", "The vendor roadmap"], "answer": 1, "explanation": "Single user problems are usually account, permission, profile or device specific. Compare with a working user."}, {"question": "What is the difference between an incident and a problem in ITIL terms?", "options": ["They are the same", "An incident is a single disruption; a problem is the underlying cause of one or more incidents", "A problem is more urgent", "An incident is planned work"], "answer": 1, "explanation": "You restore service for the incident, then problem management finds and removes the root cause."}, {"question": "A fix requires restarting a production service during business hours. What do you do?", "options": ["Just restart it", "Get approval, warn affected users, and pick the least harmful time, unless impact justifies acting now", "Restart it silently at night without telling anyone", "Never restart anything"], "answer": 1, "explanation": "Change control exists because restarts have side effects. Urgency can justify speed, but communication is not optional."}, {"question": "Logs show errors starting right after a deployment. Best next step?", "options": ["Ignore it, logs always have errors", "Correlate the error with the change, and raise rollback or hotfix with the release owner", "Delete the logs", "Reinstall the application on every PC"], "answer": 1, "explanation": "Change correlation is the fastest path to root cause. Most outages follow a change."}, {"question": "How do you handle a user who says it still does not work after your fix?", "options": ["Close the ticket anyway", "Ask them to show you, verify with your own test, and check whether it is the same symptom or a new one", "Tell them to restart and hang up", "Escalate without checking"], "answer": 1, "explanation": "Verify the fix with the user. Same words can hide a different failure."}, {"question": "What should a knowledge base article contain?", "options": ["Only the fix command", "Symptoms, cause, fix steps, and how to verify, so the next person can reuse it", "The ticket number only", "Screenshots with no text"], "answer": 1, "explanation": "A good article lets a colleague solve it without you. Symptoms and verification matter as much as the fix."}, {"question": "Priority of a ticket should be based on what?", "options": ["Who shouted loudest", "Impact and urgency: how many people, how critical the work, any deadline", "Ticket age only", "How easy the fix is"], "answer": 1, "explanation": "Impact times urgency is the standard matrix. A payroll outage on payday outranks a cosmetic bug."}, {"question": "You cannot reproduce a reported bug. What is the professional response?", "options": ["Close it as not a bug", "Gather environment details, exact steps, data used and timing; add logging or monitoring if needed", "Tell the user they imagined it", "Wait silently"], "answer": 1, "explanation": "Not reproducible here does not mean not real. Better evidence and observability usually crack it."}]}</script>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../quiz.js"></script>
+</body>
+</html>

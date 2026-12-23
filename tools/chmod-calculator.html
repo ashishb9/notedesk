@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chmod Calculator | NoteDesk</title>
+<meta name="description" content="Tick who can read, write and execute a file, and get the octal number, the symbolic form and the chmod command.">
+<link rel="canonical" href="https://notedeskapp.com/tools/chmod-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chmod Calculator | NoteDesk">
+<meta property="og:description" content="Tick who can read, write and execute a file, and get the octal number, the symbolic form and the chmod command.">
+<meta property="og:url" content="https://notedeskapp.com/tools/chmod-calculator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="chmod">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Chmod Calculator</h1>
+    <p class="lede">Tick who can read, write and execute a file, and get the octal number, the symbolic form and the chmod command.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<form id="chmodForm" onsubmit="return false">
+  <table class="result-table chmod-table">
+    <thead><tr><th></th><th>Read (4)</th><th>Write (2)</th><th>Execute (1)</th></tr></thead>
+    <tbody><tr><th scope="row">Owner</th><td><label class="visually-hidden" for="chmod-owner-read">Owner read</label><input type="checkbox" id="chmod-owner-read" data-chmod></td><td><label class="visually-hidden" for="chmod-owner-write">Owner write</label><input type="checkbox" id="chmod-owner-write" data-chmod></td><td><label class="visually-hidden" for="chmod-owner-execute">Owner execute</label><input type="checkbox" id="chmod-owner-execute" data-chmod></td></tr>
+<tr><th scope="row">Group</th><td><label class="visually-hidden" for="chmod-group-read">Group read</label><input type="checkbox" id="chmod-group-read" data-chmod></td><td><label class="visually-hidden" for="chmod-group-write">Group write</label><input type="checkbox" id="chmod-group-write" data-chmod></td><td><label class="visually-hidden" for="chmod-group-execute">Group execute</label><input type="checkbox" id="chmod-group-execute" data-chmod></td></tr>
+<tr><th scope="row">Others</th><td><label class="visually-hidden" for="chmod-others-read">Others read</label><input type="checkbox" id="chmod-others-read" data-chmod></td><td><label class="visually-hidden" for="chmod-others-write">Others write</label><input type="checkbox" id="chmod-others-write" data-chmod></td><td><label class="visually-hidden" for="chmod-others-execute">Others execute</label><input type="checkbox" id="chmod-others-execute" data-chmod></td></tr>
+</tbody>
+  </table>
+  <div class="chips chips-dark">
+    <button type="button" class="chip" data-chmod-preset="644">644 file</button>
+    <button type="button" class="chip" data-chmod-preset="755">755 folder or script</button>
+    <button type="button" class="chip" data-chmod-preset="600">600 private file</button>
+    <button type="button" class="chip" data-chmod-preset="777">777 everyone (avoid)</button>
+    <button type="button" class="chip" data-chmod-preset="400">400 read only</button>
+  </div>
+</form>
+<div class="tool-output" aria-live="polite">
+  <p>Octal: <strong class="big-mono" id="chmodOctal">000</strong>
+  &nbsp; Symbolic: <strong class="big-mono" id="chmodSymbolic">---------</strong></p>
+  <div class="terminal"><div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  <span class="terminal-title">shell</span><button class="copy-btn" type="button" data-copy-target="chmodCmd">Copy</button></div>
+  <pre><code id="chmodCmd"></code></pre></div>
+</div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Each group gets a digit: read is 4, write is 2, execute is 1, added together. So owner read and write (4+2=6), group read (4), others read (4) gives 644, the usual setting for a normal file. Folders need execute permission to be opened, which is why 755 is common for directories and scripts.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>What permissions should a private key have?</h3><p>600, so only the owner can read or write it. SSH refuses keys that other users can read.</p><h3>Is 777 ever a good idea?</h3><p>Almost never. It lets everyone read, write and execute. It hides the real problem and creates a security one.</p></section>
+      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/permission-denied-error.html">Permission Denied Error</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

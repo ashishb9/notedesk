@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Common Ports Reference | NoteDesk</title>
+<meta name="description" content="Searchable list of well known TCP and UDP ports and the services that use them.">
+<link rel="canonical" href="https://notedeskapp.com/tools/common-ports.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Common Ports Reference | NoteDesk">
+<meta property="og:description" content="Searchable list of well known TCP and UDP ports and the services that use them.">
+<meta property="og:url" content="https://notedeskapp.com/tools/common-ports.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="ports">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Common Ports Reference</h1>
+    <p class="lede">Searchable list of well known TCP and UDP ports and the services that use them.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<div class="form-group"><label for="portSearch">Search by port, protocol or service</label>
+<input id="portSearch" type="search" placeholder="Try 443, DNS, mail, SQL" autocomplete="off"></div>
+<p class="muted" id="portCount" aria-live="polite"></p>
+<table class="result-table"><thead><tr><th>Port</th><th>Protocol</th><th>Service</th></tr></thead>
+<tbody>
+<tr data-port-row><td><strong>20</strong></td><td>TCP</td><td>FTP data</td></tr>
+<tr data-port-row><td><strong>21</strong></td><td>TCP</td><td>FTP control</td></tr>
+<tr data-port-row><td><strong>22</strong></td><td>TCP</td><td>SSH, SFTP, SCP</td></tr>
+<tr data-port-row><td><strong>23</strong></td><td>TCP</td><td>Telnet</td></tr>
+<tr data-port-row><td><strong>25</strong></td><td>TCP</td><td>SMTP mail sending</td></tr>
+<tr data-port-row><td><strong>53</strong></td><td>TCP/UDP</td><td>DNS</td></tr>
+<tr data-port-row><td><strong>67</strong></td><td>UDP</td><td>DHCP server</td></tr>
+<tr data-port-row><td><strong>68</strong></td><td>UDP</td><td>DHCP client</td></tr>
+<tr data-port-row><td><strong>69</strong></td><td>UDP</td><td>TFTP</td></tr>
+<tr data-port-row><td><strong>80</strong></td><td>TCP</td><td>HTTP</td></tr>
+<tr data-port-row><td><strong>88</strong></td><td>TCP/UDP</td><td>Kerberos</td></tr>
+<tr data-port-row><td><strong>110</strong></td><td>TCP</td><td>POP3 mail</td></tr>
+<tr data-port-row><td><strong>123</strong></td><td>UDP</td><td>NTP time sync</td></tr>
+<tr data-port-row><td><strong>135</strong></td><td>TCP</td><td>Windows RPC</td></tr>
+<tr data-port-row><td><strong>137</strong></td><td>UDP</td><td>NetBIOS name service</td></tr>
+<tr data-port-row><td><strong>139</strong></td><td>TCP</td><td>NetBIOS session</td></tr>
+<tr data-port-row><td><strong>143</strong></td><td>TCP</td><td>IMAP mail</td></tr>
+<tr data-port-row><td><strong>161</strong></td><td>UDP</td><td>SNMP</td></tr>
+<tr data-port-row><td><strong>389</strong></td><td>TCP/UDP</td><td>LDAP</td></tr>
+<tr data-port-row><td><strong>443</strong></td><td>TCP</td><td>HTTPS</td></tr>
+<tr data-port-row><td><strong>445</strong></td><td>TCP</td><td>SMB file sharing</td></tr>
+<tr data-port-row><td><strong>465</strong></td><td>TCP</td><td>SMTPS mail submission</td></tr>
+<tr data-port-row><td><strong>514</strong></td><td>UDP</td><td>Syslog</td></tr>
+<tr data-port-row><td><strong>587</strong></td><td>TCP</td><td>SMTP submission</td></tr>
+<tr data-port-row><td><strong>636</strong></td><td>TCP</td><td>LDAPS</td></tr>
+<tr data-port-row><td><strong>993</strong></td><td>TCP</td><td>IMAPS</td></tr>
+<tr data-port-row><td><strong>995</strong></td><td>TCP</td><td>POP3S</td></tr>
+<tr data-port-row><td><strong>1433</strong></td><td>TCP</td><td>Microsoft SQL Server</td></tr>
+<tr data-port-row><td><strong>1521</strong></td><td>TCP</td><td>Oracle Database</td></tr>
+<tr data-port-row><td><strong>2049</strong></td><td>TCP/UDP</td><td>NFS</td></tr>
+<tr data-port-row><td><strong>3306</strong></td><td>TCP</td><td>MySQL</td></tr>
+<tr data-port-row><td><strong>3389</strong></td><td>TCP</td><td>Remote Desktop (RDP)</td></tr>
+<tr data-port-row><td><strong>5432</strong></td><td>TCP</td><td>PostgreSQL</td></tr>
+<tr data-port-row><td><strong>5900</strong></td><td>TCP</td><td>VNC</td></tr>
+<tr data-port-row><td><strong>5985</strong></td><td>TCP</td><td>WinRM HTTP</td></tr>
+<tr data-port-row><td><strong>5986</strong></td><td>TCP</td><td>WinRM HTTPS</td></tr>
+<tr data-port-row><td><strong>6379</strong></td><td>TCP</td><td>Redis</td></tr>
+<tr data-port-row><td><strong>8080</strong></td><td>TCP</td><td>HTTP alternate, proxies and dev servers</td></tr>
+<tr data-port-row><td><strong>8443</strong></td><td>TCP</td><td>HTTPS alternate</td></tr>
+<tr data-port-row><td><strong>27017</strong></td><td>TCP</td><td>MongoDB</td></tr>
+</tbody></table>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Type a port number to see what normally uses it, or a service name to find its port. Handy when reading firewall rules, checking what a scan found, or working out which port to open for an application.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>What is the difference between TCP and UDP?</h3><p>TCP confirms delivery and resends lost data, which suits web, mail and file transfer. UDP sends without confirmation, which suits DNS, voice and streaming where speed matters more.</p><h3>Are these ports always used by these services?</h3><p>No, they are conventions. Any program can listen on any free port, which is why you verify rather than assume during an incident.</p></section>
+      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/scanning-for-vulnerabilities-with-nmap.html">Scanning for Vulnerabilities with Nmap</a></li><li><a href="../notes/using-wireshark-for-network-analysis.html">Using Wireshark for Network Analysis</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>
