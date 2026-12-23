@@ -223,6 +223,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 selected.forEach(note => {
                     const card = document.createElement('div');
                     card.className = 'note';
+                    card.tabIndex = 0;
+                    card.setAttribute('role', 'link');
+                    card.setAttribute('aria-label', 'Open note: ' + note.title);
                     
                     const badge = document.createElement('span');
                     badge.className = `note-badge badge-${note.category}`;
@@ -246,8 +249,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     card.appendChild(title);
                     card.appendChild(prob);
                     
-                    card.addEventListener('click', () => {
+                    const openFeaturedNote = () => {
                         window.location.href = `notes.html#note-${note.id}`;
+                    };
+                    card.addEventListener('click', openFeaturedNote);
+                    card.addEventListener('keydown', e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openFeaturedNote();
+                        }
                     });
                     
                     featuredContainer.appendChild(card);
@@ -293,6 +303,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     data.forEach(note => {
                         const card = document.createElement('div');
                         card.className = 'note-card';
+                        card.tabIndex = 0;
+                        card.setAttribute('role', 'button');
+                        card.setAttribute('aria-label', 'Open note: ' + note.title);
                         card.dataset.id = note.id;
                         card.dataset.category = note.category;
 
@@ -443,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const relatedContainer = document.getElementById('modalRelatedNotesContainer');
                     if (relatedGrid && relatedContainer) {
                         const related = allNotesData
-                            .filter(n => n.category === note.category && n.id !== note.id)
+                            .filter(n => n.category === note.category && String(n.id) !== String(note.id))
                             .sort(() => 0.5 - Math.random())
                             .slice(0, 3);
                             
@@ -531,8 +544,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     const noteCard = e.target.closest('.note-card');
                     if (!noteCard) return;
 
-                    const noteId = parseInt(noteCard.dataset.id);
-                    const note = notesData.find(n => n.id === noteId);
+                    const noteId = String(noteCard.dataset.id);
+                    const note = notesData.find(n => String(n.id) === noteId);
+                    openModalForNote(note);
+                });
+
+                notesGrid.addEventListener('keydown', e => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    const noteCard = e.target.closest('.note-card');
+                    if (!noteCard) return;
+                    e.preventDefault();
+                    const note = notesData.find(n => String(n.id) === String(noteCard.dataset.id));
                     openModalForNote(note);
                 });
 
@@ -570,6 +592,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const urlParams = new URLSearchParams(window.location.search);
                 const urlCategory = urlParams.get('category');
+                const urlSearch = urlParams.get('search');
+                if (urlSearch) {
+                    currentSearchTerm = urlSearch.toLowerCase().trim();
+                    if (searchInput) searchInput.value = urlSearch;
+                }
 
                 if (urlCategory) {
                     currentCategory = urlCategory;
@@ -590,8 +617,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const hash = window.location.hash;
                 if (hash && hash.startsWith('#note-')) {
-                    const targetId = parseInt(hash.replace('#note-', ''));
-                    const matchedNote = notesData.find(n => n.id === targetId);
+                    const targetId = hash.replace('#note-', '');
+                    const matchedNote = notesData.find(n => String(n.id) === targetId);
                     if (matchedNote) openModalForNote(matchedNote);
                 }
             })

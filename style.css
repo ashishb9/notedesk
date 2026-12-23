@@ -26,7 +26,7 @@
   --border-color: rgba(0, 0, 0, 0.1);
   --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
   --scroll-progress-color: #007373;
-  --text-muted: #a0a0a0;
+  --text-muted: #5a6b7c;
   --hover-bg: rgba(220, 220, 220, 0.95);
   --primary-color: #007373;
   --text-color: #2d3748;
@@ -2118,4 +2118,38 @@ nav.scrolled {
   padding: 0 !important;
   font-size: 0.9rem !important;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace !important;
+}
+
+/* Accessibility: visible focus, hidden labels, reduced motion */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.note-card:focus-visible,
+.note:focus-visible {
+  outline: 3px solid var(--scroll-progress-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

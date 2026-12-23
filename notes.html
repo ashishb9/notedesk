@@ -23,7 +23,7 @@
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/favicon.png">
   <meta name="msapplication-TileImage" content="img/favicon.png">
-  <meta name="description" content="Browse categorized tech notes and solutions">
+  <meta name="description" content="Browse searchable troubleshooting notes for Windows, Linux, PowerShell, networking, dev tools and cybersecurity, with step by step fixes that work.">
 
   <!-- Open Graph / Facebook / LinkedIn -->
   <meta property="og:type" content="website">
@@ -100,6 +100,7 @@
       <div class="notes-controls">
         <div class="search-wrapper">
           <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <label class="visually-hidden" for="notes-search">Search notes by topic, command, or issue</label>
           <input type="text" id="notes-search" placeholder="Search by topic, command, or issue..." class="search-bar">
         </div>
         <div class="category-filters" id="categoryFilters">
@@ -109,7 +110,7 @@
           <button class="category-btn" data-category="web">Web</button>
           <button class="category-btn" data-category="dev">Dev Setup</button>
           <button class="category-btn" data-category="productivity">Productivity</button>
-          <button class="category-btn" data-category="cybersecurity">AI & Cyber</button>
+          <button class="category-btn" data-category="cybersecurity">Cybersecurity</button>
         </div>
       </div>
       <div class="notes-grid" id="notesGrid"></div>
