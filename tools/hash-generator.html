@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../style.css?v=10">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Hash Generator", "item": "https://notedeskapp.com/tools/hash-generator.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is MD5 not offered?", "acceptedAnswer": {"@type": "Answer", "text": "MD5 is broken for security use. Collisions can be produced on purpose, so it should not be used to verify downloads or store anything sensitive. SHA-256 is the safe default for checksums. SHA-1 is included only for comparing against older systems that still print it."}}, {"@type": "Question", "name": "Can I hash a password with this?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fast hashes like SHA-256 are the wrong tool for passwords. Password storage needs a slow, salted function such as bcrypt, scrypt or Argon2, handled by the application, not a web page."}}, {"@type": "Question", "name": "Why does my hash not match the expected one?", "acceptedAnswer": {"@type": "Answer", "text": "Check for a trailing space or newline in the pasted text, and confirm the other side hashed the same thing, for example the file contents rather than the file name. One invisible character is enough to change everything."}}]}</script>
@@ -98,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=9"></script>
-<script defer src="../tools.js?v=9"></script>
+<script defer src="../script.js?v=10"></script>
+<script defer src="../tools.js?v=10"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v9";
+var CACHE_VERSION = "notedesk-v10";
 var CORE = [
   "/",
   "/index.html",
@@ -27,12 +27,26 @@ var CORE = [
   "/categories/security-tools.html",
   "/categories/developer-tools.html",
   "/categories/productivity-tools.html",
+  "/tools/qr-code-generator.html",
+  "/tools/wifi-qr-code-generator.html",
+  "/tools/ip-address-converter.html",
+  "/tools/ipv4-range-expander.html",
+  "/tools/mac-vendor-lookup.html",
+  "/tools/yaml-json-converter.html",
+  "/tools/json-to-csv-converter.html",
+  "/tools/list-converter.html",
+  "/tools/url-parser.html",
+  "/tools/user-agent-parser.html",
+  "/tools/text-statistics-case-converter.html",
+  "/tools/docker-run-to-compose.html",
+  "/tools/git-cheatsheet.html",
+  "/tools/regex-cheatsheet.html",
   "/notes.json",
-  "/style.css?v=9",
-  "/script.js?v=9",
-  "/tools.js?v=9",
-  "/troubleshoot.js?v=9",
-  "/quiz.js?v=9",
+  "/style.css?v=10",
+  "/script.js?v=10",
+  "/tools.js?v=10",
+  "/troubleshoot.js?v=10",
+  "/quiz.js?v=10",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -97,7 +111,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Assets, including versioned ones such as style.css?v=9: ignoreSearch
+  /* Assets, including versioned ones such as style.css?v=10: ignoreSearch
      lets a versioned request hit the precached copy, and the background
      fetch stores the exact versioned URL for next time. */
   event.respondWith(

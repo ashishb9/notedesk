@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IP Address Converter | NoteDesk</title>
+<meta name="description" content="Convert an IPv4 address between dotted decimal, decimal number, hexadecimal, binary and IPv6 mapped forms, in both directions.">
+<link rel="canonical" href="https://notedeskapp.com/tools/ip-address-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="IP Address Converter | NoteDesk">
+<meta property="og:description" content="Convert an IPv4 address between dotted decimal, decimal number, hexadecimal, binary and IPv6 mapped forms, in both directions.">
+<meta property="og:url" content="https://notedeskapp.com/tools/ip-address-converter.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IP Address Converter | NoteDesk">
+<meta name="twitter:description" content="Convert an IPv4 address between dotted decimal, decimal number, hexadecimal, binary and IPv6 mapped forms, in both directions.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=10">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "IP Address Converter", "item": "https://notedeskapp.com/tools/ip-address-converter.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why would a link contain a decimal IP address?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes for innocent internal tools, often to disguise the destination. Converting it shows the real address so you can judge where the link actually goes."}}, {"@type": "Question", "name": "What is an IPv6 mapped address?", "acceptedAnswer": {"@type": "Answer", "text": "It is how an IPv4 address is written inside IPv6, as ::ffff: followed by the IPv4 address. Dual stack servers and logs show addresses this way."}}, {"@type": "Question", "name": "What is the reverse DNS name used for?", "acceptedAnswer": {"@type": "Answer", "text": "It is the name queried in PTR records to turn an address back into a hostname, written with the octets reversed under in-addr.arpa."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="ipconvert">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>IP Address Converter</h1>
+    <p class="lede">Convert an IPv4 address between dotted decimal, decimal number, hexadecimal, binary and IPv6 mapped forms, in both directions.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
+<form id="ipConvForm">
+  <div class="form-group"><label for="ipConvInput">IP address or number</label>
+  <input id="ipConvInput" type="text" autocomplete="off" spellcheck="false" placeholder="For example 192.168.1.1, 3232235777 or 0xC0A80101" value="192.168.1.1"></div>
+  <button class="btn btn-primary" type="submit">Convert</button>
+</form>
+<div id="ipConvOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Enter an address in any of the common forms and get every other form back: dotted decimal, the single decimal number, hexadecimal, binary, the IPv6 mapped address, and the reverse DNS name.</p><p>This is handy when a log, a firewall rule or a piece of malware hides an address as one big number, which is a classic trick to make a suspicious destination look harmless.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Why would a link contain a decimal IP address?</h3><p>Sometimes for innocent internal tools, often to disguise the destination. Converting it shows the real address so you can judge where the link actually goes.</p><h3>What is an IPv6 mapped address?</h3><p>It is how an IPv4 address is written inside IPv6, as ::ffff: followed by the IPv4 address. Dual stack servers and logs show addresses this way.</p><h3>What is the reverse DNS name used for?</h3><p>It is the name queried in PTR records to turn an address back into a hostname, written with the octets reversed under in-addr.arpa.</p></section>
+      <section class="note-section tool-guide"><h2>Why one address has so many forms</h2><p>An IPv4 address is a 32-bit number. Dotted decimal splits it into four bytes for humans, but software happily accepts the whole number in decimal or hex, and some tools write it in binary. Browsers have historically accepted the decimal form in URLs, which is why phishing links sometimes use it.</p><p>Example: 192.168.1.1, 3232235777 and 0xC0A80101 are the same address.</p><p>Common mistake: assuming a decimal number in a link is harmless because it does not look like an IP address. Convert it first, then decide.</p></section>
+
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="subnet-calculator.html">Subnet Calculator</a></li><li><a href="ipv4-range-expander.html">IPv4 Range to CIDR Converter</a></li><li><a href="cidr-overlap-checker.html">CIDR Overlap Checker</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=10"></script>
+<script defer src="../tools.js?v=10"></script>
+</body>
+</html>

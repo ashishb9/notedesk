@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../style.css?v=10">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Windows Event IDs Reference", "item": "https://notedeskapp.com/tools/windows-event-ids.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the same ID mean different things on different systems?", "acceptedAnswer": {"@type": "Answer", "text": "Event IDs are only unique within a source. ID 1000 from Application Error is a crash, while another source may use 1000 for something else. Always read the ID together with its source and log."}}, {"@type": "Question", "name": "Where do I find these events?", "acceptedAnswer": {"@type": "Answer", "text": "Open Event Viewer and look under Windows Logs for System, Application and Security. Remote Desktop session events live under Applications and Services Logs, then Microsoft, Windows, TerminalServices-LocalSessionManager, Operational."}}, {"@type": "Question", "name": "Why is the Security log empty on my PC?", "acceptedAnswer": {"@type": "Answer", "text": "Many security events need auditing to be turned on, and reading the Security log needs admin rights. On domain machines this is usually set by policy."}}]}</script>
@@ -146,7 +146,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=9"></script>
-<script defer src="../tools.js?v=9"></script>
+<script defer src="../script.js?v=10"></script>
+<script defer src="../tools.js?v=10"></script>
 </body>
 </html>

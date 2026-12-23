@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regex Cheatsheet | NoteDesk</title>
+<meta name="description" content="Regular expression syntax on one page: character classes, quantifiers, groups, lookarounds, flags and useful patterns.">
+<link rel="canonical" href="https://notedeskapp.com/tools/regex-cheatsheet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Regex Cheatsheet | NoteDesk">
+<meta property="og:description" content="Regular expression syntax on one page: character classes, quantifiers, groups, lookarounds, flags and useful patterns.">
+<meta property="og:url" content="https://notedeskapp.com/tools/regex-cheatsheet.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Regex Cheatsheet | NoteDesk">
+<meta name="twitter:description" content="Regular expression syntax on one page: character classes, quantifiers, groups, lookarounds, flags and useful patterns.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=10">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Regex Cheatsheet", "item": "https://notedeskapp.com/tools/regex-cheatsheet.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my pattern match too much?", "acceptedAnswer": {"@type": "Answer", "text": "A greedy quantifier like .* or .+ takes as much as it can while still allowing the rest to match. Make it lazy with a question mark, or restrict the character class."}}, {"@type": "Question", "name": "Do all languages support lookbehind?", "acceptedAnswer": {"@type": "Answer", "text": "No. JavaScript supports it in modern engines, Python does, but some tools and older browsers do not. Test in the target language."}}, {"@type": "Question", "name": "Should I validate email with regex?", "acceptedAnswer": {"@type": "Answer", "text": "Only as a rough shape check. Real validation is sending a confirmation email, because the full address rules are far stranger than any sane pattern."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="regexcheatsheet">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Regex Cheatsheet</h1>
+    <p class="lede">Regular expression syntax on one page: character classes, quantifiers, groups, lookarounds, flags and useful patterns.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
+<h2>Building blocks</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>.</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text=".">Copy</button></th><td>Any single character except a newline.</td></tr><tr><th scope="row"><code>\d  \D</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\d  \D">Copy</button></th><td>A digit, or anything that is not a digit.</td></tr><tr><th scope="row"><code>\w  \W</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\w  \W">Copy</button></th><td>A word character (letters, digits, underscore), or the opposite.</td></tr><tr><th scope="row"><code>\s  \S</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\s  \S">Copy</button></th><td>Whitespace, or anything that is not whitespace.</td></tr><tr><th scope="row"><code>[abc]  [^abc]</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="[abc]  [^abc]">Copy</button></th><td>One character from the set, or one character not in the set.</td></tr><tr><th scope="row"><code>[a-z]  [0-9]</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="[a-z]  [0-9]">Copy</button></th><td>A character range. Combine them: [A-Za-z0-9].</td></tr><tr><th scope="row"><code>^  $</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="^  $">Copy</button></th><td>Start and end of the string, or of a line with the multiline flag.</td></tr><tr><th scope="row"><code>\b</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\b">Copy</button></th><td>A word boundary, between a word character and a non-word character.</td></tr></tbody></table></div>
+<h2>Quantifiers</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>*</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="*">Copy</button></th><td>Zero or more of the previous item.</td></tr><tr><th scope="row"><code>+</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="+">Copy</button></th><td>One or more.</td></tr><tr><th scope="row"><code>?</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="?">Copy</button></th><td>Zero or one, making the previous item optional.</td></tr><tr><th scope="row"><code>{3}</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="{3}">Copy</button></th><td>Exactly three.</td></tr><tr><th scope="row"><code>{2,5}</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="{2,5}">Copy</button></th><td>Between two and five.</td></tr><tr><th scope="row"><code>{2,}</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="{2,}">Copy</button></th><td>Two or more.</td></tr><tr><th scope="row"><code>*?  +?</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="*?  +?">Copy</button></th><td>Lazy versions: match as little as possible instead of as much as possible.</td></tr></tbody></table></div>
+<h2>Groups and choices</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>(abc)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(abc)">Copy</button></th><td>A capturing group, remembered for reuse or extraction.</td></tr><tr><th scope="row"><code>(?:abc)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(?:abc)">Copy</button></th><td>A non-capturing group, for grouping without remembering.</td></tr><tr><th scope="row"><code>(?&lt;name&gt;abc)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(?&lt;name&gt;abc)">Copy</button></th><td>A named capturing group, readable by name in most languages.</td></tr><tr><th scope="row"><code>cat|dog</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="cat|dog">Copy</button></th><td>Alternation: match cat or dog.</td></tr><tr><th scope="row"><code>(\d+)\s*(MB|GB)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(\d+)\s*(MB|GB)">Copy</button></th><td>Example: capture a number and its unit separately.</td></tr></tbody></table></div>
+<h2>Lookarounds</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>(?=...)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(?=...)">Copy</button></th><td>Lookahead: the next text must match, but is not consumed.</td></tr><tr><th scope="row"><code>(?!...)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(?!...)">Copy</button></th><td>Negative lookahead: the next text must not match.</td></tr><tr><th scope="row"><code>(?&lt;=...)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(?&lt;=...)">Copy</button></th><td>Lookbehind: the previous text must match. Support varies by language.</td></tr><tr><th scope="row"><code>(?&lt;!...)</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="(?&lt;!...)">Copy</button></th><td>Negative lookbehind.</td></tr></tbody></table></div>
+<h2>Flags</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>i</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="i">Copy</button></th><td>Case insensitive matching.</td></tr><tr><th scope="row"><code>g</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="g">Copy</button></th><td>Global: find every match, not just the first.</td></tr><tr><th scope="row"><code>m</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="m">Copy</button></th><td>Multiline: ^ and $ match at line starts and ends.</td></tr><tr><th scope="row"><code>s</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="s">Copy</button></th><td>Dot matches newlines too.</td></tr><tr><th scope="row"><code>x</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="x">Copy</button></th><td>Extended mode: ignore whitespace in the pattern for readability.</td></tr></tbody></table></div>
+<h2>Useful patterns</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>^[^@\s]+@[^@\s]+\.[^@\s]+$</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="^[^@\s]+@[^@\s]+\.[^@\s]+$">Copy</button></th><td>A rough email shape check. Real validation needs a confirmation email.</td></tr><tr><th scope="row"><code>\b\d{1,3}(\.\d{1,3}){3}\b</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\b\d{1,3}(\.\d{1,3}){3}\b">Copy</button></th><td>An IPv4-shaped address. Ranges still need checking, 999 matches this.</td></tr><tr><th scope="row"><code>https?://[^\s]+</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="https?://[^\s]+">Copy</button></th><td>A URL in running text.</td></tr><tr><th scope="row"><code>\b[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}\b</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\b[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}\b">Copy</button></th><td>A colon style MAC address.</td></tr><tr><th scope="row"><code>ERROR|WARN|FATAL</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="ERROR|WARN|FATAL">Copy</button></th><td>Log levels worth alerting on.</td></tr><tr><th scope="row"><code>\s+$</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\s+$">Copy</button></th><td>Trailing whitespace, for cleanup with a multiline replace.</td></tr></tbody></table></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Every pattern piece is listed with what it means and a copy button. Pair this page with the Regex Tester to try patterns against your own text before using them in a script or a log search.</p><p>Start simple, match literally, then add quantifiers and groups only where the text actually varies.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Why does my pattern match too much?</h3><p>A greedy quantifier like .* or .+ takes as much as it can while still allowing the rest to match. Make it lazy with a question mark, or restrict the character class.</p><h3>Do all languages support lookbehind?</h3><p>No. JavaScript supports it in modern engines, Python does, but some tools and older browsers do not. Test in the target language.</p><h3>Should I validate email with regex?</h3><p>Only as a rough shape check. Real validation is sending a confirmation email, because the full address rules are far stranger than any sane pattern.</p></section>
+      <section class="note-section tool-guide"><h2>Writing patterns that do not bite</h2><p>Greedy quantifiers are the usual surprise: .* between two markers eats everything up to the last marker, not the first. Lazy versions like .*? stop at the first. Anchors and word boundaries prevent partial matches inside longer words.</p><p>Example: to pull the number from error 4625 in a log line, \b\d{4}\b is safer than \d+, which would also match inside a longer ID.</p><p>Common mistake: using regex to parse HTML or JSON. Those are nested structures. Use a real parser, and keep regex for lines, logs and validation shapes.</p></section>
+
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="regex-tester.html">Regex Tester</a></li><li><a href="git-cheatsheet.html">Git Cheatsheet</a></li><li><a href="text-statistics-case-converter.html">Text Statistics and Case Converter</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=10"></script>
+<script defer src="../tools.js?v=10"></script>
+</body>
+</html>

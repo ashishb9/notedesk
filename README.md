@@ -8,7 +8,7 @@ JavaScript only, no build step.
 ## Site structure
 
 - `index.html` homepage: tool grid, troubleshooters, quizzes, notes link
-- `tools.html` plus `tools/*.html`: 24 tools. Subnet calculator, password
+- `tools.html` plus `tools/*.html`: 38 tools. Subnet calculator, password
   generator (with character exclusions and a passphrase mode), PowerShell
   command builder, cron expression builder, chmod calculator, JSON
   formatter, DNS record checker, common ports reference,
@@ -17,7 +17,11 @@ JavaScript only, no build step.
   Windows event ID lookup, text diff checker, world clock and time
   zone converter, certificate expiry checker, JWT decoder, hash
   generator, email authentication checker, regex tester, CIDR overlap
-  checker, MAC address tools. Logic lives in `tools.js`.
+  checker, MAC address tools, QR and WiFi QR generators, IP converter,
+  IPv4 range to CIDR, MAC vendor lookup, YAML and JSON converter, JSON
+  to CSV, list converter, URL and SafeLink decoder, user agent parser,
+  text statistics and case converter, Docker run to Compose converter,
+  Git and regex cheatsheets. Logic lives in `tools.js`.
 - `troubleshoot.html` plus `troubleshoot/*.html`: 6 interactive yes or no
   decision trees (Wi-Fi, Outlook, slow PC, printer, PC will not turn on,
   VPN internal sites). Data is a JSON block on each page, engine in

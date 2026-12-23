@@ -1693,6 +1693,1501 @@
     return abbr || offsetLabel(tzOffsetMinutes(date, zone));
   }
 
+
+  /* ---------- QR code encoder (byte mode, versions 1 to 20) ----------
+     Original implementation from the QR specification: UTF-8 byte mode,
+     Reed-Solomon error correction over GF(256), all four EC levels,
+     mask chosen by the four penalty rules. The ECC block tables below
+     are the factual constants from the specification. */
+  var QR_ECC_PER_BLOCK = {
+    L: [7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28],
+    M: [10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],
+    Q: [13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30],
+    H: [17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28]
+  };
+  var QR_NUM_BLOCKS = {
+    L: [1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8],
+    M: [1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16],
+    Q: [1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20],
+    H: [1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25]
+  };
+  /* Alignment centre coordinates, indexed by version. */
+  var QR_ALIGN_POS = [null,[],
+    [6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],
+    [6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],
+    [6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90]];
+  var QR_FORMAT_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+  var qrGfExp = null, qrGfLog = null;
+  function qrGfInit() {
+    if (qrGfExp) return;
+    qrGfExp = new Array(512); qrGfLog = new Array(256);
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      qrGfExp[i] = x; qrGfLog[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11D;
+    }
+    for (var j = 255; j < 512; j++) qrGfExp[j] = qrGfExp[j - 255];
+  }
+  function qrGfMul(a, b) {
+    if (!a || !b) return 0;
+    return qrGfExp[qrGfLog[a] + qrGfLog[b]];
+  }
+  function qrRsDivisor(degree) {
+    /* Generator polynomial coefficients, highest degree first, leading 1 dropped. */
+    var poly = new Array(degree).fill(0);
+    poly[degree - 1] = 1;
+    var root = 1;
+    for (var i = 0; i < degree; i++) {
+      for (var j = 0; j < poly.length; j++) {
+        poly[j] = qrGfMul(poly[j], root);
+        if (j + 1 < poly.length) poly[j] ^= poly[j + 1];
+      }
+      root = qrGfMul(root, 0x02);
+    }
+    return poly;
+  }
+  function qrRsRemainder(data, divisor) {
+    var result = new Array(divisor.length).fill(0);
+    data.forEach(function (b) {
+      var factor = b ^ result.shift();
+      result.push(0);
+      divisor.forEach(function (coef, i) {
+        result[i] ^= qrGfMul(coef, factor);
+      });
+    });
+    return result;
+  }
+  function qrTotalCodewords(version) {
+    var result = (16 * version + 128) * version + 64;
+    if (version >= 2) {
+      var numAlign = Math.floor(version / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (version >= 7) result -= 36;
+    }
+    return Math.floor(result / 8);
+  }
+  function qrDataCodewords(version, level) {
+    return qrTotalCodewords(version) -
+      QR_ECC_PER_BLOCK[level][version - 1] * QR_NUM_BLOCKS[level][version - 1];
+  }
+  function utf8Bytes(text) {
+    var out = [];
+    var str = String(text);
+    for (var i = 0; i < str.length; i++) {
+      var cp = str.codePointAt(i);
+      if (cp > 0xFFFF) i++;
+      if (cp < 0x80) out.push(cp);
+      else if (cp < 0x800) out.push(0xC0 | (cp >> 6), 0x80 | (cp & 0x3F));
+      else if (cp < 0x10000) out.push(0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+      else out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+    }
+    return out;
+  }
+  function qrEncode(text, level) {
+    qrGfInit();
+    level = QR_ECC_PER_BLOCK[level] ? level : "M";
+    var bytes = utf8Bytes(text === null || text === undefined ? "" : text);
+    if (!bytes.length) return { error: "Enter some text or a URL first." };
+    var version = 0, dataCw = 0;
+    for (var v = 1; v <= 20; v++) {
+      var capBits = qrDataCodewords(v, level) * 8;
+      var headerBits = 4 + (v <= 9 ? 8 : 16);
+      if (headerBits + bytes.length * 8 <= capBits) { version = v; dataCw = qrDataCodewords(v, level); break; }
+    }
+    if (!version) {
+      var maxBytes = Math.floor((qrDataCodewords(20, level) * 8 - 20) / 8);
+      return { error: "That is too long for one QR code at error correction level " + level +
+        ". The limit here is about " + maxBytes + " bytes (plain ASCII letters count as one byte each). " +
+        "Shorten the text or pick a lower error correction level." };
+    }
+    /* Bitstream: mode 0100, length, data, terminator, byte align, pads. */
+    var bits = [];
+    function pushBits(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    }
+    pushBits(0x4, 4);
+    pushBits(bytes.length, version <= 9 ? 8 : 16);
+    bytes.forEach(function (b) { pushBits(b, 8); });
+    var capBitsTotal = dataCw * 8;
+    var terminator = Math.min(4, capBitsTotal - bits.length);
+    for (var t = 0; t < terminator; t++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    var padBytes = [0xEC, 0x11], padIndex = 0;
+    while (bits.length < capBitsTotal) { pushBits(padBytes[padIndex % 2], 8); padIndex++; }
+    var dataBytes = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var byte = 0;
+      for (var j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+      dataBytes.push(byte);
+    }
+    /* Split into blocks, compute ECC, interleave. */
+    var eccPerBlock = QR_ECC_PER_BLOCK[level][version - 1];
+    var numBlocks = QR_NUM_BLOCKS[level][version - 1];
+    var totalCw = qrTotalCodewords(version);
+    var shortBlockTotal = Math.floor(totalCw / numBlocks);
+    var numLong = totalCw % numBlocks;
+    var divisor = qrRsDivisor(eccPerBlock);
+    var blocks = [], offset = 0;
+    for (var b = 0; b < numBlocks; b++) {
+      var dataLen = shortBlockTotal - eccPerBlock + (b >= numBlocks - numLong ? 1 : 0);
+      var blockData = dataBytes.slice(offset, offset + dataLen);
+      offset += dataLen;
+      blocks.push({ data: blockData, ecc: qrRsRemainder(blockData, divisor) });
+    }
+    var finalBytes = [];
+    var maxDataLen = Math.max.apply(null, blocks.map(function (bl) { return bl.data.length; }));
+    for (var k = 0; k < maxDataLen; k++) {
+      blocks.forEach(function (bl) { if (k < bl.data.length) finalBytes.push(bl.data[k]); });
+    }
+    for (var e = 0; e < eccPerBlock; e++) {
+      blocks.forEach(function (bl) { finalBytes.push(bl.ecc[e]); });
+    }
+    /* Build the module matrix. */
+    var size = version * 4 + 17;
+    var modules = [], isFunction = [];
+    for (var y = 0; y < size; y++) {
+      modules.push(new Array(size).fill(false));
+      isFunction.push(new Array(size).fill(false));
+    }
+    function setFn(x, yy, dark) {
+      if (x >= 0 && x < size && yy >= 0 && yy < size) {
+        modules[yy][x] = !!dark;
+        isFunction[yy][x] = true;
+      }
+    }
+    /* Timing patterns. */
+    for (var i2 = 0; i2 < size; i2++) {
+      setFn(6, i2, i2 % 2 === 0);
+      setFn(i2, 6, i2 % 2 === 0);
+    }
+    /* Finder patterns with separators. */
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) {
+        for (var dx = -4; dx <= 4; dx++) {
+          var dist = Math.max(Math.abs(dx), Math.abs(dy));
+          setFn(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+        }
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    /* Alignment patterns. */
+    var align = QR_ALIGN_POS[version];
+    align.forEach(function (ay) {
+      align.forEach(function (ax) {
+        var overlapsFinder =
+          (ax <= 8 && ay <= 8) || (ax >= size - 9 && ay <= 8) || (ax <= 8 && ay >= size - 9);
+        if (overlapsFinder) return;
+        for (var dy = -2; dy <= 2; dy++) {
+          for (var dx = -2; dx <= 2; dx++) {
+            setFn(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          }
+        }
+      });
+    });
+    /* Reserve format information areas (filled after mask choice). */
+    function drawFormat(mask) {
+      var data = (QR_FORMAT_BITS[level] << 3) | mask;
+      var rem = data;
+      for (var i3 = 0; i3 < 10; i3++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var bitsFmt = ((data << 10) | rem) ^ 0x5412;
+      function bit(i4) { return ((bitsFmt >>> i4) & 1) !== 0; }
+      var i5;
+      for (i5 = 0; i5 <= 5; i5++) setFn(8, i5, bit(i5));
+      setFn(8, 7, bit(6));
+      setFn(8, 8, bit(7));
+      setFn(7, 8, bit(8));
+      for (i5 = 9; i5 < 15; i5++) setFn(14 - i5, 8, bit(i5));
+      for (i5 = 0; i5 < 8; i5++) setFn(size - 1 - i5, 8, bit(i5));
+      for (i5 = 8; i5 < 15; i5++) setFn(8, size - 15 + i5, bit(i5));
+      setFn(8, size - 8, true); /* dark module */
+    }
+    drawFormat(0);
+    /* Version information for version 7 and up. */
+    if (version >= 7) {
+      var remV = version;
+      for (var i6 = 0; i6 < 12; i6++) remV = (remV << 1) ^ ((remV >>> 11) * 0x1F25);
+      var bitsVer = (version << 12) | remV;
+      for (var i7 = 0; i7 < 18; i7++) {
+        var dark = ((bitsVer >>> i7) & 1) !== 0;
+        setFn(size - 11 + (i7 % 3), Math.floor(i7 / 3), dark);
+        setFn(Math.floor(i7 / 3), size - 11 + (i7 % 3), dark);
+      }
+    }
+    /* Place data bits in the zigzag, skipping column 6. */
+    var dataBits = [];
+    finalBytes.forEach(function (byte2) {
+      for (var i8 = 7; i8 >= 0; i8--) dataBits.push((byte2 >>> i8) & 1);
+    });
+    var bitIndex = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var j2 = 0; j2 < 2; j2++) {
+          var x = right - j2;
+          var upward = ((right + 1) & 2) === 0;
+          var yy2 = upward ? size - 1 - vert : vert;
+          if (!isFunction[yy2][x]) {
+            modules[yy2][x] = bitIndex < dataBits.length ? dataBits[bitIndex] === 1 : false;
+            bitIndex++;
+          }
+        }
+      }
+    }
+    /* Try every mask, keep the lowest penalty. */
+    function maskBit(mask, x, yy3) {
+      switch (mask) {
+        case 0: return (x + yy3) % 2 === 0;
+        case 1: return yy3 % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + yy3) % 3 === 0;
+        case 4: return (Math.floor(x / 3) + Math.floor(yy3 / 2)) % 2 === 0;
+        case 5: { var p = x * yy3; return p % 2 + p % 3 === 0; }
+        case 6: { var p2 = x * yy3; return (p2 % 2 + p2 % 3) % 2 === 0; }
+        case 7: return ((x + yy3) % 2 + (x * yy3) % 3) % 2 === 0;
+      }
+      return false;
+    }
+    function applyMask(mask) {
+      for (var yy4 = 0; yy4 < size; yy4++) {
+        for (var x2 = 0; x2 < size; x2++) {
+          if (!isFunction[yy4][x2] && maskBit(mask, x2, yy4)) {
+            modules[yy4][x2] = !modules[yy4][x2];
+          }
+        }
+      }
+    }
+    function penalty() {
+      var score = 0, x3, y3, run, color;
+      /* Rule 1: runs of five or more same-colour modules. */
+      for (y3 = 0; y3 < size; y3++) {
+        run = 1; color = modules[y3][0];
+        for (x3 = 1; x3 < size; x3++) {
+          if (modules[y3][x3] === color) run++;
+          else { if (run >= 5) score += run - 2; run = 1; color = modules[y3][x3]; }
+        }
+        if (run >= 5) score += run - 2;
+      }
+      for (x3 = 0; x3 < size; x3++) {
+        run = 1; color = modules[0][x3];
+        for (y3 = 1; y3 < size; y3++) {
+          if (modules[y3][x3] === color) run++;
+          else { if (run >= 5) score += run - 2; run = 1; color = modules[y3][x3]; }
+        }
+        if (run >= 5) score += run - 2;
+      }
+      /* Rule 2: 2x2 blocks of the same colour. */
+      for (y3 = 0; y3 < size - 1; y3++) {
+        for (x3 = 0; x3 < size - 1; x3++) {
+          var c = modules[y3][x3];
+          if (c === modules[y3][x3 + 1] && c === modules[y3 + 1][x3] && c === modules[y3 + 1][x3 + 1]) score += 3;
+        }
+      }
+      /* Rule 3: finder-like pattern with a four-module light run. */
+      var patA = [1,0,1,1,1,0,1,0,0,0,0], patB = [0,0,0,0,1,0,1,1,1,0,1];
+      function matchesPat(get, start) {
+        var a = true, b = true;
+        for (var i9 = 0; i9 < 11; i9++) {
+          var val = get(start + i9) ? 1 : 0;
+          if (val !== patA[i9]) a = false;
+          if (val !== patB[i9]) b = false;
+        }
+        return a || b;
+      }
+      for (y3 = 0; y3 < size; y3++) {
+        for (x3 = 0; x3 + 11 <= size; x3++) {
+          if (matchesPat(function (xx) { return modules[y3][xx]; }, x3)) score += 40;
+        }
+      }
+      for (x3 = 0; x3 < size; x3++) {
+        for (y3 = 0; y3 + 11 <= size; y3++) {
+          if (matchesPat(function (yy5) { return modules[yy5][x3]; }, y3)) score += 40;
+        }
+      }
+      /* Rule 4: proportion of dark modules. */
+      var dark = 0;
+      modules.forEach(function (row) { row.forEach(function (m) { if (m) dark++; }); });
+      var percent = dark * 100 / (size * size);
+      var lower = Math.floor(Math.abs(percent - 50) / 5);
+      score += lower * 10;
+      return score;
+    }
+    var bestMask = 0, bestScore = Infinity;
+    for (var mask = 0; mask < 8; mask++) {
+      applyMask(mask);
+      drawFormat(mask);
+      var score = penalty();
+      if (score < bestScore) { bestScore = score; bestMask = mask; }
+      applyMask(mask); /* undo */
+    }
+    applyMask(bestMask);
+    drawFormat(bestMask);
+    return {
+      version: version, size: size, level: level, mask: bestMask,
+      byteLength: bytes.length,
+      modules: modules.map(function (row) {
+        return row.map(function (m) { return m ? 1 : 0; });
+      })
+    };
+  }
+  function qrSvgString(qr, fg, bg, scale) {
+    scale = scale || 8;
+    var border = 4;
+    var dim = (qr.size + border * 2) * scale;
+    var path = "";
+    qr.modules.forEach(function (row, y) {
+      row.forEach(function (m, x) {
+        if (m) path += "M" + (x + border) * scale + " " + (y + border) * scale +
+          "h" + scale + "v" + scale + "h-" + scale + "z";
+      });
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + dim + '" height="' + dim +
+      '" viewBox="0 0 ' + dim + " " + dim + '"><rect width="100%" height="100%" fill="' +
+      bg + '"/><path d="' + path + '" fill="' + fg + '"/></svg>';
+  }
+  function wifiQrPayload(ssid, password, security, hidden) {
+    function escWifi(s) {
+      return String(s).replace(/([\\;,:"'])/g, "\\$1");
+    }
+    var sec = security === "open" ? "nopass" : (security === "WEP" ? "WEP" : "WPA");
+    var out = "WIFI:T:" + sec + ";S:" + escWifi(ssid) + ";";
+    if (sec !== "nopass") out += "P:" + escWifi(password) + ";";
+    if (hidden) out += "H:true;";
+    return out + ";";
+  }
+
+  /* ---------- IP converter and range expander ---------- */
+  function ipConvert(input) {
+    var text = String(input === null || input === undefined ? "" : input).trim();
+    if (!text) return { error: "Enter an IPv4 address, a decimal number, a hex value like 0xC0A80101, or binary." };
+    var n = null, kind = "";
+    var asIp = ipToInt(text);
+    if (asIp !== null) { n = asIp; kind = "IPv4 address"; }
+    else if (/^0x[0-9a-fA-F]{1,8}$/.test(text)) { n = parseInt(text, 16) >>> 0; kind = "Hexadecimal"; }
+    else if (/^[01]{8}(\.[01]{8}){3}$/.test(text)) {
+      n = text.split(".").reduce(function (acc, part) { return acc * 256 + parseInt(part, 2); }, 0) >>> 0;
+      kind = "Binary octets";
+    } else if (/^[01]{32}$/.test(text)) { n = parseInt(text, 2) >>> 0; kind = "32-bit binary"; }
+    else if (/^\d{1,10}$/.test(text)) {
+      var dec = Number(text);
+      if (dec > 4294967295) return { error: "That decimal number is larger than 4294967295, the biggest IPv4 value." };
+      n = dec >>> 0; kind = "Decimal";
+    } else if (/^::ffff:/i.test(text)) {
+      var tail = text.slice(7);
+      var tailIp = ipToInt(tail);
+      if (tailIp !== null) { n = tailIp; kind = "IPv6 mapped address"; }
+      else if (/^[0-9a-fA-F]{1,4}:[0-9a-fA-F]{1,4}$/.test(tail)) {
+        var hp = tail.split(":");
+        n = ((parseInt(hp[0], 16) << 16) | parseInt(hp[1], 16)) >>> 0;
+        kind = "IPv6 mapped address";
+      }
+    }
+    if (n === null) {
+      return { error: "That does not look like an IPv4 address, decimal (0 to 4294967295), hex (0x followed by up to 8 hex digits), dotted binary, 32-bit binary, or an IPv6 mapped address like ::ffff:192.168.1.1." };
+    }
+    var octets = [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+    var hex = n.toString(16).toUpperCase().padStart(8, "0");
+    return {
+      inputKind: kind,
+      ipv4: octets.join("."),
+      decimal: String(n),
+      hex: "0x" + hex,
+      hexOctets: octets.map(function (o) { return o.toString(16).toUpperCase().padStart(2, "0"); }).join(":"),
+      binary: octets.map(function (o) { return o.toString(2).padStart(8, "0"); }).join("."),
+      binaryFlat: n.toString(2).padStart(32, "0"),
+      ipv6Mapped: "::ffff:" + octets.join("."),
+      ipv6MappedHex: "::ffff:" + hex.slice(0, 4).toLowerCase() + ":" + hex.slice(4).toLowerCase(),
+      reverseDns: octets.slice().reverse().join(".") + ".in-addr.arpa",
+      isPrivate: /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(octets.join(".")),
+      isLoopback: octets[0] === 127,
+      isLinkLocal: octets[0] === 169 && octets[1] === 254,
+      isMulticast: octets[0] >= 224 && octets[0] <= 239
+    };
+  }
+  function ipRangeToCidrs(startText, endText) {
+    var start = ipToInt(String(startText || "").trim());
+    var end = ipToInt(String(endText || "").trim());
+    if (start === null || end === null) {
+      return { error: "Enter both addresses as IPv4, for example 192.168.1.10 and 192.168.1.200." };
+    }
+    if (end < start) {
+      return { error: "The end address is before the start address. Swap them, or check for a typing mistake." };
+    }
+    var blocks = [];
+    var cur = start;
+    while (cur <= end) {
+      /* Largest aligned block starting at cur. */
+      var maxSize = cur === 0 ? 4294967296 : (cur & -cur) >>> 0;
+      if (maxSize === 0) maxSize = 4294967296;
+      var remaining = end - cur + 1;
+      while (maxSize > remaining) maxSize /= 2;
+      var prefix = 32 - Math.log2(maxSize);
+      blocks.push({
+        cidr: intToIp(cur) + "/" + prefix,
+        network: intToIp(cur),
+        broadcast: intToIp((cur + maxSize - 1) >>> 0),
+        prefix: prefix,
+        addresses: maxSize
+      });
+      cur += maxSize;
+      if (blocks.length > 64) break;
+    }
+    return { blocks: blocks, totalAddresses: end - start + 1,
+      start: intToIp(start), end: intToIp(end) };
+  }
+
+  /* ---------- MAC vendor lookup (common OUI subset) ----------
+     A curated subset of well known manufacturer prefixes. It is not
+     the full IEEE registry, so an unknown result only means the
+     prefix is not in this list. */
+  var MAC_VENDORS = {
+    "00000C":"Cisco","000142":"Cisco","000143":"Cisco","000163":"Cisco","000196":"Cisco",
+    "0002B9":"Cisco","0003E3":"Cisco","000427":"Cisco","00049A":"Cisco","0005DC":"Cisco",
+    "000628":"Cisco","0007B3":"Cisco","000821":"Cisco","000A8A":"Cisco","000B45":"Cisco",
+    "000B46":"Cisco","000BBE":"Cisco","000C30":"Cisco","000C31":"Cisco","000C85":"Cisco",
+    "000C86":"Cisco","000D28":"Cisco","000D29":"Cisco","000DBC":"Cisco","000DBD":"Cisco",
+    "000E38":"Cisco","000E39":"Cisco","000E83":"Cisco","000E84":"Cisco","000ED7":"Cisco",
+    "000ED8":"Cisco","000F23":"Cisco","000F24":"Cisco","000F34":"Cisco","000F35":"Cisco",
+    "000F8F":"Cisco","000F90":"Cisco","000FF7":"Cisco","000FF8":"Cisco","001011":"Cisco",
+    "001012":"Cisco","00107B":"Cisco","00107C":"Cisco","0010F6":"Cisco","0010F7":"Cisco",
+    "00111B":"Cisco","00111C":"Cisco","00115C":"Cisco","00115D":"Cisco","001192":"Cisco",
+    "001193":"Cisco","0011BB":"Cisco","0011BC":"Cisco","0011FF":"Cisco","001200":"Cisco",
+    "001243":"Cisco","001244":"Cisco","00127F":"Cisco","001280":"Cisco","0012D9":"Cisco",
+    "0012DA":"Cisco","001317":"Cisco","001318":"Cisco","00135F":"Cisco","001360":"Cisco",
+    "0013C3":"Cisco","0013C4":"Cisco","001419":"Cisco","00141A":"Cisco","00146A":"Cisco",
+    "00146B":"Cisco","0014A8":"Cisco","0014A9":"Cisco","0014F1":"Cisco","0014F2":"Cisco",
+    "00152B":"Cisco","00152C":"Cisco","001562":"Cisco","001563":"Cisco","0015C6":"Cisco",
+    "0015C7":"Cisco","0015FA":"Cisco","0015FB":"Cisco","00162A":"Cisco","001647":"Cisco",
+    "001648":"Cisco","0016C7":"Cisco","0016C8":"Cisco","001709":"Cisco","00170A":"Cisco",
+    "00175A":"Cisco","00175B":"Cisco","001794":"Cisco","001795":"Cisco","0017DF":"Cisco",
+    "0017E0":"Cisco","001818":"Cisco","001819":"Cisco","001868":"Cisco","001869":"Cisco",
+    "0018BA":"Cisco","0018BB":"Cisco","0018EF":"Cisco","0018F0":"Cisco","00192F":"Cisco",
+    "001930":"Cisco","001956":"Cisco","001957":"Cisco","0019AA":"Cisco","0019AB":"Cisco",
+    "0019E7":"Cisco","0019E8":"Cisco","001A2F":"Cisco","001A30":"Cisco","001AA1":"Cisco",
+    "001AA2":"Cisco","001AE2":"Cisco","001AE3":"Cisco","001B0C":"Cisco","001B0D":"Cisco",
+    "001B53":"Cisco","001B54":"Cisco","001BD4":"Cisco","001BD5":"Cisco","001C0E":"Cisco",
+    "001C0F":"Cisco","001C57":"Cisco","001C58":"Cisco","001CB0":"Cisco","001CB1":"Cisco",
+    "001CF6":"Cisco","001CF7":"Cisco","001D45":"Cisco","001D46":"Cisco","001D70":"Cisco",
+    "001D71":"Cisco","001DA1":"Cisco","001DA2":"Cisco","001DE5":"Cisco","001DE6":"Cisco",
+    "001E13":"Cisco","001E14":"Cisco","001E49":"Cisco","001E4A":"Cisco","001E7A":"Cisco",
+    "001E7B":"Cisco","001EBD":"Cisco","001EBE":"Cisco","001EF6":"Cisco","001EF7":"Cisco",
+    "001F26":"Cisco","001F27":"Cisco","001F6C":"Cisco","001F6D":"Cisco","001F9D":"Cisco",
+    "001F9E":"Cisco","001FCA":"Cisco","001FCB":"Cisco","00200B":"Cisco","00200C":"Cisco",
+    "002055":"Cisco","002056":"Cisco","002097":"Cisco","002098":"Cisco","0020D8":"Cisco",
+    "0020D9":"Cisco","0021A0":"Cisco","0021A1":"Cisco","0021D7":"Cisco","0021D8":"Cisco",
+    "002214":"Cisco","002215":"Cisco","002255":"Cisco","002256":"Cisco","002290":"Cisco",
+    "002291":"Cisco","0022BD":"Cisco","0022BE":"Cisco","0022FA":"Cisco","0022FB":"Cisco",
+    "002304":"Cisco","002305":"Cisco","002333":"Cisco","002334":"Cisco","00235D":"Cisco",
+    "00235E":"Cisco","002398":"Cisco","002399":"Cisco","0023AC":"Cisco","0023AD":"Cisco",
+    "0023EB":"Cisco","0023EC":"Cisco","00241B":"Cisco","00241C":"Cisco",
+    "002455":"Cisco","002497":"Cisco","002498":"Cisco","0024C3":"Cisco","0024C4":"Cisco",
+    "0024F7":"Cisco","0024F8":"Cisco","00252F":"Cisco","002530":"Cisco","002545":"Cisco",
+    "002546":"Cisco","002583":"Cisco","002584":"Cisco","0025B4":"Cisco","0025B5":"Cisco",
+    "0025EC":"Cisco","0025ED":"Cisco","002612":"Cisco","002613":"Cisco","002650":"Cisco",
+    "002651":"Cisco","002698":"Cisco","002699":"Cisco","0026CA":"Cisco","0026CB":"Cisco",
+    "000393":"Apple","000A27":"Apple","000A95":"Apple","001124":"Apple","001451":"Apple",
+    "0016CB":"Apple","0017F2":"Apple","0019E3":"Apple","001B63":"Apple","001CB3":"Apple",
+    "001D4F":"Apple","001E52":"Apple","001F5B":"Apple","001FF3":"Apple","0021E9":"Apple",
+    "002241":"Apple","002312":"Apple","002332":"Apple","00236C":"Apple","0023DF":"Apple",
+    "002436":"Apple","002500":"Apple","00254B":"Apple","0025BC":"Apple","002608":"Apple",
+    "00264A":"Apple","0026B0":"Apple","0026BB":"Apple","3C0754":"Apple","402CF4":"Apple",
+    "000C29":"VMware","005056":"VMware","000569":"VMware","001C14":"VMware",
+    "080027":"Oracle VirtualBox","001C42":"Parallels","00163E":"Xen virtual machine",
+    "525400":"QEMU or KVM virtual machine","00155D":"Microsoft Hyper-V",
+    "0003FF":"Microsoft","000D3A":"Microsoft","00125A":"Microsoft","0017FA":"Microsoft",
+    "001DD8":"Microsoft","002248":"Microsoft","0025AE":"Microsoft","281878":"Microsoft",
+    "6045BD":"Microsoft","7C1E52":"Microsoft","985FD3":"Microsoft","BC8385":"Microsoft",
+    "C83F26":"Microsoft",
+    "B827EB":"Raspberry Pi Foundation","DCA632":"Raspberry Pi Foundation","E45F01":"Raspberry Pi Foundation",
+    "00065B":"Dell","000874":"Dell","000BDB":"Dell","000D56":"Dell","001143":"Dell",
+    "00123F":"Dell","001372":"Dell","001422":"Dell","0015C5":"Dell","001606":"Dell",
+    "00188B":"Dell","0019B9":"Dell","001AA0":"Dell","001C23":"Dell","001D09":"Dell",
+    "001E4F":"Dell","001F1F":"Dell","002170":"Dell","00219B":"Dell","002219":"Dell",
+    "0023AE":"Dell","0024E8":"Dell","002564":"Dell","0026B9":"Dell","180373":"Dell",
+    "1866DA":"Dell","3417EB":"Dell","44A842":"Dell","549F35":"Dell","5C260A":"Dell",
+    "74867A":"Dell","782BCB":"Dell","842B2B":"Dell","90B11C":"Dell","A4BADB":"Dell",
+    "B083FE":"Dell","BC305B":"Dell","C81F66":"Dell","D067E5":"Dell","D4AE52":"Dell",
+    "E0DB55":"Dell","F01FAF":"Dell","F8BC12":"Dell",
+    "0001E6":"HP","0002A5":"HP","0004EA":"HP","000802":"HP","00087D":"HP","000A57":"HP",
+    "000BCD":"HP","000D9D":"HP","000E7F":"HP","001083":"HP","00110A":"HP","001279":"HP",
+    "001321":"HP","001438":"HP","001560":"HP","001635":"HP","001708":"HP","001871":"HP",
+    "0018FE":"HP","0019BB":"HP","001A4B":"HP","001B78":"HP","001CC4":"HP","001E0B":"HP",
+    "001F29":"HP","00215A":"HP","002264":"HP","00237D":"HP","002481":"HP","0025B3":"HP",
+    "002655":"HP","2C59E5":"HP","3CD92B":"HP","5C8A38":"HP","645106":"HP","6C3BE5":"HP",
+    "705A0F":"HP","78E7D1":"HP","80C16E":"HP","9457A5":"HP","9C8E99":"HP","A0481C":"HP",
+    "B4B52F":"HP","C8CBB8":"HP","D89D67":"HP","E4115B":"HP","EC8EB5":"HP","F4CE46":"HP",
+    "0002B3":"Intel","000347":"Intel","000423":"Intel","000CF1":"Intel","000E0C":"Intel",
+    "001111":"Intel","0012F0":"Intel","001320":"Intel","0013CE":"Intel","0013E8":"Intel",
+    "001517":"Intel","0015B7":"Intel","0015F2":"Intel","00163F":"Intel","001676":"Intel",
+    "0016EA":"Intel","0016EB":"Intel","0016F0":"Intel","0017C4":"Intel","0017C5":"Intel",
+    "0018DE":"Intel","0018F8":"Intel","00191D":"Intel","001921":"Intel","0019D1":"Intel",
+    "001A4D":"Intel","001B21":"Intel","001B38":"Intel","001B77":"Intel","001CBE":"Intel",
+    "001CC0":"Intel","001E64":"Intel","001E65":"Intel",
+    "001E67":"Intel","001F3B":"Intel","001F3C":"Intel","001F3F":"Intel",
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    "00E04C":"Realtek","001018":"Broadcom","00037F":"Qualcomm Atheros",
+    "000AEB":"TP-Link","001478":"TP-Link","0019E0":"TP-Link","001D0F":"TP-Link",
+    "002127":"TP-Link","0023CD":"TP-Link","002586":"TP-Link","002719":"TP-Link",
+    "10FEED":"TP-Link","14CC20":"TP-Link","18A6F7":"TP-Link","1C3BF3":"TP-Link",
+    "30B5C2":"TP-Link","50C7BF":"TP-Link","54C80F":"TP-Link","60E327":"TP-Link",
+    "647002":"TP-Link","6C5AB0":"TP-Link","74DA38":"TP-Link","90F652":"TP-Link",
+    "98DAC4":"TP-Link","A0F3C1":"TP-Link","AC84C6":"TP-Link","B04E26":"TP-Link",
+    "C025E9":"TP-Link","C46E1F":"TP-Link","D807B6":"TP-Link","E005C5":"TP-Link",
+    "E894F6":"TP-Link","EC086B":"TP-Link","EC172F":"TP-Link","F4EC38":"TP-Link",
+    "F81A67":"TP-Link","FCD733":"TP-Link",
+    "00095B":"Netgear","000FB5":"Netgear","00146C":"Netgear","00184D":"Netgear",
+    "001B2F":"Netgear","001E2A":"Netgear","00223F":"Netgear","0024B2":"Netgear",
+    "0026F2":"Netgear","04A151":"Netgear","100C6B":"Netgear","200CC8":"Netgear",
+    "204E7F":"Netgear","28C68E":"Netgear","2C3033":"Netgear","30469A":"Netgear",
+    "3C3786":"Netgear","405D82":"Netgear","4494FC":"Netgear","4C60DE":"Netgear",
+    "6CB0CE":"Netgear","744401":"Netgear","841B5E":"Netgear","8C3BAD":"Netgear",
+    "9C3DCF":"Netgear","A00460":"Netgear","A040A0":"Netgear","A42BB0":"Netgear",
+    "B07FB9":"Netgear","B0B98A":"Netgear","C03F0E":"Netgear","C0FFD4":"Netgear",
+    "CC40D0":"Netgear","E0469A":"Netgear","E091F5":"Netgear","E4F4C6":"Netgear",
+    "F87394":"Netgear",
+    "00156D":"Ubiquiti","002722":"Ubiquiti","0418D6":"Ubiquiti","18E829":"Ubiquiti",
+    "24A43C":"Ubiquiti","44D9E7":"Ubiquiti","68D79A":"Ubiquiti","7483C2":"Ubiquiti",
+    "788A20":"Ubiquiti","802AA8":"Ubiquiti","B4FBE4":"Ubiquiti","D021F9":"Ubiquiti",
+    "DC9FDB":"Ubiquiti","E063DA":"Ubiquiti","F09FC2":"Ubiquiti","F492BF":"Ubiquiti",
+    "FCECDA":"Ubiquiti",
+    "000C42":"MikroTik","18FD74":"MikroTik","2CC81B":"MikroTik","488F5A":"MikroTik",
+    "4C5E0C":"MikroTik","64D154":"MikroTik","6C3B6B":"MikroTik","744D28":"MikroTik",
+    "789A18":"MikroTik","8868DD":"MikroTik","B869F4":"MikroTik","C4AD34":"MikroTik",
+    "CC2DE0":"MikroTik","D401C3":"MikroTik","DC2C6E":"MikroTik","E48D8C":"MikroTik",
+    "000B86":"Aruba","001A1E":"Aruba","186472":"Aruba","204C03":"Aruba","24DEC6":"Aruba",
+    "40E3D6":"Aruba","6CF37F":"Aruba","84D47E":"Aruba","94B40F":"Aruba","9C1C12":"Aruba",
+    "ACA31E":"Aruba","B45D50":"Aruba","D0C789":"Aruba","D8C7C8":"Aruba","F05C19":"Aruba",
+    "001392":"Ruckus","001D2E":"Ruckus","002482":"Ruckus","2C5D93":"Ruckus",
+    "58B633":"Ruckus","6CAAB3":"Ruckus","743E2B":"Ruckus","84183A":"Ruckus",
+    "94F665":"Ruckus","AC6706":"Ruckus","C08ADE":"Ruckus","C4108A":"Ruckus",
+    "D468BA":"Ruckus","EC8CA2":"Ruckus",
+    "0007AB":"Samsung","000918":"Samsung","001247":"Samsung","001377":"Samsung",
+    "0015B9":"Samsung","001632":"Samsung","00166B":"Samsung","0016DB":"Samsung",
+    "0017C9":"Samsung","0017D5":"Samsung","0018AF":"Samsung","001A8A":"Samsung",
+    "001B98":"Samsung","001C43":"Samsung","001D25":"Samsung","001DF6":"Samsung",
+    "001E7D":"Samsung","001EE1":"Samsung","001FCC":"Samsung","001FCD":"Samsung",
+    "002119":"Samsung","00214C":"Samsung","0021D1":"Samsung","0021D2":"Samsung",
+    "002339":"Samsung","00233A":"Samsung","0023D6":"Samsung","0023D7":"Samsung",
+    "002454":"Samsung","002490":"Samsung","002491":"Samsung","0024E9":"Samsung",
+    "002566":"Samsung","002567":"Samsung","002637":"Samsung","00265D":"Samsung",
+    "3C5AB4":"Google","546009":"Google","94EB2C":"Google","F4F5D8":"Google","F88FCA":"Google",
+    "00FC8B":"Amazon","0C47C9":"Amazon","34D270":"Amazon","40B4CD":"Amazon",
+    "44650D":"Amazon","4CEFC0":"Amazon","6854FD":"Amazon","747548":"Amazon",
+    "78E103":"Amazon","84D6D0":"Amazon","A002DC":"Amazon","AC63BE":"Amazon",
+    "B47C9C":"Amazon","CC9EA2":"Amazon","F0272D":"Amazon","FCA183":"Amazon","FC65DE":"Amazon",
+    "240AC4":"Espressif","246F28":"Espressif","30AEA4":"Espressif","3C71BF":"Espressif",
+    "545AA6":"Espressif","5CCF7F":"Espressif","600194":"Espressif","68C63A":"Espressif",
+    "7C9EBD":"Espressif","840D8E":"Espressif","84F3EB":"Espressif","8CAAB5":"Espressif",
+    "9097D5":"Espressif","94B97E":"Espressif","A4CF12":"Espressif","AC67B2":"Espressif",
+    "B4E62D":"Espressif","BCDDC2":"Espressif","C44F33":"Espressif","CC50E3":"Espressif",
+    "D8A01D":"Espressif","DC4F22":"Espressif","E09806":"Espressif","E868E7":"Espressif",
+    "ECFABC":"Espressif","F008D1":"Espressif","F4CFA2":"Espressif",
+    "000E58":"Sonos","347E5C":"Sonos","48A6B8":"Sonos","542A1B":"Sonos",
+    "5CAAFD":"Sonos","7828CA":"Sonos","949F3E":"Sonos","B8E937":"Sonos","F0F6C1":"Sonos",
+    "00061B":"Lenovo","00096B":"Lenovo","000D60":"Lenovo","0012FE":"Lenovo",
+    "001641":"Lenovo","001A6B":"Lenovo",
+    "001C25":"Lenovo","001D72":"Lenovo","001E37":"Lenovo",
+    "001F16":"Lenovo","002186":"Lenovo","002243":"Lenovo",
+    "002318":"Lenovo","00247E":"Lenovo","0025D3":"Lenovo","00262D":"Lenovo",
+    "28D244":"Lenovo","3C970E":"Lenovo","4437E6":"Lenovo","485A3F":"Lenovo",
+    "54EE75":"Lenovo","5CF938":"Lenovo","606BBD":"Lenovo","68F728":"Lenovo",
+    "6C8814":"Lenovo","70723C":"Lenovo","782B46":"Lenovo","80FA5B":"Lenovo",
+    "8C1645":"Lenovo","90004E":"Lenovo","98FA9B":"Lenovo","A0369F":"Lenovo",
+    "A48CDB":"Lenovo","AC7BA1":"Lenovo","B4B676":"Lenovo","C85B76":"Lenovo",
+    "CC3D82":"Lenovo","D43D7E":"Lenovo","E09467":"Lenovo","E4A7A0":"Lenovo",
+    "EC2E98":"Lenovo","F0DEF1":"Lenovo","F85971":"Lenovo"
+  };
+  function macVendorLookup(input) {
+    var bytes = parseMac(String(input || "").trim());
+    if (!bytes) {
+      return { error: "Enter a MAC address with 12 hex digits, in colon, hyphen, Cisco dotted or plain style." };
+    }
+    var f = formatMac(bytes);
+    var oui = f.plain.slice(0, 6).toUpperCase();
+    var vendor = MAC_VENDORS[oui] || null;
+    var note = "";
+    if (f.locallyAdministered) {
+      note = "This address is locally administered, so the prefix was set by software (a virtual machine, a container, or privacy randomisation on a phone or laptop) and does not identify a manufacturer. " +
+        (oui === "024200" || f.plain.indexOf("0242") === 0
+          ? "The 02:42 start is the pattern Docker uses for container interfaces."
+          : "That is why vendor lookup often fails on modern phones and laptops.");
+    } else if (!vendor) {
+      note = "This prefix is not in the common-vendor list built into this page. That does not mean the address is fake. The full IEEE registry has far more prefixes than any single page should carry.";
+    }
+    return {
+      mac: f.colon.toUpperCase(), oui: oui.replace(/(..)(..)(..)/, "$1:$2:$3"),
+      vendor: vendor, known: !!vendor,
+      type: (f.multicast ? "Multicast" : "Unicast") + ", " +
+        (f.locallyAdministered ? "locally administered" : "globally administered"),
+      note: note,
+      tableSize: Object.keys(MAC_VENDORS).length
+    };
+  }
+
+  /* ---------- YAML subset parser and emitter ----------
+     Supports the YAML most config files use: nested mappings, lists,
+     lists of mappings, plain/quoted scalars, numbers, booleans, null,
+     flow lists and maps, block scalars (| and >), and comments.
+     Anchors, aliases, tags, merge keys and multiple documents are
+     rejected with a clear message instead of being guessed at. */
+  function yamlError(line, message) {
+    return { error: "Line " + line + ": " + message };
+  }
+  function yamlStripComment(text) {
+    var inS = false, inD = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (inS) { if (c === "'") inS = false; }
+      else if (inD) { if (c === "\\") i++; else if (c === '"') inD = false; }
+      else if (c === "'") inS = true;
+      else if (c === '"') inD = true;
+      else if (c === "#" && (i === 0 || /\s/.test(text[i - 1]))) return text.slice(0, i).replace(/\s+$/, "");
+    }
+    return text.replace(/\s+$/, "");
+  }
+  function yamlScalar(text, line) {
+    var t = text.trim();
+    if (t === "" || t === "~" || /^(null|Null|NULL)$/.test(t)) return { value: null };
+    if (/^(true|True|TRUE)$/.test(t)) return { value: true };
+    if (/^(false|False|FALSE)$/.test(t)) return { value: false };
+    if (/^[&*!|>@`]/.test(t) || /<<\s*:/.test(t)) {
+      return yamlError(line, "anchors, aliases, tags and merge keys are not supported by this converter. Replace them with the plain value first.");
+    }
+    if (t[0] === '"') {
+      try { return { value: JSON.parse(t) }; }
+      catch (e) { return yamlError(line, "that double quoted string is not closed or has a bad escape."); }
+    }
+    if (t[0] === "'") {
+      if (t.length < 2 || t[t.length - 1] !== "'") return yamlError(line, "that single quoted string is not closed.");
+      return { value: t.slice(1, -1).replace(/''/g, "'") };
+    }
+    if (t[0] === "[" || t[0] === "{") return yamlFlow(t, line);
+    if (/^-?(0|[1-9]\d*)$/.test(t)) return { value: Number(t) };
+    if (/^-?(\d+\.\d*|\.\d+|\d+)([eE][-+]?\d+)$/.test(t) || /^-?\d+\.\d+$/.test(t)) return { value: Number(t) };
+    if (/^0x[0-9a-fA-F]+$/.test(t)) return { value: parseInt(t, 16) };
+    if (/^0o[0-7]+$/.test(t)) return { value: parseInt(t.slice(2), 8) };
+    if (/^[-+]?\.(inf|Inf|INF)$/.test(t) || /^\.(nan|NaN|NAN)$/.test(t)) {
+      return yamlError(line, "infinity and NaN have no JSON equivalent, so they cannot be converted.");
+    }
+    return { value: t };
+  }
+  function yamlFlow(text, line) {
+    /* Flow collections: [a, b] and {k: v}. Split on top level commas. */
+    var open = text[0], close = open === "[" ? "]" : "}";
+    if (text[text.length - 1] !== close) {
+      return yamlError(line, "that flow " + (open === "[" ? "list" : "map") + " is not closed on the same line. Multi line flow collections are not supported.");
+    }
+    var inner = text.slice(1, -1).trim();
+    if (!inner) return { value: open === "[" ? [] : {} };
+    var parts = [], depth = 0, inS = false, inD = false, start = 0;
+    for (var i = 0; i < inner.length; i++) {
+      var c = inner[i];
+      if (inS) { if (c === "'") inS = false; }
+      else if (inD) { if (c === "\\") i++; else if (c === '"') inD = false; }
+      else if (c === "'") inS = true;
+      else if (c === '"') inD = true;
+      else if (c === "[" || c === "{") depth++;
+      else if (c === "]" || c === "}") depth--;
+      else if (c === "," && depth === 0) { parts.push(inner.slice(start, i)); start = i + 1; }
+    }
+    parts.push(inner.slice(start));
+    if (open === "[") {
+      var arr = [];
+      for (var a = 0; a < parts.length; a++) {
+        var item = yamlScalar(parts[a], line);
+        if (item.error) return item;
+        arr.push(item.value);
+      }
+      return { value: arr };
+    }
+    var obj = {};
+    for (var b = 0; b < parts.length; b++) {
+      var kv = yamlSplitKey(parts[b]);
+      if (!kv) return yamlError(line, "expected key: value inside the flow map.");
+      var val = yamlScalar(kv[1], line);
+      if (val.error) return val;
+      obj[kv[0]] = val.value;
+    }
+    return { value: obj };
+  }
+  function yamlSplitKey(text) {
+    /* Returns [key, rest] when text starts with a mapping key. */
+    var t = text.replace(/^\s+/, "");
+    if (!t) return null;
+    if (t[0] === '"' || t[0] === "'") {
+      var quote = t[0], i = 1;
+      while (i < t.length) {
+        if (quote === '"' && t[i] === "\\") { i += 2; continue; }
+        if (t[i] === quote) {
+          if (quote === "'" && t[i + 1] === "'") { i += 2; continue; }
+          break;
+        }
+        i++;
+      }
+      if (i >= t.length) return null;
+      var after = t.slice(i + 1);
+      var m = after.match(/^\s*:(?:\s+(.*)|\s*)$/);
+      if (!m) return null;
+      var keyParsed = yamlScalar(t.slice(0, i + 1), 0);
+      if (keyParsed.error) return null;
+      return [String(keyParsed.value), m[1] === undefined ? "" : m[1]];
+    }
+    var depth = 0, inS = false, inD = false;
+    for (var j = 0; j < t.length; j++) {
+      var c = t[j];
+      if (inS) { if (c === "'") inS = false; }
+      else if (inD) { if (c === "\\") j++; else if (c === '"') inD = false; }
+      else if (c === "'") inS = true;
+      else if (c === '"') inD = true;
+      else if (c === "[" || c === "{") depth++;
+      else if (c === "]" || c === "}") depth--;
+      else if (c === ":" && depth === 0 && (j === t.length - 1 || /\s/.test(t[j + 1]))) {
+        var key = t.slice(0, j).trim();
+        if (!key) return null;
+        if (key === "<<") return ["<<", t.slice(j + 1).trim()];
+        return [key, t.slice(j + 1).trim()];
+      }
+    }
+    return null;
+  }
+  function parseYaml(text) {
+    var rawLines = String(text === null || text === undefined ? "" : text).split(/\r\n|\r|\n/);
+    var lines = [];
+    for (var i = 0; i < rawLines.length; i++) {
+      var raw = rawLines[i];
+      if (/\t/.test(raw.replace(/"[^"]*"|'[^']*'/g, ""))) {
+        return yamlError(i + 1, "tabs are not allowed for YAML indentation. Replace them with spaces.");
+      }
+      var stripped = yamlStripComment(raw);
+      if (!stripped.trim()) continue;
+      if (/^---(\s|$)/.test(stripped.trim())) {
+        if (lines.length) return yamlError(i + 1, "multiple YAML documents (---) are not supported. Convert one document at a time.");
+        continue;
+      }
+      if (/^\.\.\.(\s|$)/.test(stripped.trim())) continue;
+      var indent = stripped.match(/^ */)[0].length;
+      lines.push({ indent: indent, text: stripped.slice(indent), line: i + 1, raw: raw });
+    }
+    if (!lines.length) return { error: "Paste some YAML first." };
+    var pos = 0;
+    function peek() { return pos < lines.length ? lines[pos] : null; }
+    function parseBlock(minIndent) {
+      var first = peek();
+      if (!first || first.indent < minIndent) return { value: null };
+      var indent = first.indent;
+      if (first.text === "-" || first.text.indexOf("- ") === 0) return parseList(indent);
+      if (yamlSplitKey(first.text)) return parseMap(indent);
+      /* A lone scalar document. */
+      pos++;
+      var scalar = yamlScalar(first.text, first.line);
+      if (scalar.error) return scalar;
+      var extra = peek();
+      if (extra && extra.indent >= indent) {
+        return yamlError(extra.line, "unexpected content after a plain value. Check the indentation.");
+      }
+      return scalar;
+    }
+    function parseMap(indent) {
+      var obj = {};
+      while (true) {
+        var cur = peek();
+        if (!cur || cur.indent < indent) break;
+        if (cur.indent > indent) {
+          return yamlError(cur.line, "this line is indented more than the keys above it. Line the keys up in the same column.");
+        }
+        var kv = yamlSplitKey(cur.text);
+        if (!kv) return yamlError(cur.line, "expected a key followed by a colon, like name: value.");
+        if (kv[0] === "<<") {
+          return yamlError(cur.line, "merge keys (<<) and anchors are not supported by this converter. Replace them with the plain values first.");
+        }
+        pos++;
+        var rest = kv[1];
+        if (rest === "|" || rest === ">" || /^[|>][+-]?\d*$/.test(rest)) {
+          var block = parseBlockScalar(cur, rest);
+          if (block.error) return block;
+          obj[kv[0]] = block.value;
+        } else if (rest !== "") {
+          if (/^[&*!]/.test(rest)) {
+            return yamlError(cur.line, "anchors, aliases and tags are not supported by this converter. Replace them with the plain value first.");
+          }
+          var scalar = yamlScalar(rest, cur.line);
+          if (scalar.error) return scalar;
+          obj[kv[0]] = scalar.value;
+        } else {
+          var next = peek();
+          if (!next || next.indent < indent ||
+              (next.indent === indent && !(next.text === "-" || next.text.indexOf("- ") === 0))) {
+            obj[kv[0]] = null;
+          } else if (next.indent === indent) {
+            /* A list may sit at the same indent as its parent key. */
+            var listVal = parseList(indent);
+            if (listVal.error) return listVal;
+            obj[kv[0]] = listVal.value;
+          } else {
+            var nested = parseBlock(indent + 1);
+            if (nested.error) return nested;
+            obj[kv[0]] = nested.value;
+          }
+        }
+      }
+      return { value: obj };
+    }
+    function parseList(indent) {
+      var arr = [];
+      while (true) {
+        var cur = peek();
+        if (!cur || cur.indent !== indent) break;
+        if (!(cur.text === "-" || cur.text.indexOf("- ") === 0)) break;
+        var itemText = cur.text === "-" ? "" : cur.text.slice(2);
+        var itemIndent = indent + 2;
+        if (itemText === "") {
+          pos++;
+          var next = peek();
+          if (!next || next.indent <= indent) arr.push(null);
+          else {
+            var nested = parseBlock(indent + 1);
+            if (nested.error) return nested;
+            arr.push(nested.value);
+          }
+        } else if (yamlSplitKey(itemText)) {
+          /* List of mappings: rewrite this line as a map line at itemIndent. */
+          lines[pos] = { indent: itemIndent, text: itemText, line: cur.line, raw: cur.raw };
+          var mapVal = parseMap(itemIndent);
+          if (mapVal.error) return mapVal;
+          arr.push(mapVal.value);
+        } else if (itemText === "-" || itemText.indexOf("- ") === 0) {
+          lines[pos] = { indent: itemIndent, text: itemText, line: cur.line, raw: cur.raw };
+          var listVal = parseList(itemIndent);
+          if (listVal.error) return listVal;
+          arr.push(listVal.value);
+        } else {
+          pos++;
+          if (itemText === "|" || itemText === ">" || /^[|>][+-]?\d*$/.test(itemText)) {
+            var block = parseBlockScalar(cur, itemText);
+            if (block.error) return block;
+            arr.push(block.value);
+          } else {
+            var scalar = yamlScalar(itemText, cur.line);
+            if (scalar.error) return scalar;
+            arr.push(scalar.value);
+          }
+        }
+      }
+      return { value: arr };
+    }
+    function parseBlockScalar(parentLine, indicator) {
+      /* Consume following lines from the raw source by line number so
+         blank lines and comment-looking text inside the block survive. */
+      var folded = indicator[0] === ">";
+      var chomp = indicator.indexOf("-") !== -1 ? "strip"
+        : indicator.indexOf("+") !== -1 ? "keep" : "clip";
+      var collected = [];
+      var blockIndent = null;
+      var startLine = parentLine.line; /* 1 based; rawLines index = line */
+      var idx = startLine;
+      /* Skip ahead in the parsed-lines stream past consumed block lines. */
+      var lastConsumedLine = parentLine.line;
+      while (idx < rawLines.length) {
+        var raw = rawLines[idx];
+        if (!raw.trim()) { collected.push(""); idx++; lastConsumedLine = idx; continue; }
+        var ind = raw.match(/^ */)[0].length;
+        if (blockIndent === null) {
+          if (ind <= parentLine.indent) break;
+          blockIndent = ind;
+        }
+        if (ind < blockIndent) break;
+        collected.push(raw.slice(blockIndent));
+        idx++;
+        lastConsumedLine = idx;
+      }
+      while (peek() && peek().line <= lastConsumedLine) pos++;
+      while (collected.length && collected[collected.length - 1] === "") collected.pop();
+      var body;
+      if (folded) {
+        body = collected.join("\n").replace(/([^\n])\n(?=[^\n])/g, "$1 ");
+      } else {
+        body = collected.join("\n");
+      }
+      if (chomp === "clip" && body) body += "\n";
+      if (chomp === "keep" && body) body += "\n";
+      return { value: body };
+    }
+    var result = parseBlock(0);
+    if (result.error) return result;
+    var leftover = peek();
+    if (leftover) {
+      return yamlError(leftover.line, "this line does not line up with the structure above it. Check the indentation.");
+    }
+    return result;
+  }
+  function yamlNeedsQuotes(s) {
+    if (s === "") return true;
+    if (/^\s|\s$/.test(s)) return true;
+    if (/^(true|false|null|~|yes|no|on|off)$/i.test(s)) return true;
+    if (/^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(s)) return true;
+    if (/:(\s|$)|\s#|[\[\]{}&*!|>'"%@`,]/.test(s)) return true;
+    if (/^[-?:]($|\s)/.test(s)) return true;
+    if (/[\n\r\t]/.test(s)) return true;
+    return false;
+  }
+  function toYaml(value, indent) {
+    indent = indent || 0;
+    var pad = "  ".repeat(indent);
+    if (value === null || value === undefined) return "null";
+    if (typeof value === "boolean" || typeof value === "number") return String(value);
+    if (typeof value === "string") {
+      if (value.indexOf("\n") !== -1 && !/[\t]/.test(value)) {
+        var lines = value.replace(/\n$/, "").split("\n");
+        return "|\n" + lines.map(function (l) { return pad + "  " + l; }).join("\n");
+      }
+      return yamlNeedsQuotes(value) ? JSON.stringify(value) : value;
+    }
+    if (Array.isArray(value)) {
+      if (!value.length) return "[]";
+      return value.map(function (item) {
+        if (item !== null && typeof item === "object") {
+          var rendered = toYaml(item, indent + 1);
+          var renderedLines = rendered.split("\n");
+          renderedLines[0] = pad + "- " + renderedLines[0].replace(/^\s+/, "");
+          return renderedLines.join("\n");
+        }
+        return pad + "- " + toYaml(item, indent + 1);
+      }).join("\n");
+    }
+    var keys = Object.keys(value);
+    if (!keys.length) return "{}";
+    return keys.map(function (key) {
+      var v = value[key];
+      var renderedKey = yamlNeedsQuotes(key) ? JSON.stringify(key) : key;
+      if (v !== null && typeof v === "object") {
+        if (Array.isArray(v) && !v.length) return pad + renderedKey + ": []";
+        if (!Array.isArray(v) && !Object.keys(v).length) return pad + renderedKey + ": {}";
+        if (Array.isArray(v)) {
+          return pad + renderedKey + ":\n" + toYaml(v, indent);
+        }
+        return pad + renderedKey + ":\n" + toYaml(v, indent + 1);
+      }
+      if (typeof v === "string" && v.indexOf("\n") !== -1) {
+        return pad + renderedKey + ": " + toYaml(v, indent);
+      }
+      return pad + renderedKey + ": " + toYaml(v, indent + 1);
+    }).join("\n");
+  }
+  function yamlToJson(text) {
+    var parsed = parseYaml(text);
+    if (parsed.error) return parsed;
+    return { value: parsed.value, json: JSON.stringify(parsed.value, null, 2) };
+  }
+  function jsonToYaml(text) {
+    var value;
+    try { value = JSON.parse(String(text || "")); }
+    catch (e) { return { error: "That is not valid JSON. " + e.message }; }
+    return { value: value, yaml: toYaml(value, 0) + "\n" };
+  }
+
+  /* ---------- JSON to CSV ---------- */
+  function csvEscape(value, delimiter) {
+    var s = value === null || value === undefined ? "" : String(value);
+    if (s.indexOf(delimiter) !== -1 || /["\n\r]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+  function flattenObject(obj, prefix, out) {
+    Object.keys(obj).forEach(function (key) {
+      var path = prefix ? prefix + "." + key : key;
+      var v = obj[key];
+      if (v !== null && typeof v === "object" && !Array.isArray(v)) {
+        flattenObject(v, path, out);
+      } else if (Array.isArray(v)) {
+        out[path] = v.map(function (item) {
+          return item !== null && typeof item === "object" ? JSON.stringify(item) : String(item === null ? "" : item);
+        }).join("; ");
+      } else {
+        out[path] = v;
+      }
+    });
+    return out;
+  }
+  function jsonToCsv(text, options) {
+    options = options || {};
+    var delimiter = options.delimiter || ",";
+    var flatten = options.flatten !== false;
+    var value;
+    try { value = JSON.parse(String(text || "")); }
+    catch (e) { return { error: "That is not valid JSON. " + e.message }; }
+    var rowsIn;
+    if (Array.isArray(value)) rowsIn = value;
+    else if (value !== null && typeof value === "object") rowsIn = [value];
+    else return { error: "CSV needs a JSON array of objects, or a single object. A lone " +
+      (value === null ? "null" : typeof value) + " has no columns." };
+    if (!rowsIn.length) return { error: "That array is empty, so there are no rows or columns to write." };
+    var flatRows = rowsIn.map(function (row) {
+      if (row === null || typeof row !== "object" || Array.isArray(row)) {
+        return { value: row };
+      }
+      if (flatten) return flattenObject(row, "", {});
+      var out = {};
+      Object.keys(row).forEach(function (key) {
+        var v = row[key];
+        out[key] = v !== null && typeof v === "object" ? JSON.stringify(v) : v;
+      });
+      return out;
+    });
+    var headers = [];
+    flatRows.forEach(function (row) {
+      Object.keys(row).forEach(function (key) {
+        if (headers.indexOf(key) === -1) headers.push(key);
+      });
+    });
+    var lines = [headers.map(function (h) { return csvEscape(h, delimiter); }).join(delimiter)];
+    flatRows.forEach(function (row) {
+      lines.push(headers.map(function (h) {
+        return csvEscape(Object.prototype.hasOwnProperty.call(row, h) ? row[h] : "", delimiter);
+      }).join(delimiter));
+    });
+    return { csv: lines.join("\n") + "\n", headers: headers, rowCount: flatRows.length };
+  }
+
+  /* ---------- List converter ---------- */
+  function convertList(text, options) {
+    options = options || {};
+    var raw = String(text === null || text === undefined ? "" : text);
+    var items;
+    if (options.splitBy === "comma") items = raw.split(",");
+    else if (options.splitBy === "semicolon") items = raw.split(";");
+    else if (options.splitBy === "tab") items = raw.split("\t");
+    else items = raw.split(/\r\n|\r|\n/);
+    if (options.trim !== false) items = items.map(function (s) { return s.trim(); });
+    if (options.removeEmpty !== false) items = items.filter(function (s) { return s !== ""; });
+    if (options.caseMode === "lower") items = items.map(function (s) { return s.toLowerCase(); });
+    else if (options.caseMode === "upper") items = items.map(function (s) { return s.toUpperCase(); });
+    else if (options.caseMode === "title") {
+      items = items.map(function (s) {
+        return s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      });
+    }
+    if (options.dedupe) {
+      var seen = {}, deduped = [];
+      items.forEach(function (s) {
+        var key = options.dedupeCaseInsensitive ? s.toLowerCase() : s;
+        if (!seen[key]) { seen[key] = true; deduped.push(s); }
+      });
+      items = deduped;
+    }
+    if (options.sort === "asc" || options.sort === "desc") {
+      var numeric = items.every(function (s) { return /^-?\d+(\.\d+)?$/.test(s); });
+      items = items.slice().sort(function (a, b) {
+        var cmp = numeric ? Number(a) - Number(b)
+          : a.toLowerCase().localeCompare(b.toLowerCase());
+        return options.sort === "asc" ? cmp : -cmp;
+      });
+    }
+    if (options.reverse) items = items.slice().reverse();
+    var prefix = options.prefix || "", suffix = options.suffix || "";
+    if (options.quote) { prefix = '"' + prefix; suffix = suffix + '"'; }
+    var decorated = items.map(function (s) { return prefix + s + suffix; });
+    var joiner = options.joinBy === "comma" ? ", "
+      : options.joinBy === "commaNoSpace" ? ","
+      : options.joinBy === "semicolon" ? "; "
+      : options.joinBy === "space" ? " "
+      : options.joinBy === "tab" ? "\t"
+      : "\n";
+    return { items: items, output: decorated.join(joiner), count: items.length };
+  }
+
+  /* ---------- URL parser and Outlook SafeLink decoder ---------- */
+  function parseUrlParts(input) {
+    var text = String(input === null || input === undefined ? "" : input).trim();
+    if (!text) return { error: "Paste a URL first." };
+    var candidate = text;
+    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(candidate)) candidate = "https://" + candidate;
+    var url;
+    try { url = new URL(candidate); }
+    catch (e) {
+      return { error: "That does not parse as a URL. Check for spaces or missing parts, and include the host, like example.com/path." };
+    }
+    var params = [];
+    url.searchParams.forEach(function (value, key) { params.push([key, value]); });
+    var isSafelink = /(^|\.)safelinks\.protection\.outlook\.com$/i.test(url.hostname);
+    var original = null;
+    if (isSafelink) {
+      original = url.searchParams.get("url");
+    }
+    var warnings = [];
+    if (url.username || url.password) {
+      warnings.push("This URL contains a username or password before the host. That is a classic phishing trick: the real host is " + url.hostname + ", not the text before the @ sign.");
+    }
+    if (/^xn--/i.test(url.hostname) || url.hostname.split(".").some(function (p) { return /^xn--/i.test(p); })) {
+      warnings.push("The host uses punycode (xn--), which can hide look-alike letters from another alphabet. Check the real domain carefully before signing in.");
+    }
+    if (url.protocol === "http:") {
+      warnings.push("This link uses plain http, so anything you type on that page can be read in transit. Prefer the https version.");
+    }
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(url.hostname)) {
+      warnings.push("The host is a raw IP address instead of a name. Legitimate sign-in pages rarely do this.");
+    }
+    return {
+      href: url.href, protocol: url.protocol.replace(/:$/, ""),
+      host: url.host, hostname: url.hostname,
+      port: url.port || "(default for " + url.protocol.replace(/:$/, "") + ")",
+      path: url.pathname || "/",
+      query: url.search ? url.search.slice(1) : "",
+      params: params,
+      hash: url.hash ? url.hash.slice(1) : "",
+      username: url.username || "", hasPassword: !!url.password,
+      origin: url.origin,
+      isSafelink: isSafelink,
+      safelinkOriginal: original,
+      warnings: warnings
+    };
+  }
+
+  /* ---------- User agent parser ---------- */
+  function parseUserAgent(ua) {
+    var text = String(ua === null || ua === undefined ? "" : ua).trim();
+    if (!text) return { error: "Paste a user agent string, or use the button to read this device." };
+    var browser = "Unknown browser", browserVersion = "";
+    var rules = [
+      [/Edg(?:e|A|iOS)?\/([\d.]+)/, "Microsoft Edge"],
+      [/OPR\/([\d.]+)/, "Opera"],
+      [/SamsungBrowser\/([\d.]+)/, "Samsung Internet"],
+      [/YaBrowser\/([\d.]+)/, "Yandex Browser"],
+      [/Vivaldi\/([\d.]+)/, "Vivaldi"],
+      [/Brave\/([\d.]+)/, "Brave"],
+      [/CriOS\/([\d.]+)/, "Chrome on iOS"],
+      [/FxiOS\/([\d.]+)/, "Firefox on iOS"],
+      [/Chrome\/([\d.]+)/, "Google Chrome"],
+      [/Chromium\/([\d.]+)/, "Chromium"],
+      [/Firefox\/([\d.]+)/, "Mozilla Firefox"],
+      [/Version\/([\d.]+).*Safari\//, "Apple Safari"],
+      [/MSIE ([\d.]+)/, "Internet Explorer"],
+      [/Trident\/.*rv:([\d.]+)/, "Internet Explorer"]
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      var m = text.match(rules[i][0]);
+      if (m) { browser = rules[i][1]; browserVersion = m[1]; break; }
+    }
+    var os = "Unknown operating system", osVersion = "";
+    var win = text.match(/Windows NT ([\d.]+)/);
+    var winNames = { "10.0": "Windows 10 or 11", "6.3": "Windows 8.1", "6.2": "Windows 8",
+      "6.1": "Windows 7", "6.0": "Windows Vista", "5.1": "Windows XP" };
+    var android = text.match(/Android[ /]([\d.]+)?/);
+    var ios = text.match(/(?:iPhone|iPad|iPod).*OS ([\d_]+)/);
+    var mac = text.match(/Mac OS X ([\d_]+)/);
+    if (win) { os = winNames[win[1]] || "Windows"; osVersion = "NT " + win[1]; }
+    else if (android) { os = "Android"; osVersion = android[1] || ""; }
+    else if (ios) { os = /iPad/.test(text) ? "iPadOS" : "iOS"; osVersion = ios[1].replace(/_/g, "."); }
+    else if (/CrOS/.test(text)) { os = "ChromeOS"; }
+    else if (mac) { os = "macOS"; osVersion = mac[1].replace(/_/g, "."); }
+    else if (/Linux/.test(text)) { os = "Linux"; }
+    var device = "Desktop or laptop";
+    if (/iPhone|iPod/.test(text)) device = "iPhone";
+    else if (/iPad/.test(text)) device = "iPad";
+    else if (/Android/.test(text)) device = /Mobile/.test(text) ? "Android phone" : "Android tablet";
+    else if (/Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(text)) device = "Mobile device";
+    else if (/Tablet/i.test(text)) device = "Tablet";
+    var engine = "";
+    if (/AppleWebKit\/([\d.]+)/.test(text)) engine = "WebKit " + text.match(/AppleWebKit\/([\d.]+)/)[1];
+    if (/Gecko\/\d/.test(text) && /Firefox\//.test(text)) engine = "Gecko";
+    if (browser === "Google Chrome" || browser === "Microsoft Edge" || browser === "Opera") {
+      engine = engine ? engine + " (Blink)" : "Blink";
+    }
+    return {
+      browser: browser, browserVersion: browserVersion,
+      os: os, osVersion: osVersion, device: device, engine: engine,
+      isMobile: device !== "Desktop or laptop",
+      isBot: /bot|crawler|spider|slurp|bingpreview|facebookexternalhit/i.test(text)
+    };
+  }
+
+  /* ---------- Text statistics and case conversion ---------- */
+  function textStats(text) {
+    var s = String(text === null || text === undefined ? "" : text);
+    var words = s.trim() ? s.trim().split(/\s+/) : [];
+    var sentences = (s.match(/[^.!?]+[.!?]+/g) || []).length;
+    if (s.trim() && sentences === 0) sentences = 1;
+    var paragraphs = s.trim() ? s.trim().split(/\n\s*\n/).filter(function (p) { return p.trim(); }).length : 0;
+    var lines = s === "" ? 0 : s.split(/\r\n|\r|\n/).length;
+    var charsNoSpaces = s.replace(/\s/g, "").length;
+    var bytes = utf8Bytes(s).length;
+    var readingMinutes = words.length / 200;
+    var speakingMinutes = words.length / 130;
+    function timeLabel(minutes) {
+      if (!words.length) return "0 seconds";
+      var seconds = Math.round(minutes * 60);
+      if (seconds < 60) return seconds + (seconds === 1 ? " second" : " seconds");
+      var mins = Math.floor(seconds / 60), secs = seconds % 60;
+      return mins + (mins === 1 ? " minute" : " minutes") +
+        (secs ? " " + secs + (secs === 1 ? " second" : " seconds") : "");
+    }
+    var freq = {};
+    words.forEach(function (w) {
+      var key = w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+      if (key) freq[key] = (freq[key] || 0) + 1;
+    });
+    var topWords = Object.keys(freq).map(function (k) { return [k, freq[k]]; })
+      .sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); })
+      .slice(0, 8);
+    return {
+      characters: s.length, charactersNoSpaces: charsNoSpaces,
+      words: words.length, sentences: sentences, paragraphs: paragraphs,
+      lines: lines, bytes: bytes,
+      averageWordLength: words.length ? Math.round(charsNoSpaces / words.length * 10) / 10 : 0,
+      readingTime: timeLabel(readingMinutes),
+      speakingTime: timeLabel(speakingMinutes),
+      topWords: topWords
+    };
+  }
+  function caseConvert(text) {
+    var s = String(text === null || text === undefined ? "" : text);
+    function wordsOf(str) {
+      return str
+        .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+        .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+        .split(/[^A-Za-z0-9]+/)
+        .filter(Boolean)
+        .map(function (w) { return w.toLowerCase(); });
+    }
+    var words = wordsOf(s);
+    function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+    return {
+      upper: s.toUpperCase(),
+      lower: s.toLowerCase(),
+      title: s.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }),
+      sentence: s.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, function (c) { return c.toUpperCase(); }),
+      camel: words.map(function (w, i) { return i === 0 ? w : cap(w); }).join(""),
+      pascal: words.map(cap).join(""),
+      snake: words.join("_"),
+      kebab: words.join("-"),
+      constant: words.join("_").toUpperCase(),
+      dot: words.join("."),
+      alternating: s.split("").map(function (c, i) {
+        return i % 2 ? c.toUpperCase() : c.toLowerCase();
+      }).join(""),
+      reversed: s.split("").reverse().join("")
+    };
+  }
+
+  /* ---------- Docker run to Compose converter ---------- */
+  function shellSplit(command) {
+    var tokens = [], cur = "", inS = false, inD = false, has = false;
+    var s = String(command || "");
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (inS) {
+        if (c === "'") inS = false;
+        else cur += c;
+      } else if (inD) {
+        if (c === '"') inD = false;
+        else if (c === "\\" && i + 1 < s.length && '"\\$`'.indexOf(s[i + 1]) !== -1) cur += s[++i];
+        else cur += c;
+      } else if (c === "'") { inS = true; has = true; }
+      else if (c === '"') { inD = true; has = true; }
+      else if (c === "\\" && i + 1 < s.length) { cur += s[++i]; has = true; }
+      else if (/\s/.test(c)) {
+        if (has || cur) { tokens.push(cur); cur = ""; has = false; }
+      } else { cur += c; has = true; }
+    }
+    if (inS || inD) return { error: "There is an unclosed quote in that command." };
+    if (has || cur) tokens.push(cur);
+    return { tokens: tokens };
+  }
+  function yamlQuoteIfNeeded(s) {
+    return yamlNeedsQuotes(String(s)) ? JSON.stringify(String(s)) : String(s);
+  }
+  function dockerRunToCompose(command) {
+    var text = String(command || "").trim().replace(/\\\r?\n/g, " ");
+    if (!text) return { error: "Paste a docker run command first." };
+    var split = shellSplit(text);
+    if (split.error) return split;
+    var tokens = split.tokens;
+    if (tokens[0] === "sudo") tokens = tokens.slice(1);
+    if (tokens[0] !== "docker" || tokens[1] !== "run") {
+      return { error: "That does not start with docker run. Paste the full command, for example docker run -d --name web -p 8080:80 nginx." };
+    }
+    tokens = tokens.slice(2);
+    var service = { ports: [], volumes: [], environment: [], extraHosts: [] };
+    var warnings = [];
+    var image = null, commandArgs = [];
+    var valueFlags = {
+      "-p": "ports", "--publish": "ports",
+      "-v": "volumes", "--volume": "volumes",
+      "-e": "environment", "--env": "environment",
+      "--name": "name", "--restart": "restart",
+      "--network": "network", "--net": "network",
+      "-w": "workingDir", "--workdir": "workingDir",
+      "-u": "user", "--user": "user",
+      "--entrypoint": "entrypoint", "--hostname": "hostname",
+      "--add-host": "extraHosts", "--label": "labels", "-l": "labels",
+      "--env-file": "envFile", "--platform": "platform",
+      "--memory": "memory", "-m": "memory", "--cpus": "cpus",
+      "--pull": "pull", "--log-driver": "logDriver"
+    };
+    var boolFlags = {
+      "-d": "detached", "--detach": "detached",
+      "-i": "stdinOpen", "--interactive": "stdinOpen",
+      "-t": "tty", "--tty": "tty",
+      "--privileged": "privileged", "--read-only": "readOnly",
+      "--rm": "rm"
+    };
+    service.labels = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i];
+      if (image) { commandArgs.push(tok); continue; }
+      if (tok === "--") { continue; }
+      if (tok[0] !== "-") { image = tok; continue; }
+      var eq = tok.indexOf("=");
+      var flag = eq !== -1 && tok.indexOf("--") === 0 ? tok.slice(0, eq) : tok;
+      var inlineValue = eq !== -1 && tok.indexOf("--") === 0 ? tok.slice(eq + 1) : null;
+      /* Combined short booleans like -dit. */
+      if (/^-[a-z]+$/.test(tok) && tok.length > 2 &&
+          tok.slice(1).split("").every(function (ch) { return boolFlags["-" + ch]; })) {
+        tok.slice(1).split("").forEach(function (ch) { service[boolFlags["-" + ch]] = true; });
+        continue;
+      }
+      if (boolFlags[flag]) { service[boolFlags[flag]] = true; continue; }
+      if (valueFlags[flag]) {
+        var value = inlineValue !== null ? inlineValue : tokens[++i];
+        if (value === undefined) return { error: "The flag " + flag + " needs a value after it." };
+        var field = valueFlags[flag];
+        if (Array.isArray(service[field])) service[field].push(value);
+        else service[field] = value;
+        continue;
+      }
+      /* Unknown flag: warn and try to skip its value if it looks like one. */
+      warnings.push("The flag " + flag + " is not converted. Check the Compose equivalent and add it by hand. If it took a value, that value may be mistaken for the image name, so check the result.");
+    }
+    if (!image) return { error: "No image name found. A docker run command ends with the image, like nginx or postgres:16." };
+    var serviceName = service.name || image.split("/").pop().split(":")[0].replace(/[^a-zA-Z0-9_-]/g, "-") || "app";
+    var lines = ["services:", "  " + serviceName + ":", "    image: " + yamlQuoteIfNeeded(image)];
+    if (service.name) lines.push("    container_name: " + yamlQuoteIfNeeded(service.name));
+    if (commandArgs.length) {
+      lines.push("    command: " + commandArgs.map(function (a) {
+        return /[\s"']/.test(a) ? JSON.stringify(a) : a;
+      }).join(" "));
+    }
+    if (service.entrypoint) lines.push("    entrypoint: " + yamlQuoteIfNeeded(service.entrypoint));
+    if (service.ports.length) {
+      lines.push("    ports:");
+      service.ports.forEach(function (p) { lines.push("      - " + JSON.stringify(p)); });
+    }
+    if (service.volumes.length) {
+      lines.push("    volumes:");
+      service.volumes.forEach(function (v) { lines.push("      - " + yamlQuoteIfNeeded(v)); });
+    }
+    if (service.environment.length) {
+      lines.push("    environment:");
+      service.environment.forEach(function (env) {
+        var eqAt = env.indexOf("=");
+        if (eqAt === -1) lines.push("      - " + yamlQuoteIfNeeded(env));
+        else lines.push("      " + yamlQuoteIfNeeded(env.slice(0, eqAt)) + ": " +
+          yamlQuoteIfNeeded(env.slice(eqAt + 1)));
+      });
+    }
+    if (service.envFile) lines.push("    env_file:\n      - " + yamlQuoteIfNeeded(service.envFile));
+    if (service.restart) lines.push("    restart: " + yamlQuoteIfNeeded(service.restart));
+    if (service.network) {
+      if (service.network === "host" || service.network === "none") {
+        lines.push("    network_mode: " + service.network);
+      } else {
+        lines.push("    networks:\n      - " + yamlQuoteIfNeeded(service.network));
+        warnings.push("The network " + service.network + " must already exist, or be declared under a top level networks section. Compose will not create an external network for you.");
+      }
+    }
+    if (service.workingDir) lines.push("    working_dir: " + yamlQuoteIfNeeded(service.workingDir));
+    if (service.user) lines.push("    user: " + yamlQuoteIfNeeded(service.user));
+    if (service.hostname) lines.push("    hostname: " + yamlQuoteIfNeeded(service.hostname));
+    if (service.privileged) lines.push("    privileged: true");
+    if (service.readOnly) lines.push("    read_only: true");
+    if (service.stdinOpen) lines.push("    stdin_open: true");
+    if (service.tty) lines.push("    tty: true");
+    if (service.extraHosts.length) {
+      lines.push("    extra_hosts:");
+      service.extraHosts.forEach(function (h) { lines.push("      - " + yamlQuoteIfNeeded(h)); });
+    }
+    if (service.labels.length) {
+      lines.push("    labels:");
+      service.labels.forEach(function (l) { lines.push("      - " + yamlQuoteIfNeeded(l)); });
+    }
+    if (service.platform) lines.push("    platform: " + yamlQuoteIfNeeded(service.platform));
+    if (service.pull) lines.push("    pull_policy: " + yamlQuoteIfNeeded(service.pull));
+    if (service.memory || service.cpus) {
+      lines.push("    deploy:\n      resources:\n        limits:");
+      if (service.memory) lines.push("          memory: " + yamlQuoteIfNeeded(service.memory));
+      if (service.cpus) lines.push("          cpus: " + JSON.stringify(String(service.cpus)));
+    }
+    if (service.rm) {
+      warnings.push("--rm has no Compose equivalent. Containers started with docker compose up are removed with docker compose down.");
+    }
+    if (service.detached) {
+      warnings.push("-d has no Compose file equivalent. Run docker compose up -d to start it in the background.");
+    }
+    if (service.logDriver) {
+      warnings.push("--log-driver " + service.logDriver + " was not converted. Add a logging section by hand if you still need it.");
+    }
+    return { yaml: lines.join("\n") + "\n", serviceName: serviceName,
+      image: image, warnings: warnings };
+  }
+
   var api = { ipToInt: ipToInt, intToIp: intToIp, maskToCidr: maskToCidr,
     subnetCalc: subnetCalc, parseCron: parseCron, parseCronField: parseCronField,
     cronNext: cronNext, cronDescribe: cronDescribe, cronWarnings: cronWarnings,
@@ -1725,7 +3220,7 @@
     tzOffsetMinutes: tzOffsetMinutes, zonedWallToUtc: zonedWallToUtc,
     resolveZonedWall: resolveZonedWall, wallPartsInZone: wallPartsInZone,
     offsetLabel: offsetLabel, COMMON_ZONES: COMMON_ZONES, zoneInfo: zoneInfo,
-    searchZones: searchZones, tzAbbreviation: tzAbbreviation };
+    searchZones: searchZones, tzAbbreviation: tzAbbreviation, qrEncode: qrEncode, qrSvgString: qrSvgString, wifiQrPayload: wifiQrPayload, ipConvert: ipConvert, ipRangeToCidrs: ipRangeToCidrs, macVendorLookup: macVendorLookup, MAC_VENDORS: MAC_VENDORS, parseYaml: parseYaml, toYaml: toYaml, yamlToJson: yamlToJson, jsonToYaml: jsonToYaml, jsonToCsv: jsonToCsv, convertList: convertList, parseUrlParts: parseUrlParts, parseUserAgent: parseUserAgent, textStats: textStats, caseConvert: caseConvert, dockerRunToCompose: dockerRunToCompose, shellSplit: shellSplit };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -2961,5 +4456,432 @@
       $("macGenOut").innerHTML = '<pre class="code-block">' + esc(list.join("\n")) + "</pre>" +
         '<p style="margin-top:14px">Copy all' + copyBtn(list.join("\n")) + "</p>";
     });
+  }
+
+  /* ---------- New tool batch wiring ---------- */
+  function downloadBlob(content, filename, type) {
+    var blob = content instanceof Blob ? content : new Blob([content], { type: type || "text/plain" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function renderQrInto(boxId, qr, fg, bg) {
+    var box = $(boxId);
+    if (!box) return;
+    box.innerHTML = qrSvgString(qr, fg, bg, 10);
+    var svg = box.querySelector("svg");
+    if (svg) {
+      svg.style.maxWidth = "320px";
+      svg.style.width = "100%";
+      svg.style.height = "auto";
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "Generated QR code");
+    }
+  }
+  function qrDownloadPng(qr, fg, bg, pixelSize, filename) {
+    var border = 4;
+    var scale = Math.max(1, Math.floor(pixelSize / (qr.size + border * 2)));
+    var dim = (qr.size + border * 2) * scale;
+    var canvas = document.createElement("canvas");
+    canvas.width = dim; canvas.height = dim;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, dim, dim);
+    ctx.fillStyle = fg;
+    qr.modules.forEach(function (row, y) {
+      row.forEach(function (m, x) {
+        if (m) ctx.fillRect((x + border) * scale, (y + border) * scale, scale, scale);
+      });
+    });
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) { if (blob) downloadBlob(blob, filename); }, "image/png");
+    }
+  }
+  function wireQrTool(kindName) {
+    var isWifi = kindName === "wifiqr";
+    var prefix = isWifi ? "wifiQr" : "qr";
+    var current = null;
+    var run = function () {
+      var out = $(prefix + "Out"), meta = $(prefix + "Meta");
+      var text, level = $(prefix + "Level").value;
+      if (isWifi) {
+        var ssid = $("wifiSsid").value;
+        var security = $("wifiSecurity").value;
+        var password = $("wifiPassword").value;
+        if (!ssid.trim()) {
+          out.innerHTML = '<p class="form-error">Enter the WiFi network name (SSID) exactly as it appears, including capitals.</p>';
+          meta.textContent = ""; current = null; return;
+        }
+        if (security !== "open" && !password) {
+          out.innerHTML = '<p class="form-error">Enter the WiFi password, or choose Open network if there is no password.</p>';
+          meta.textContent = ""; current = null; return;
+        }
+        text = wifiQrPayload(ssid, password, security, $("wifiHidden").checked);
+      } else {
+        text = $("qrText").value;
+      }
+      var qr = qrEncode(text, level);
+      if (qr.error) {
+        out.innerHTML = '<p class="form-error">' + esc(qr.error) + "</p>";
+        meta.textContent = ""; current = null; return;
+      }
+      current = qr;
+      renderQrInto(prefix + "Box", qr, $(prefix + "Fg").value, $(prefix + "Bg").value);
+      out.innerHTML = "";
+      meta.textContent = "Version " + qr.version + " code, " + qr.size + " by " + qr.size +
+        " modules, error correction level " + qr.level + ", " + qr.byteLength +
+        " bytes encoded. Generated on this device. Nothing was sent anywhere." +
+        (isWifi ? " Anyone who scans this code can join the network, so treat the image like the password itself." : "");
+    };
+    $(prefix + "Form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    [prefix + "Level", prefix + "Fg", prefix + "Bg"].forEach(function (id) {
+      $(id).addEventListener("input", run);
+      $(id).addEventListener("change", run);
+    });
+    if (isWifi) {
+      ["wifiSsid", "wifiPassword", "wifiSecurity", "wifiHidden"].forEach(function (id) {
+        $(id).addEventListener("input", run);
+        $(id).addEventListener("change", run);
+      });
+      $("wifiSecurity").addEventListener("change", function () {
+        $("wifiPasswordWrap").hidden = $("wifiSecurity").value === "open";
+      });
+    } else {
+      $("qrText").addEventListener("input", run);
+    }
+    $(prefix + "Png").addEventListener("click", function () {
+      if (!current) { run(); if (!current) return; }
+      qrDownloadPng(current, $(prefix + "Fg").value, $(prefix + "Bg").value,
+        Number($(prefix + "Size").value), isWifi ? "wifi-qr.png" : "qr-code.png");
+    });
+    $(prefix + "Svg").addEventListener("click", function () {
+      if (!current) { run(); if (!current) return; }
+      var scale = Math.max(1, Math.round(Number($(prefix + "Size").value) / (current.size + 8)));
+      downloadBlob(qrSvgString(current, $(prefix + "Fg").value, $(prefix + "Bg").value, scale),
+        isWifi ? "wifi-qr.svg" : "qr-code.svg", "image/svg+xml");
+    });
+    run();
+  }
+  if (kind === "qr") wireQrTool("qr");
+  if (kind === "wifiqr") wireQrTool("wifiqr");
+
+  if (kind === "ipconvert") {
+    var runIpConvert = function () {
+      var out = $("ipConvOut");
+      var r = ipConvert($("ipConvInput").value);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      var flags = [];
+      if (r.isPrivate) flags.push("private range");
+      if (r.isLoopback) flags.push("loopback");
+      if (r.isLinkLocal) flags.push("link local");
+      if (r.isMulticast) flags.push("multicast");
+      out.innerHTML = rows([
+        ["Read as", r.inputKind],
+        ["IPv4 address", r.ipv4 + (flags.length ? " (" + flags.join(", ") + ")" : "")],
+        ["Decimal", r.decimal],
+        ["Hexadecimal", r.hex],
+        ["Hex octets", r.hexOctets],
+        ["Binary", r.binary],
+        ["IPv6 mapped", r.ipv6Mapped],
+        ["IPv6 mapped, hex form", r.ipv6MappedHex],
+        ["Reverse DNS name", r.reverseDns]
+      ]) + '<p style="margin-top:14px">Copy IPv4' + copyBtn(r.ipv4) +
+        " decimal" + copyBtn(r.decimal) + " hex" + copyBtn(r.hex) + "</p>";
+    };
+    $("ipConvForm").addEventListener("submit", function (e) { e.preventDefault(); runIpConvert(); });
+    $("ipConvInput").addEventListener("input", runIpConvert);
+    runIpConvert();
+  }
+
+  if (kind === "iprange") {
+    var runIpRange = function () {
+      var out = $("ipRangeOut");
+      var r = ipRangeToCidrs($("ipRangeStart").value, $("ipRangeEnd").value);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      var list = r.blocks.map(function (b) { return b.cidr; }).join("\n");
+      out.innerHTML = "<p><strong>" + fmt(r.totalAddresses) + " addresses</strong> from " +
+        esc(r.start) + " to " + esc(r.end) + ", covered exactly by " + r.blocks.length +
+        (r.blocks.length === 1 ? " CIDR block:" : " CIDR blocks:") + "</p>" +
+        rows(r.blocks.map(function (b) {
+          return [b.cidr, b.network + " to " + b.broadcast + ", " + fmt(b.addresses) + " addresses"];
+        })) + '<p style="margin-top:14px">Copy CIDR list' + copyBtn(list) + "</p>";
+    };
+    $("ipRangeForm").addEventListener("submit", function (e) { e.preventDefault(); runIpRange(); });
+    ["ipRangeStart", "ipRangeEnd"].forEach(function (id) {
+      $(id).addEventListener("input", runIpRange);
+    });
+    runIpRange();
+  }
+
+  if (kind === "macvendor") {
+    var runMacVendor = function () {
+      var out = $("macVendorOut");
+      var r = macVendorLookup($("macVendorInput").value);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      var verdict = r.known
+        ? '<p class="form-success">Manufacturer: ' + esc(r.vendor) + "</p>"
+        : '<p class="form-error">Manufacturer not in the built-in list for prefix ' + esc(r.oui) + ".</p>";
+      out.innerHTML = verdict + rows([
+        ["MAC address", r.mac],
+        ["OUI prefix (first 3 bytes)", r.oui],
+        ["Manufacturer", r.vendor || "Unknown from this list"],
+        ["Address type", r.type],
+        ["Prefixes in this list", fmt(r.tableSize) + " common manufacturer prefixes"]
+      ]) + (r.note ? '<p class="muted" style="margin-top:12px">' + esc(r.note) + "</p>" : "");
+    };
+    $("macVendorForm").addEventListener("submit", function (e) { e.preventDefault(); runMacVendor(); });
+    $("macVendorInput").addEventListener("input", runMacVendor);
+    runMacVendor();
+  }
+
+  if (kind === "yamljson") {
+    var yamlDirection = "yaml2json";
+    var setYamlDirection = function (dir) {
+      yamlDirection = dir;
+      $("yamlInputLabel").textContent = dir === "yaml2json" ? "YAML input" : "JSON input";
+      $("yamlOutputLabel").textContent = dir === "yaml2json" ? "JSON output" : "YAML output";
+      document.querySelectorAll("[data-yaml-dir]").forEach(function (btn) {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-yaml-dir") === dir ? "true" : "false");
+      });
+    };
+    var runYaml = function () {
+      var out = $("yamlOutput"), msg = $("yamlMsg");
+      var result = yamlDirection === "yaml2json"
+        ? yamlToJson($("yamlInput").value)
+        : jsonToYaml($("yamlInput").value);
+      if (result.error) {
+        out.value = "";
+        msg.textContent = result.error;
+        msg.className = "form-error";
+        return;
+      }
+      out.value = yamlDirection === "yaml2json" ? result.json : result.yaml;
+      msg.textContent = "Converted on this device. Nothing was sent anywhere.";
+      msg.className = "muted";
+    };
+    document.querySelectorAll("[data-yaml-dir]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setYamlDirection(btn.getAttribute("data-yaml-dir"));
+        runYaml();
+      });
+    });
+    $("yamlSwap").addEventListener("click", function () {
+      if ($("yamlOutput").value) $("yamlInput").value = $("yamlOutput").value;
+      setYamlDirection(yamlDirection === "yaml2json" ? "json2yaml" : "yaml2json");
+      runYaml();
+    });
+    $("yamlForm").addEventListener("submit", function (e) { e.preventDefault(); runYaml(); });
+    $("yamlInput").addEventListener("input", runYaml);
+    $("yamlDownload").addEventListener("click", function () {
+      if (!$("yamlOutput").value) return;
+      downloadBlob($("yamlOutput").value,
+        yamlDirection === "yaml2json" ? "converted.json" : "converted.yaml",
+        yamlDirection === "yaml2json" ? "application/json" : "text/yaml");
+    });
+    setYamlDirection("yaml2json");
+    runYaml();
+  }
+
+  if (kind === "jsoncsv") {
+    var lastCsv = "";
+    var runJsonCsv = function () {
+      var out = $("jsonCsvOutput"), msg = $("jsonCsvMsg");
+      var delimiter = $("jsonCsvDelimiter").value === "tab" ? "\t" : $("jsonCsvDelimiter").value;
+      var result = jsonToCsv($("jsonCsvInput").value, {
+        delimiter: delimiter,
+        flatten: $("jsonCsvFlatten").checked
+      });
+      if (result.error) {
+        out.value = ""; lastCsv = "";
+        msg.textContent = result.error;
+        msg.className = "form-error";
+        return;
+      }
+      lastCsv = result.csv;
+      out.value = result.csv;
+      msg.textContent = result.rowCount + (result.rowCount === 1 ? " row, " : " rows, ") +
+        result.headers.length + " columns: " + result.headers.join(", ") + ".";
+      msg.className = "muted";
+    };
+    $("jsonCsvForm").addEventListener("submit", function (e) { e.preventDefault(); runJsonCsv(); });
+    ["jsonCsvInput", "jsonCsvDelimiter", "jsonCsvFlatten"].forEach(function (id) {
+      $(id).addEventListener("input", runJsonCsv);
+      $(id).addEventListener("change", runJsonCsv);
+    });
+    $("jsonCsvDownload").addEventListener("click", function () {
+      if (lastCsv) downloadBlob(lastCsv, "converted.csv", "text/csv");
+    });
+    runJsonCsv();
+  }
+
+  if (kind === "listconv") {
+    var runList = function () {
+      var result = convertList($("listInput").value, {
+        splitBy: $("listSplit").value,
+        joinBy: $("listJoin").value,
+        sort: $("listSort").value,
+        caseMode: $("listCase").value,
+        dedupe: $("listDedupe").checked,
+        dedupeCaseInsensitive: $("listDedupeCi").checked,
+        reverse: $("listReverse").checked,
+        trim: $("listTrim").checked,
+        removeEmpty: $("listRemoveEmpty").checked,
+        quote: $("listQuote").checked,
+        prefix: $("listPrefix").value,
+        suffix: $("listSuffix").value
+      });
+      $("listOutput").value = result.output;
+      $("listCount").textContent = result.count + (result.count === 1 ? " item" : " items") + " in the result.";
+    };
+    $("listForm").addEventListener("submit", function (e) { e.preventDefault(); runList(); });
+    ["listInput","listSplit","listJoin","listSort","listCase","listDedupe","listDedupeCi",
+     "listReverse","listTrim","listRemoveEmpty","listQuote","listPrefix","listSuffix"].forEach(function (id) {
+      $(id).addEventListener("input", runList);
+      $(id).addEventListener("change", runList);
+    });
+    $("listDownload").addEventListener("click", function () {
+      if ($("listOutput").value) downloadBlob($("listOutput").value + "\n", "list.txt");
+    });
+    runList();
+  }
+
+  if (kind === "urlparse") {
+    var runUrlParse = function () {
+      var out = $("urlOut");
+      var r = parseUrlParts($("urlInput").value);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      var html = "";
+      if (r.isSafelink && r.safelinkOriginal) {
+        html += '<p class="form-success">This is an Outlook SafeLink. The original address it points to is:</p>' +
+          '<pre class="code-block">' + esc(r.safelinkOriginal) + "</pre>" +
+          '<p style="margin-top:10px">Copy original' + copyBtn(r.safelinkOriginal) + "</p>" +
+          '<p class="muted">Check that original host carefully before opening it. SafeLinks scanning does not make a bad site safe, it only rewrites the link.</p>';
+      } else if (r.isSafelink) {
+        html += '<p class="form-error">This looks like an Outlook SafeLink, but it has no url parameter to decode.</p>';
+      }
+      r.warnings.forEach(function (w) {
+        html += '<p class="form-error">' + esc(w) + "</p>";
+      });
+      html += rows([
+        ["Full URL", r.href],
+        ["Protocol", r.protocol],
+        ["Host", r.host],
+        ["Hostname", r.hostname],
+        ["Port", r.port],
+        ["Path", r.path],
+        ["Query string", r.query || "(none)"],
+        ["Fragment (#)", r.hash || "(none)"],
+        ["Username in URL", r.username || "(none)"]
+      ]);
+      if (r.params.length) {
+        html += "<h3>Query parameters</h3>" + rows(r.params.map(function (p) {
+          return [p[0], p[1]];
+        }));
+      }
+      out.innerHTML = html;
+    };
+    $("urlForm").addEventListener("submit", function (e) { e.preventDefault(); runUrlParse(); });
+    $("urlInput").addEventListener("input", runUrlParse);
+    runUrlParse();
+  }
+
+  if (kind === "useragent") {
+    var runUa = function () {
+      var out = $("uaOut");
+      var r = parseUserAgent($("uaInput").value);
+      if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
+      out.innerHTML = rows([
+        ["Browser", r.browser + (r.browserVersion ? " " + r.browserVersion : "")],
+        ["Operating system", r.os + (r.osVersion ? " (" + r.osVersion + ")" : "")],
+        ["Device type", r.device],
+        ["Rendering engine", r.engine || "Not identified"],
+        ["Looks like a bot", r.isBot ? "Yes" : "No"]
+      ]);
+    };
+    $("uaForm").addEventListener("submit", function (e) { e.preventDefault(); runUa(); });
+    $("uaInput").addEventListener("input", runUa);
+    $("uaMine").addEventListener("click", function () {
+      $("uaInput").value = navigator.userAgent;
+      runUa();
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      $("uaDeviceOut").innerHTML = "<h3>This device, read locally</h3>" + rows([
+        ["Screen", window.screen.width + " by " + window.screen.height +
+          " (pixel ratio " + (window.devicePixelRatio || 1) + ")"],
+        ["Browser window", window.innerWidth + " by " + window.innerHeight],
+        ["Language", navigator.language || "Unknown"],
+        ["Time zone", tz || "Unknown"],
+        ["Touch points", String(navigator.maxTouchPoints || 0)],
+        ["Online", navigator.onLine ? "Yes" : "No"]
+      ]) + '<p class="muted">Read from your browser on this page only. Nothing is sent or stored.</p>';
+    });
+    runUa();
+  }
+
+  if (kind === "texttools") {
+    var runText = function () {
+      var value = $("textInput").value;
+      var s = textStats(value);
+      $("textStatsOut").innerHTML = rows([
+        ["Words", fmt(s.words)],
+        ["Characters", fmt(s.characters)],
+        ["Characters without spaces", fmt(s.charactersNoSpaces)],
+        ["Sentences", fmt(s.sentences)],
+        ["Paragraphs", fmt(s.paragraphs)],
+        ["Lines", fmt(s.lines)],
+        ["Size as UTF-8", fmt(s.bytes) + " bytes"],
+        ["Average word length", s.averageWordLength + " characters"],
+        ["Reading time", s.readingTime + " (about 200 words a minute)"],
+        ["Speaking time", s.speakingTime + " (about 130 words a minute)"]
+      ]) + (s.topWords.length
+        ? "<h3>Most used words</h3>" + rows(s.topWords.map(function (w) {
+            return [w[0], w[1] + (w[1] === 1 ? " time" : " times")];
+          }))
+        : "");
+      var c = caseConvert(value);
+      var cases = [
+        ["UPPERCASE", c.upper], ["lowercase", c.lower],
+        ["Title Case", c.title], ["Sentence case", c.sentence],
+        ["camelCase", c.camel], ["PascalCase", c.pascal],
+        ["snake_case", c.snake], ["kebab-case", c.kebab],
+        ["CONSTANT_CASE", c.constant], ["dot.case", c.dot]
+      ];
+      $("textCaseOut").innerHTML = cases.map(function (entry) {
+        return '<div class="form-group"><label>' + esc(entry[0]) + copyBtn(entry[1]) +
+          '</label><input type="text" readonly value="' + esc(entry[1]) + '"></div>';
+      }).join("");
+    };
+    $("textForm").addEventListener("submit", function (e) { e.preventDefault(); runText(); });
+    $("textInput").addEventListener("input", runText);
+    runText();
+  }
+
+  if (kind === "docker") {
+    var runDocker = function () {
+      var out = $("dockerOutput"), msg = $("dockerMsg");
+      var result = dockerRunToCompose($("dockerInput").value);
+      if (result.error) {
+        out.value = "";
+        msg.innerHTML = '<span class="form-error">' + esc(result.error) + "</span>";
+        return;
+      }
+      out.value = result.yaml;
+      msg.innerHTML = result.warnings.length
+        ? result.warnings.map(function (w) {
+            return '<span class="form-error" style="display:block">' + esc(w) + "</span>";
+          }).join("")
+        : '<span class="muted">Converted on this device. Save it as compose.yaml, then run docker compose up -d.</span>';
+    };
+    $("dockerForm").addEventListener("submit", function (e) { e.preventDefault(); runDocker(); });
+    $("dockerInput").addEventListener("input", runDocker);
+    $("dockerDownload").addEventListener("click", function () {
+      if ($("dockerOutput").value) downloadBlob($("dockerOutput").value, "compose.yaml", "text/yaml");
+    });
+    runDocker();
   }
 })();

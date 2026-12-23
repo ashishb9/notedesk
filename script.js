@@ -191,7 +191,21 @@
     "email-authentication-checker": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 6 9-6"/>',
     "regex-tester": '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
     "cidr-overlap-checker": '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
-    "mac-address-tools": '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.6"/>'
+    "mac-address-tools": '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.6"/>',
+    "qr-code-generator": '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
+    "wifi-qr-code-generator": '<path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.4"/><path d="M3 5h4v4H3zM17 5h4v4h-4z"/>',
+    "ip-address-converter": '<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>',
+    "ipv4-range-expander": '<path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/>',
+    "mac-vendor-lookup": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17c1-2 5-2 6 0M14 9h4M14 13h4"/>',
+    "yaml-json-converter": '<path d="M7 4L3 12l4 8M17 4l4 8-4 8M13 5l-2 14"/>',
+    "json-to-csv-converter": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16M16 4v16"/>',
+    "list-converter": '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    "url-parser": '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/>',
+    "user-agent-parser": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M6 6h.01M9 6h.01M9 21h6M12 17v4"/>',
+    "text-statistics-case-converter": '<path d="M5 19L10 5l5 14M6.5 14h7M16 19V9M16 9l3 3M19 9l-3 3"/>',
+    "docker-run-to-compose": '<rect x="3" y="10" width="5" height="5"/><rect x="9" y="10" width="5" height="5"/><rect x="15" y="10" width="5" height="5"/><rect x="9" y="4" width="5" height="5"/><path d="M3 19c3 2 15 2 18-2"/>',
+    "git-cheatsheet": '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-9 5"/>',
+    "regex-cheatsheet": '<path d="M12 3v18M5 7l14 10M19 7L5 17"/>'
   };
   function toolSlug(href) {
     var m = String(href || "").match(/tools\/([a-z0-9-]+)\.html/);

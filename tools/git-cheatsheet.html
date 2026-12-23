@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git Cheatsheet | NoteDesk</title>
+<meta name="description" content="The Git commands support and development work actually needs: status, branches, undoing safely, and the reflog safety net.">
+<link rel="canonical" href="https://notedeskapp.com/tools/git-cheatsheet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Git Cheatsheet | NoteDesk">
+<meta property="og:description" content="The Git commands support and development work actually needs: status, branches, undoing safely, and the reflog safety net.">
+<meta property="og:url" content="https://notedeskapp.com/tools/git-cheatsheet.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Git Cheatsheet | NoteDesk">
+<meta name="twitter:description" content="The Git commands support and development work actually needs: status, branches, undoing safely, and the reflog safety net.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=10">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Git Cheatsheet", "item": "https://notedeskapp.com/tools/git-cheatsheet.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between merge and rebase?", "acceptedAnswer": {"@type": "Answer", "text": "Merge joins two histories with a merge commit and preserves exactly what happened. Rebase replays your commits onto a new base for a straight line. Rebase your own unpushed work, merge shared work."}}, {"@type": "Question", "name": "I committed to the wrong branch. Now what?", "acceptedAnswer": {"@type": "Answer", "text": "Note the commit hash from git log, switch to the right branch, and git cherry-pick the hash. Then remove it from the wrong branch with reset if it was never pushed."}}, {"@type": "Question", "name": "Is force push ever safe?", "acceptedAnswer": {"@type": "Answer", "text": "Only on branches nobody else uses, and with --force-with-lease so it refuses when the remote moved. On shared branches, revert instead."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="gitcheatsheet">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Git Cheatsheet</h1>
+    <p class="lede">The Git commands support and development work actually needs: status, branches, undoing safely, and the reflog safety net.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+
+<h2>Everyday flow</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>git status</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git status">Copy</button></th><td>See what has changed, what is staged, and which branch you are on. Run this first, always.</td></tr><tr><th scope="row"><code>git add &lt;file&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git add &lt;file&gt;">Copy</button></th><td>Stage one file for the next commit. Use git add -p to stage parts of a file.</td></tr><tr><th scope="row"><code>git add .</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git add .">Copy</button></th><td>Stage everything changed in this folder. Check git status first so secrets and build output stay out.</td></tr><tr><th scope="row"><code>git commit -m &quot;message&quot;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git commit -m &quot;message&quot;">Copy</button></th><td>Commit staged changes. Write what changed and why, in the imperative: Fix login timeout.</td></tr><tr><th scope="row"><code>git pull</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git pull">Copy</button></th><td>Fetch and merge the latest from the remote branch.</td></tr><tr><th scope="row"><code>git push</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git push">Copy</button></th><td>Send your commits to the remote.</td></tr><tr><th scope="row"><code>git push -u origin &lt;branch&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git push -u origin &lt;branch&gt;">Copy</button></th><td>Push a new branch and remember its upstream, so later pushes need no arguments.</td></tr></tbody></table></div>
+<h2>Branches</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>git branch</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git branch">Copy</button></th><td>List local branches. The current one is marked with a star.</td></tr><tr><th scope="row"><code>git switch &lt;branch&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git switch &lt;branch&gt;">Copy</button></th><td>Move to an existing branch. The modern replacement for git checkout.</td></tr><tr><th scope="row"><code>git switch -c &lt;branch&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git switch -c &lt;branch&gt;">Copy</button></th><td>Create a branch and move to it in one step.</td></tr><tr><th scope="row"><code>git branch -d &lt;branch&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git branch -d &lt;branch&gt;">Copy</button></th><td>Delete a merged branch. Use -D only when you are sure the work is not needed.</td></tr><tr><th scope="row"><code>git merge &lt;branch&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git merge &lt;branch&gt;">Copy</button></th><td>Merge another branch into the current one.</td></tr><tr><th scope="row"><code>git rebase &lt;branch&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git rebase &lt;branch&gt;">Copy</button></th><td>Replay your commits on top of another branch for a straight history. Never rebase commits others have already pulled.</td></tr></tbody></table></div>
+<h2>Inspecting history</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>git log --oneline -10</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git log --oneline -10">Copy</button></th><td>Last ten commits, one line each.</td></tr><tr><th scope="row"><code>git log --oneline --graph --all</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git log --oneline --graph --all">Copy</button></th><td>Branch structure as a text graph.</td></tr><tr><th scope="row"><code>git diff</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git diff">Copy</button></th><td>Unstaged changes. Add --staged for what is about to be committed.</td></tr><tr><th scope="row"><code>git show &lt;commit&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git show &lt;commit&gt;">Copy</button></th><td>Full diff and message for one commit.</td></tr><tr><th scope="row"><code>git blame &lt;file&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git blame &lt;file&gt;">Copy</button></th><td>Who last touched each line, and in which commit.</td></tr><tr><th scope="row"><code>git stash</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git stash">Copy</button></th><td>Shelve uncommitted changes to get a clean tree. git stash pop brings them back.</td></tr></tbody></table></div>
+<h2>Undoing things, carefully</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>git restore &lt;file&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git restore &lt;file&gt;">Copy</button></th><td>Discard unstaged changes to a file. There is no undo for this, so check git diff first.</td></tr><tr><th scope="row"><code>git restore --staged &lt;file&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git restore --staged &lt;file&gt;">Copy</button></th><td>Unstage a file but keep your changes.</td></tr><tr><th scope="row"><code>git commit --amend</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git commit --amend">Copy</button></th><td>Fix the last commit message or add forgotten staged files. Only before pushing, or you rewrite shared history.</td></tr><tr><th scope="row"><code>git revert &lt;commit&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git revert &lt;commit&gt;">Copy</button></th><td>Create a new commit that undoes an old one. The safe undo for shared branches.</td></tr><tr><th scope="row"><code>git reset --soft HEAD~1</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git reset --soft HEAD~1">Copy</button></th><td>Undo the last commit but keep the changes staged.</td></tr><tr><th scope="row"><code>git reset --hard HEAD~1</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git reset --hard HEAD~1">Copy</button></th><td>DANGER: undo the last commit and delete its changes from disk. Uncommitted work is lost too.</td></tr><tr><th scope="row"><code>git reflog</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git reflog">Copy</button></th><td>The safety net. Shows where HEAD has been, so lost commits can usually be found and restored.</td></tr></tbody></table></div>
+<h2>Remotes and syncing</h2>
+<div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>git remote -v</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git remote -v">Copy</button></th><td>Show remote names and URLs.</td></tr><tr><th scope="row"><code>git fetch</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git fetch">Copy</button></th><td>Download remote changes without merging, so you can inspect first.</td></tr><tr><th scope="row"><code>git pull --rebase</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git pull --rebase">Copy</button></th><td>Update your branch by replaying your commits on top, avoiding merge bubbles.</td></tr><tr><th scope="row"><code>git push --force-with-lease</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git push --force-with-lease">Copy</button></th><td>Force push that refuses if someone else pushed in the meantime. Safer than plain --force, still rewrites history.</td></tr></tbody></table></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>The commands below cover the daily flow, branching, inspecting history, and undoing mistakes without making them worse. Copy buttons are on every command. Replace anything in angle brackets with your own file or branch name.</p><p>Two rules prevent most Git pain: run git status before and after anything important, and never rewrite history that other people have already pulled.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>What is the difference between merge and rebase?</h3><p>Merge joins two histories with a merge commit and preserves exactly what happened. Rebase replays your commits onto a new base for a straight line. Rebase your own unpushed work, merge shared work.</p><h3>I committed to the wrong branch. Now what?</h3><p>Note the commit hash from git log, switch to the right branch, and git cherry-pick the hash. Then remove it from the wrong branch with reset if it was never pushed.</p><h3>Is force push ever safe?</h3><p>Only on branches nobody else uses, and with --force-with-lease so it refuses when the remote moved. On shared branches, revert instead.</p></section>
+      <section class="note-section tool-guide"><h2>Undoing without fear</h2><p>Most Git accidents are recoverable because committed work is almost never deleted immediately. git reflog shows everywhere HEAD has been, so a commit lost to a bad reset can usually be found and restored with git reset --hard &lt;hash&gt; or a new branch pointing at it.</p><p>Example: after an accidental reset, run git reflog, find the commit from before the reset, then git switch -c rescue &lt;hash&gt; to keep it safe.</p><p>Common mistake: reaching for reset --hard first. Prefer revert on shared branches, restore for files, and reset --soft when you only want to redo a commit.</p></section>
+
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="regex-cheatsheet.html">Regex Cheatsheet</a></li><li><a href="docker-run-to-compose.html">Docker Run to Compose Converter</a></li><li><a href="../notes/advanced-git-rebase-workflow.html">Advanced Git Rebase Workflow</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=10"></script>
+<script defer src="../tools.js?v=10"></script>
+</body>
+</html>

@@ -386,3 +386,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .site-footer nav a{display:flex;align-items:center;min-height:40px;padding:5px 0}
 .toc li a{min-height:44px;padding-top:10px;padding-bottom:10px;display:flex;align-items:center}
 .quiz-option{min-height:44px}
+
+/* New tool batch: colour inputs, checkbox groups, QR display */
+.tool-panel input[type="color"]{width:72px;height:48px;padding:4px;border-radius:12px;border:1px solid var(--input-border);background:var(--bg);cursor:pointer}
+.check-group{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0}
+.check-group label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.check-group input[type="checkbox"],.form-group input[type="checkbox"]{width:20px;height:20px;accent-color:var(--teal)}
+.tool-panel .chips{margin-bottom:16px}
+#qrBox svg,#wifiQrBox svg{background:#fff;border-radius:12px}
