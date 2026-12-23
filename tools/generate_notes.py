@@ -87,7 +87,7 @@ def header(prefix, active=""):
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{prefix}index.html"><span class="brand-mark" aria-hidden="true">N</span> NoteDesk</a>
+    <a class="brand" href="{prefix}index.html"><img class="brand-logo" src="{prefix}img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
       <a href="{prefix}index.html"{cls('home')}>Home</a>
       <a href="{prefix}notes.html"{cls('notes')}>Notes</a>
@@ -104,7 +104,7 @@ def footer(prefix):
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <p class="footer-brand">NoteDesk</p>
+      <p class="footer-brand"><img class="brand-logo" src="{prefix}img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
       <p class="muted">Field notes by Ashish B, Application Support Engineer. No fluff. Just useful, real-world notes.</p>
     </div>
     <nav aria-label="Footer">
