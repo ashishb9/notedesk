@@ -7,25 +7,32 @@
 <meta name="description" content="Encode and decode Base64 or URL percent-encoding in your browser, with full support for non-English text.">
 <link rel="canonical" href="https://notedeskapp.com/tools/encoding-tools.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Base64 and URL Encoding Tools | NoteDesk">
 <meta property="og:description" content="Encode and decode Base64 or URL percent-encoding in your browser, with full support for non-English text.">
 <meta property="og:url" content="https://notedeskapp.com/tools/encoding-tools.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Base64 and URL Encoding Tools | NoteDesk">
 <meta name="twitter:description" content="Encode and decode Base64 or URL percent-encoding in your browser, with full support for non-English text.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Base64 and URL Encoding Tools", "item": "https://notedeskapp.com/tools/encoding-tools.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 encryption?", "acceptedAnswer": {"@type": "Answer", "text": "No. Base64 is only a way to write bytes using safe characters. Anyone can decode it, so never treat a Base64 value as a secret."}}, {"@type": "Question", "name": "Why does my decoded text look garbled?", "acceptedAnswer": {"@type": "Answer", "text": "The original bytes may not be UTF-8 text. Some systems Base64-encode files or data in another character set, and this tool expects text."}}, {"@type": "Question", "name": "What happens to a plus sign when decoding a URL?", "acceptedAnswer": {"@type": "Answer", "text": "This tool keeps a plus sign as a plus sign. In form submissions a plus often means a space, but in a normal URL path or query value it can be a real plus, so it is left as it is. If your value came from a form, replace plus signs with spaces before decoding."}}, {"@type": "Question", "name": "Why did decoding fail?", "acceptedAnswer": {"@type": "Answer", "text": "For Base64, check for missing padding or characters outside the Base64 alphabet. For URL values, check for a percent sign that is not followed by two hex digits."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 encryption?", "acceptedAnswer": {"@type": "Answer", "text": "No. Base64 is only a way to write bytes using safe characters. Anyone can decode it, so never treat a Base64 value as a secret."}}, {"@type": "Question", "name": "Why does my decoded text look garbled?", "acceptedAnswer": {"@type": "Answer", "text": "The original bytes may not be UTF-8 text. Some systems Base64-encode files or data in another character set, and this tool expects text."}}, {"@type": "Question", "name": "What happens to a plus sign when decoding a URL?", "acceptedAnswer": {"@type": "Answer", "text": "This tool keeps a plus sign as a plus sign. In form submissions a plus often means a space, but in a normal URL path or query value it can be a real plus, so it is left as it is. If your value came from a form, replace plus signs with spaces before decoding."}}, {"@type": "Question", "name": "Why did decoding fail?", "acceptedAnswer": {"@type": "Answer", "text": "For Base64, check for characters outside the Base64 and Base64url alphabets, or a length that is 1 more than a multiple of four, which can never be valid. Missing padding is not a problem here, it is added back automatically, and Base64url values using - and _ instead of + and / are accepted. For URL values, check for a percent sign that is not followed by two hex digits."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +40,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -72,7 +79,7 @@
     </div>
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Choose Base64 or URL at the top, paste your text, then press Encode or Decode. The result appears below and can be copied with one button. Everything happens in your browser, so it is fine to paste values from your own logs and configs.</p><p>Base64 here handles text in any language, including emoji, because the text is first converted to UTF-8 bytes. URL encoding follows the same rules browsers use for a query value.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Is Base64 encryption?</h3><p>No. Base64 is only a way to write bytes using safe characters. Anyone can decode it, so never treat a Base64 value as a secret.</p><h3>Why does my decoded text look garbled?</h3><p>The original bytes may not be UTF-8 text. Some systems Base64-encode files or data in another character set, and this tool expects text.</p><h3>What happens to a plus sign when decoding a URL?</h3><p>This tool keeps a plus sign as a plus sign. In form submissions a plus often means a space, but in a normal URL path or query value it can be a real plus, so it is left as it is. If your value came from a form, replace plus signs with spaces before decoding.</p><h3>Why did decoding fail?</h3><p>For Base64, check for missing padding or characters outside the Base64 alphabet. For URL values, check for a percent sign that is not followed by two hex digits.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Is Base64 encryption?</h3><p>No. Base64 is only a way to write bytes using safe characters. Anyone can decode it, so never treat a Base64 value as a secret.</p><h3>Why does my decoded text look garbled?</h3><p>The original bytes may not be UTF-8 text. Some systems Base64-encode files or data in another character set, and this tool expects text.</p><h3>What happens to a plus sign when decoding a URL?</h3><p>This tool keeps a plus sign as a plus sign. In form submissions a plus often means a space, but in a normal URL path or query value it can be a real plus, so it is left as it is. If your value came from a form, replace plus signs with spaces before decoding.</p><h3>Why did decoding fail?</h3><p>For Base64, check for characters outside the Base64 and Base64url alphabets, or a length that is 1 more than a multiple of four, which can never be valid. Missing padding is not a problem here, it is added back automatically, and Base64url values using - and _ instead of + and / are accepted. For URL values, check for a percent sign that is not followed by two hex digits.</p></section>
       <section class="note-section tool-guide"><h2>Encoding is not encryption</h2><p>Base64 and URL encoding only change how data is written, never who can read it. Anyone can decode Base64 in seconds, so it must never be used to hide passwords or tokens. Its real job is carrying binary data safely through text only channels like email and JSON.</p><p>Example: the text "hello" becomes aGVsbG8= in Base64. The equals signs are padding that round the length up to a multiple of four.</p><p>Common mistake: pasting a token into a random website to decode it. This tool runs in your browser, so nothing you paste is sent anywhere.</p></section>
 
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="../notes/understanding-public-key-encryption.html">Understanding Public Key Encryption</a></li></ul></section>
@@ -100,7 +107,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

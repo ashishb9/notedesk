@@ -7,22 +7,29 @@
 <meta name="description" content="Ten questions on IP addressing, DNS, DHCP, ports and protocols.">
 <link rel="canonical" href="https://notedeskapp.com/quiz/networking-basics.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Networking Basics Quiz | NoteDesk">
 <meta property="og:description" content="Ten questions on IP addressing, DNS, DHCP, ports and protocols.">
 <meta property="og:url" content="https://notedeskapp.com/quiz/networking-basics.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Networking Basics Quiz | NoteDesk">
 <meta name="twitter:description" content="Ten questions on IP addressing, DNS, DHCP, ports and protocols.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Quizzes", "item": "https://notedeskapp.com/quiz.html"}, {"@type": "ListItem", "position": 3, "name": "Networking Basics", "item": "https://notedeskapp.com/quiz/networking-basics.html"}]}</script>
 </head>
@@ -34,7 +41,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
-      <a href="../quiz.html" class="active">Quizzes</a>
+      <a href="../quiz.html" aria-current="page" class="active">Quizzes</a>
       <a href="../notes.html">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
@@ -53,7 +60,7 @@
     <noscript><div class="callout"><p>This quiz needs JavaScript to run. Without it, browse the <a href="../quiz.html">quiz list</a> or read the <a href="../notes.html">notes</a> instead.</p></div></noscript>
   </div></section>
 </main>
-<script type="application/json" id="quizData">{"title": "Networking Basics", "questions": [{"question": "Which address is private, not routable on the public internet?", "options": ["8.8.8.8", "192.168.1.50", "1.1.1.1", "9.9.9.9"], "answer": 1, "explanation": "192.168.0.0/16, 10.0.0.0/8 and 172.16.0.0/12 are the private ranges defined for local networks. 8.8.8.8, 1.1.1.1 and 9.9.9.9 are public addresses."}, {"question": "A /24 network has how many usable host addresses?", "options": ["256", "254", "128", "24"], "answer": 1, "explanation": "256 total addresses, minus the network and broadcast addresses, leaves 254 usable hosts."}, {"question": "What does DHCP do?", "options": ["Resolves names", "Assigns IP addresses and settings automatically", "Encrypts traffic", "Routes between networks"], "answer": 1, "explanation": "DHCP hands a device its IP address, subnet mask, gateway and DNS servers when it joins the network."}, {"question": "A device shows an address starting 169.254. What happened?", "options": ["It got a public IP", "It failed to get an address from DHCP and self assigned one", "It is on a VPN", "Its DNS is wrong"], "answer": 1, "explanation": "169.254.x.x is link local self assignment. It means no DHCP server answered."}, {"question": "Which port does HTTPS use by default?", "options": ["80", "443", "8080", "22"], "answer": 1, "explanation": "HTTPS is 443. HTTP is 80, SSH is 22, and 8080 is a common alternate web port."}, {"question": "Ping works to 8.8.8.8 but websites do not load by name. Likely problem?", "options": ["No internet at all", "DNS resolution", "Monitor cable", "Expired TLS certificate on every site"], "answer": 1, "explanation": "Reaching an IP but not a name means connectivity is fine and name resolution is broken."}, {"question": "TCP or UDP for a live video call, and why?", "options": ["TCP, because it resends lost packets", "UDP, because a late packet is useless and speed matters", "Either, they are identical", "Neither, use ICMP"], "answer": 1, "explanation": "Real time media prefers UDP. A resent video frame arrives too late to help."}, {"question": "What is a default gateway?", "options": ["The DNS server", "The router address used to reach other networks", "The firewall admin page", "The first host in the subnet"], "answer": 1, "explanation": "Traffic for other networks goes to the default gateway, usually your router."}, {"question": "Which record type tells senders where email for a domain goes?", "options": ["A", "MX", "TXT", "NS"], "answer": 1, "explanation": "MX records name the mail servers for a domain, with priorities. TXT holds things like SPF and verification data."}, {"question": "Two devices have the same IP address. What happens?", "options": ["Nothing, they share it", "Intermittent connectivity for both, as ARP answers conflict", "The network gets faster", "DNS fixes it automatically"], "answer": 1, "explanation": "An IP conflict makes both devices flaky, because traffic keeps landing on the wrong one."}]}</script>
+<script type="application/json" id="quizData">{"title": "Networking Basics", "questions": [{"question": "Which address is private, not routable on the public internet?", "options": ["172.217.14.206", "192.168.1.50", "140.82.121.46", "104.16.132.229"], "answer": 1, "explanation": "192.168.0.0/16, 10.0.0.0/8 and 172.16.0.0/12 are the private ranges defined for local networks. The other three addresses here are public and routable on the internet."}, {"question": "A /24 network has how many usable host addresses?", "options": ["256, counting network and broadcast addresses", "254 usable host addresses", "128, half of the range set aside for hosts", "24, one address for each bit in the mask"], "answer": 1, "explanation": "256 total addresses, minus the network and broadcast addresses, leaves 254 usable hosts."}, {"question": "What does DHCP do?", "options": ["Resolves names into IP addresses", "Assigns IP addresses and settings automatically", "Encrypts traffic between devices", "Routes packets between networks"], "answer": 1, "explanation": "DHCP hands a device its IP address, subnet mask, gateway and DNS servers when it joins the network."}, {"question": "A device shows an address starting 169.254. What happened?", "options": ["It was given a public IP address by the router", "DHCP failed and it self assigned an address", "It connected through a VPN tunnel successfully", "Its DNS server settings are pointing somewhere wrong"], "answer": 1, "explanation": "169.254.x.x is link local self assignment. It means no DHCP server answered."}, {"question": "Which port does HTTPS use by default?", "options": ["80 (standard HTTP port)", "443 (standard HTTPS)", "8080 (alternate web port)", "22 (secure shell access)"], "answer": 1, "explanation": "HTTPS is 443. HTTP is 80, SSH is 22, and 8080 is a common alternate web port."}, {"question": "Ping works to 8.8.8.8 but websites do not load by name. Likely problem?", "options": ["No internet at all", "DNS resolution", "Monitor cable", "Expired TLS certificate on every site"], "answer": 1, "explanation": "Reaching an IP but not a name means connectivity is fine and name resolution is broken."}, {"question": "TCP or UDP for a live video call, and why?", "options": ["TCP, because it resends any lost packets reliably", "UDP, because a late packet is useless and speed matters", "Either one, they behave identically for live media", "Neither, live calls should use ICMP instead of both"], "answer": 1, "explanation": "Real time media prefers UDP. A resent video frame arrives too late to help."}, {"question": "What is a default gateway?", "options": ["The DNS server that resolves names for devices", "The router used to reach other networks", "The firewall administration page in a browser", "The first usable host address in the subnet range"], "answer": 1, "explanation": "Traffic for other networks goes to the default gateway, usually your router."}, {"question": "Which record type tells senders where email for a domain goes?", "options": ["A (maps a name to an IPv4 address)", "MX (mail exchange)", "TXT (text records, like SPF data)", "NS (nameservers for the domain)"], "answer": 1, "explanation": "MX records name the mail servers for a domain, with priorities. TXT holds things like SPF and verification data."}, {"question": "Two devices have the same IP address. What happens?", "options": ["Nothing much, the two devices simply share it between them", "Intermittent connectivity for both, as ARP answers conflict", "The network gets faster with two paths for traffic to use", "DNS detects the clash and fixes it automatically for you"], "answer": 1, "explanation": "An IP conflict makes both devices flaky, because traffic keeps landing on the wrong one."}]}</script>
 <footer class="site-footer">
   <div class="wrap footer-inner footer-cols">
     <div>
@@ -75,7 +82,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="../script.js"></script>
-<script src="../quiz.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../quiz.js?v=9"></script>
 </body>
 </html>

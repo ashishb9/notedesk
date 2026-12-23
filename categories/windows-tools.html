@@ -4,27 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Windows and System Tools | NoteDesk</title>
-<meta name="description" content="PowerShell commands, event IDs, storage and time tools for everyday Windows admin work.">
+<meta name="description" content="Free Windows and system tools: PowerShell command builder, event ID lookup, RAID calculator, world clock and timestamp converter for admin work.">
 <link rel="canonical" href="https://notedeskapp.com/categories/windows-tools.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Windows and System Tools | NoteDesk">
-<meta property="og:description" content="PowerShell commands, event IDs, storage and time tools for everyday Windows admin work.">
+<meta property="og:description" content="Free Windows and system tools: PowerShell command builder, event ID lookup, RAID calculator, world clock and timestamp converter for admin work.">
 <meta property="og:url" content="https://notedeskapp.com/categories/windows-tools.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
 <meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Windows and System Tools | NoteDesk">
-<meta name="twitter:description" content="PowerShell commands, event IDs, storage and time tools for everyday Windows admin work.">
+<meta name="twitter:description" content="Free Windows and system tools: PowerShell command builder, event ID lookup, RAID calculator, world clock and timestamp converter for admin work.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Windows and System Tools","description":"PowerShell commands, event IDs, storage and time tools for everyday Windows admin work.","url":"https://notedeskapp.com/categories/windows-tools.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"PowerShell Command Builder","item":"https://notedeskapp.com/tools/powershell-command-builder.html"}, {"@type":"ListItem","position":2,"name":"Windows Event ID Lookup","item":"https://notedeskapp.com/tools/windows-event-ids.html"}, {"@type":"ListItem","position":3,"name":"RAID Calculator","item":"https://notedeskapp.com/tools/raid-calculator.html"}, {"@type":"ListItem","position":4,"name":"World Clock and Time Zone Converter","item":"https://notedeskapp.com/tools/world-clock.html"}, {"@type":"ListItem","position":5,"name":"Unix Timestamp Converter","item":"https://notedeskapp.com/tools/timestamp-converter.html"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Windows and System Tools","description":"Free Windows and system tools: PowerShell command builder, event ID lookup, RAID calculator, world clock and timestamp converter for admin work.","url":"https://notedeskapp.com/categories/windows-tools.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"PowerShell Command Builder","item":"https://notedeskapp.com/tools/powershell-command-builder.html"}, {"@type":"ListItem","position":2,"name":"Windows Event ID Lookup","item":"https://notedeskapp.com/tools/windows-event-ids.html"}, {"@type":"ListItem","position":3,"name":"RAID Calculator","item":"https://notedeskapp.com/tools/raid-calculator.html"}, {"@type":"ListItem","position":4,"name":"World Clock and Time Zone Converter","item":"https://notedeskapp.com/tools/world-clock.html"}, {"@type":"ListItem","position":5,"name":"Unix Timestamp Converter","item":"https://notedeskapp.com/tools/timestamp-converter.html"}]}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +39,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html">Tools</a><a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+      <a href="../tools.html" class="active" aria-current="true">Tools</a><a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
     </nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
   </div>
@@ -40,11 +47,16 @@
 <main id="main">
   <section class="page-hero"><div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a> / Windows and System Tools</nav>
-    <h1>Windows and System Tools</h1><p class="lede">PowerShell commands, event IDs, storage and time tools for everyday Windows admin work.</p>
+    <h1>Windows and System Tools</h1><p class="lede">Free Windows and system tools: PowerShell command builder, event ID lookup, RAID calculator, world clock and timestamp converter for admin work.</p>
     <form class="search-box" action="../tools.html" method="get" role="search"><label for="catSearch">Find a tool</label>
     <div class="search-row"><input id="catSearch" name="search" type="search" placeholder="Search all tools (press /)"><button class="btn btn-primary" type="submit">Search</button></div></form>
   </div></section>
+  <section class="section personal-section" data-personal hidden style="padding-bottom:0"><div class="wrap">
+      <div class="section-head"><div><h2>Your tools</h2><p>Saved in this browser only. No account, nothing sent anywhere.</p></div><button class="btn btn-ghost-dark" type="button" data-clear-personal>Clear saved tools</button></div>
+      <div data-favourites></div><div data-recent></div>
+  </div></section>
   <section class="section"><div class="wrap">
+    <h2 class="visually-hidden">Tools in this category</h2>
     <div class="tool-grid">
         <a class="tool-card" href="../tools/powershell-command-builder.html" data-tool-card data-search="powershell command builder pick a common admin task, fill one box, copy a ready to run command."><span class="icon" aria-hidden="true"></span><h3>PowerShell Command Builder</h3><p>Pick a common admin task, fill one box, copy a ready to run command.</p></a>
         <a class="tool-card" href="../tools/windows-event-ids.html" data-tool-card data-search="windows event id lookup common windows event ids, what they mean, and the first thing to check."><span class="icon" aria-hidden="true"></span><h3>Windows Event ID Lookup</h3><p>Common Windows event IDs, what they mean, and the first thing to check.</p></a>
@@ -77,6 +89,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="../script.js"></script>
+<script src="../script.js?v=9" defer></script>
 </body>
 </html>

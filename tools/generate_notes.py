@@ -86,6 +86,10 @@ TOPIC_KEYWORDS = {
                       "repetitive".split()),
     "performance": set("slow startup performance disk speed boot".split()),
     "service": set("service systemd stopping".split()),
+    "cors": set("cors origin header preflight browser api fetch".split()),
+    "markdown": set("markdown documentation readme table syntax".split()),
+    "disk": set("disk space du df storage cleanup inode".split()),
+    "mobile": set("mobile layout responsive viewport css width".split()),
 }
 
 
@@ -184,16 +188,25 @@ def head(title, description, canonical, prefix, extra=""):
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}/img/favicon.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{SITE}/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="{prefix}img/favicon.png">
+<link rel="apple-touch-icon" href="{prefix}img/favicon.png">
 <link rel="manifest" href="{prefix}manifest.json">
-<meta name="theme-color" content="#062a2a">{extra}
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">{extra}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{prefix}style.css?v=9">
 <script>try{{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 </head>
 """
@@ -201,7 +214,7 @@ def head(title, description, canonical, prefix, extra=""):
 
 def header(prefix, active=""):
     def cls(name):
-        return ' class="active"' if name == active else ""
+        return ' class="active" aria-current="page"' if name == active else ""
     return f"""<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -223,35 +236,30 @@ def header(prefix, active=""):
 
 def footer(prefix):
     return f"""<footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="wrap footer-inner footer-cols">
     <div>
-      <p class="footer-brand"><img class="brand-logo" src="{prefix}img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+      <p class="footer-brand"><img class="brand-logo" src="{prefix}img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="{prefix}tools.html">Tools</a>
-      <a href="{prefix}troubleshoot.html">Troubleshoot</a>
-      <a href="{prefix}quiz.html">Quizzes</a>
-      <a href="{prefix}notes.html">Notes</a>
-      <a href="{prefix}about.html">About</a>
-      <a href="{prefix}contact.html">Contact</a>
-      <a href="{prefix}changelog.html">Changelog</a>
-      <a href="{prefix}privacy.html">Privacy</a>
-      <a href="{prefix}terms.html">Terms</a>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="{prefix}tools.html">All tools</a><a href="{prefix}categories/networking-tools.html">Networking Tools</a><a href="{prefix}categories/windows-tools.html">Windows and System Tools</a><a href="{prefix}categories/security-tools.html">Security Tools</a><a href="{prefix}categories/developer-tools.html">Developer Tools</a><a href="{prefix}categories/productivity-tools.html">Productivity Tools</a>
     </nav>
-    <div class="footer-contact">
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="{prefix}troubleshoot.html">Troubleshoot</a><a href="{prefix}quiz.html">Quizzes</a><a href="{prefix}notes.html">Notes</a><a href="{prefix}changelog.html">Changelog</a><a href="{prefix}about.html">About</a><a href="{prefix}contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="{prefix}privacy.html">Privacy</a><a href="{prefix}terms.html">Terms</a>
       <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
       <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
-    </div>
+    </nav>
   </div>
-  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk. All rights reserved.</p></div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="{prefix}script.js"></script>
+<script defer src="{prefix}script.js?v=9"></script>
 </body>
 </html>
 """
-
 
 def note_page(note, notes):
     prefix = "../"
@@ -306,7 +314,11 @@ def note_page(note, notes):
                   {"@type": "ListItem", "position": 2, "name": "Notes", "item": SITE + "/notes.html"},
                   {"@type": "ListItem", "position": 3, "name": note["title"], "item": canonical}]}
     extra = "\n<script type=\"application/ld+json\">" + json.dumps(crumbs) + "</script>"
-    return head(f"{note['title']} | NoteDesk", plain(note["problem"]), canonical, prefix, extra) + header(prefix, "notes") + f"""<main id="main">
+    desc = plain(note["problem"])
+    if len(desc) < 70:
+        desc = desc.rstrip(".") + ". Step by step fixes that work, explained in plain language."
+    title = note["title"] if len(note["title"]) > 54 else note["title"] + " | NoteDesk"
+    return head(title, desc, canonical, prefix, extra) + header(prefix, "notes") + f"""<main id="main">
   <section class="note-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category={note['category']}">{html.escape(cat)}</a></nav>

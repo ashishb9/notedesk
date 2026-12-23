@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Slow Startup Time | NoteDesk</title>
-<meta name="description" content="Computer takes too long to boot up.">
+<meta name="description" content="Computer takes too long to boot up. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/slow-startup-time.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Slow Startup Time | NoteDesk">
-<meta property="og:description" content="Computer takes too long to boot up.">
+<meta property="og:description" content="Computer takes too long to boot up. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/slow-startup-time.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Slow Startup Time | NoteDesk">
-<meta name="twitter:description" content="Computer takes too long to boot up.">
+<meta name="twitter:description" content="Computer takes too long to boot up. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Slow Startup Time", "item": "https://notedeskapp.com/notes/slow-startup-time.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -72,7 +79,7 @@
       <section class="note-section" id="method-1">
         <h2><span class="section-num">01</span> Method 1: Disable Startup Programs</h2>
         <ol class="steps">
-          <li>Open Task Manager (Ctrl+Shift+Esc) and go to the 'Startup' tab.</li>
+          <li>Open Task Manager (Ctrl+Shift+Esc) and go to the 'Startup apps' tab (called 'Startup' on Windows 10).</li>
           <li>Sort by 'Startup impact' and disable any non-essential programs that are high impact. Right-click and select 'Disable'.</li>
         </ol>
       </section>
@@ -82,13 +89,14 @@
           <li>Open the 'Disk Cleanup' tool by searching for it in the Start Menu.</li>
           <li>Select the drive you want to clean (usually C:), then click 'Clean up system files'.</li>
           <li>This will remove temporary files, old updates, and other clutter that can slow down your system.</li>
+          <li>Clearing temporary files frees space, but on its own it rarely fixes slow booting. If startup is still slow after disabling startup apps, look at disk health, pending updates and whether the drive is nearly full.</li>
         </ol>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
+        <a class="related-card" href="managing-disk-space-with-du-and-df.html"><span class="tag">Linux and Commands</span><strong>Managing Disk Space with `du` and `df`</strong><span>My disk is full, and I need to find out what is taking up space.</span></a>
         <a class="related-card" href="optimizing-website-performance.html"><span class="tag">Web Development</span><strong>Optimizing Website Performance</strong><span>My website is slow, and I want to improve its loading speed.</span></a>
-        <a class="related-card" href="windows-service-stuck-in-stopping-state.html"><span class="tag">Windows and System</span><strong>Windows Service Stuck in Stopping State</strong><span>A Windows service shows Stopping in services.msc for a long time and will not start, stop, or restart, blocking maintenance or an application update.</span></a>
         <a class="related-card" href="troubleshooting-a-failed-systemd-service.html"><span class="tag">Linux and Commands</span><strong>Troubleshooting a Failed Systemd Service</strong><span>A crucial service failed to start or is not running correctly.</span></a>
         </div>
       </section>
@@ -116,6 +124,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

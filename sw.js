@@ -2,11 +2,13 @@
    HTML: network first, so pages never get trapped on a stale copy.
    CSS, JS and images: cache first, refreshed in the background.
    Error responses are never cached. Offline, a page URL with a query
-   string falls back to the cached copy of that same page path.
-   Bump CACHE_VERSION when core assets change in a breaking way. */
+   string falls back to the cached copy of that same page path, then to
+   the root-absolute 404 page.
+   Bump CACHE_VERSION when core assets change in a breaking way, and
+   keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v8";
+var CACHE_VERSION = "notedesk-v9";
 var CORE = [
   "/",
   "/index.html",
@@ -15,11 +17,22 @@ var CORE = [
   "/troubleshoot.html",
   "/quiz.html",
   "/notes.html",
-  "/style.css",
-  "/script.js",
-  "/tools.js",
-  "/troubleshoot.js",
-  "/quiz.js",
+  "/about.html",
+  "/contact.html",
+  "/privacy.html",
+  "/terms.html",
+  "/changelog.html",
+  "/categories/networking-tools.html",
+  "/categories/windows-tools.html",
+  "/categories/security-tools.html",
+  "/categories/developer-tools.html",
+  "/categories/productivity-tools.html",
+  "/notes.json",
+  "/style.css?v=9",
+  "/script.js?v=9",
+  "/tools.js?v=9",
+  "/troubleshoot.js?v=9",
+  "/quiz.js?v=9",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -27,7 +40,11 @@ var CORE = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_VERSION).then(function (cache) {
-      return cache.addAll(CORE);
+      /* Cache each file on its own: one missing or failed file must
+         not kill the whole install. */
+      return Promise.allSettled(CORE.map(function (url) {
+        return cache.add(url);
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -63,7 +80,16 @@ self.addEventListener("fetch", function (event) {
         return caches.match(request, { ignoreSearch: true }).then(function (cached) {
           if (cached) return cached;
           return caches.match(url.pathname).then(function (byPath) {
-            return byPath || caches.match("/404.html");
+            if (byPath) return byPath;
+            return caches.match("/404.html").then(function (notFound) {
+              if (notFound) return notFound;
+              return caches.match("/").then(function (home) {
+                return home || new Response(
+                  "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Offline | NoteDesk</title></head><body><h1>You are offline.</h1><p>NoteDesk could not load this page. Reconnect and try again, or open the <a href=\"/\">home page</a>.</p></body></html>",
+                  { status: 503, headers: { "Content-Type": "text/html; charset=UTF-8" } }
+                );
+              });
+            });
           });
         });
       })
@@ -71,6 +97,9 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
+  /* Assets, including versioned ones such as style.css?v=9: ignoreSearch
+     lets a versioned request hit the precached copy, and the background
+     fetch stores the exact versioned URL for next time. */
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then(function (cached) {
       var network = fetch(request).then(function (response) {

@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Managing Disk Space with `du` and `df` | NoteDesk</title>
-<meta name="description" content="My disk is full, and I need to find out what is taking up space.">
+<meta name="description" content="My disk is full, and I need to find out what is taking up space. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/managing-disk-space-with-du-and-df.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Managing Disk Space with `du` and `df` | NoteDesk">
-<meta property="og:description" content="My disk is full, and I need to find out what is taking up space.">
+<meta property="og:description" content="My disk is full, and I need to find out what is taking up space. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/managing-disk-space-with-du-and-df.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Managing Disk Space with `du` and `df` | NoteDesk">
-<meta name="twitter:description" content="My disk is full, and I need to find out what is taking up space.">
+<meta name="twitter:description" content="My disk is full, and I need to find out what is taking up space. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Managing Disk Space with `du` and `df`", "item": "https://notedeskapp.com/notes/managing-disk-space-with-du-and-df.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">My disk is full, and I need to find out what is taking up space.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Linux and Commands</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#24</strong></div>
       </div>
@@ -74,10 +81,12 @@
         <ol class="steps">
           <li>Use <code>df -h</code> to view the total disk usage for all mounted filesystems in a human-readable format.</li>
           <li>This will show you which partitions are nearing capacity.</li>
+          <li>If <code>df -h</code> shows space free but writes still fail with 'No space left on device', check inodes with <code>df -i</code>. A filesystem can run out of inodes while bytes remain, usually from huge numbers of tiny files.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>df -h</code></pre>
+          <pre><code>df -h
+df -i</code></pre>
         </div>
       </section>
       <section class="note-section" id="method-2">
@@ -85,18 +94,21 @@
         <ol class="steps">
           <li>Use <code>du -h --max-depth=1</code> to show the total size of each folder in the current directory.</li>
           <li>You can use this command recursively (by omitting `--max-depth`) to find the largest files and directories, helping you free up space.</li>
+          <li>Use <code>du -h -x --max-depth=1 /</code> (with sudo if needed) to stay on one filesystem, then drill into the largest directory. Check for deleted files still held open by a process with <code>sudo lsof +L1</code>, since that space is not freed until the process restarts. Identify what files are before deleting them, especially under /var.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>du -h --max-depth=1</code></pre>
+          <pre><code>du -h --max-depth=1
+du -h -x --max-depth=1 /
+sudo lsof +L1</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="slow-startup-time.html"><span class="tag">Productivity</span><strong>Slow Startup Time</strong><span>Computer takes too long to boot up.</span></a>
+        <a class="related-card" href="permission-denied-error.html"><span class="tag">Linux and Commands</span><strong>Permission Denied Error</strong><span>Permission denied when writing or executing a file, including cases where even root or sudo is refused.</span></a>
         <a class="related-card" href="application-support-triage-reproduce-isolate-escalate.html"><span class="tag">Productivity</span><strong>Application Support Triage: Reproduce, Isolate, Escalate</strong><span>A user reports that the application is broken, but the report has no error message, no steps, and no evidence, so the ticket bounces between teams without progress.</span></a>
-        <a class="related-card" href="apt-get-not-working.html"><span class="tag">Linux and Commands</span><strong>Apt-Get Not Working</strong><span>Cannot install or update packages using apt-get.</span></a>
         </div>
       </section>
     </article>
@@ -123,6 +135,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

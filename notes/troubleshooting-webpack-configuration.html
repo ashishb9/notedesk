@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Troubleshooting Webpack Configuration | NoteDesk</title>
-<meta name="description" content="Webpack build fails or bundles are not being created correctly.">
+<meta name="description" content="Webpack build fails or bundles are not being created correctly. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/troubleshooting-webpack-configuration.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Troubleshooting Webpack Configuration | NoteDesk">
-<meta property="og:description" content="Webpack build fails or bundles are not being created correctly.">
+<meta property="og:description" content="Webpack build fails or bundles are not being created correctly. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/troubleshooting-webpack-configuration.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Troubleshooting Webpack Configuration | NoteDesk">
-<meta name="twitter:description" content="Webpack build fails or bundles are not being created correctly.">
+<meta name="twitter:description" content="Webpack build fails or bundles are not being created correctly. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting Webpack Configuration", "item": "https://notedeskapp.com/notes/troubleshooting-webpack-configuration.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">Webpack build fails or bundles are not being created correctly.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Web Development</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#19</strong></div>
       </div>
@@ -60,7 +67,7 @@
     <aside class="toc" aria-label="Contents">
       <p class="toc-title">Contents</p>
       <ul>
-        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check the Webpack Config File</a></li><li><a href="#method-2">Method 2: Use the `--json` Flag for Debugging</a></li><li><a href="#related">Related notes</a></li>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check the Webpack Config File</a></li><li><a href="#method-2">Method 2: Use the --json Flag for Debugging</a></li><li><a href="#related">Related notes</a></li>
       </ul>
       <a class="toc-back" href="../notes.html?category=web">More Web Development notes</a>
     </aside>
@@ -72,20 +79,21 @@
       <section class="note-section" id="method-1">
         <h2><span class="section-num">01</span> Method 1: Check the Webpack Config File</h2>
         <ol class="steps">
-          <li>Review your `webpack.config.js` file for syntax errors or incorrect paths.</li>
-          <li>Ensure that your `entry`, `output`, `loaders`, and `plugins` are all configured correctly for your project.</li>
-          <li>Look for common mistakes like missing file extensions or incorrect regex patterns.</li>
+          <li>Review your <code>webpack.config.js</code> file for syntax errors or incorrect paths. In current webpack (version 5), loaders live under <code>module.rules</code> with <code>use</code>, and options such as <code>mode</code> and <code>devServer</code> have their own shape, so check any copied snippet against the version your project actually has in package.json.</li>
+          <li>Ensure that your <code>entry</code>, <code>output</code>, rules and <code>plugins</code> are all configured correctly for your project.</li>
+          <li>Look for common mistakes like missing file extensions, incorrect regex patterns in rules, and a Node version that does not match the project's engines field or .nvmrc.</li>
+          <li>Many newer projects use Vite or esbuild instead of webpack. That is a migration decision for the project, not a fix for a broken config, so get the current build working first.</li>
         </ol>
       </section>
       <section class="note-section" id="method-2">
-        <h2><span class="section-num">02</span> Method 2: Use the `--json` Flag for Debugging</h2>
+        <h2><span class="section-num">02</span> Method 2: Use the --json Flag for Debugging</h2>
         <ol class="steps">
-          <li>Run <code>webpack --json > stats.json</code> to generate a detailed JSON file of the build process.</li>
-          <li>Analyze the `stats.json` file for errors and warnings. You can use a tool like `webpack-bundle-analyzer` to visualize the output and find oversized files.</li>
+          <li>Run <code>npx webpack --json=stats.json</code> to write a detailed JSON file of the build. Writing it to a file directly is cleaner than redirecting output, which can mix warnings into the JSON.</li>
+          <li>Analyze the <code>stats.json</code> file for errors and warnings. You can use a tool like <code>webpack-bundle-analyzer</code> to visualize the output and find oversized files.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>webpack --json &gt; stats.json</code></pre>
+          <pre><code>npx webpack --json=stats.json</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
@@ -93,7 +101,7 @@
         <div class="related-grid">
         <a class="related-card" href="troubleshooting-a-failed-systemd-service.html"><span class="tag">Linux and Commands</span><strong>Troubleshooting a Failed Systemd Service</strong><span>A crucial service failed to start or is not running correctly.</span></a>
         <a class="related-card" href="troubleshooting-ssh-connection-issues.html"><span class="tag">Linux and Commands</span><strong>Troubleshooting SSH Connection Issues</strong><span>Cannot connect to a remote server via SSH.</span></a>
-        <a class="related-card" href="optimizing-website-performance.html"><span class="tag">Web Development</span><strong>Optimizing Website Performance</strong><span>My website is slow, and I want to improve its loading speed.</span></a>
+        <a class="related-card" href="debugging-a-500-internal-server-error.html"><span class="tag">Web Development</span><strong>Debugging a 500 Internal Server Error</strong><span>The server returns an unspecified error, making it hard to debug.</span></a>
         </div>
       </section>
     </article>
@@ -120,6 +128,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

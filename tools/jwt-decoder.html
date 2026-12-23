@@ -7,22 +7,29 @@
 <meta name="description" content="Decode a JSON Web Token header and payload in your browser and check its issued and expiry times.">
 <link rel="canonical" href="https://notedeskapp.com/tools/jwt-decoder.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="JWT Decoder | NoteDesk">
 <meta property="og:description" content="Decode a JSON Web Token header and payload in your browser and check its issued and expiry times.">
 <meta property="og:url" content="https://notedeskapp.com/tools/jwt-decoder.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="JWT Decoder | NoteDesk">
 <meta name="twitter:description" content="Decode a JSON Web Token header and payload in your browser and check its issued and expiry times.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "JWT Decoder", "item": "https://notedeskapp.com/tools/jwt-decoder.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a JWT encrypted?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A standard JWT is signed, not encrypted, so anyone holding it can read the payload, exactly like this page does. Never put secrets or personal data you would not show the user inside a token."}}, {"@type": "Question", "name": "The token looks fine but the API rejects it. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes are expiry, a clock difference between systems, the wrong audience or issuer value, or a signature made with a different key. Compare the exp, iss and aud values here against what the API expects."}}, {"@type": "Question", "name": "What does alg none mean?", "acceptedAnswer": {"@type": "Answer", "text": "It means the token claims to have no signature. Servers should reject that unless they were deliberately configured otherwise. Seeing it in a real system is worth raising with the team that owns it."}}]}</script>
@@ -33,7 +40,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -64,7 +71,7 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Paste the token and press Decode token. The header and payload are shown as readable JSON, and the issued, not-before and expiry times are converted to real dates with a clear expired or still valid status. A header or payload that is not a JSON object is called out, a string expiry is explained, and absurd values get a plain message instead of a meaningless date.</p><p>This only decodes. The signature is not checked, because checking it needs the signing key or public key, which this page does not have. A decoded token is not a trusted token.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Is a JWT encrypted?</h3><p>Usually not. A standard JWT is signed, not encrypted, so anyone holding it can read the payload, exactly like this page does. Never put secrets or personal data you would not show the user inside a token.</p><h3>The token looks fine but the API rejects it. Why?</h3><p>Common causes are expiry, a clock difference between systems, the wrong audience or issuer value, or a signature made with a different key. Compare the exp, iss and aud values here against what the API expects.</p><h3>What does alg none mean?</h3><p>It means the token claims to have no signature. Servers should reject that unless they were deliberately configured otherwise. Seeing it in a real system is worth raising with the team that owns it.</p></section>
-      <section class="note-section tool-guide"><h2>What is inside a JWT</h2><p>A JSON Web Token has three parts: a header naming the signing method, a payload of claims such as user and expiry, and a signature. The first two parts are only Base64 encoded, so anyone holding the token can read them. Never put secrets in a payload.</p><p>Example: the exp claim is a Unix timestamp. If it is in the past, the token is expired and the API will reject it, however valid the signature is.</p><p>Common mistake: trusting a decoded token without checking the signature. Decoding shows contents, it does not prove the token is genuine. That check belongs on the server.</p></section>
+      <section class="note-section tool-guide"><h2>What is inside a JWT</h2><p>A JSON Web Token has three parts: a header naming the signing method, a payload of claims such as user and expiry, and a signature. The first two parts are only Base64url encoded, which is Base64 using - and _ instead of + and / and usually without padding, so anyone holding the token can read them. Never put secrets in a payload.</p><p>Example: the exp claim is a Unix timestamp. If it is in the past, the token is expired and the API will reject it, however valid the signature is.</p><p>Common mistake: trusting a decoded token without checking the signature. Decoding shows contents, it does not prove the token is genuine. That check belongs on the server.</p></section>
 
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="encoding-tools.html">Base64 and URL Encoding Tools</a></li><li><a href="hash-generator.html">Hash Generator</a></li><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li></ul></section>
     </article>
@@ -91,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

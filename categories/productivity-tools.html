@@ -4,27 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Productivity Tools | NoteDesk</title>
-<meta name="description" content="Quick everyday helpers for time, text, files and planning, with nothing to install.">
+<meta name="description" content="Free productivity tools for time zones, timestamps, text comparison, passwords and UUIDs. Quick everyday helpers with nothing to install.">
 <link rel="canonical" href="https://notedeskapp.com/categories/productivity-tools.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Productivity Tools | NoteDesk">
-<meta property="og:description" content="Quick everyday helpers for time, text, files and planning, with nothing to install.">
+<meta property="og:description" content="Free productivity tools for time zones, timestamps, text comparison, passwords and UUIDs. Quick everyday helpers with nothing to install.">
 <meta property="og:url" content="https://notedeskapp.com/categories/productivity-tools.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
 <meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Productivity Tools | NoteDesk">
-<meta name="twitter:description" content="Quick everyday helpers for time, text, files and planning, with nothing to install.">
+<meta name="twitter:description" content="Free productivity tools for time zones, timestamps, text comparison, passwords and UUIDs. Quick everyday helpers with nothing to install.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Productivity Tools","description":"Quick everyday helpers for time, text, files and planning, with nothing to install.","url":"https://notedeskapp.com/categories/productivity-tools.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"World Clock and Time Zone Converter","item":"https://notedeskapp.com/tools/world-clock.html"}, {"@type":"ListItem","position":2,"name":"Unix Timestamp Converter","item":"https://notedeskapp.com/tools/timestamp-converter.html"}, {"@type":"ListItem","position":3,"name":"Text Diff Checker","item":"https://notedeskapp.com/tools/text-diff.html"}, {"@type":"ListItem","position":4,"name":"Bandwidth and Transfer Time Calculator","item":"https://notedeskapp.com/tools/bandwidth-calculator.html"}, {"@type":"ListItem","position":5,"name":"Password Generator","item":"https://notedeskapp.com/tools/password-generator.html"}, {"@type":"ListItem","position":6,"name":"UUID Generator","item":"https://notedeskapp.com/tools/uuid-generator.html"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Productivity Tools","description":"Free productivity tools for time zones, timestamps, text comparison, passwords and UUIDs. Quick everyday helpers with nothing to install.","url":"https://notedeskapp.com/categories/productivity-tools.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"World Clock and Time Zone Converter","item":"https://notedeskapp.com/tools/world-clock.html"}, {"@type":"ListItem","position":2,"name":"Unix Timestamp Converter","item":"https://notedeskapp.com/tools/timestamp-converter.html"}, {"@type":"ListItem","position":3,"name":"Text Diff Checker","item":"https://notedeskapp.com/tools/text-diff.html"}, {"@type":"ListItem","position":4,"name":"Bandwidth and Transfer Time Calculator","item":"https://notedeskapp.com/tools/bandwidth-calculator.html"}, {"@type":"ListItem","position":5,"name":"Password Generator","item":"https://notedeskapp.com/tools/password-generator.html"}, {"@type":"ListItem","position":6,"name":"UUID Generator","item":"https://notedeskapp.com/tools/uuid-generator.html"}]}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +39,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html">Tools</a><a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+      <a href="../tools.html" class="active" aria-current="true">Tools</a><a href="../troubleshoot.html">Troubleshoot</a><a href="../quiz.html">Quizzes</a><a href="../notes.html">Notes</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
     </nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
   </div>
@@ -40,11 +47,16 @@
 <main id="main">
   <section class="page-hero"><div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a> / Productivity Tools</nav>
-    <h1>Productivity Tools</h1><p class="lede">Quick everyday helpers for time, text, files and planning, with nothing to install.</p>
+    <h1>Productivity Tools</h1><p class="lede">Free productivity tools for time zones, timestamps, text comparison, passwords and UUIDs. Quick everyday helpers with nothing to install.</p>
     <form class="search-box" action="../tools.html" method="get" role="search"><label for="catSearch">Find a tool</label>
     <div class="search-row"><input id="catSearch" name="search" type="search" placeholder="Search all tools (press /)"><button class="btn btn-primary" type="submit">Search</button></div></form>
   </div></section>
+  <section class="section personal-section" data-personal hidden style="padding-bottom:0"><div class="wrap">
+      <div class="section-head"><div><h2>Your tools</h2><p>Saved in this browser only. No account, nothing sent anywhere.</p></div><button class="btn btn-ghost-dark" type="button" data-clear-personal>Clear saved tools</button></div>
+      <div data-favourites></div><div data-recent></div>
+  </div></section>
   <section class="section"><div class="wrap">
+    <h2 class="visually-hidden">Tools in this category</h2>
     <div class="tool-grid">
         <a class="tool-card" href="../tools/world-clock.html" data-tool-card data-search="world clock and time zone converter live clocks for major cities, plus convert a time between any two zones."><span class="icon" aria-hidden="true"></span><h3>World Clock and Time Zone Converter</h3><p>Live clocks for major cities, plus convert a time between any two zones.</p></a>
         <a class="tool-card" href="../tools/timestamp-converter.html" data-tool-card data-search="unix timestamp converter convert epoch seconds or milliseconds to a readable date, and back again."><span class="icon" aria-hidden="true"></span><h3>Unix Timestamp Converter</h3><p>Convert epoch seconds or milliseconds to a readable date, and back again.</p></a>
@@ -78,6 +90,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="../script.js"></script>
+<script src="../script.js?v=9" defer></script>
 </body>
 </html>

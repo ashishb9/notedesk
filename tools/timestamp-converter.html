@@ -7,25 +7,32 @@
 <meta name="description" content="Convert epoch timestamps in seconds or milliseconds to readable dates, and convert a date back to epoch time.">
 <link rel="canonical" href="https://notedeskapp.com/tools/timestamp-converter.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Epoch Timestamp Converter | NoteDesk">
 <meta property="og:description" content="Convert epoch timestamps in seconds or milliseconds to readable dates, and convert a date back to epoch time.">
 <meta property="og:url" content="https://notedeskapp.com/tools/timestamp-converter.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Epoch Timestamp Converter | NoteDesk">
 <meta name="twitter:description" content="Convert epoch timestamps in seconds or milliseconds to readable dates, and convert a date back to epoch time.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Epoch Timestamp Converter", "item": "https://notedeskapp.com/tools/timestamp-converter.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Seconds or milliseconds, how do I tell?", "acceptedAnswer": {"@type": "Answer", "text": "Current epoch time in seconds has 10 digits, and in milliseconds it has 13. If a converted date lands far in the past or the future, the unit is probably wrong, so try the other one."}}, {"@type": "Question", "name": "What is epoch time?", "acceptedAnswer": {"@type": "Answer", "text": "It is a count of seconds since the start of 1 January 1970 in UTC. It has no timezone of its own, which is why the same value converts to different local times in different places."}}, {"@type": "Question", "name": "Why does the local time differ from the UTC time?", "acceptedAnswer": {"@type": "Answer", "text": "Local time applies your device timezone offset to the same moment. When comparing logs from two systems, UTC is the safer common reference."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Seconds or milliseconds, how do I tell?", "acceptedAnswer": {"@type": "Answer", "text": "Current epoch time in seconds has 10 digits, and in milliseconds it has 13. Automatic detection here reads absolute values of at least 10000000000 (11 or more digits) as milliseconds and smaller values as seconds, which also handles older millisecond timestamps from 1970 onward and before late 1969. Values near the start of 1970 are ambiguous either way, so pick the unit yourself for those. If a converted date lands far in the past or the future, the unit is probably wrong, so try the other one."}}, {"@type": "Question", "name": "What is epoch time?", "acceptedAnswer": {"@type": "Answer", "text": "It is a count of seconds since the start of 1 January 1970 in UTC. It has no timezone of its own, which is why the same value converts to different local times in different places."}}, {"@type": "Question", "name": "Why does the local time differ from the UTC time?", "acceptedAnswer": {"@type": "Answer", "text": "Local time applies your device timezone offset to the same moment. When comparing logs from two systems, UTC is the safer common reference."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +40,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -62,7 +69,7 @@
     <option value="seconds">Seconds</option>
     <option value="milliseconds">Milliseconds</option>
   </select>
-  <p class="muted">Automatic detection treats large values as milliseconds. Choose a unit yourself if a value looks wrong.</p></div>
+  <p class="muted">Automatic detection reads absolute values of at least 10000000000 as milliseconds and smaller values as seconds. Choose a unit yourself for dates near 1970, or if a value looks wrong.</p></div>
   <div class="tree-actions">
     <button class="btn btn-primary" type="submit">Convert</button>
     <button class="btn btn-ghost-dark" type="button" id="tsNow">Use current time</button>
@@ -78,7 +85,7 @@
     </div>
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Paste a timestamp from a log, a database or an API response and press Convert. You get the same moment in your local time, in UTC and in ISO format. The unit is detected from the size of the number, and you can override it if needed. Fractional seconds are kept and converted to milliseconds. A fraction of a millisecond is rounded, and the result says so.</p><p>Going the other way, pick a date and time to get its epoch value in seconds and milliseconds. The Use current time button fills in the present moment, which is handy when comparing against a server clock.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Seconds or milliseconds, how do I tell?</h3><p>Current epoch time in seconds has 10 digits, and in milliseconds it has 13. If a converted date lands far in the past or the future, the unit is probably wrong, so try the other one.</p><h3>What is epoch time?</h3><p>It is a count of seconds since the start of 1 January 1970 in UTC. It has no timezone of its own, which is why the same value converts to different local times in different places.</p><h3>Why does the local time differ from the UTC time?</h3><p>Local time applies your device timezone offset to the same moment. When comparing logs from two systems, UTC is the safer common reference.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Seconds or milliseconds, how do I tell?</h3><p>Current epoch time in seconds has 10 digits, and in milliseconds it has 13. Automatic detection here reads absolute values of at least 10000000000 (11 or more digits) as milliseconds and smaller values as seconds, which also handles older millisecond timestamps from 1970 onward and before late 1969. Values near the start of 1970 are ambiguous either way, so pick the unit yourself for those. If a converted date lands far in the past or the future, the unit is probably wrong, so try the other one.</p><h3>What is epoch time?</h3><p>It is a count of seconds since the start of 1 January 1970 in UTC. It has no timezone of its own, which is why the same value converts to different local times in different places.</p><h3>Why does the local time differ from the UTC time?</h3><p>Local time applies your device timezone offset to the same moment. When comparing logs from two systems, UTC is the safer common reference.</p></section>
       <section class="note-section tool-guide"><h2>Epoch time without the headache</h2><p>Unix time counts seconds since the start of 1970 in UTC. Systems store it because it is one number with no time zone confusion. Humans need it converted, and the usual trap is milliseconds: JavaScript timestamps have 13 digits, Unix seconds have 10.</p><p>Example: 1700000000 is a moment in November 2023 UTC. Add three zeros and you are tens of thousands of years in the future, which is how the millisecond mix up shows itself.</p><p>Common mistake: converting in local time and then comparing with a UTC log. Convert both to the same zone before drawing conclusions.</p></section>
 
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="cron-expression-builder.html">Cron Expression Builder</a></li><li><a href="../notes/application-support-triage-reproduce-isolate-escalate.html">Application Support Triage: Reproduce, Isolate, Escalate</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
@@ -106,7 +113,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

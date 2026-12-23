@@ -11,19 +11,26 @@
 <meta property="og:description" content="How to capture and analyze network traffic to debug issues or find vulnerabilities.">
 <meta property="og:url" content="https://notedeskapp.com/notes/using-wireshark-for-network-analysis.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Using Wireshark for Network Analysis | NoteDesk">
 <meta name="twitter:description" content="How to capture and analyze network traffic to debug issues or find vulnerabilities.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Using Wireshark for Network Analysis", "item": "https://notedeskapp.com/notes/using-wireshark-for-network-analysis.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">How to capture and analyze network traffic to debug issues or find vulnerabilities.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Cybersecurity</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#21</strong></div>
       </div>
@@ -75,6 +82,7 @@
           <li>Open Wireshark and select the network interface you want to monitor (e.g., Ethernet, WiFi).</li>
           <li>Click the 'Start capturing packets' button.</li>
           <li>Perform the actions on your computer that you want to analyze (e.g., visit a website, run a command).</li>
+          <li>Only capture on networks you own or have permission to monitor, and treat capture files as sensitive: they can contain passwords, tokens and personal data. Capturing usually needs administrator rights or membership of the capture group on Linux.</li>
         </ol>
       </section>
       <section class="note-section" id="method-2">
@@ -83,14 +91,15 @@
           <li>Wireshark captures a lot of data, so you'll need to filter it. Use the filter bar at the top.</li>
           <li>Examples: `ip.addr == 192.168.1.1` to filter by IP, or `tcp.port == 80` to filter by a specific port.</li>
           <li>You can also use protocols like `http`, `dns`, or `tls` to narrow your search. Older guides use `ssl` for encrypted web traffic; current Wireshark versions call that dissector `tls`, so use `tls` in the filter bar.</li>
+          <li>Display filters like these filter what you see, not what is captured. Use a capture filter when you only want a slice of traffic, which keeps files small on a busy network.</li>
         </ol>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="scanning-for-vulnerabilities-with-nmap.html"><span class="tag">Cybersecurity</span><strong>Scanning for Vulnerabilities with Nmap</strong><span>How to use Nmap to discover open ports and services on a network.</span></a>
-        <a class="related-card" href="wifi-connected-but-no-internet.html"><span class="tag">Windows and System</span><strong>WiFi Connected but No Internet</strong><span>WiFi shows connected but websites don&#x27;t load.</span></a>
         <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
+        <a class="related-card" href="wifi-connected-but-no-internet.html"><span class="tag">Windows and System</span><strong>WiFi Connected but No Internet</strong><span>WiFi shows connected but websites don&#x27;t load.</span></a>
         </div>
       </section>
     </article>
@@ -117,6 +126,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

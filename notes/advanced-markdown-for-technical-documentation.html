@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Advanced Markdown for Technical Documentation | NoteDesk</title>
-<meta name="description" content="How to use Markdown to create clean, readable technical documents.">
+<meta name="description" content="How to use Markdown to create clean, readable technical documents. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/advanced-markdown-for-technical-documentation.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Advanced Markdown for Technical Documentation | NoteDesk">
-<meta property="og:description" content="How to use Markdown to create clean, readable technical documents.">
+<meta property="og:description" content="How to use Markdown to create clean, readable technical documents. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/advanced-markdown-for-technical-documentation.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Advanced Markdown for Technical Documentation | NoteDesk">
-<meta name="twitter:description" content="How to use Markdown to create clean, readable technical documents.">
+<meta name="twitter:description" content="How to use Markdown to create clean, readable technical documents. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Advanced Markdown for Technical Documentation", "item": "https://notedeskapp.com/notes/advanced-markdown-for-technical-documentation.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -85,12 +92,13 @@
         <ol class="steps">
           <li>Create tables using pipes (`|`) and hyphens (`-`) to organize data effectively.</li>
           <li>Use the greater-than symbol (`>`) at the start of a line to create a blockquote for emphasizing text.</li>
+          <li>Tables are a GitHub Flavored Markdown extension rather than core Markdown, so check your renderer supports them before relying on them in documentation that moves between tools.</li>
         </ol>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
-        <a class="related-card" href="mastering-the-command-line-with-aliases.html"><span class="tag">Productivity</span><strong>Mastering the Command Line with Aliases</strong><span>How to create shortcuts for long or frequently used commands.</span></a>
+        <a class="related-card" href="application-support-triage-reproduce-isolate-escalate.html"><span class="tag">Productivity</span><strong>Application Support Triage: Reproduce, Isolate, Escalate</strong><span>A user reports that the application is broken, but the report has no error message, no steps, and no evidence, so the ticket bounces between teams without progress.</span></a>
         <a class="related-card" href="advanced-git-rebase-workflow.html"><span class="tag">Productivity</span><strong>Advanced Git Rebase Workflow</strong><span>How to clean up your commit history before merging a branch.</span></a>
         <a class="related-card" href="printer-not-responding.html"><span class="tag">Windows and System</span><strong>Printer Not Responding</strong><span>Printer is online but will not print documents.</span></a>
         </div>
@@ -119,6 +127,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

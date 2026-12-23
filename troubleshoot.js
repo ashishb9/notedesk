@@ -13,15 +13,21 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  /* Longest remaining path from a node, in questions. Memoised per node
+     so shared branches (the same node reached two ways) are counted
+     correctly. A fix node needs no more questions. */
+  var depthMemo = {};
   function depthOf(id, seen) {
     var node = tree.nodes[id];
     if (!node || node.fix) return 0;
+    if (depthMemo[id] !== undefined) return depthMemo[id];
     seen = seen || {};
     if (seen[id]) return 0;
     seen[id] = true;
-    return 1 + Math.max(depthOf(node.yes, seen), depthOf(node.no, seen));
+    var depth = 1 + Math.max(depthOf(node.yes, seen), depthOf(node.no, seen));
+    depthMemo[id] = depth;
+    return depth;
   }
-  var maxDepth = Math.max(1, depthOf(tree.start));
 
   function commandsHtml(commands) {
     return (commands || []).map(function (cmd) {
@@ -74,7 +80,17 @@
   function render(moveFocus) {
     var node = tree.nodes[current];
     var step = history.length + 1;
-    var pct = node.fix ? 100 : Math.min(95, Math.round((history.length / maxDepth) * 100));
+    /* Progress against the path actually taken: questions answered so far
+       over answered plus the longest remaining path from here. Short
+       branches therefore fill the bar in a few sensible steps instead of
+       sitting near empty and then jumping to 100, and the bar never moves
+       backwards because the remaining estimate only shrinks. The 10 to 95
+       range keeps the first question visibly started and reserves 100 for
+       reaching a fix. */
+    var remaining = depthOf(current);
+    var estimatedTotal = Math.max(1, history.length + remaining);
+    var pct = node.fix ? 100
+      : Math.round(10 + 85 * (history.length / estimatedTotal));
     var html = '<div class="progress-wrap" aria-hidden="true"><div class="progress-bar" style="width:' + pct + '%"></div></div>';
     if (node.fix) {
       html += '<p class="kicker">Likely fix</p><h2 tabindex="-1" data-tree-heading>' + esc(node.fix.title) + "</h2>";

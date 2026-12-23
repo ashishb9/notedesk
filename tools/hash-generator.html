@@ -7,22 +7,29 @@
 <meta name="description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text, right in your browser.">
 <link rel="canonical" href="https://notedeskapp.com/tools/hash-generator.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Hash Generator | NoteDesk">
 <meta property="og:description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text, right in your browser.">
 <meta property="og:url" content="https://notedeskapp.com/tools/hash-generator.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Hash Generator | NoteDesk">
 <meta name="twitter:description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text, right in your browser.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Hash Generator", "item": "https://notedeskapp.com/tools/hash-generator.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is MD5 not offered?", "acceptedAnswer": {"@type": "Answer", "text": "MD5 is broken for security use. Collisions can be produced on purpose, so it should not be used to verify downloads or store anything sensitive. SHA-256 is the safe default for checksums. SHA-1 is included only for comparing against older systems that still print it."}}, {"@type": "Question", "name": "Can I hash a password with this?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fast hashes like SHA-256 are the wrong tool for passwords. Password storage needs a slow, salted function such as bcrypt, scrypt or Argon2, handled by the application, not a web page."}}, {"@type": "Question", "name": "Why does my hash not match the expected one?", "acceptedAnswer": {"@type": "Answer", "text": "Check for a trailing space or newline in the pasted text, and confirm the other side hashed the same thing, for example the file contents rather than the file name. One invisible character is enough to change everything."}}]}</script>
@@ -33,7 +40,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -64,7 +71,7 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Type or paste text and press Generate hashes. SHA-1, SHA-256, SHA-384 and SHA-512 results appear together, each with its own copy button, so comparing against a checksum from a download page or a log line is quick.</p><p>The same text always produces the same hash, and changing one character changes the whole result. That is what makes hashes useful for spotting whether two files or values are identical.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Why is MD5 not offered?</h3><p>MD5 is broken for security use. Collisions can be produced on purpose, so it should not be used to verify downloads or store anything sensitive. SHA-256 is the safe default for checksums. SHA-1 is included only for comparing against older systems that still print it.</p><h3>Can I hash a password with this?</h3><p>No. Fast hashes like SHA-256 are the wrong tool for passwords. Password storage needs a slow, salted function such as bcrypt, scrypt or Argon2, handled by the application, not a web page.</p><h3>Why does my hash not match the expected one?</h3><p>Check for a trailing space or newline in the pasted text, and confirm the other side hashed the same thing, for example the file contents rather than the file name. One invisible character is enough to change everything.</p></section>
-      <section class="note-section tool-guide"><h2>What a hash proves</h2><p>A hash is a fingerprint of data. Change one character and the fingerprint changes completely, so matching hashes prove two copies are identical. Hashes cannot be reversed, which is why they are used to verify downloads and store password checks.</p><p>Example: download a file, hash it with SHA-256, and compare with the value the publisher lists. A match means the file arrived intact.</p><p>Common mistake: using MD5 or SHA-1 for anything security related. Both are broken for collision resistance. SHA-256 is the safe default.</p></section>
+      <section class="note-section tool-guide"><h2>What a hash proves</h2><p>A hash is a fingerprint of data. Change one character and the fingerprint changes completely, so matching hashes prove two copies are identical. Hashes cannot be reversed, which is why they are used to verify downloads. They are not a safe way to store passwords, because fast hashes can be guessed at huge speed. Password storage needs a slow, salted function such as bcrypt, scrypt or Argon2, handled by the application.</p><p>Example: download a file, hash it with SHA-256, and compare with the value the publisher lists. A match means the file arrived intact.</p><p>Common mistake: using MD5 or SHA-1 for anything security related. Both are broken for collision resistance. SHA-256 is the safe default.</p></section>
 
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="encoding-tools.html">Base64 and URL Encoding Tools</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="../quiz/cybersecurity-basics.html">Cybersecurity Basics Quiz</a></li></ul></section>
     </article>
@@ -91,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

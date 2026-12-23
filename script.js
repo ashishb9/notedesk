@@ -157,10 +157,10 @@
       }).then(function (r) { return r.json(); }).then(function (data) {
         if (data.success) {
           form.style.display = "none";
-          if (ok) ok.style.display = "block";
+          if (ok) { ok.style.display = "block"; if (ok.focus) ok.focus(); }
         } else { throw new Error("submit failed"); }
       }).catch(function () {
-        if (err) err.style.display = "block";
+        if (err) { err.style.display = "block"; if (err.focus) err.focus(); }
         if (btn) { btn.disabled = false; btn.textContent = "Send Message"; }
       });
     });
@@ -206,14 +206,34 @@
   });
 
   /* Favourites and recently used tools. localStorage only, no account,
-     nothing leaves the browser. Clear button wipes both lists. */
+     nothing leaves the browser. Clear button wipes both lists.
+     Wrapped in try/catch: corrupted storage or a DOM surprise here must
+     never stop the keyboard shortcut or notes search below. */
+  (function initPersonal() {
+  try {
   var FAV_KEY = "notedesk-favourites", RECENT_KEY = "notedesk-recent";
+  var FAV_LIMIT = 12;
   function readList(key) {
-    try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; }
-    catch (e) { return []; }
+    /* Validate every item: storage may hold anything (hand edited,
+       written by an older version, corrupted). Only known tool slugs
+       with a string title survive, de-duplicated and capped. */
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!Array.isArray(v)) return [];
+      var seen = {}, out = [];
+      v.forEach(function (t) {
+        if (!t || typeof t !== "object" || Array.isArray(t)) return;
+        if (typeof t.slug !== "string" || !ICON_PATHS[t.slug]) return;
+        if (typeof t.title !== "string" || !t.title.trim()) return;
+        if (seen[t.slug]) return;
+        seen[t.slug] = true;
+        out.push({ slug: t.slug, title: t.title.trim().slice(0, 120) });
+      });
+      return out.slice(0, FAV_LIMIT);
+    } catch (e) { return []; }
   }
   function writeList(key, list) {
-    try { localStorage.setItem(key, JSON.stringify(list.slice(0, 12))); } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(list.slice(0, FAV_LIMIT))); } catch (e) {}
   }
   /* Record a visit when on a tool page. */
   var currentSlug = toolSlug(window.location.pathname);
@@ -224,10 +244,34 @@
     writeList(RECENT_KEY, recent);
   }
   function isFav(slug) { return readList(FAV_KEY).some(function (t) { return t.slug === slug; }); }
+  var favMsgTimer = null;
+  function showFavMessage(text) {
+    var msg = document.querySelector("[data-fav-message]");
+    if (!msg) {
+      msg = document.createElement("div");
+      msg.className = "fav-message";
+      msg.setAttribute("data-fav-message", "");
+      msg.setAttribute("role", "status");
+      msg.setAttribute("aria-live", "polite");
+      document.body.appendChild(msg);
+    }
+    msg.hidden = false;
+    /* Set the text a tick after the live region exists so screen
+       readers announce it. */
+    msg.textContent = "";
+    setTimeout(function () { msg.textContent = text; }, 50);
+    if (favMsgTimer) clearTimeout(favMsgTimer);
+    favMsgTimer = setTimeout(function () { msg.hidden = true; }, 4500);
+  }
   function toggleFav(slug, title) {
     var favs = readList(FAV_KEY);
     if (favs.some(function (t) { return t.slug === slug; })) {
       favs = favs.filter(function (t) { return t.slug !== slug; });
+    } else if (favs.length >= FAV_LIMIT) {
+      /* Say so instead of silently dropping the oldest favourite. */
+      showFavMessage("Favourites is full (" + FAV_LIMIT + " tools). Remove one with its star to save another.");
+      syncFavButtons();
+      return;
     } else {
       favs.unshift({ slug: slug, title: title });
     }
@@ -242,38 +286,74 @@
       btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + btn.getAttribute("data-fav-title") + (on ? " from" : " to") + " favourites");
     });
   }
-  document.querySelectorAll("[data-tool-card]").forEach(function (card) {
-    var slug = toolSlug(card.getAttribute("href"));
-    if (!slug || card.querySelector("[data-fav-btn]")) return;
-    var h = card.querySelector("h3");
+  function makeFavButton(slug, title) {
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "fav-btn";
     btn.setAttribute("data-fav-btn", slug);
-    btn.setAttribute("data-fav-title", h ? h.textContent.trim() : slug);
+    btn.setAttribute("data-fav-title", title);
     btn.innerHTML = STAR;
     btn.addEventListener("click", function (ev) {
       ev.preventDefault(); ev.stopPropagation();
       toggleFav(slug, btn.getAttribute("data-fav-title"));
     });
-    card.appendChild(btn);
+    return btn;
+  }
+  /* The star must not be nested inside the card link (a button inside
+     an anchor is invalid and breaks keyboard and screen reader use).
+     Wrap the card link in a wrapper div and put the button beside it;
+     CSS positions the star over the card corner. */
+  document.querySelectorAll("[data-tool-card]").forEach(function (card) {
+    var slug = toolSlug(card.getAttribute("href"));
+    if (!slug) return;
+    var parent = card.parentNode;
+    if (!parent) return;
+    var wrap = parent.classList && parent.classList.contains("tool-card-wrap") ? parent : null;
+    if (wrap && wrap.querySelector("[data-fav-btn]")) return;
+    var h = card.querySelector("h3");
+    var btn = makeFavButton(slug, h ? h.textContent.trim() : slug);
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.className = "tool-card-wrap";
+      parent.insertBefore(wrap, card);
+      wrap.appendChild(card);
+    }
+    wrap.appendChild(btn);
   });
   function personalCards(list, prefix) {
     return '<div class="tool-grid">' + list.map(function (t) {
       var icon = ICON_PATHS[t.slug] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[t.slug] + "</svg>" : "";
-      return '<a class="tool-card" href="' + prefix + "tools/" + t.slug + '.html"><span class="icon" aria-hidden="true">' +
-        icon + "</span><h3>" + esc(t.title) + "</h3></a>";
+      return '<div class="tool-card-wrap"><a class="tool-card" href="' + prefix + "tools/" + t.slug + '.html"><span class="icon" aria-hidden="true">' +
+        icon + "</span><h3>" + esc(t.title) + '</h3></a><button type="button" class="fav-btn" data-fav-btn="' + esc(t.slug) +
+        '" data-fav-title="' + esc(t.title) + '">' + STAR + "</button></div>";
     }).join("") + "</div>";
+  }
+  function personalPrefix() {
+    /* The 404 page can be served at any URL depth, so its personal
+       cards need root-absolute links. Category pages sit one level down. */
+    if (document.querySelector("[data-root-absolute]")) return "/";
+    if (window.location.pathname.indexOf("/categories/") !== -1) return "../";
+    return "";
   }
   function renderPersonal() {
     var favs = readList(FAV_KEY), rec = readList(RECENT_KEY);
     document.querySelectorAll("[data-personal]").forEach(function (section) {
-      var prefix = window.location.pathname.indexOf("/categories/") !== -1 ? "../" : "";
+      var prefix = personalPrefix();
       var favBox = section.querySelector("[data-favourites]");
       var recBox = section.querySelector("[data-recent]");
       if (favBox) favBox.innerHTML = favs.length ? '<h3 class="personal-label">Favourites</h3>' + personalCards(favs, prefix) : "";
       if (recBox) recBox.innerHTML = rec.length ? '<h3 class="personal-label">Recently used</h3>' + personalCards(rec.slice(0, 6), prefix) : "";
       section.hidden = !(favs.length || rec.length);
+      /* Personal card stars are fresh DOM each render: bind them. */
+      section.querySelectorAll("[data-fav-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          toggleFav(btn.getAttribute("data-fav-btn"), btn.getAttribute("data-fav-title"));
+        });
+      });
     });
+    syncFavButtons();
+    /* Lets the tools page search re-filter Your tools after a render. */
+    try { document.dispatchEvent(new Event("notedesk:personal-rendered")); } catch (e) {}
   }
   document.querySelectorAll("[data-clear-personal]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -282,6 +362,21 @@
     });
   });
   syncFavButtons(); renderPersonal();
+  } catch (e) { /* Personal tools are an enhancement; never break the page. */ }
+  })();
+  /* The footer promises press / to search. Only keep that promise on
+     pages that actually have a search box. */
+  if (!document.querySelector('input[type="search"]')) {
+    document.querySelectorAll(".site-footer kbd").forEach(function (kbd) {
+      if (kbd.textContent.trim() !== "/") return;
+      var parent = kbd.parentNode;
+      if (!parent) return;
+      var prev = kbd.previousSibling, next = kbd.nextSibling;
+      if (prev && prev.nodeType === 3) prev.textContent = prev.textContent.replace(/\s*Press\s*$/, "");
+      if (next && next.nodeType === 3) next.textContent = next.textContent.replace(/^\s*to search\./, "");
+      parent.removeChild(kbd);
+    });
+  }
 
   /* Keyboard: press / to jump to search, Esc clears it. */
   document.addEventListener("keydown", function (ev) {
@@ -300,7 +395,11 @@
   var needsNotes = document.querySelector("[data-notes-index]");
   if (!needsNotes) return;
 
-  fetch("notes.json").then(function (r) { return r.json(); }).then(function (notes) {
+  fetch("notes.json").then(function (r) {
+    if (!r.ok) throw new Error("notes.json " + r.status);
+    return r.json();
+  }).then(function (notes) {
+    if (!Array.isArray(notes)) throw new Error("notes.json is not a list");
     /* Old deep links: notes.html#note-<id> goes to the note page.
        Zero padded ids such as #note-01 work, and changing the hash
        while already on this page redirects too. */
@@ -316,9 +415,17 @@
     if (redirectFromHash()) return;
     if (document.querySelector("[data-notes-index]")) renderIndex(notes);
   }).catch(function () {
+    /* Keep the static no-JS list already in the page. Only show an
+       error when there is no existing list to fall back on. */
     document.querySelectorAll("[data-notes-fallback]").forEach(function (el) {
-      el.innerHTML = '<div class="empty-state">Notes could not be loaded. Please refresh the page.</div>';
+      if (!el.querySelector("a")) {
+        el.innerHTML = '<div class="empty-state">Notes could not be loaded. Please refresh the page.</div>';
+      }
     });
+    var rc = document.querySelector("[data-result-count]");
+    if (rc && document.querySelector("[data-notes-fallback] a")) {
+      rc.textContent = "Search is unavailable right now. The full list of notes is below.";
+    }
   });
 
   function renderIndex(notes) {
@@ -360,35 +467,141 @@
         if (activeBtn) activeBtn.focus();
       }
     }
-    /* Search normalisation: case, hyphens and spaces do not matter, so
-       wi-fi, wi fi and wifi all match each other. Word order does not
-       matter either, and a bare number, #2 or note 2 finds that note. */
-    function normalizeSearch(text) {
-      return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "");
+    /* Tokenised word-boundary search. Whole tokens only (with a light
+       plural stem and a prefix allowance for tokens of 4+ characters),
+       so "wi-fi" finds the WiFi note instead of every note containing
+       the letters wi or fi, "c++" is a token of its own, and the word
+       "note" only finds notes that actually use that word. */
+    function stem(token) {
+      if (token.length > 4 && /ies$/.test(token)) return token.slice(0, -3) + "y";
+      if (token.length > 4 && /(ses|xes|zes|ches|shes)$/.test(token)) return token.slice(0, -2);
+      if (token.length > 3 && /s$/.test(token) && !/ss$/.test(token)) return token.slice(0, -1);
+      return token;
     }
-    function matches(note, q) {
-      if (!q) return true;
-      var numberMatch = q.trim().match(/^(?:note\s*)?#?\s*0*(\d+)$/i);
-      if (numberMatch) return Number(note.id) === Number(numberMatch[1]);
-      var hay = normalizeSearch(note.title + " " + plain(note.problem) + " " +
-        (CATEGORIES[note.category] || "") + " note " + note.id + " " +
+    function tokensOf(text) {
+      var out = [], seen = {};
+      var parts = String(text).toLowerCase().match(/[a-z0-9]+[+#]*|[+#]+/g) || [];
+      parts.forEach(function (t) {
+        var st = stem(t);
+        if (!seen[st]) { seen[st] = true; out.push(st); }
+      });
+      /* Hyphenated words also count joined: wi-fi in text matches wifi. */
+      var joined = String(text).toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) || [];
+      joined.forEach(function (t) {
+        var st = stem(t.replace(/-/g, ""));
+        if (!seen[st]) { seen[st] = true; out.push(st); }
+      });
+      return out;
+    }
+    function tokenSet(text) {
+      var set = {};
+      tokensOf(text).forEach(function (t) { set[t] = true; });
+      return set;
+    }
+    function noteFields(note) {
+      if (note._fields) return note._fields;
+      var body = (CATEGORIES[note.category] || "") + " " +
         ((note.keywords || []).concat(note.tags || []).join(" ")) + " " +
-        (note.fixes || []).map(function (f) { return f.title + " " + f.steps.map(plain).join(" "); }).join(" "));
-      var words = q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-      return words.length > 0 && words.every(function (w) { return hay.indexOf(w) !== -1; });
+        (note.fixes || []).map(function (f) {
+          return (f.title || "") + " " + (f.steps || []).map(plain).join(" ");
+        }).join(" ");
+      note._fields = {
+        title: tokenSet(note.title),
+        problem: tokenSet(plain(note.problem)),
+        body: tokenSet(body),
+        titlePhrase: tokensOf(note.title).join(" ")
+      };
+      return note._fields;
+    }
+    /* Query groups: whitespace separates groups, a hyphen inside a
+       group may match joined (wi-fi -> wifi) or as separate tokens. */
+    function queryGroups(q) {
+      return q.toLowerCase().split(/\s+/).filter(Boolean).map(function (group) {
+        var parts = group.match(/[a-z0-9]+[+#]*|[+#]+/g) || [];
+        return { parts: parts.map(stem), joined: stem(parts.join("")) };
+      }).filter(function (g) { return g.parts.length > 0; });
+    }
+    function tokenHit(token, set) {
+      if (set[token]) return 2; /* exact token */
+      if (token.length >= 4 && !/[+#]/.test(token)) {
+        for (var key in set) {
+          if (key.indexOf(token) === 0) return 1; /* prefix, e.g. print -> printer */
+        }
+      }
+      return 0;
+    }
+    function groupScore(group, fields) {
+      /* Best field score for this group, 0 when it does not match. */
+      var candidates = [group.joined].concat(group.parts.length > 1 ? [null] : []);
+      var best = 0;
+      candidates.forEach(function (cand) {
+        var score;
+        if (cand === null) {
+          /* Separate parts must each match somewhere. */
+          var ok = group.parts.every(function (part) {
+            return tokenHit(part, fields.title) || tokenHit(part, fields.problem) || tokenHit(part, fields.body);
+          });
+          score = ok ? 2 : 0;
+        } else {
+          score = tokenHit(cand, fields.title) * 10 +
+                  tokenHit(cand, fields.problem) * 4 +
+                  tokenHit(cand, fields.body) * 2;
+        }
+        if (score > best) best = score;
+      });
+      return best;
+    }
+    function scoreNote(note, q, groups) {
+      if (!q) return 0;
+      var numberMatch = q.trim().match(/^(?:note\s*)?#?\s*0*(\d+)$/i);
+      if (numberMatch) return Number(note.id) === Number(numberMatch[1]) ? 1000 : -1;
+      if (!groups.length) return -1;
+      var fields = noteFields(note);
+      var total = 0;
+      for (var i = 0; i < groups.length; i++) {
+        var gs = groupScore(groups[i], fields);
+        if (!gs) {
+          /* Last chance: the whole query joined is one token, as in
+             "wi fi" or "power shell". */
+          var joinedAll = stem(groups.map(function (g) { return g.joined; }).join(""));
+          var joinedScore = tokenHit(joinedAll, fields.title) * 10 +
+                            tokenHit(joinedAll, fields.problem) * 4 +
+                            tokenHit(joinedAll, fields.body) * 2;
+          return joinedScore > 0 ? joinedScore : -1;
+        }
+        total += gs;
+      }
+      /* Ranking: an exact title match first, then title phrase matches. */
+      var phrase = groups.map(function (g) { return g.joined; }).join(" ");
+      if (fields.titlePhrase === phrase) total += 1000;
+      else if (fields.titlePhrase.indexOf(phrase) === 0) total += 400;
+      else if ((" " + fields.titlePhrase + " ").indexOf(" " + phrase + " ") !== -1) total += 200;
+      return total;
     }
     function renderList() {
       var q = searchInput ? searchInput.value.trim() : "";
-      var shown = notes.filter(function (n) {
-        return (activeCategory === "all" || n.category === activeCategory) && matches(n, q);
-      });
+      var groups = queryGroups(q);
+      var shown = notes.map(function (n) {
+        return { note: n, score: scoreNote(n, q, groups) };
+      }).filter(function (entry) {
+        return (activeCategory === "all" || entry.note.category === activeCategory) && entry.score >= 0;
+      }).sort(function (a, b) {
+        return (b.score - a.score) || (Number(a.note.id) - Number(b.note.id));
+      }).map(function (entry) { return entry.note; });
       if (resultCount) resultCount.textContent = shown.length + (shown.length === 1 ? " note" : " notes") + " found";
       list.innerHTML = shown.length ? shown.map(function (n) {
         return '<a class="note-row" href="' + noteUrl(n) + '"><span class="tag">' + esc(CATEGORIES[n.category] || n.category) +
           '</span><span class="tag">Note #' + n.id + "</span><h3>" + esc(n.title) + "</h3><p>" + esc(plain(n.problem)) + "</p></a>";
       }).join("") : '<div class="empty-state">No notes match that search yet. Try a shorter keyword.</div>';
     }
-    if (searchInput) searchInput.addEventListener("input", renderList);
+    if (searchInput) searchInput.addEventListener("input", function () {
+      var url = new URL(window.location.href);
+      var value = searchInput.value.trim();
+      if (value) url.searchParams.set("search", value);
+      else url.searchParams.delete("search");
+      window.history.replaceState(null, "", url);
+      renderList();
+    });
     renderFilters(); renderList();
   }
 })();

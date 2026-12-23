@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Troubleshooting a Failed Systemd Service | NoteDesk</title>
-<meta name="description" content="A crucial service failed to start or is not running correctly.">
+<meta name="description" content="A crucial service failed to start or is not running correctly. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/troubleshooting-a-failed-systemd-service.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Troubleshooting a Failed Systemd Service | NoteDesk">
-<meta property="og:description" content="A crucial service failed to start or is not running correctly.">
+<meta property="og:description" content="A crucial service failed to start or is not running correctly. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/troubleshooting-a-failed-systemd-service.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Troubleshooting a Failed Systemd Service | NoteDesk">
-<meta name="twitter:description" content="A crucial service failed to start or is not running correctly.">
+<meta name="twitter:description" content="A crucial service failed to start or is not running correctly. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting a Failed Systemd Service", "item": "https://notedeskapp.com/notes/troubleshooting-a-failed-systemd-service.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">A crucial service failed to start or is not running correctly.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Linux and Commands</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#12</strong></div>
       </div>
@@ -60,7 +67,7 @@
     <aside class="toc" aria-label="Contents">
       <p class="toc-title">Contents</p>
       <ul>
-        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check the Service Status and Logs</a></li><li><a href="#method-2">Method 2: Debug with Systemd&#x27;s &#x27;Blame&#x27; Command</a></li><li><a href="#related">Related notes</a></li>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check the Service Status and Logs</a></li><li><a href="#method-2">Method 2: Check Boot Timing Without Over Reading It</a></li><li><a href="#related">Related notes</a></li>
       </ul>
       <a class="toc-back" href="../notes.html?category=linux">More Linux and Commands notes</a>
     </aside>
@@ -82,14 +89,18 @@ journalctl -u service_name.service</code></pre>
         </div>
       </section>
       <section class="note-section" id="method-2">
-        <h2><span class="section-num">02</span> Method 2: Debug with Systemd&#x27;s &#x27;Blame&#x27; Command</h2>
+        <h2><span class="section-num">02</span> Method 2: Check Boot Timing Without Over Reading It</h2>
         <ol class="steps">
-          <li>To identify slow-starting services that might be causing a cascade of failures, use <code>systemd-analyze blame</code>.</li>
-          <li>This command lists all services and their startup times, helping you pinpoint the root cause of a slow or failed boot.</li>
+          <li>For slow boots, <code>systemd-analyze blame</code> lists how long each unit took to initialise. That is not the same as delaying the boot: units start in parallel, so the longest entry may not be on the critical path at all, and blame says nothing about why a service failed.</li>
+          <li>Use <code>systemd-analyze critical-chain</code> to see the chain of units that actually held up reaching the target, and <code>systemd-analyze</code> on its own for the overall firmware, loader, kernel and userspace times.</li>
+          <li>For failures rather than slowness, go back to the logs: <code>systemctl --failed</code> lists failed units, and <code>journalctl -b -p err</code> shows errors from the current boot. A cascade of failures usually traces back to one unit in those logs, not to the slowest unit in blame.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>systemd-analyze blame</code></pre>
+          <pre><code>systemd-analyze blame
+systemd-analyze critical-chain
+systemctl --failed
+journalctl -b -p err</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
@@ -124,6 +135,6 @@ journalctl -u service_name.service</code></pre>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

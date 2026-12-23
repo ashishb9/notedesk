@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Permission Denied Error | NoteDesk</title>
-<meta name="description" content="Cannot write or execute files even as root.">
+<meta name="description" content="Permission denied when writing or executing a file, including cases where even root or sudo is refused.">
 <link rel="canonical" href="https://notedeskapp.com/notes/permission-denied-error.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Permission Denied Error | NoteDesk">
-<meta property="og:description" content="Cannot write or execute files even as root.">
+<meta property="og:description" content="Permission denied when writing or executing a file, including cases where even root or sudo is refused.">
 <meta property="og:url" content="https://notedeskapp.com/notes/permission-denied-error.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Permission Denied Error | NoteDesk">
-<meta name="twitter:description" content="Cannot write or execute files even as root.">
+<meta name="twitter:description" content="Permission denied when writing or executing a file, including cases where even root or sudo is refused.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Permission Denied Error", "item": "https://notedeskapp.com/notes/permission-denied-error.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -47,10 +54,10 @@
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category=linux">Linux and Commands</a></nav>
       <h1>Permission Denied Error</h1>
-      <p class="lede">Cannot write or execute files even as root.</p>
+      <p class="lede">Permission denied when writing or executing a file, including cases where even root or sudo is refused.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Linux and Commands</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>3 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#3</strong></div>
       </div>
@@ -60,45 +67,58 @@
     <aside class="toc" aria-label="Contents">
       <p class="toc-title">Contents</p>
       <ul>
-        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check File Ownership</a></li><li><a href="#method-2">Method 2: Grant Execute Permissions</a></li><li><a href="#related">Related notes</a></li>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check Ownership, Permissions and the Directory</a></li><li><a href="#method-2">Method 2: When Even Root Gets Permission Denied</a></li><li><a href="#related">Related notes</a></li>
       </ul>
       <a class="toc-back" href="../notes.html?category=linux">More Linux and Commands notes</a>
     </aside>
     <article class="note-body">
       <section class="note-section" id="problem">
         <h2><span class="section-num">00</span> Problem</h2>
-        <div class="callout"><p>Cannot write or execute files even as root.</p></div>
+        <div class="callout"><p>Permission denied when writing or executing a file, including cases where even root or sudo is refused.</p></div>
       </section>
       <section class="note-section" id="method-1">
-        <h2><span class="section-num">01</span> Method 1: Check File Ownership</h2>
+        <h2><span class="section-num">01</span> Method 1: Check Ownership, Permissions and the Directory</h2>
         <ol class="steps">
-          <li>Use the command <code>ls -l filename</code> to view the file's owner and group.</li>
-          <li>If the owner or group is not correct, use <code>sudo chown newuser:newgroup filename</code> to change them.</li>
+          <li>Use <code>ls -l filename</code> to view the file owner, group and permission bits, and <code>id</code> to see which user and groups you are running as.</li>
+          <li>Fix ownership or permissions only where they are actually wrong, for example <code>sudo chown newuser:newgroup filename</code> or <code>chmod 755 filename</code> (read, write and execute for the owner, read and execute for group and others). Avoid <code>chmod 777</code>; it hides the real problem and leaves the file open to everyone.</li>
+          <li>Check the directories above the file too. You need execute (search) permission on every directory in the path to reach the file, and write plus execute on the containing directory to create, delete or rename files in it, even if the file itself is writable.</li>
+          <li>If a script will not run, check it has execute permission (<code>chmod +x filename</code>) and that its first line names an interpreter that exists, such as <code>#!/bin/bash</code>. A missing interpreter can look like a permission problem.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
           <pre><code>ls -l filename
-sudo chown newuser:newgroup filename</code></pre>
+sudo chown newuser:newgroup filename
+chmod 755 filename
+chmod 777
+chmod +x filename
+#!/bin/bash</code></pre>
         </div>
       </section>
       <section class="note-section" id="method-2">
-        <h2><span class="section-num">02</span> Method 2: Grant Execute Permissions</h2>
+        <h2><span class="section-num">02</span> Method 2: When Even Root Gets Permission Denied</h2>
         <ol class="steps">
-          <li>If you need to execute the file, use the command <code>sudo chmod +x filename</code>.</li>
-          <li>To set specific permissions (read, write, execute), use a numerical code (e.g., <code>chmod 755 filename</code> for read/write/execute for owner, read/execute for group/others).</li>
+          <li>Root bypasses normal permission bits, so a refusal as root points elsewhere. Work through these causes instead of repeating chmod.</li>
+          <li>Immutable attribute: run <code>lsattr filename</code>. If the flags contain <code>i</code>, the file cannot be changed or deleted even by root until you clear it with <code>sudo chattr -i filename</code>. Ask why it was set before clearing it.</li>
+          <li>Read-only filesystem: run <code>findmnt -T filename</code> or <code>mount | grep ' ro,'</code> and look for <code>ro</code> in the options. A filesystem often goes read-only after disk errors, so check <code>dmesg</code> or the journal for the cause before remounting read-write.</li>
+          <li>noexec mount: if writing works but executing a file from that filesystem fails, check the mount options for <code>noexec</code> with <code>findmnt -T filename</code>. Move the program to a filesystem mounted with exec, or remount only if you own that policy.</li>
+          <li>NFS root squash: on an NFS mount, root on your machine is usually mapped to an unprivileged user (nobody) on the server, so root gets permission denied while a normal user may succeed. Check with <code>findmnt -T filename</code> whether the filesystem type is nfs, and fix ownership or export options on the server side.</li>
+          <li>Dropped capabilities or containers: in a container, or a process with capabilities dropped, root may lack CAP_DAC_OVERRIDE and be refused like a normal user. Check whether you are in a container and what the process is allowed to do before assuming the file is at fault.</li>
+          <li>SELinux or AppArmor: mandatory access control can deny root as well. Look for AVC or AppArmor denial messages in <code>journalctl</code>, <code>dmesg</code> or the audit log at the time of the failure, and fix the label or profile rather than switching the protection off.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>sudo chmod +x filename
-chmod 755 filename</code></pre>
+          <pre><code>lsattr filename
+sudo chattr -i filename
+findmnt -T filename
+mount | grep &#x27; ro,&#x27;</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="powershell-remoting-access-denied-checklist.html"><span class="tag">Windows and System</span><strong>PowerShell Remoting Access Denied Checklist</strong><span>Enter-PSSession or Invoke-Command fails with Access is denied, even though the target server is online and ping works.</span></a>
-        <a class="related-card" href="troubleshooting-ssh-connection-issues.html"><span class="tag">Linux and Commands</span><strong>Troubleshooting SSH Connection Issues</strong><span>Cannot connect to a remote server via SSH.</span></a>
-        <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
+        <a class="related-card" href="apt-get-not-working.html"><span class="tag">Linux and Commands</span><strong>Apt-Get Not Working</strong><span>Cannot install or update packages using apt-get.</span></a>
+        <a class="related-card" href="managing-disk-space-with-du-and-df.html"><span class="tag">Linux and Commands</span><strong>Managing Disk Space with `du` and `df`</strong><span>My disk is full, and I need to find out what is taking up space.</span></a>
         </div>
       </section>
     </article>
@@ -125,6 +145,6 @@ chmod 755 filename</code></pre>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

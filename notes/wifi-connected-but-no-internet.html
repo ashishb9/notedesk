@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WiFi Connected but No Internet | NoteDesk</title>
-<meta name="description" content="WiFi shows connected but websites don&#x27;t load.">
+<meta name="description" content="WiFi shows connected but websites don&#x27;t load. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/wifi-connected-but-no-internet.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="WiFi Connected but No Internet | NoteDesk">
-<meta property="og:description" content="WiFi shows connected but websites don&#x27;t load.">
+<meta property="og:description" content="WiFi shows connected but websites don&#x27;t load. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/wifi-connected-but-no-internet.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WiFi Connected but No Internet | NoteDesk">
-<meta name="twitter:description" content="WiFi shows connected but websites don&#x27;t load.">
+<meta name="twitter:description" content="WiFi shows connected but websites don&#x27;t load. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "WiFi Connected but No Internet", "item": "https://notedeskapp.com/notes/wifi-connected-but-no-internet.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">WiFi shows connected but websites don&#x27;t load.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Windows and System</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#2</strong></div>
       </div>
@@ -84,17 +91,18 @@
       <section class="note-section" id="method-2">
         <h2><span class="section-num">02</span> Method 2: Change DNS Server</h2>
         <ol class="steps">
-          <li>Open Network and Sharing Center and navigate to your adapter settings.</li>
-          <li>Right-click your WiFi adapter, go to 'Properties', then 'Internet Protocol Version 4 (TCP/IPv4)'.</li>
-          <li>Select 'Use the following DNS server addresses' and enter Google's public DNS: <code>8.8.8.8</code> and <code>8.8.4.4</code>. Click OK.</li>
+          <li>First check whether name resolution is really the problem: if pinging an address such as 8.8.8.8 works but websites by name do not load, DNS is a likely cause. Changing DNS will not fix a connection that is down entirely.</li>
+          <li>Note your current DNS setting before changing it, so you can put it back. On Windows 11, go to Settings, Network and internet, Wi-Fi, your network, then edit the DNS server assignment. Older guides use Network and Sharing Center and adapter Properties, Internet Protocol Version 4 (TCP/IPv4).</li>
+          <li>Set a public resolver such as Google's <code>8.8.8.8</code> and <code>8.8.4.4</code>, then test again. To revert, set DNS assignment back to Automatic (DHCP).</li>
+          <li>On a work or school laptop, or a work network, ask IT before changing DNS. A manual public resolver can break internal names and bypass filtering your organisation relies on.</li>
         </ol>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="dns-resolves-internally-but-not-externally.html"><span class="tag">Windows and System</span><strong>DNS Resolves Internally but Not Externally</strong><span>A hostname works inside the office network but fails for users outside, or the reverse. This split DNS behaviour usually means internal and public records do not match.</span></a>
-        <a class="related-card" href="apt-get-not-working.html"><span class="tag">Linux and Commands</span><strong>Apt-Get Not Working</strong><span>Cannot install or update packages using apt-get.</span></a>
         <a class="related-card" href="using-wireshark-for-network-analysis.html"><span class="tag">Cybersecurity</span><strong>Using Wireshark for Network Analysis</strong><span>How to capture and analyze network traffic to debug issues or find vulnerabilities.</span></a>
+        <a class="related-card" href="layout-breaks-in-mobile.html"><span class="tag">Web Development</span><strong>Layout Breaks in Mobile</strong><span>Website looks fine on desktop but is broken on mobile.</span></a>
         </div>
       </section>
     </article>
@@ -121,6 +129,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

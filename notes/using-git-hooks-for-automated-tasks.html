@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Using Git Hooks for Automated Tasks | NoteDesk</title>
-<meta name="description" content="How to run scripts automatically before a commit or before a push.">
+<meta name="description" content="How to run scripts automatically before a commit or before a push. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/using-git-hooks-for-automated-tasks.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Using Git Hooks for Automated Tasks | NoteDesk">
-<meta property="og:description" content="How to run scripts automatically before a commit or before a push.">
+<meta property="og:description" content="How to run scripts automatically before a commit or before a push. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/using-git-hooks-for-automated-tasks.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Using Git Hooks for Automated Tasks | NoteDesk">
-<meta name="twitter:description" content="How to run scripts automatically before a commit or before a push.">
+<meta name="twitter:description" content="How to run scripts automatically before a commit or before a push. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Using Git Hooks for Automated Tasks", "item": "https://notedeskapp.com/notes/using-git-hooks-for-automated-tasks.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">How to run scripts automatically before a commit or before a push.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Dev Tools and Setup</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#32</strong></div>
       </div>
@@ -85,16 +92,27 @@
       <section class="note-section" id="method-2">
         <h2><span class="section-num">02</span> Method 2: Use a Hook Manager</h2>
         <ol class="steps">
-          <li>Libraries like `Husky` for Node.js projects simplify Git hook management.</li>
-          <li>They allow you to easily define scripts in your `package.json` and automatically manage the hooks without manual file editing.</li>
+          <li>Libraries like Husky for Node.js projects simplify Git hook management, and keep the hooks in the repository so the whole team shares them.</li>
+          <li>Current Husky (version 9) setup is: <code>npm install --save-dev husky</code>, then <code>npx husky init</code>. That creates a <code>.husky/pre-commit</code> file you edit with your commands, and adds a <code>prepare</code> script to package.json so hooks install on <code>npm install</code>.</li>
+          <li>Older guides using <code>husky install</code>, <code>husky add</code> or a husky section in package.json are for Husky 4 to 8 and will not match current versions. Check the version in package.json before following any guide.</li>
+          <li>Hooks are not cloned with the repository and can be skipped with <code>--no-verify</code>, so treat them as a local safety net. Anything that must run should also run in CI.</li>
         </ol>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><code>npm install --save-dev husky
+npx husky init
+.husky/pre-commit
+npm install
+husky install
+husky add</code></pre>
+        </div>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="advanced-git-rebase-workflow.html"><span class="tag">Productivity</span><strong>Advanced Git Rebase Workflow</strong><span>How to clean up your commit history before merging a branch.</span></a>
         <a class="related-card" href="automating-repetitive-tasks-with-scripts.html"><span class="tag">Productivity</span><strong>Automating Repetitive Tasks with Scripts</strong><span>I have to do the same task every day; how can I automate it?</span></a>
-        <a class="related-card" href="using-powershell-for-system-administration.html"><span class="tag">Windows and System</span><strong>Using PowerShell for System Administration</strong><span>How to automate tasks and manage your system with PowerShell.</span></a>
+        <a class="related-card" href="using-nvm-for-node-js-version-management.html"><span class="tag">Dev Tools and Setup</span><strong>Using `nvm` for Node.js Version Management</strong><span>Need to switch between different Node.js versions for various projects.</span></a>
         </div>
       </section>
     </article>
@@ -121,6 +139,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

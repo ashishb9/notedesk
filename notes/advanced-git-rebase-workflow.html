@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Advanced Git Rebase Workflow | NoteDesk</title>
-<meta name="description" content="How to clean up your commit history before merging a branch.">
+<meta name="description" content="How to clean up your commit history before merging a branch. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/advanced-git-rebase-workflow.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Advanced Git Rebase Workflow | NoteDesk">
-<meta property="og:description" content="How to clean up your commit history before merging a branch.">
+<meta property="og:description" content="How to clean up your commit history before merging a branch. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/advanced-git-rebase-workflow.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Advanced Git Rebase Workflow | NoteDesk">
-<meta name="twitter:description" content="How to clean up your commit history before merging a branch.">
+<meta name="twitter:description" content="How to clean up your commit history before merging a branch. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Advanced Git Rebase Workflow", "item": "https://notedeskapp.com/notes/advanced-git-rebase-workflow.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">How to clean up your commit history before merging a branch.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Productivity</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>3 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#22</strong></div>
       </div>
@@ -60,7 +67,7 @@
     <aside class="toc" aria-label="Contents">
       <p class="toc-title">Contents</p>
       <ul>
-        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Interactive Rebase</a></li><li><a href="#method-2">Method 2: The &#x27;Fixup&#x27; Command</a></li><li><a href="#related">Related notes</a></li>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Interactive Rebase</a></li><li><a href="#method-2">Method 2: The Fixup and Autosquash Workflow</a></li><li><a href="#related">Related notes</a></li>
       </ul>
       <a class="toc-back" href="../notes.html?category=productivity">More Productivity notes</a>
     </aside>
@@ -72,32 +79,49 @@
       <section class="note-section" id="method-1">
         <h2><span class="section-num">01</span> Method 1: Interactive Rebase</h2>
         <ol class="steps">
-          <li>Start an interactive rebase with <code>git rebase -i HEAD~N</code>, where N is the number of commits you want to edit.</li>
-          <li>In the editor, change `pick` to `squash` for commits you want to combine, or `reword` to change a commit message.</li>
-          <li>Save and close the editor. Git will then combine or edit your commits.</li>
+          <li>Only rebase commits that are yours and not yet shared. Never rebase commits that have been pushed and that other people may have based work on: rebasing rewrites commit hashes, so their branches will diverge and merging becomes painful. If in doubt, ask the team first, and make a backup branch with <code>git branch backup-before-rebase</code>.</li>
+          <li>Start an interactive rebase with <code>git rebase -i HEAD~N</code>, where N is the number of commits you want to edit, or <code>git rebase -i main</code> to clean up everything on your branch that is not on main.</li>
+          <li>In the editor, change <code>pick</code> to <code>squash</code> or <code>fixup</code> for commits you want to combine into the one above, or <code>reword</code> to change a commit message.</li>
+          <li>Save and close the editor. Git will then combine or edit your commits. If it stops on a conflict, fix the files, run <code>git add</code> on them, then <code>git rebase --continue</code>. <code>git rebase --abort</code> backs out safely if it goes wrong.</li>
+          <li>If the branch was already pushed but is yours alone, you will need <code>git push --force-with-lease</code> afterwards. The lease makes the push fail if someone else pushed in the meantime, which plain <code>--force</code> would silently overwrite.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>git rebase -i HEAD~N</code></pre>
+          <pre><code>git branch backup-before-rebase
+git rebase -i HEAD~N
+git rebase -i main
+git add
+git rebase --continue
+git rebase --abort
+git push --force-with-lease</code></pre>
         </div>
       </section>
       <section class="note-section" id="method-2">
-        <h2><span class="section-num">02</span> Method 2: The &#x27;Fixup&#x27; Command</h2>
+        <h2><span class="section-num">02</span> Method 2: The Fixup and Autosquash Workflow</h2>
         <ol class="steps">
-          <li>Use <code>git commit --amend --no-edit</code> to add a change to the previous commit without changing the message.</li>
-          <li>For a more advanced workflow, use `git rebase -i --autosquash` with a `git commit --fixup` to automatically combine commits.</li>
+          <li>Order matters: first create the fixup commit, then run the autosquash rebase that folds it in. Doing it the other way round does nothing.</li>
+          <li>Make your correction, stage it, then commit it as a fixup of the earlier commit it belongs to: <code>git commit --fixup=&lt;target-commit-sha&gt;</code>. Use <code>git log --oneline</code> to find the target SHA. Git names the new commit <code>fixup! original subject</code>.</li>
+          <li>Repeat for any other corrections, one fixup commit per target commit. These fixup commits can sit on your branch until you are ready to clean up.</li>
+          <li>Then fold them in with <code>git rebase -i --autosquash &lt;base&gt;</code>, where base is a point before the oldest target commit, for example <code>git rebase -i --autosquash HEAD~5</code> or <code>git rebase -i --autosquash main</code>. Autosquash moves each fixup commit next to its target and marks it <code>fixup</code> for you; just save and close the editor.</li>
+          <li>For a correction to the most recent commit only, <code>git commit --amend --no-edit</code> is simpler: it adds the staged change to the previous commit without changing its message. The same warning applies: do not amend or fixup commits that are already shared with other people.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>git commit --amend --no-edit</code></pre>
+          <pre><code>git commit --fixup=&lt;target-commit-sha&gt;
+git log --oneline
+fixup! original subject
+git rebase -i --autosquash &lt;base&gt;
+git rebase -i --autosquash HEAD~5
+git rebase -i --autosquash main
+git commit --amend --no-edit</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
         <a class="related-card" href="using-git-hooks-for-automated-tasks.html"><span class="tag">Dev Tools and Setup</span><strong>Using Git Hooks for Automated Tasks</strong><span>How to run scripts automatically before a commit or before a push.</span></a>
+        <a class="related-card" href="fixing-corrupted-user-profiles.html"><span class="tag">Windows and System</span><strong>Fixing Corrupted User Profiles</strong><span>Cannot log in or user profile is a temporary profile.</span></a>
         <a class="related-card" href="advanced-markdown-for-technical-documentation.html"><span class="tag">Productivity</span><strong>Advanced Markdown for Technical Documentation</strong><span>How to use Markdown to create clean, readable technical documents.</span></a>
-        <a class="related-card" href="automating-repetitive-tasks-with-scripts.html"><span class="tag">Productivity</span><strong>Automating Repetitive Tasks with Scripts</strong><span>I have to do the same task every day; how can I automate it?</span></a>
         </div>
       </section>
     </article>
@@ -124,6 +148,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

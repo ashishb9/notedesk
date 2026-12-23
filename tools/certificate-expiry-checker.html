@@ -7,22 +7,29 @@
 <meta name="description" content="Paste a PEM certificate to see its expiry date and days remaining, or generate OpenSSL commands to check a live site.">
 <link rel="canonical" href="https://notedeskapp.com/tools/certificate-expiry-checker.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Certificate Expiry Checker | NoteDesk">
 <meta property="og:description" content="Paste a PEM certificate to see its expiry date and days remaining, or generate OpenSSL commands to check a live site.">
 <meta property="og:url" content="https://notedeskapp.com/tools/certificate-expiry-checker.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Certificate Expiry Checker | NoteDesk">
 <meta name="twitter:description" content="Paste a PEM certificate to see its expiry date and days remaining, or generate OpenSSL commands to check a live site.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Certificate Expiry Checker", "item": "https://notedeskapp.com/tools/certificate-expiry-checker.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can this page not just check a website for me?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers deliberately do not expose the TLS certificate of another site to page scripts. That is a security boundary, not a missing feature. The OpenSSL commands do the same job from your terminal, and you can paste the downloaded PEM back here to read it."}}, {"@type": "Question", "name": "Where do I get the PEM text?", "acceptedAnswer": {"@type": "Answer", "text": "From your certificate files, your hosting panel, or the OpenSSL fetch command on this page. A .crt or .pem file opened in a text editor usually contains exactly this block."}}, {"@type": "Question", "name": "How early should I renew?", "acceptedAnswer": {"@type": "Answer", "text": "Aim to renew with at least two to three weeks to spare. That leaves room for validation delays, DNS changes and a failed first attempt. Anything under 30 days deserves a calendar reminder today."}}]}</script>
@@ -33,7 +40,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -96,7 +103,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

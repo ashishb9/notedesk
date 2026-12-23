@@ -7,22 +7,29 @@
 <meta name="description" content="Compare two blocks of text line by line and see what was added, removed or left unchanged.">
 <link rel="canonical" href="https://notedeskapp.com/tools/text-diff.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Text Diff Checker | NoteDesk">
 <meta property="og:description" content="Compare two blocks of text line by line and see what was added, removed or left unchanged.">
 <meta property="og:url" content="https://notedeskapp.com/tools/text-diff.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Text Diff Checker | NoteDesk">
 <meta name="twitter:description" content="Compare two blocks of text line by line and see what was added, removed or left unchanged.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <style>
 .diff-lines{font-family:var(--font-mono);font-size:.9rem;line-height:1.55;border:1px solid var(--border);border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
 .diff-add{background:rgba(34,197,94,.16)}
@@ -38,7 +45,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -72,7 +79,7 @@
     <article class="note-body">
       <section class="note-section"><h2>How to use it</h2><p>Paste the original text in the first box and the changed text in the second, then press Compare. Lines only in the changed text are marked with a plus sign, lines only in the original with a minus sign, and the counts are shown above the result.</p><p>It works well for config files, log excerpts and lists. A difference in the trailing newline at the very end is shown as its own line, since that is easy to miss and some tools care about it. Tick Ignore whitespace differences if indentation changes are getting in the way. Each side can hold up to 2000 lines.</p></section>
       <section class="note-section"><h2>Common questions</h2><h3>Does this compare word by word?</h3><p>No, it compares whole lines. A line with one word changed shows as one removed line and one added line, which is how most config and code diffs read too.</p><h3>Why is there a line limit?</h3><p>The comparison runs in your browser. Very large inputs would make the page slow, so each side is limited to 2000 lines. Split bigger files into sections and compare those.</p><h3>Is my text uploaded anywhere?</h3><p>No. The comparison happens on this device, so it is fine to paste internal configs.</p></section>
-      <section class="note-section tool-guide"><h2>Comparing text line by line</h2><p>A diff shows what changed between two versions: added lines, removed lines, and unchanged context. It is the fastest way to spot what a config edit, script change or document revision actually did.</p><p>Example: paste the old and new versions of a hosts file and the changed entries stand out immediately, instead of reading both files top to bottom.</p><p>Common mistake: comparing files with different line endings and seeing every line flagged. If the whole file lights up, check for Windows versus Unix line endings first.</p></section>
+      <section class="note-section tool-guide"><h2>Comparing text line by line</h2><p>A diff shows what changed between two versions: added lines, removed lines, and unchanged context. It is the fastest way to spot what a config edit, script change or document revision actually did.</p><p>Example: paste the old and new versions of a hosts file and the changed entries stand out immediately, instead of reading both files top to bottom.</p><p>Line endings are normalised before comparing, so a Windows CRLF file and a Unix LF file with the same text do not light up line by line. A difference in the final trailing newline is still reported when that is the only difference. If the whole file lights up, look for real content changes, such as changed indentation, and try the ignore whitespace option.</p></section>
 
       <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/advanced-git-rebase-workflow.html">Advanced Git Rebase Workflow</a></li><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
     </article>
@@ -99,7 +106,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

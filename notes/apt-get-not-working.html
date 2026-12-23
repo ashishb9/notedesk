@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apt-Get Not Working | NoteDesk</title>
-<meta name="description" content="Cannot install or update packages using apt-get.">
+<meta name="description" content="Cannot install or update packages using apt-get. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/apt-get-not-working.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Apt-Get Not Working | NoteDesk">
-<meta property="og:description" content="Cannot install or update packages using apt-get.">
+<meta property="og:description" content="Cannot install or update packages using apt-get. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/apt-get-not-working.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Apt-Get Not Working | NoteDesk">
-<meta name="twitter:description" content="Cannot install or update packages using apt-get.">
+<meta name="twitter:description" content="Cannot install or update packages using apt-get. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Apt-Get Not Working", "item": "https://notedeskapp.com/notes/apt-get-not-working.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">Cannot install or update packages using apt-get.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Linux and Commands</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#7</strong></div>
       </div>
@@ -60,7 +67,7 @@
     <aside class="toc" aria-label="Contents">
       <p class="toc-title">Contents</p>
       <ul>
-        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Check Network Connectivity</a></li><li><a href="#method-2">Method 2: Update Package List</a></li><li><a href="#related">Related notes</a></li>
+        <li><a href="#problem">Problem</a></li><li><a href="#method-1">Method 1: Read the Error: DNS, Repository or Lock</a></li><li><a href="#method-2">Method 2: Refresh the Package Lists and Retry</a></li><li><a href="#related">Related notes</a></li>
       </ul>
       <a class="toc-back" href="../notes.html?category=linux">More Linux and Commands notes</a>
     </aside>
@@ -70,33 +77,42 @@
         <div class="callout"><p>Cannot install or update packages using apt-get.</p></div>
       </section>
       <section class="note-section" id="method-1">
-        <h2><span class="section-num">01</span> Method 1: Check Network Connectivity</h2>
+        <h2><span class="section-num">01</span> Method 1: Read the Error: DNS, Repository or Lock</h2>
         <ol class="steps">
-          <li>Ensure your computer is connected to the internet. You can use <code>ping 8.8.8.8</code> to test for connectivity.</li>
-          <li>If there is no connection, check your network configuration or router.</li>
+          <li>Run <code>sudo apt-get update</code> and read the exact error before changing anything. The three common failures need different fixes.</li>
+          <li>DNS failure: 'Temporary failure resolving' means the machine cannot turn repository names into addresses. Test with <code>ping -c 3 deb.debian.org</code> (or your mirror) and compare with <code>ping -c 3 8.8.8.8</code>. If the address works but the name does not, fix DNS or your network configuration, not apt.</li>
+          <li>Repository failure: 'Could not connect', a 404, or 'does not have a Release file' means the mirror is down, moved, or no longer carries your release, which happens when a release reaches end of life. Check the entries in <code>/etc/apt/sources.list</code> and <code>/etc/apt/sources.list.d/</code>, and switch to a working mirror or a supported release.</li>
+          <li>Lock failure: 'Could not get lock /var/lib/dpkg/lock-frontend' means another apt, apt-get or dpkg process is already running, often an automatic update. Wait for it to finish and check with <code>ps aux | grep -E 'apt|dpkg'</code>. Do not delete lock files while a package process is alive; that can corrupt the package database.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>ping 8.8.8.8</code></pre>
+          <pre><code>sudo apt-get update
+ping -c 3 deb.debian.org
+ping -c 3 8.8.8.8
+/etc/apt/sources.list
+/etc/apt/sources.list.d/
+ps aux | grep -E &#x27;apt|dpkg&#x27;</code></pre>
         </div>
       </section>
       <section class="note-section" id="method-2">
-        <h2><span class="section-num">02</span> Method 2: Update Package List</h2>
+        <h2><span class="section-num">02</span> Method 2: Refresh the Package Lists and Retry</h2>
         <ol class="steps">
-          <li>The list of available packages might be out of date. Run the command <code>sudo apt-get update</code> to refresh it.</li>
-          <li>This command fetches the latest information about packages from your configured repositories.</li>
+          <li>Once the cause above is sorted, refresh the package lists with <code>sudo apt-get update</code>. This fetches the latest information about packages from your configured repositories.</li>
+          <li>If update succeeds but installs still fail with 404 errors, the lists were stale: run update again immediately before installing, and check you are not mixing repositories from different releases.</li>
+          <li>If a previous install was interrupted, apt may ask you to run <code>sudo dpkg --configure -a</code>. Do that, then retry. Only force anything if you understand which package is half configured.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>sudo apt-get update</code></pre>
+          <pre><code>sudo apt-get update
+sudo dpkg --configure -a</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
-        <a class="related-card" href="wifi-connected-but-no-internet.html"><span class="tag">Windows and System</span><strong>WiFi Connected but No Internet</strong><span>WiFi shows connected but websites don&#x27;t load.</span></a>
-        <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
         <a class="related-card" href="building-and-installing-from-source.html"><span class="tag">Linux and Commands</span><strong>Building and Installing from Source</strong><span>Software is not available in official repositories; how do I install it?</span></a>
+        <a class="related-card" href="setting-up-a-secure-vpn-with-wireguard.html"><span class="tag">Cybersecurity</span><strong>Setting Up a Secure VPN with WireGuard</strong><span>How to create a fast and secure personal VPN on your own server.</span></a>
+        <a class="related-card" href="dns-resolves-internally-but-not-externally.html"><span class="tag">Windows and System</span><strong>DNS Resolves Internally but Not Externally</strong><span>A hostname works inside the office network but fails for users outside, or the reverse. This split DNS behaviour usually means internal and public records do not match.</span></a>
         </div>
       </section>
     </article>
@@ -123,6 +139,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

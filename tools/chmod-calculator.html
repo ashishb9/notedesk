@@ -7,22 +7,29 @@
 <meta name="description" content="Tick who can read, write and execute a file, and get the octal number, the symbolic form and the chmod command.">
 <link rel="canonical" href="https://notedeskapp.com/tools/chmod-calculator.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Chmod Calculator | NoteDesk">
 <meta property="og:description" content="Tick who can read, write and execute a file, and get the octal number, the symbolic form and the chmod command.">
 <meta property="og:url" content="https://notedeskapp.com/tools/chmod-calculator.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Chmod Calculator | NoteDesk">
 <meta name="twitter:description" content="Tick who can read, write and execute a file, and get the octal number, the symbolic form and the chmod command.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Chmod Calculator", "item": "https://notedeskapp.com/tools/chmod-calculator.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What permissions should a private key have?", "acceptedAnswer": {"@type": "Answer", "text": "600, so only the owner can read or write it. SSH refuses keys that other users can read."}}, {"@type": "Question", "name": "Is 777 ever a good idea?", "acceptedAnswer": {"@type": "Answer", "text": "Almost never. It lets everyone read, write and execute. It hides the real problem and creates a security one."}}]}</script>
@@ -33,7 +40,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -54,13 +61,13 @@
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
 
 <form id="chmodForm" onsubmit="return false">
-  <table class="result-table chmod-table">
+  <div class="table-scroll"><table class="result-table chmod-table">
     <thead><tr><th></th><th>Read (4)</th><th>Write (2)</th><th>Execute (1)</th></tr></thead>
     <tbody><tr><th scope="row">Owner</th><td><label class="visually-hidden" for="chmod-owner-read">Owner read</label><input type="checkbox" id="chmod-owner-read" data-chmod></td><td><label class="visually-hidden" for="chmod-owner-write">Owner write</label><input type="checkbox" id="chmod-owner-write" data-chmod></td><td><label class="visually-hidden" for="chmod-owner-execute">Owner execute</label><input type="checkbox" id="chmod-owner-execute" data-chmod></td></tr>
 <tr><th scope="row">Group</th><td><label class="visually-hidden" for="chmod-group-read">Group read</label><input type="checkbox" id="chmod-group-read" data-chmod></td><td><label class="visually-hidden" for="chmod-group-write">Group write</label><input type="checkbox" id="chmod-group-write" data-chmod></td><td><label class="visually-hidden" for="chmod-group-execute">Group execute</label><input type="checkbox" id="chmod-group-execute" data-chmod></td></tr>
 <tr><th scope="row">Others</th><td><label class="visually-hidden" for="chmod-others-read">Others read</label><input type="checkbox" id="chmod-others-read" data-chmod></td><td><label class="visually-hidden" for="chmod-others-write">Others write</label><input type="checkbox" id="chmod-others-write" data-chmod></td><td><label class="visually-hidden" for="chmod-others-execute">Others execute</label><input type="checkbox" id="chmod-others-execute" data-chmod></td></tr>
 </tbody>
-  </table>
+  </table></div>
   <div class="chips chips-dark">
     <button type="button" class="chip" data-chmod-preset="644">644 file</button>
     <button type="button" class="chip" data-chmod-preset="755">755 folder or script</button>
@@ -107,7 +114,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

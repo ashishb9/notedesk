@@ -7,22 +7,29 @@
 <meta name="description" content="Check a domain&#x27;s SPF, DKIM and DMARC DNS records and see in plain words what is missing or wrong.">
 <link rel="canonical" href="https://notedeskapp.com/tools/email-authentication-checker.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Email Authentication Checker | NoteDesk">
 <meta property="og:description" content="Check a domain&#x27;s SPF, DKIM and DMARC DNS records and see in plain words what is missing or wrong.">
 <meta property="og:url" content="https://notedeskapp.com/tools/email-authentication-checker.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Email Authentication Checker | NoteDesk">
 <meta name="twitter:description" content="Check a domain&#x27;s SPF, DKIM and DMARC DNS records and see in plain words what is missing or wrong.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Email Authentication Checker", "item": "https://notedeskapp.com/tools/email-authentication-checker.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do SPF, DKIM and DMARC each do?", "acceptedAnswer": {"@type": "Answer", "text": "SPF lists which servers may send mail for the domain. DKIM adds a cryptographic signature to each message. DMARC tells receivers what to do when SPF or DKIM fails, and where to send reports. You want all three."}}, {"@type": "Question", "name": "My DMARC policy is p=none. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "It means monitor only: receivers report failures but still deliver the mail. That is a fine starting point, but the goal is to move to p=quarantine and then p=reject once reports show your real mail passing."}}, {"@type": "Question", "name": "Where do I find my DKIM selector?", "acceptedAnswer": {"@type": "Answer", "text": "Open a sent email, view its original headers, and look at the DKIM-Signature line. The s= value is the selector. Common ones are google for Google Workspace and selector1 or selector2 for Microsoft 365."}}]}</script>
@@ -33,7 +40,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../tools.html" class="active">Tools</a>
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
       <a href="../notes.html">Notes</a>
@@ -91,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
-<script src="../tools.js"></script>
+<script defer src="../script.js?v=9"></script>
+<script defer src="../tools.js?v=9"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 /* One question at a time quizzes. Data lives in a JSON block on each page.
-   Options are shuffled at runtime on every run, so the correct answer is
-   not always in the same position. Correctness is tracked per option. */
+   Question order and option order are shuffled at runtime on every run,
+   so neither the questions nor the correct answer sit in the same place
+   twice. Correctness is tracked per option, and the review follows the
+   order the questions were actually asked in. */
 (function () {
   "use strict";
   var dataEl = document.getElementById("quizData");
@@ -25,7 +27,7 @@
     return out;
   }
   function prepare() {
-    questions = quiz.questions.map(function (q) {
+    questions = shuffle(quiz.questions).map(function (q) {
       return {
         question: q.question,
         explanation: q.explanation,
@@ -74,7 +76,11 @@
       '<div class="quiz-options">' + q.options.map(function (opt, i) {
         return '<button class="quiz-option" type="button" data-quiz-option="' + i + '">' + esc(opt.text) + "</button>";
       }).join("") + "</div>" +
-      '<div data-quiz-feedback aria-live="polite"></div>';
+      '<div data-quiz-feedback aria-live="polite"></div>' +
+      '<div class="tree-actions"><button class="btn btn-ghost-dark" type="button" data-quiz-restart>Restart quiz</button></div>';
+    mount.querySelector("[data-quiz-restart]").addEventListener("click", function () {
+      prepare(); render(true);
+    });
     mount.querySelectorAll("[data-quiz-option]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         if (answered) return;

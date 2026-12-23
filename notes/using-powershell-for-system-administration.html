@@ -4,26 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Using PowerShell for System Administration | NoteDesk</title>
-<meta name="description" content="How to automate tasks and manage your system with PowerShell.">
+<meta name="description" content="How to automate tasks and manage your system with PowerShell. Step by step fixes that work, explained in plain language.">
 <link rel="canonical" href="https://notedeskapp.com/notes/using-powershell-for-system-administration.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Using PowerShell for System Administration | NoteDesk">
-<meta property="og:description" content="How to automate tasks and manage your system with PowerShell.">
+<meta property="og:description" content="How to automate tasks and manage your system with PowerShell. Step by step fixes that work, explained in plain language.">
 <meta property="og:url" content="https://notedeskapp.com/notes/using-powershell-for-system-administration.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Using PowerShell for System Administration | NoteDesk">
-<meta name="twitter:description" content="How to automate tasks and manage your system with PowerShell.">
+<meta name="twitter:description" content="How to automate tasks and manage your system with PowerShell. Step by step fixes that work, explained in plain language.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Using PowerShell for System Administration", "item": "https://notedeskapp.com/notes/using-powershell-for-system-administration.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">How to automate tasks and manage your system with PowerShell.</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Windows and System</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#29</strong></div>
       </div>
@@ -72,7 +79,7 @@
       <section class="note-section" id="method-1">
         <h2><span class="section-num">01</span> Method 1: Run a Simple Command</h2>
         <ol class="steps">
-          <li>Open PowerShell as an administrator.</li>
+          <li>Open PowerShell normally. You only need 'Run as administrator' for tasks that change system settings, and running everything elevated makes mistakes more costly.</li>
           <li>Use commands like <code>Get-Service</code> to list services (it lists stopped services too, so use <code>Get-Service | Where-Object Status -eq 'Running'</code> if you only want running ones) or <code>Get-Process</code> to see current processes.</li>
         </ol>
         <div class="terminal">
@@ -83,12 +90,15 @@
       <section class="note-section" id="method-2">
         <h2><span class="section-num">02</span> Method 2: Create and Execute a PowerShell Script</h2>
         <ol class="steps">
-          <li>Create a `.ps1` file with a sequence of commands.</li>
-          <li>By default, Windows blocks script execution. Run <code>Set-ExecutionPolicy RemoteSigned</code> to enable scripts you've created.</li>
+          <li>Create a <code>.ps1</code> file with a sequence of commands.</li>
+          <li>By default, Windows blocks script execution. Allow your own scripts for your account only with <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. The CurrentUser scope needs no administrator rights and does not change the machine wide policy for other users, so prefer it over running the command without a scope.</li>
+          <li>Check what is in force with <code>Get-ExecutionPolicy -List</code>. If a Group Policy scope is set by your organisation, it wins over CurrentUser, and changing local policy will not override it.</li>
+          <li>RemoteSigned lets local scripts run, but scripts downloaded from the internet must be signed or unblocked. Read a downloaded script before unblocking it. Execution policy is a guard against accidents, not a security boundary.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
-          <pre><code>Set-ExecutionPolicy RemoteSigned</code></pre>
+          <pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+Get-ExecutionPolicy -List</code></pre>
         </div>
       </section>
       <section class="note-section" id="related">
@@ -123,6 +133,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

@@ -11,19 +11,26 @@
 <meta property="og:description" content="How to make a web app work offline and be a Progressive Web App (PWA).">
 <meta property="og:url" content="https://notedeskapp.com/notes/implementing-a-service-worker.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Implementing a Service Worker | NoteDesk">
 <meta name="twitter:description" content="How to make a web app work offline and be a Progressive Web App (PWA).">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
-<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://notedeskapp.com/notes.html"}, {"@type": "ListItem", "position": 3, "name": "Implementing a Service Worker", "item": "https://notedeskapp.com/notes/implementing-a-service-worker.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -35,7 +42,7 @@
       <a href="../tools.html">Tools</a>
       <a href="../troubleshoot.html">Troubleshoot</a>
       <a href="../quiz.html">Quizzes</a>
-      <a href="../notes.html" class="active">Notes</a>
+      <a href="../notes.html" class="active" aria-current="page">Notes</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -50,7 +57,7 @@
       <p class="lede">How to make a web app work offline and be a Progressive Web App (PWA).</p>
       <div class="meta-tiles">
         <div class="meta-tile"><span>Category</span><strong>Web Development</strong></div>
-        <div class="meta-tile"><span>Reading time</span><strong>1 min</strong></div>
+        <div class="meta-tile"><span>Reading time</span><strong>2 min</strong></div>
         <div class="meta-tile"><span>Methods</span><strong>2</strong></div>
         <div class="meta-tile"><span>Note</span><strong>#13</strong></div>
       </div>
@@ -76,6 +83,7 @@
           <li>In your main JavaScript file, add code to register the service worker:</li>
           <li><code>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/service-worker.js'); }</code></li>
           <li>This tells the browser to start the service worker in the background.</li>
+          <li>Service workers only run in a secure context: HTTPS, or localhost for development. The worker's scope is limited to its own path and below, so place it at the site root if it must control the whole site.</li>
         </ol>
         <div class="terminal">
           <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
@@ -87,14 +95,15 @@
         <ol class="steps">
           <li>Workbox is a set of libraries that simplifies common service worker tasks.</li>
           <li>Use a tool like `workbox-cli` or `workbox-webpack-plugin` to generate your service worker file, which can automate caching strategies and pre-caching.</li>
+          <li>Cache carefully. A service worker that caches aggressively can serve a stale version of your site long after you deploy a fix, so version your caches and test updates. During development, use the Application tab in browser developer tools to inspect, update or unregister the worker.</li>
         </ol>
       </section>
       <section class="note-section" id="related">
         <h2>Related notes</h2>
         <div class="related-grid">
+        <a class="related-card" href="windows-service-stuck-in-stopping-state.html"><span class="tag">Windows and System</span><strong>Windows Service Stuck in Stopping State</strong><span>A Windows service shows Stopping in services.msc for a long time and will not start, stop, or restart, blocking maintenance or an application update.</span></a>
         <a class="related-card" href="troubleshooting-webpack-configuration.html"><span class="tag">Web Development</span><strong>Troubleshooting Webpack Configuration</strong><span>Webpack build fails or bundles are not being created correctly.</span></a>
-        <a class="related-card" href="using-git-hooks-for-automated-tasks.html"><span class="tag">Dev Tools and Setup</span><strong>Using Git Hooks for Automated Tasks</strong><span>How to run scripts automatically before a commit or before a push.</span></a>
-        <a class="related-card" href="troubleshooting-a-failed-systemd-service.html"><span class="tag">Linux and Commands</span><strong>Troubleshooting a Failed Systemd Service</strong><span>A crucial service failed to start or is not running correctly.</span></a>
+        <a class="related-card" href="cors-policy-blocked.html"><span class="tag">Web Development</span><strong>CORS Policy Blocked</strong><span>API calls fail with &#x27;Access-Control-Allow-Origin&#x27; error.</span></a>
         </div>
       </section>
     </article>
@@ -121,6 +130,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script src="../script.js"></script>
+<script defer src="../script.js?v=9"></script>
 </body>
 </html>

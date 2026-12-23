@@ -9,7 +9,7 @@
         "title": "Method 1: Keyboard Shortcut",
         "steps": [
           "Press and hold the <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> keys simultaneously.",
-          "This key combination bypasses the Start Menu and should force Task Manager to open directly, even if it's not working normally."
+          "This opens Task Manager directly without going through the Start Menu. If it still does not appear, or you see a message that Task Manager has been disabled by your administrator, check for a Group Policy restriction and run a malware scan, since some malware disables it on purpose."
         ]
       },
       {
@@ -39,9 +39,10 @@
       {
         "title": "Method 2: Change DNS Server",
         "steps": [
-          "Open Network and Sharing Center and navigate to your adapter settings.",
-          "Right-click your WiFi adapter, go to 'Properties', then 'Internet Protocol Version 4 (TCP/IPv4)'.",
-          "Select 'Use the following DNS server addresses' and enter Google's public DNS: <code>8.8.8.8</code> and <code>8.8.4.4</code>. Click OK."
+          "First check whether name resolution is really the problem: if pinging an address such as 8.8.8.8 works but websites by name do not load, DNS is a likely cause. Changing DNS will not fix a connection that is down entirely.",
+          "Note your current DNS setting before changing it, so you can put it back. On Windows 11, go to Settings, Network and internet, Wi-Fi, your network, then edit the DNS server assignment. Older guides use Network and Sharing Center and adapter Properties, Internet Protocol Version 4 (TCP/IPv4).",
+          "Set a public resolver such as Google's <code>8.8.8.8</code> and <code>8.8.4.4</code>, then test again. To revert, set DNS assignment back to Automatic (DHCP).",
+          "On a work or school laptop, or a work network, ask IT before changing DNS. A manual public resolver can break internal names and bypass filtering your organisation relies on."
         ]
       }
     ]
@@ -50,20 +51,27 @@
     "id": 3,
     "category": "linux",
     "title": "Permission Denied Error",
-    "problem": "Cannot write or execute files even as root.",
+    "problem": "Permission denied when writing or executing a file, including cases where even root or sudo is refused.",
     "fixes": [
       {
-        "title": "Method 1: Check File Ownership",
+        "title": "Method 1: Check Ownership, Permissions and the Directory",
         "steps": [
-          "Use the command <code>ls -l filename</code> to view the file's owner and group.",
-          "If the owner or group is not correct, use <code>sudo chown newuser:newgroup filename</code> to change them."
+          "Use <code>ls -l filename</code> to view the file owner, group and permission bits, and <code>id</code> to see which user and groups you are running as.",
+          "Fix ownership or permissions only where they are actually wrong, for example <code>sudo chown newuser:newgroup filename</code> or <code>chmod 755 filename</code> (read, write and execute for the owner, read and execute for group and others). Avoid <code>chmod 777</code>; it hides the real problem and leaves the file open to everyone.",
+          "Check the directories above the file too. You need execute (search) permission on every directory in the path to reach the file, and write plus execute on the containing directory to create, delete or rename files in it, even if the file itself is writable.",
+          "If a script will not run, check it has execute permission (<code>chmod +x filename</code>) and that its first line names an interpreter that exists, such as <code>#!/bin/bash</code>. A missing interpreter can look like a permission problem."
         ]
       },
       {
-        "title": "Method 2: Grant Execute Permissions",
+        "title": "Method 2: When Even Root Gets Permission Denied",
         "steps": [
-          "If you need to execute the file, use the command <code>sudo chmod +x filename</code>.",
-          "To set specific permissions (read, write, execute), use a numerical code (e.g., <code>chmod 755 filename</code> for read/write/execute for owner, read/execute for group/others)."
+          "Root bypasses normal permission bits, so a refusal as root points elsewhere. Work through these causes instead of repeating chmod.",
+          "Immutable attribute: run <code>lsattr filename</code>. If the flags contain <code>i</code>, the file cannot be changed or deleted even by root until you clear it with <code>sudo chattr -i filename</code>. Ask why it was set before clearing it.",
+          "Read-only filesystem: run <code>findmnt -T filename</code> or <code>mount | grep ' ro,'</code> and look for <code>ro</code> in the options. A filesystem often goes read-only after disk errors, so check <code>dmesg</code> or the journal for the cause before remounting read-write.",
+          "noexec mount: if writing works but executing a file from that filesystem fails, check the mount options for <code>noexec</code> with <code>findmnt -T filename</code>. Move the program to a filesystem mounted with exec, or remount only if you own that policy.",
+          "NFS root squash: on an NFS mount, root on your machine is usually mapped to an unprivileged user (nobody) on the server, so root gets permission denied while a normal user may succeed. Check with <code>findmnt -T filename</code> whether the filesystem type is nfs, and fix ownership or export options on the server side.",
+          "Dropped capabilities or containers: in a container, or a process with capabilities dropped, root may lack CAP_DAC_OVERRIDE and be refused like a normal user. Check whether you are in a container and what the process is allowed to do before assuming the file is at fault.",
+          "SELinux or AppArmor: mandatory access control can deny root as well. Look for AVC or AppArmor denial messages in <code>journalctl</code>, <code>dmesg</code> or the audit log at the time of the failure, and fix the label or profile rather than switching the protection off."
         ]
       }
     ]
@@ -79,7 +87,8 @@
         "steps": [
           "On your backend server (e.g., Node.js, Python Flask), you need to set the appropriate CORS headers in the response.",
           "For a development environment, you can set the header to allow all origins: <code>'Access-Control-Allow-Origin': '*'</code>.",
-          "For a production environment, specify the exact domain(s) that should be allowed."
+          "For a production environment, specify the exact domain(s) that should be allowed.",
+          "If the request sends credentials (cookies or an Authorization header), a wildcard <code>*</code> origin will not work. The server must return the exact origin and <code>Access-Control-Allow-Credentials: true</code>, and it must also answer the browser's preflight OPTIONS request."
         ]
       },
       {
@@ -87,7 +96,7 @@
         "steps": [
           "Install a CORS browser extension (e.g., 'CORS Everywhere' for Firefox or 'Moesif CORS' for Chrome).",
           "Enable the extension to bypass CORS policies locally during development and testing.",
-          "Remember to disable it for normal Browse and never rely on this for a production application."
+          "Remember to disable or remove it for normal browsing, and never rely on this for a production application. An extension that rewrites response headers can see your traffic, so only install one you trust."
         ]
       }
     ]
@@ -101,7 +110,7 @@
       {
         "title": "Method 1: Disable Startup Programs",
         "steps": [
-          "Open Task Manager (Ctrl+Shift+Esc) and go to the 'Startup' tab.",
+          "Open Task Manager (Ctrl+Shift+Esc) and go to the 'Startup apps' tab (called 'Startup' on Windows 10).",
           "Sort by 'Startup impact' and disable any non-essential programs that are high impact. Right-click and select 'Disable'."
         ]
       },
@@ -110,7 +119,8 @@
         "steps": [
           "Open the 'Disk Cleanup' tool by searching for it in the Start Menu.",
           "Select the drive you want to clean (usually C:), then click 'Clean up system files'.",
-          "This will remove temporary files, old updates, and other clutter that can slow down your system."
+          "This will remove temporary files, old updates, and other clutter that can slow down your system.",
+          "Clearing temporary files frees space, but on its own it rarely fixes slow booting. If startup is still slow after disabling startup apps, look at disk health, pending updates and whether the drive is nearly full."
         ]
       }
     ]
@@ -122,18 +132,21 @@
     "problem": "System crashes unexpectedly with a blue screen.",
     "fixes": [
       {
-        "title": "Method 1: Check for Recent Changes",
+        "title": "Method 1: Record the Stop Code, Then Check Recent Changes",
         "steps": [
-          "Think about any hardware you've recently installed or any software/driver updates.",
-          "If possible, revert the recent changes. For example, uninstall a recently installed driver or remove a new piece of hardware."
+          "First, write down the stop code shown on the blue screen, for example MEMORY_MANAGEMENT or IRQL_NOT_LESS_OR_EQUAL, plus any file name it mentions, such as a .sys driver. Take a photo if it restarts too quickly. The stop code is the single most useful clue, and searching or reporting it without that code is guesswork.",
+          "After the PC restarts, open Reliability Monitor (search for it in the Start Menu) and look at the critical events for that time. Event Viewer, under Windows Logs, System, also logs the bugcheck with the same stop code.",
+          "Think about any hardware you have recently installed or any software or driver updates, especially if the crashes started right after one.",
+          "If possible, revert the recent change. For example, uninstall a recently installed driver or remove a new piece of hardware, then see whether the crashes stop."
         ]
       },
       {
         "title": "Method 2: Run Windows Memory Diagnostic",
         "steps": [
+          "If the stop codes vary from crash to crash, suspect RAM or another hardware fault rather than one driver.",
           "Search for 'Windows Memory Diagnostic' in the Start Menu and run the application.",
           "Choose to restart your computer and let the tool run a scan for issues with your RAM (Random Access Memory).",
-          "Faulty RAM is a common cause of unexpected BSOD errors."
+          "Faulty RAM is a common cause of unexpected BSOD errors. If the test reports errors, reseat or replace the memory, testing one stick at a time if there are several."
         ]
       }
     ]
@@ -145,17 +158,20 @@
     "problem": "Cannot install or update packages using apt-get.",
     "fixes": [
       {
-        "title": "Method 1: Check Network Connectivity",
+        "title": "Method 1: Read the Error: DNS, Repository or Lock",
         "steps": [
-          "Ensure your computer is connected to the internet. You can use <code>ping 8.8.8.8</code> to test for connectivity.",
-          "If there is no connection, check your network configuration or router."
+          "Run <code>sudo apt-get update</code> and read the exact error before changing anything. The three common failures need different fixes.",
+          "DNS failure: 'Temporary failure resolving' means the machine cannot turn repository names into addresses. Test with <code>ping -c 3 deb.debian.org</code> (or your mirror) and compare with <code>ping -c 3 8.8.8.8</code>. If the address works but the name does not, fix DNS or your network configuration, not apt.",
+          "Repository failure: 'Could not connect', a 404, or 'does not have a Release file' means the mirror is down, moved, or no longer carries your release, which happens when a release reaches end of life. Check the entries in <code>/etc/apt/sources.list</code> and <code>/etc/apt/sources.list.d/</code>, and switch to a working mirror or a supported release.",
+          "Lock failure: 'Could not get lock /var/lib/dpkg/lock-frontend' means another apt, apt-get or dpkg process is already running, often an automatic update. Wait for it to finish and check with <code>ps aux | grep -E 'apt|dpkg'</code>. Do not delete lock files while a package process is alive; that can corrupt the package database."
         ]
       },
       {
-        "title": "Method 2: Update Package List",
+        "title": "Method 2: Refresh the Package Lists and Retry",
         "steps": [
-          "The list of available packages might be out of date. Run the command <code>sudo apt-get update</code> to refresh it.",
-          "This command fetches the latest information about packages from your configured repositories."
+          "Once the cause above is sorted, refresh the package lists with <code>sudo apt-get update</code>. This fetches the latest information about packages from your configured repositories.",
+          "If update succeeds but installs still fail with 404 errors, the lists were stale: run update again immediately before installing, and check you are not mixing repositories from different releases.",
+          "If a previous install was interrupted, apt may ask you to run <code>sudo dpkg --configure -a</code>. Do that, then retry. Only force anything if you understand which package is half configured."
         ]
       }
     ]
@@ -170,7 +186,8 @@
         "title": "Method 1: Check Media Queries",
         "steps": [
           "Ensure you have a viewport meta tag in your HTML: <code>&lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;</code>.",
-          "In your CSS, check for proper media query breakpoints, such as <code>@media (max-width: 768px)</code>, to apply mobile-specific styles."
+          "In your CSS, check for proper media query breakpoints, such as <code>@media (max-width: 768px)</code>, to apply mobile-specific styles.",
+          "Check for fixed pixel widths, wide tables or images without a max-width, which force horizontal scrolling on small screens. Test with your browser developer tools device toolbar at a few widths, then on a real phone if you can."
         ]
       },
       {
@@ -199,7 +216,8 @@
         "title": "Method 2: Check for Conflicting Software",
         "steps": [
           "Certain applications can hijack or override common keyboard shortcuts. This is often the case with clipboard managers or screen capture tools.",
-          "Temporarily close any third-party software that might be running in the background and test if the shortcuts work."
+          "Temporarily close any third-party software that might be running in the background and test if the shortcuts work.",
+          "Also check the simple causes: a Fn lock or function lock key changing what the top row does, the wrong keyboard layout or language selected, and accessibility settings such as Sticky Keys or Filter Keys if keys behave oddly rather than not at all."
         ]
       }
     ]
@@ -213,7 +231,8 @@
       {
         "title": "Method 1: Restart All Devices",
         "steps": [
-          "Perform a 'power cycle' by turning off your computer, printer, and router. Wait 30 seconds, then turn them back on in the reverse order (router, printer, then computer)."
+          "Perform a 'power cycle' by turning off your computer, printer, and router. Wait 30 seconds, then turn them back on in the reverse order (router, printer, then computer).",
+          "Check the printer is not paused or set to 'Use printer offline' in its print queue window, and that your document is going to this printer rather than an old or virtual one set as default."
         ]
       },
       {
@@ -255,7 +274,8 @@
           "<code>net start cryptSvc</code>",
           "<code>net start bits</code>",
           "<code>net start msiserver</code>",
-          "Restart your computer and try Windows Update again."
+          "Restart your computer and try Windows Update again.",
+          "If a service refuses to stop, restart the PC and try again rather than forcing it. Keep the renamed .old folders until updates work again, then delete them to reclaim the space. Also confirm the date and time are correct and the system drive is not nearly full, both of which stall updates."
         ]
       }
     ]
@@ -274,10 +294,11 @@
         ]
       },
       {
-        "title": "Method 2: Debug with Systemd's 'Blame' Command",
+        "title": "Method 2: Check Boot Timing Without Over Reading It",
         "steps": [
-          "To identify slow-starting services that might be causing a cascade of failures, use <code>systemd-analyze blame</code>.",
-          "This command lists all services and their startup times, helping you pinpoint the root cause of a slow or failed boot."
+          "For slow boots, <code>systemd-analyze blame</code> lists how long each unit took to initialise. That is not the same as delaying the boot: units start in parallel, so the longest entry may not be on the critical path at all, and blame says nothing about why a service failed.",
+          "Use <code>systemd-analyze critical-chain</code> to see the chain of units that actually held up reaching the target, and <code>systemd-analyze</code> on its own for the overall firmware, loader, kernel and userspace times.",
+          "For failures rather than slowness, go back to the logs: <code>systemctl --failed</code> lists failed units, and <code>journalctl -b -p err</code> shows errors from the current boot. A cascade of failures usually traces back to one unit in those logs, not to the slowest unit in blame."
         ]
       }
     ]
@@ -294,14 +315,16 @@
           "Create a `service-worker.js` file with your caching logic.",
           "In your main JavaScript file, add code to register the service worker:",
           "<code>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/service-worker.js'); }</code>",
-          "This tells the browser to start the service worker in the background."
+          "This tells the browser to start the service worker in the background.",
+          "Service workers only run in a secure context: HTTPS, or localhost for development. The worker's scope is limited to its own path and below, so place it at the site root if it must control the whole site."
         ]
       },
       {
         "title": "Method 2: Use a Workbox Library",
         "steps": [
           "Workbox is a set of libraries that simplifies common service worker tasks.",
-          "Use a tool like `workbox-cli` or `workbox-webpack-plugin` to generate your service worker file, which can automate caching strategies and pre-caching."
+          "Use a tool like `workbox-cli` or `workbox-webpack-plugin` to generate your service worker file, which can automate caching strategies and pre-caching.",
+          "Cache carefully. A service worker that caches aggressively can serve a stale version of your site long after you deploy a fix, so version your caches and test updates. During development, use the Application tab in browser developer tools to inspect, update or unregister the worker."
         ]
       }
     ]
@@ -317,7 +340,8 @@
         "steps": [
           "Create a `Dockerfile` in your project root.",
           "Use instructions like `FROM`, `RUN`, `COPY`, and `EXPOSE` to define the base image, dependencies, and environment for your application.",
-          "Build the image with <code>docker build -t my-app-image .</code>."
+          "Build the image with <code>docker build -t my-app-image .</code>.",
+          "Pin the base image to a specific version tag rather than <code>latest</code>, so builds stay reproducible, and add a <code>.dockerignore</code> file so secrets and local junk are not copied into the image. Never bake passwords or keys into an image layer."
         ]
       },
       {
@@ -339,15 +363,16 @@
       {
         "title": "Method 1: Generate a Key Pair",
         "steps": [
-          "Use a tool like `ssh-keygen` to generate a new key pair with <code>ssh-keygen -t rsa -b 4096</code>.",
-          "This creates a private key (e.g., `id_rsa`) and a public key (e.g., `id_rsa.pub`). Never share your private key."
+          "Use a tool like <code>ssh-keygen</code> to generate a new key pair. Prefer a modern type: <code>ssh-keygen -t ed25519</code>. Use <code>ssh-keygen -t rsa -b 4096</code> only if a system you must connect to does not support Ed25519.",
+          "This creates a private key (for example <code>id_ed25519</code>) and a public key (<code>id_ed25519.pub</code>). Never share your private key, and protect it with a passphrase."
         ]
       },
       {
         "title": "Method 2: Use Keys for Authentication",
         "steps": [
           "To securely log into a remote server, copy your public key to the server's `~/.ssh/authorized_keys` file.",
-          "The server will then verify your identity using your private key without needing a password."
+          "The server will then verify your identity using your private key without needing a password.",
+          "Permissions matter: SSH ignores keys that are too open. Keep <code>~/.ssh</code> at 700, the private key at 600, and <code>authorized_keys</code> at 644 or stricter. Tools such as <code>ssh-copy-id</code> set this up for you. Note this is key based authentication; the same key pair idea is also used for signing and encryption, which are separate operations."
         ]
       }
     ]
@@ -363,7 +388,8 @@
         "steps": [
           "Identify the commands you run repeatedly (e.g., `git status`, `npm run build`).",
           "Group these commands into a `.sh` or `.ps1` file.",
-          "Execute the script with a single command, such as <code>./my-script.sh</code>."
+          "Execute the script with a single command, such as <code>./my-script.sh</code>.",
+          "On Linux or macOS, start the script with a shebang line such as <code>#!/bin/bash</code> and make it executable with <code>chmod +x my-script.sh</code>. Test automation on copies of your files first, and make it stop on errors rather than carrying on half done."
         ]
       },
       {
@@ -397,7 +423,7 @@
         "steps": [
           "If the registry method fails, create a new local user account.",
           "Copy your data from the old user profile's folders (e.g., Desktop, Documents) to the new user's folders.",
-          "This is a more straightforward but less permanent fix."
+          "This is a workaround rather than a repair: documents copy across, but application settings, saved credentials and some app data do not, so expect to set things up again. Copy data folders only, not the whole old profile or its NTUSER.DAT file."
         ]
       }
     ]
@@ -409,19 +435,23 @@
     "problem": "Software is not available in official repositories; how do I install it?",
     "fixes": [
       {
-        "title": "Method 1: The 'Classic' Steps",
+        "title": "Method 1: Check Before You Download or Build Anything",
         "steps": [
-          "Download the source code archive (e.g., a `.tar.gz` file).",
-          "Extract the archive and navigate to the directory.",
-          "Run the commands: <code>./configure</code>, then <code>make</code>, then <code>sudo make install</code>.",
-          "Read the `README` file for any special instructions, as these steps can vary."
+          "First check whether you need to build at all. Look in your distribution package manager, and consider a packaged option such as a Flatpak, Snap or the project's own repository. Packaged software gets security updates; a hand built install does not.",
+          "Download the source only from the project's official site or repository, over HTTPS. Avoid random mirror or download sites, which are a common way to slip modified code onto a machine.",
+          "Verify the download before extracting or running anything from it. If the project publishes a checksum, check it, for example <code>sha256sum -c project-1.0.tar.gz.sha256</code>. If it publishes a signature, verify that instead, for example <code>gpg --verify project-1.0.tar.gz.sig project-1.0.tar.gz</code>. A mismatch means stop and download again from the official source.",
+          "Read the README and INSTALL files in the archive before running any build command. They list the real dependencies, the supported build tool, and any project specific steps. The classic sequence below is only a default; many projects use cmake, meson or cargo instead, and their documentation wins."
         ]
       },
       {
-        "title": "Method 2: Check for a Dedicated Build Tool",
+        "title": "Method 2: Build, Install to a Prefix, and Keep an Exit Route",
         "steps": [
-          "Many projects have a specific build tool (e.g., `cmake`, `meson`, `cargo`).",
-          "Always check the project's documentation for the recommended way to build and install their software."
+          "Extract the archive, enter the directory, and configure with an install prefix you control: <code>./configure --prefix=$HOME/.local</code> installs for your user only and needs no sudo. Use <code>--prefix=/usr/local</code> only if it must be system wide, and expect to need sudo for the install step.",
+          "Build with <code>make</code>. If the project offers tests, run <code>make check</code> (or the documented equivalent) before installing, so a broken build does not replace a working program.",
+          "Install with <code>make install</code>, adding sudo only when the prefix is a system directory. Installing into a prefix you own, or using a tool like GNU Stow to manage per program directories under /usr/local/stow, keeps the files separate from distribution packages instead of scattering them through /usr.",
+          "Where your distribution supports it, building a proper package (for example with checkinstall, or the project's own packaging) is better still: the package manager then tracks every file and can remove or upgrade it cleanly.",
+          "Uninstall warning: <code>make uninstall</code> only works if the project provides that target and you kept the build directory with the same configuration. It often misses files created later, such as config or data files. Keep the build tree and a note of the prefix you used, or uninstalling later becomes manual archaeology.",
+          "Remember that nothing will update this install for you. Note the version you built and check the project for security releases, or move to a packaged version when one becomes available."
         ]
       }
     ]
@@ -435,16 +465,17 @@
       {
         "title": "Method 1: Check the Webpack Config File",
         "steps": [
-          "Review your `webpack.config.js` file for syntax errors or incorrect paths.",
-          "Ensure that your `entry`, `output`, `loaders`, and `plugins` are all configured correctly for your project.",
-          "Look for common mistakes like missing file extensions or incorrect regex patterns."
+          "Review your <code>webpack.config.js</code> file for syntax errors or incorrect paths. In current webpack (version 5), loaders live under <code>module.rules</code> with <code>use</code>, and options such as <code>mode</code> and <code>devServer</code> have their own shape, so check any copied snippet against the version your project actually has in package.json.",
+          "Ensure that your <code>entry</code>, <code>output</code>, rules and <code>plugins</code> are all configured correctly for your project.",
+          "Look for common mistakes like missing file extensions, incorrect regex patterns in rules, and a Node version that does not match the project's engines field or .nvmrc.",
+          "Many newer projects use Vite or esbuild instead of webpack. That is a migration decision for the project, not a fix for a broken config, so get the current build working first."
         ]
       },
       {
-        "title": "Method 2: Use the `--json` Flag for Debugging",
+        "title": "Method 2: Use the --json Flag for Debugging",
         "steps": [
-          "Run <code>webpack --json > stats.json</code> to generate a detailed JSON file of the build process.",
-          "Analyze the `stats.json` file for errors and warnings. You can use a tool like `webpack-bundle-analyzer` to visualize the output and find oversized files."
+          "Run <code>npx webpack --json=stats.json</code> to write a detailed JSON file of the build. Writing it to a file directly is cleaner than redirecting output, which can mix warnings into the JSON.",
+          "Analyze the <code>stats.json</code> file for errors and warnings. You can use a tool like <code>webpack-bundle-analyzer</code> to visualize the output and find oversized files."
         ]
       }
     ]
@@ -458,16 +489,17 @@
       {
         "title": "Method 1: Configure SSH Keys",
         "steps": [
-          "Ensure you have an SSH key pair set up on your local machine.",
-          "Copy your public key to the remote server's `~/.ssh/authorized_keys` file."
+          "Ensure you have an SSH key pair on your local machine, and confirm plain SSH works in a terminal first with <code>ssh user@host</code>. VS Code uses the same connection, so fix terminal SSH before debugging the editor.",
+          "Copy your public key to the remote server's <code>~/.ssh/authorized_keys</code> file, for example with <code>ssh-copy-id user@host</code> where available. Keep the private key on your own machine only."
         ]
       },
       {
-        "title": "Method 2: Configure VS Code's `settings.json`",
+        "title": "Method 2: Add the Host to Your SSH Config in VS Code",
         "steps": [
-          "Install the 'Remote - SSH' extension in VS Code.",
-          "Open the command palette (Ctrl+Shift+P) and search for 'Remote-SSH: Open Configuration File'.",
-          "Add a new host entry with the details of your remote server, including the hostname, user, and path to your private key."
+          "Install the 'Remote - SSH' extension in VS Code. The host details live in your SSH config file, not in VS Code's settings.json.",
+          "Open the command palette (Ctrl+Shift+P) and run 'Remote-SSH: Open SSH Configuration File', then choose your user config, usually <code>~/.ssh/config</code> (on Windows, <code>C:\\Users\\you\\.ssh\\config</code>).",
+          "Add a host entry with the details of your remote server: a <code>Host</code> nickname, <code>HostName</code>, <code>User</code>, and <code>IdentityFile</code> pointing at your private key. Save the file.",
+          "Connect with 'Remote-SSH: Connect to Host' from the command palette and pick the nickname. VS Code installs its server component on the remote machine on first connect, then opens a window attached to it."
         ]
       }
     ]
@@ -483,7 +515,8 @@
         "steps": [
           "Open Wireshark and select the network interface you want to monitor (e.g., Ethernet, WiFi).",
           "Click the 'Start capturing packets' button.",
-          "Perform the actions on your computer that you want to analyze (e.g., visit a website, run a command)."
+          "Perform the actions on your computer that you want to analyze (e.g., visit a website, run a command).",
+          "Only capture on networks you own or have permission to monitor, and treat capture files as sensitive: they can contain passwords, tokens and personal data. Capturing usually needs administrator rights or membership of the capture group on Linux."
         ]
       },
       {
@@ -491,7 +524,8 @@
         "steps": [
           "Wireshark captures a lot of data, so you'll need to filter it. Use the filter bar at the top.",
           "Examples: `ip.addr == 192.168.1.1` to filter by IP, or `tcp.port == 80` to filter by a specific port.",
-          "You can also use protocols like `http`, `dns`, or `tls` to narrow your search. Older guides use `ssl` for encrypted web traffic; current Wireshark versions call that dissector `tls`, so use `tls` in the filter bar."
+          "You can also use protocols like `http`, `dns`, or `tls` to narrow your search. Older guides use `ssl` for encrypted web traffic; current Wireshark versions call that dissector `tls`, so use `tls` in the filter bar.",
+          "Display filters like these filter what you see, not what is captured. Use a capture filter when you only want a slice of traffic, which keeps files small on a busy network."
         ]
       }
     ]
@@ -505,16 +539,21 @@
       {
         "title": "Method 1: Interactive Rebase",
         "steps": [
-          "Start an interactive rebase with <code>git rebase -i HEAD~N</code>, where N is the number of commits you want to edit.",
-          "In the editor, change `pick` to `squash` for commits you want to combine, or `reword` to change a commit message.",
-          "Save and close the editor. Git will then combine or edit your commits."
+          "Only rebase commits that are yours and not yet shared. Never rebase commits that have been pushed and that other people may have based work on: rebasing rewrites commit hashes, so their branches will diverge and merging becomes painful. If in doubt, ask the team first, and make a backup branch with <code>git branch backup-before-rebase</code>.",
+          "Start an interactive rebase with <code>git rebase -i HEAD~N</code>, where N is the number of commits you want to edit, or <code>git rebase -i main</code> to clean up everything on your branch that is not on main.",
+          "In the editor, change <code>pick</code> to <code>squash</code> or <code>fixup</code> for commits you want to combine into the one above, or <code>reword</code> to change a commit message.",
+          "Save and close the editor. Git will then combine or edit your commits. If it stops on a conflict, fix the files, run <code>git add</code> on them, then <code>git rebase --continue</code>. <code>git rebase --abort</code> backs out safely if it goes wrong.",
+          "If the branch was already pushed but is yours alone, you will need <code>git push --force-with-lease</code> afterwards. The lease makes the push fail if someone else pushed in the meantime, which plain <code>--force</code> would silently overwrite."
         ]
       },
       {
-        "title": "Method 2: The 'Fixup' Command",
+        "title": "Method 2: The Fixup and Autosquash Workflow",
         "steps": [
-          "Use <code>git commit --amend --no-edit</code> to add a change to the previous commit without changing the message.",
-          "For a more advanced workflow, use `git rebase -i --autosquash` with a `git commit --fixup` to automatically combine commits."
+          "Order matters: first create the fixup commit, then run the autosquash rebase that folds it in. Doing it the other way round does nothing.",
+          "Make your correction, stage it, then commit it as a fixup of the earlier commit it belongs to: <code>git commit --fixup=&lt;target-commit-sha&gt;</code>. Use <code>git log --oneline</code> to find the target SHA. Git names the new commit <code>fixup! original subject</code>.",
+          "Repeat for any other corrections, one fixup commit per target commit. These fixup commits can sit on your branch until you are ready to clean up.",
+          "Then fold them in with <code>git rebase -i --autosquash &lt;base&gt;</code>, where base is a point before the oldest target commit, for example <code>git rebase -i --autosquash HEAD~5</code> or <code>git rebase -i --autosquash main</code>. Autosquash moves each fixup commit next to its target and marks it <code>fixup</code> for you; just save and close the editor.",
+          "For a correction to the most recent commit only, <code>git commit --amend --no-edit</code> is simpler: it adds the staged change to the previous commit without changing its message. The same warning applies: do not amend or fixup commits that are already shared with other people."
         ]
       }
     ]
@@ -530,13 +569,14 @@
         "steps": [
           "Open PowerShell as an administrator and run <code>wsl --install</code>.",
           "This command will enable the necessary features and install a default Linux distribution (e.g., Ubuntu).",
-          "You can then install other distributions from the Microsoft Store."
+          "You can then install other distributions from the Microsoft Store.",
+          "Restart when prompted, then check the installation with <code>wsl --status</code> and update it with <code>wsl --update</code>. On older Windows 10 builds the one command install may not be available and the features must be enabled manually. Keep project files in the Linux home directory rather than under /mnt/c for much better performance."
         ]
       },
       {
         "title": "Method 2: Use VS Code with WSL",
         "steps": [
-          "Install the 'Remote - WSL' extension in VS Code.",
+          "Install the 'WSL' extension in VS Code (older guides call it 'Remote - WSL').",
           "This allows you to open a project folder in WSL and have VS Code run completely inside your Linux environment, giving you full access to Linux tools and terminal."
         ]
       }
@@ -552,14 +592,16 @@
         "title": "Method 1: Check Total Disk Usage",
         "steps": [
           "Use <code>df -h</code> to view the total disk usage for all mounted filesystems in a human-readable format.",
-          "This will show you which partitions are nearing capacity."
+          "This will show you which partitions are nearing capacity.",
+          "If <code>df -h</code> shows space free but writes still fail with 'No space left on device', check inodes with <code>df -i</code>. A filesystem can run out of inodes while bytes remain, usually from huge numbers of tiny files."
         ]
       },
       {
         "title": "Method 2: Find Large Files/Directories",
         "steps": [
           "Use <code>du -h --max-depth=1</code> to show the total size of each folder in the current directory.",
-          "You can use this command recursively (by omitting `--max-depth`) to find the largest files and directories, helping you free up space."
+          "You can use this command recursively (by omitting `--max-depth`) to find the largest files and directories, helping you free up space.",
+          "Use <code>du -h -x --max-depth=1 /</code> (with sudo if needed) to stay on one filesystem, then drill into the largest directory. Check for deleted files still held open by a process with <code>sudo lsof +L1</code>, since that space is not freed until the process restarts. Identify what files are before deleting them, especially under /var."
         ]
       }
     ]
@@ -582,7 +624,8 @@
         "title": "Method 2: Enable Verbose Error Reporting",
         "steps": [
           "In a development environment, temporarily enable verbose error reporting (e.g., `display_errors` in PHP).",
-          "This will show the full error message in the browser, which can be invaluable for debugging."
+          "This will show the full error message in the browser, which can be invaluable for debugging.",
+          "Never leave verbose errors on in production: they leak paths, queries and configuration to visitors. Turn it off as soon as you have the message, and check what changed recently, such as a deploy or a config edit, against the time the errors started."
         ]
       }
     ]
@@ -596,17 +639,17 @@
       {
         "title": "Method 1: Install and Switch Versions",
         "steps": [
-          "Install nvm with the official install script from GitHub.",
-          "To install a specific version, use <code>nvm install 16.14.0</code>.",
-          "To switch to that version, use <code>nvm use 16.14.0</code>. You can also set a default version."
+          "These commands are for nvm on Linux, macOS or WSL. On Windows, nvm-windows is a separate project with its own installer and some command differences, so follow its documentation instead of the nvm install script. Whichever you use, read an install script before piping it into a shell.",
+          "Install a currently supported LTS release with <code>nvm install --lts</code>, then switch to it with <code>nvm use --lts</code>. Prefer LTS for real projects, and check nodejs.org or <code>nvm ls-remote --lts</code> for which release is current rather than copying a version number from an old guide.",
+          "To install a specific version a project asks for, use <code>nvm install &lt;version&gt;</code> and <code>nvm use &lt;version&gt;</code>. Set a default for new shells with <code>nvm alias default lts/*</code>, and confirm what is active with <code>node --version</code>."
         ]
       },
       {
-        "title": "Method 2: `.nvmrc` for Project-Specific Versions",
+        "title": "Method 2: .nvmrc for Project-Specific Versions",
         "steps": [
-          "In your project's root directory, create a file named `.nvmrc`.",
-          "Add the desired Node.js version number to this file (e.g., `18.12.0`).",
-          "When you run <code>nvm use</code> in that directory, it will automatically switch to the version specified in the file."
+          "In your project's root directory, create a file named <code>.nvmrc</code>.",
+          "Put the version the project needs in it. Use <code>lts/*</code> to always take the current LTS, or pin the exact supported version your team has tested with.",
+          "When you run <code>nvm use</code> in that directory, nvm reads the file and switches to that version, installing it first only if you run <code>nvm install</code>. Note that nvm-windows handles .nvmrc differently, so Windows teammates should check its documentation."
         ]
       }
     ]
@@ -658,7 +701,8 @@
         "title": "Method 2: Create Tables and Blockquotes",
         "steps": [
           "Create tables using pipes (`|`) and hyphens (`-`) to organize data effectively.",
-          "Use the greater-than symbol (`>`) at the start of a line to create a blockquote for emphasizing text."
+          "Use the greater-than symbol (`>`) at the start of a line to create a blockquote for emphasizing text.",
+          "Tables are a GitHub Flavored Markdown extension rather than core Markdown, so check your renderer supports them before relying on them in documentation that moves between tools."
         ]
       }
     ]
@@ -672,15 +716,17 @@
       {
         "title": "Method 1: Run a Simple Command",
         "steps": [
-          "Open PowerShell as an administrator.",
+          "Open PowerShell normally. You only need 'Run as administrator' for tasks that change system settings, and running everything elevated makes mistakes more costly.",
           "Use commands like <code>Get-Service</code> to list services (it lists stopped services too, so use <code>Get-Service | Where-Object Status -eq 'Running'</code> if you only want running ones) or <code>Get-Process</code> to see current processes."
         ]
       },
       {
         "title": "Method 2: Create and Execute a PowerShell Script",
         "steps": [
-          "Create a `.ps1` file with a sequence of commands.",
-          "By default, Windows blocks script execution. Run <code>Set-ExecutionPolicy RemoteSigned</code> to enable scripts you've created."
+          "Create a <code>.ps1</code> file with a sequence of commands.",
+          "By default, Windows blocks script execution. Allow your own scripts for your account only with <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. The CurrentUser scope needs no administrator rights and does not change the machine wide policy for other users, so prefer it over running the command without a scope.",
+          "Check what is in force with <code>Get-ExecutionPolicy -List</code>. If a Group Policy scope is set by your organisation, it wins over CurrentUser, and changing local policy will not override it.",
+          "RemoteSigned lets local scripts run, but scripts downloaded from the internet must be signed or unblocked. Read a downloaded script before unblocking it. Execution policy is a guard against accidents, not a security boundary."
         ]
       }
     ]
@@ -695,14 +741,16 @@
         "title": "Method 1: Use Verbose Mode",
         "steps": [
           "Run your SSH command with the `-v` flag: <code>ssh -v user@host</code>.",
-          "The verbose output will show you exactly where the connection is failing, such as a permissions issue or a firewall block."
+          "The verbose output will show you exactly where the connection is failing, such as a permissions issue or a firewall block.",
+          "If SSH warns that the host key has changed, stop and verify the new fingerprint with the server owner through a separate channel before removing the old entry from known_hosts. That warning can mean a rebuilt server, or a machine in the middle."
         ]
       },
       {
         "title": "Method 2: Check Firewall Settings",
         "steps": [
           "On the server, ensure that the SSH port (default 22) is open and not blocked by a firewall like `ufw` or `firewalld`.",
-          "On the client, check if a local firewall is blocking the outbound connection."
+          "On the client, check if a local firewall is blocking the outbound connection.",
+          "Also check the service is actually running on the server (the unit is called <code>ssh</code> on Debian and Ubuntu, <code>sshd</code> on many others), that your private key file permissions are not too open, and that you are using the right user name and port."
         ]
       }
     ]
@@ -717,7 +765,7 @@
         "title": "Method 1: Minify and Bundle Assets",
         "steps": [
           "Use tools like Webpack or Parcel to minify your JavaScript and CSS files.",
-          "Combine multiple files into a single bundle to reduce the number of HTTP requests."
+          "Combine and minify where it helps, but with HTTP/2 and HTTP/3, one huge bundle is no longer automatically better. Measure first with a tool such as Lighthouse, then fix the largest costs, which are usually images, unused JavaScript and slow server responses. Serve text assets compressed (gzip or Brotli) and set sensible cache headers."
         ]
       },
       {
@@ -748,8 +796,10 @@
       {
         "title": "Method 2: Use a Hook Manager",
         "steps": [
-          "Libraries like `Husky` for Node.js projects simplify Git hook management.",
-          "They allow you to easily define scripts in your `package.json` and automatically manage the hooks without manual file editing."
+          "Libraries like Husky for Node.js projects simplify Git hook management, and keep the hooks in the repository so the whole team shares them.",
+          "Current Husky (version 9) setup is: <code>npm install --save-dev husky</code>, then <code>npx husky init</code>. That creates a <code>.husky/pre-commit</code> file you edit with your commands, and adds a <code>prepare</code> script to package.json so hooks install on <code>npm install</code>.",
+          "Older guides using <code>husky install</code>, <code>husky add</code> or a husky section in package.json are for Husky 4 to 8 and will not match current versions. Check the version in package.json before following any guide.",
+          "Hooks are not cloned with the repository and can be skipped with <code>--no-verify</code>, so treat them as a local safety net. Anything that must run should also run in CI."
         ]
       }
     ]
@@ -794,7 +844,8 @@
         "title": "Method 2: Use a Function for More Power",
         "steps": [
           "For more complex aliases with parameters, create a shell function.",
-          "For example, a function that creates a new directory and moves you into it: <code>mkcd() { mkdir \"$1\" && cd \"$1\"; }</code>."
+          "For example, a function that creates a new directory and moves you into it: <code>mkcd() { mkdir \"$1\" && cd \"$1\"; }</code>.",
+          "Add functions to the same shell configuration file to keep them. Aliases and functions only exist in interactive shells, so scripts should not rely on them."
         ]
       }
     ]
@@ -816,7 +867,8 @@
         "title": "Method 2: Restore Health",
         "steps": [
           "To repair the image, run <code>DISM /Online /Cleanup-Image /RestoreHealth</code>. (Optionally run <code>DISM /Online /Cleanup-Image /ScanHealth</code> first for a fuller check that reports whether corruption is present.)",
-          "This command uses Windows Update to repair the local system image. After it completes, run <code>sfc /scannow</code> again."
+          "This command uses Windows Update to repair the local system image. After it completes, run <code>sfc /scannow</code> again.",
+          "RestoreHealth needs a repair source, normally Windows Update, so the PC needs internet access unless you point it at installation media with <code>/Source</code>. It can take a while and may look stuck; let it finish rather than interrupting it."
         ]
       }
     ]
@@ -857,6 +909,8 @@
         "title": "Method 1: Identify the Process and Wait Safely",
         "steps": [
           "Find the process ID for the service. Run <code>sc.exe queryex SERVICENAME</code> in an elevated Command Prompt and note the PID value.",
+          "Before you even think about ending that PID, check what else lives in the same process. Run <code>tasklist /svc /fi \"PID eq 1234\"</code>, replacing 1234 with the real PID. Many Windows services share one <code>svchost.exe</code> process, so that PID may host several services, not just the stuck one.",
+          "If the PID is a shared svchost.exe, killing it kills every service in that process at once. That can take down unrelated services, break networking or sign in, or force a restart, so treat it as a last resort and prefer a planned restart of the machine where you can.",
           "Check whether the process is actually busy or hung. In Task Manager, look at its CPU and memory use over a minute or two. Some services finish shutdown work slowly, and killing them mid-write can corrupt application data.",
           "Check the Application and System event logs for errors from the service around the time it was asked to stop. The log often names the dependency, database, or file it is waiting on.",
           "If the service has dependencies, stop dependent services first in the correct order. The Dependencies tab in services.msc shows what relies on it."
@@ -866,8 +920,10 @@
         "title": "Method 2: Terminate the Hung Process as a Last Resort",
         "steps": [
           "Only do this when the process is confirmed hung, you have approval for the downtime, and you understand what the service was doing. Forcing a database or queue service down can lose in-flight work.",
-          "Terminate the process by PID with <code>taskkill /PID 1234 /F</code>, replacing 1234 with the real PID from Method 1. Confirm the PID belongs to the stuck service before pressing Enter.",
-          "Wait a few seconds, then confirm the service state with <code>sc.exe query SERVICENAME</code>. It should now show STOPPED.",
+          "Check the PID one more time immediately before acting, with <code>sc.exe queryex SERVICENAME</code> and <code>tasklist /svc /fi \"PID eq 1234\"</code>. PIDs get reused, and you must be certain the PID still belongs to the stuck service, and know which other services share it if it is svchost.exe. Never target PID 0 or PID 4 (System).",
+          "If other services share the process, warn whoever owns them and expect them to stop too. If any of them is critical, restart the machine in a maintenance window instead of killing the shared process.",
+          "Terminate the process by PID with <code>taskkill /PID 1234 /F</code>, replacing 1234 with the real PID from Method 1.",
+          "Wait a few seconds, then confirm the service state with <code>sc.exe query SERVICENAME</code>. It should now show STOPPED. Check any services that shared the process as well, and start them again if needed.",
           "Start the service normally and watch it come up cleanly. Then record what happened and check vendor guidance, because a service that hangs on stop usually has an underlying cause worth fixing."
         ]
       }
