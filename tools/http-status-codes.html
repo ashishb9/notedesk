@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTP Status Codes Reference | NoteDesk</title>
+<meta name="description" content="Searchable list of common HTTP status codes with a plain meaning and the first thing to check for each one.">
+<link rel="canonical" href="https://notedeskapp.com/tools/http-status-codes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HTTP Status Codes Reference | NoteDesk">
+<meta property="og:description" content="Searchable list of common HTTP status codes with a plain meaning and the first thing to check for each one.">
+<meta property="og:url" content="https://notedeskapp.com/tools/http-status-codes.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "HTTP Status Codes Reference", "item": "https://notedeskapp.com/tools/http-status-codes.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between 401 and 403?", "acceptedAnswer": {"@type": "Answer", "text": "401 means the server does not know who you are, or rejected your credentials. 403 means it knows enough and still says no, usually a permission or firewall rule. Signing in again fixes 401, not 403."}}, {"@type": "Question", "name": "What is the difference between 502 and 504?", "acceptedAnswer": {"@type": "Answer", "text": "Both come from a proxy in front of an app. 502 means the app gave a bad response or none at all, often because it is down. 504 means the app took too long to answer."}}, {"@type": "Question", "name": "Should I retry after a 429 or 503?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but wait first. Both may include a Retry-After header that says how long. Retrying immediately usually makes rate limiting worse."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="httpstatus">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>HTTP Status Codes Reference</h1>
+    <p class="lede">Searchable list of common HTTP status codes with a plain meaning and the first thing to check for each one.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<div class="form-group"><label for="httpSearch">Search by code, name or keyword</label>
+<input id="httpSearch" type="search" placeholder="Try 502, redirect, permission, timeout" autocomplete="off"></div>
+<p class="muted" id="httpCount" aria-live="polite"></p>
+<div data-http-section>
+<h2>1xx Informational</h2>
+<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<tbody>
+<tr data-http-row><td><strong>100</strong></td><td>Continue</td><td>The server has the request headers and the client can send the body.</td><td>Large uploads using an Expect header. Rarely seen directly.</td></tr>
+<tr data-http-row><td><strong>101</strong></td><td>Switching Protocols</td><td>The server agrees to switch to another protocol, such as WebSocket.</td><td>Check the upgrade request and any proxy in between.</td></tr>
+</tbody></table>
+</div>
+<div data-http-section>
+<h2>2xx Success</h2>
+<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<tbody>
+<tr data-http-row><td><strong>200</strong></td><td>OK</td><td>The request worked and the response holds the result.</td><td>Nothing to fix. Check the body if the content looks wrong.</td></tr>
+<tr data-http-row><td><strong>201</strong></td><td>Created</td><td>A new resource was created, often with its address in the Location header.</td><td>Confirm the new record exists where you expect it.</td></tr>
+<tr data-http-row><td><strong>202</strong></td><td>Accepted</td><td>The request was accepted but not finished yet, usually queued work.</td><td>Look for a job or status endpoint to poll.</td></tr>
+<tr data-http-row><td><strong>204</strong></td><td>No Content</td><td>The request worked and there is no body to return.</td><td>Common after deletes and some updates. Do not expect JSON.</td></tr>
+</tbody></table>
+</div>
+<div data-http-section>
+<h2>3xx Redirection</h2>
+<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<tbody>
+<tr data-http-row><td><strong>301</strong></td><td>Moved Permanently</td><td>The address has permanently moved. Browsers and search engines update their records.</td><td>Check the Location header points where you intend.</td></tr>
+<tr data-http-row><td><strong>302</strong></td><td>Found</td><td>A temporary redirect to another address.</td><td>Check the Location header. Historically the method may change to GET.</td></tr>
+<tr data-http-row><td><strong>304</strong></td><td>Not Modified</td><td>Your cached copy is still current, so no body is sent.</td><td>Normal caching behaviour. Clear cache only if content looks stale.</td></tr>
+<tr data-http-row><td><strong>307</strong></td><td>Temporary Redirect</td><td>A temporary redirect that keeps the original method and body.</td><td>Used when a POST must stay a POST at the new address.</td></tr>
+<tr data-http-row><td><strong>308</strong></td><td>Permanent Redirect</td><td>A permanent redirect that keeps the original method and body.</td><td>Like 301, but the method is preserved.</td></tr>
+</tbody></table>
+</div>
+<div data-http-section>
+<h2>4xx Client errors</h2>
+<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<tbody>
+<tr data-http-row><td><strong>400</strong></td><td>Bad Request</td><td>The server could not understand the request, such as malformed JSON or a missing field.</td><td>Check the request body, headers and required parameters.</td></tr>
+<tr data-http-row><td><strong>401</strong></td><td>Unauthorized</td><td>Authentication is missing or was rejected. Despite the name, this is about proving who you are.</td><td>Check the login, token expiry and Authorization header.</td></tr>
+<tr data-http-row><td><strong>403</strong></td><td>Forbidden</td><td>The server understood the request but refuses it, often permissions or a firewall rule.</td><td>Check account permissions, IP allowlists and web firewall rules.</td></tr>
+<tr data-http-row><td><strong>404</strong></td><td>Not Found</td><td>Nothing exists at that address, or it is hidden from you.</td><td>Check the URL spelling, route and whether the record was deleted.</td></tr>
+<tr data-http-row><td><strong>405</strong></td><td>Method Not Allowed</td><td>The address exists but not for that method, such as POST to a GET only endpoint.</td><td>Check the Allow header and the API documentation.</td></tr>
+<tr data-http-row><td><strong>408</strong></td><td>Request Timeout</td><td>The client took too long to send the request and the server gave up waiting.</td><td>Check the client connection and any slow upload.</td></tr>
+<tr data-http-row><td><strong>409</strong></td><td>Conflict</td><td>The request clashes with the current state, such as editing a record someone else changed.</td><td>Reload the record and retry, or check for duplicates.</td></tr>
+<tr data-http-row><td><strong>410</strong></td><td>Gone</td><td>The resource was deliberately and permanently removed.</td><td>Update links. Unlike 404, this one is not coming back.</td></tr>
+<tr data-http-row><td><strong>413</strong></td><td>Payload Too Large</td><td>The request body is bigger than the server accepts.</td><td>Check upload size limits on the app and the proxy in front of it.</td></tr>
+<tr data-http-row><td><strong>414</strong></td><td>URI Too Long</td><td>The URL itself is longer than the server accepts.</td><td>Look for data stuffed into the query string that belongs in a body.</td></tr>
+<tr data-http-row><td><strong>422</strong></td><td>Unprocessable Content</td><td>The request was readable but failed validation, such as a bad email format.</td><td>Read the error body. It usually names the field that failed.</td></tr>
+<tr data-http-row><td><strong>429</strong></td><td>Too Many Requests</td><td>You are being rate limited.</td><td>Slow down and check the Retry-After header before retrying.</td></tr>
+</tbody></table>
+</div>
+<div data-http-section>
+<h2>5xx Server errors</h2>
+<table class="result-table"><thead><tr><th>Code</th><th>Name</th><th>Plain meaning</th><th>Typical cause / first check</th></tr></thead>
+<tbody>
+<tr data-http-row><td><strong>500</strong></td><td>Internal Server Error</td><td>Something failed inside the application. The response rarely says what.</td><td>Check the application logs at that time. This is a server side fault.</td></tr>
+<tr data-http-row><td><strong>502</strong></td><td>Bad Gateway</td><td>A proxy or gateway got an invalid response, or no response, from the upstream server.</td><td>Check whether the app behind the proxy is running and reachable.</td></tr>
+<tr data-http-row><td><strong>503</strong></td><td>Service Unavailable</td><td>The service is down, overloaded or under maintenance.</td><td>Check service health and any maintenance notice. Retry-After may say when.</td></tr>
+<tr data-http-row><td><strong>504</strong></td><td>Gateway Timeout</td><td>A proxy waited too long for the upstream server to respond.</td><td>Check slow queries or a hung app behind the proxy.</td></tr>
+</tbody></table>
+</div>
+
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Type a code you saw in a browser, a log or an API response, or search by a word like timeout or permission. Each entry gives the plain meaning first, then the usual cause or the first check worth doing.</p><p>The first digit sets the family: 2xx worked, 3xx moved, 4xx means the request needs fixing, and 5xx means the server side needs attention.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>What is the difference between 401 and 403?</h3><p>401 means the server does not know who you are, or rejected your credentials. 403 means it knows enough and still says no, usually a permission or firewall rule. Signing in again fixes 401, not 403.</p><h3>What is the difference between 502 and 504?</h3><p>Both come from a proxy in front of an app. 502 means the app gave a bad response or none at all, often because it is down. 504 means the app took too long to answer.</p><h3>Should I retry after a 429 or 503?</h3><p>Yes, but wait first. Both may include a Retry-After header that says how long. Retrying immediately usually makes rate limiting worse.</p></section>
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/debugging-a-500-internal-server-error.html">Debugging a 500 Internal Server Error</a></li><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="common-ports.html">Common Ports Reference</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

@@ -8,18 +8,27 @@ JavaScript only, no build step.
 ## Site structure
 
 - `index.html` homepage: tool grid, troubleshooters, quizzes, notes link
-- `tools.html` plus `tools/*.html`: subnet calculator, password generator,
-  PowerShell command builder, cron expression builder, chmod calculator,
-  JSON formatter, DNS record checker, common ports reference, RAID
-  calculator, bandwidth calculator. Logic lives in `tools.js`.
-- `troubleshoot.html` plus `troubleshoot/*.html`: interactive yes or no
-  decision trees. Data is a JSON block on each page, engine in
+- `tools.html` plus `tools/*.html`: 16 tools. Subnet calculator, password
+  generator, PowerShell command builder, cron expression builder, chmod
+  calculator, JSON formatter, DNS record checker, common ports reference,
+  RAID calculator, bandwidth calculator, UUID generator, Base64 and URL
+  encoding tools, Unix timestamp converter, HTTP status codes reference,
+  Windows event ID lookup, text diff checker. Logic lives in `tools.js`.
+- `troubleshoot.html` plus `troubleshoot/*.html`: 6 interactive yes or no
+  decision trees (Wi-Fi, Outlook, slow PC, printer, PC will not turn on,
+  VPN internal sites). Data is a JSON block on each page, engine in
   `troubleshoot.js`.
-- `quiz.html` plus `quiz/*.html`: practice quizzes. Data is a JSON block
-  on each page, engine in `quiz.js`.
+- `quiz.html` plus `quiz/*.html`: 5 practice quizzes (Windows Server,
+  networking, application support interview, PowerShell, cybersecurity).
+  Data is a JSON block on each page, engine in `quiz.js`.
+- `manifest.json` and `sw.js`: installable app metadata and an offline
+  service worker (network first for pages, cache first for assets, so
+  tools keep working offline without trapping anyone on stale pages).
+  Registered from `script.js` on https only.
 - `notes.html`, `notes/*.html`, `notes.json`: the notes library. One static
   page per note, generated from `notes.json`.
-- `about.html`, `contact.html`, `404.html`
+- `about.html`, `contact.html`, `404.html`. The notes library has 39 notes
+  and the sitemap lists 73 URLs.
 - `style.css` shared styles (dark and light themes), `script.js` shared
   behaviour (theme toggle, notes index, contact form, analytics switch).
 - `CNAME` tells GitHub Pages the custom domain. Do not remove it.

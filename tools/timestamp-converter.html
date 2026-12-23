@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epoch Timestamp Converter | NoteDesk</title>
+<meta name="description" content="Convert epoch timestamps in seconds or milliseconds to readable dates, and convert a date back to epoch time.">
+<link rel="canonical" href="https://notedeskapp.com/tools/timestamp-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Epoch Timestamp Converter | NoteDesk">
+<meta property="og:description" content="Convert epoch timestamps in seconds or milliseconds to readable dates, and convert a date back to epoch time.">
+<meta property="og:url" content="https://notedeskapp.com/tools/timestamp-converter.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Epoch Timestamp Converter", "item": "https://notedeskapp.com/tools/timestamp-converter.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Seconds or milliseconds, how do I tell?", "acceptedAnswer": {"@type": "Answer", "text": "Current epoch time in seconds has 10 digits, and in milliseconds it has 13. If a converted date lands far in the past or the future, the unit is probably wrong, so try the other one."}}, {"@type": "Question", "name": "What is epoch time?", "acceptedAnswer": {"@type": "Answer", "text": "It is a count of seconds since the start of 1 January 1970 in UTC. It has no timezone of its own, which is why the same value converts to different local times in different places."}}, {"@type": "Question", "name": "Why does the local time differ from the UTC time?", "acceptedAnswer": {"@type": "Answer", "text": "Local time applies your device timezone offset to the same moment. When comparing logs from two systems, UTC is the safer common reference."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="timestamp">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Epoch Timestamp Converter</h1>
+    <p class="lede">Convert epoch timestamps in seconds or milliseconds to readable dates, and convert a date back to epoch time.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<form id="tsEpochForm">
+  <div class="form-group"><label for="tsEpoch">Epoch timestamp</label>
+  <input id="tsEpoch" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 1700000000"></div>
+  <div class="form-group"><label for="tsUnit">Unit</label>
+  <select id="tsUnit">
+    <option value="auto" selected>Detect automatically</option>
+    <option value="seconds">Seconds</option>
+    <option value="milliseconds">Milliseconds</option>
+  </select>
+  <p class="muted">Automatic detection treats large values as milliseconds. Choose a unit yourself if a value looks wrong.</p></div>
+  <div class="tree-actions">
+    <button class="btn btn-primary" type="submit">Convert</button>
+    <button class="btn btn-ghost-dark" type="button" id="tsNow">Use current time</button>
+  </div>
+</form>
+<div id="tsEpochOut" class="tool-output" aria-live="polite"></div>
+<form id="tsDateForm" style="margin-top:28px">
+  <div class="form-group"><label for="tsDate">Date and time (your local time)</label>
+  <input id="tsDate" type="datetime-local" step="1"></div>
+  <button class="btn btn-primary" type="submit">Convert to epoch</button>
+</form>
+<div id="tsDateOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Paste a timestamp from a log, a database or an API response and press Convert. You get the same moment in your local time, in UTC and in ISO format. The unit is detected from the size of the number, and you can override it if needed.</p><p>Going the other way, pick a date and time to get its epoch value in seconds and milliseconds. The Use current time button fills in the present moment, which is handy when comparing against a server clock.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Seconds or milliseconds, how do I tell?</h3><p>Current epoch time in seconds has 10 digits, and in milliseconds it has 13. If a converted date lands far in the past or the future, the unit is probably wrong, so try the other one.</p><h3>What is epoch time?</h3><p>It is a count of seconds since the start of 1 January 1970 in UTC. It has no timezone of its own, which is why the same value converts to different local times in different places.</p><h3>Why does the local time differ from the UTC time?</h3><p>Local time applies your device timezone offset to the same moment. When comparing logs from two systems, UTC is the safer common reference.</p></section>
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="cron-expression-builder.html">Cron Expression Builder</a></li><li><a href="../notes/application-support-triage-reproduce-isolate-escalate.html">Application Support Triage: Reproduce, Isolate, Escalate</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

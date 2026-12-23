@@ -41,6 +41,13 @@
     document.head.appendChild(gc);
   }
 
+  /* Offline support: register the service worker on https only.
+     Path is resolved from this script so subfolder pages register the root worker. */
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    var swUrl = new URL("sw.js", (document.currentScript && document.currentScript.src) || window.location.href);
+    navigator.serviceWorker.register(swUrl).catch(function () {});
+  }
+
   /* Theme */
   function applyThemeLabel() {
     var dark = document.documentElement.dataset.theme !== "light";

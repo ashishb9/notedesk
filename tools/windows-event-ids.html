@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Event IDs Reference | NoteDesk</title>
+<meta name="description" content="Searchable list of common Windows Event Viewer IDs with what they mean and the first thing to check.">
+<link rel="canonical" href="https://notedeskapp.com/tools/windows-event-ids.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Windows Event IDs Reference | NoteDesk">
+<meta property="og:description" content="Searchable list of common Windows Event Viewer IDs with what they mean and the first thing to check.">
+<meta property="og:url" content="https://notedeskapp.com/tools/windows-event-ids.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Windows Event IDs Reference", "item": "https://notedeskapp.com/tools/windows-event-ids.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the same ID mean different things on different systems?", "acceptedAnswer": {"@type": "Answer", "text": "Event IDs are only unique within a source. ID 1000 from Application Error is a crash, while another source may use 1000 for something else. Always read the ID together with its source and log."}}, {"@type": "Question", "name": "Where do I find these events?", "acceptedAnswer": {"@type": "Answer", "text": "Open Event Viewer and look under Windows Logs for System, Application and Security. Remote Desktop session events live under Applications and Services Logs, then Microsoft, Windows, TerminalServices-LocalSessionManager, Operational."}}, {"@type": "Question", "name": "Why is the Security log empty on my PC?", "acceptedAnswer": {"@type": "Answer", "text": "Many security events need auditing to be turned on, and reading the Security log needs admin rights. On domain machines this is usually set by policy."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="eventids">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Windows Event IDs Reference</h1>
+    <p class="lede">Searchable list of common Windows Event Viewer IDs with what they mean and the first thing to check.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<div class="form-group"><label for="eventSearch">Search by ID, source or keyword</label>
+<input id="eventSearch" type="search" placeholder="Try 4625, lockout, service, Kerberos" autocomplete="off"></div>
+<p class="muted" id="eventCount" aria-live="polite"></p>
+<table class="result-table"><thead><tr><th>Event ID</th><th>Source / log</th><th>Meaning</th><th>First check</th></tr></thead>
+<tbody>
+<tr data-event-row><td><strong>41</strong></td><td>Kernel-Power (System)</td><td>The system rebooted without a clean shutdown: power loss, a crash or a forced reset.</td><td>This is a symptom, not a cause. Check errors just before it, plus power and drivers.</td></tr>
+<tr data-event-row><td><strong>1074</strong></td><td>User32 (System)</td><td>A user or process started a shutdown or restart.</td><td>The event details name the process and user. Start there.</td></tr>
+<tr data-event-row><td><strong>6005</strong></td><td>EventLog (System)</td><td>The event log service started, which happens at boot.</td><td>Use it to mark boot times when building a timeline.</td></tr>
+<tr data-event-row><td><strong>6006</strong></td><td>EventLog (System)</td><td>The event log service stopped, which happens during a clean shutdown.</td><td>A 6006 before a 6005 points to a planned restart.</td></tr>
+<tr data-event-row><td><strong>6008</strong></td><td>EventLog (System)</td><td>The previous shutdown was unexpected.</td><td>Pair it with 41 and check for crashes or power issues.</td></tr>
+<tr data-event-row><td><strong>6013</strong></td><td>EventLog (System)</td><td>Reports how long the system had been up, in seconds.</td><td>Confirms whether the machine really restarted when someone says it did.</td></tr>
+<tr data-event-row><td><strong>7000</strong></td><td>Service Control Manager (System)</td><td>A service failed to start.</td><td>The details hold the error. Check the service account and dependencies.</td></tr>
+<tr data-event-row><td><strong>7001</strong></td><td>Service Control Manager (System)</td><td>A service depends on another service that failed to start.</td><td>Fix the dependency named in the event first.</td></tr>
+<tr data-event-row><td><strong>7009</strong></td><td>Service Control Manager (System)</td><td>A service did not connect within the timeout while starting.</td><td>Often a slow disk or a service waiting on the network.</td></tr>
+<tr data-event-row><td><strong>7011</strong></td><td>Service Control Manager (System)</td><td>A timeout waiting for a service to respond to a control request.</td><td>The service may be hung. Check its own logs and CPU use.</td></tr>
+<tr data-event-row><td><strong>7022</strong></td><td>Service Control Manager (System)</td><td>A service hung while starting.</td><td>Check what the service waits on: network, disk or another service.</td></tr>
+<tr data-event-row><td><strong>7023</strong></td><td>Service Control Manager (System)</td><td>A service stopped with an error.</td><td>The error code in the details is the starting point.</td></tr>
+<tr data-event-row><td><strong>7024</strong></td><td>Service Control Manager (System)</td><td>A service stopped with a service specific error.</td><td>Look up that error in the product documentation for the service.</td></tr>
+<tr data-event-row><td><strong>7026</strong></td><td>Service Control Manager (System)</td><td>A boot start or system start driver failed to load.</td><td>Check whether the driver is needed and whether it was recently changed.</td></tr>
+<tr data-event-row><td><strong>7031</strong></td><td>Service Control Manager (System)</td><td>A service terminated unexpectedly and a recovery action was taken.</td><td>Note the service name and check its logs around that time.</td></tr>
+<tr data-event-row><td><strong>7034</strong></td><td>Service Control Manager (System)</td><td>A service terminated unexpectedly.</td><td>Count how often it happens. Repeated crashes point to the app itself.</td></tr>
+<tr data-event-row><td><strong>7036</strong></td><td>Service Control Manager (System)</td><td>A service entered the running or stopped state.</td><td>Useful for timelines. Usually informational, not a fault.</td></tr>
+<tr data-event-row><td><strong>7040</strong></td><td>Service Control Manager (System)</td><td>A service start type was changed, such as to disabled.</td><td>Check who changed it if the change was not expected.</td></tr>
+<tr data-event-row><td><strong>7045</strong></td><td>Service Control Manager (System)</td><td>A new service was installed on the system.</td><td>Verify the service name, binary path and account. Unexpected installs deserve a closer look.</td></tr>
+<tr data-event-row><td><strong>1000</strong></td><td>Application Error (Application)</td><td>An application crashed. The event names the faulting module.</td><td>Note the app and module versions, then check for updates or known faults.</td></tr>
+<tr data-event-row><td><strong>1001</strong></td><td>Windows Error Reporting (Application)</td><td>A fault report was recorded for a crashed application.</td><td>Use the fault bucket details when searching for the same crash.</td></tr>
+<tr data-event-row><td><strong>1002</strong></td><td>Application Hang (Application)</td><td>An application stopped responding and was closed or reported as hung.</td><td>Check what the app was doing: network share, printer or large file.</td></tr>
+<tr data-event-row><td><strong>1058</strong></td><td>GroupPolicy (System)</td><td>Group Policy could not read a policy file from a domain controller.</td><td>Check SYSVOL access, DNS and network reachability to the DC.</td></tr>
+<tr data-event-row><td><strong>1030</strong></td><td>GroupPolicy (System)</td><td>Group Policy processing failed.</td><td>Read it with the 1058 or similar event next to it for the reason.</td></tr>
+<tr data-event-row><td><strong>1129</strong></td><td>GroupPolicy (System)</td><td>No network connectivity to a domain controller, so policy was not processed.</td><td>Check the network connection first, then DNS and DC availability.</td></tr>
+<tr data-event-row><td><strong>36871</strong></td><td>Schannel (System)</td><td>A fatal error occurred while creating a TLS credential.</td><td>Check the certificate store and whether the certificate and key are usable.</td></tr>
+<tr data-event-row><td><strong>36888</strong></td><td>Schannel (System)</td><td>A fatal TLS alert was sent or received during a handshake.</td><td>The alert code in the details narrows it down: protocol, cipher or certificate.</td></tr>
+<tr data-event-row><td><strong>5719</strong></td><td>Netlogon (System)</td><td>The machine could not set up a secure session with a domain controller.</td><td>Check DNS, network and whether any DC is reachable.</td></tr>
+<tr data-event-row><td><strong>5805</strong></td><td>Netlogon (System)</td><td>A machine account failed to authenticate during session setup.</td><td>Often a broken trust or a duplicated machine account. Check the computer account in AD.</td></tr>
+<tr data-event-row><td><strong>1102</strong></td><td>Security (Security)</td><td>The audit log was cleared.</td><td>Confirm who cleared it and why. This can hide earlier activity.</td></tr>
+<tr data-event-row><td><strong>4624</strong></td><td>Security (Security)</td><td>A successful logon. The logon type says how: interactive, network, remote and so on.</td><td>Check the account, source address and logon type if it looks unfamiliar.</td></tr>
+<tr data-event-row><td><strong>4625</strong></td><td>Security (Security)</td><td>A failed logon attempt.</td><td>Repeated failures for one account suggest a stale password or guessing.</td></tr>
+<tr data-event-row><td><strong>4634</strong></td><td>Security (Security)</td><td>An account was logged off.</td><td>Pair with 4624 to see session length.</td></tr>
+<tr data-event-row><td><strong>4648</strong></td><td>Security (Security)</td><td>A logon was attempted with explicit credentials, such as Run as or a mapped drive.</td><td>Check which account was used and from which process.</td></tr>
+<tr data-event-row><td><strong>4672</strong></td><td>Security (Security)</td><td>Special privileges were assigned to a new logon, usually an admin account.</td><td>Expected for admins. Worth a look for accounts that should not have it.</td></tr>
+<tr data-event-row><td><strong>4720</strong></td><td>Security (Security)</td><td>A user account was created.</td><td>Confirm the creator and that the account was expected.</td></tr>
+<tr data-event-row><td><strong>4726</strong></td><td>Security (Security)</td><td>A user account was deleted.</td><td>Confirm who deleted it and whether it was planned.</td></tr>
+<tr data-event-row><td><strong>4728</strong></td><td>Security (Security)</td><td>A member was added to a security enabled global group.</td><td>Check the group and the member, especially privileged groups.</td></tr>
+<tr data-event-row><td><strong>4732</strong></td><td>Security (Security)</td><td>A member was added to a security enabled local group, such as Administrators.</td><td>Confirm the change was approved before anything else.</td></tr>
+<tr data-event-row><td><strong>4740</strong></td><td>Security (Security)</td><td>A user account was locked out. The event names the caller computer.</td><td>Start on that computer: stale saved credentials are the usual cause.</td></tr>
+<tr data-event-row><td><strong>4768</strong></td><td>Security (Security)</td><td>A Kerberos ticket granting ticket was requested, the first step of domain logon.</td><td>Normal at logon. Failures here point to password or time issues.</td></tr>
+<tr data-event-row><td><strong>4769</strong></td><td>Security (Security)</td><td>A Kerberos service ticket was requested for a specific service.</td><td>Normal when opening shares and apps. Watch for unusual services.</td></tr>
+<tr data-event-row><td><strong>4771</strong></td><td>Security (Security)</td><td>Kerberos pre-authentication failed, often a wrong password.</td><td>Repeated failures can mean a stale credential or password guessing.</td></tr>
+<tr data-event-row><td><strong>4776</strong></td><td>Security (Security)</td><td>A domain controller validated credentials, the NTLM path.</td><td>Check the source workstation if failures repeat.</td></tr>
+<tr data-event-row><td><strong>4778</strong></td><td>Security (Security)</td><td>A session was reconnected to a window station, such as an RDP reconnect.</td><td>Useful for tracking who resumed a remote session.</td></tr>
+<tr data-event-row><td><strong>4779</strong></td><td>Security (Security)</td><td>A session was disconnected from a window station.</td><td>The session may still be running in the background.</td></tr>
+<tr data-event-row><td><strong>21</strong></td><td>TerminalServices-LocalSessionManager (Operational)</td><td>A Remote Desktop session logon succeeded.</td><td>Check the user and source address for remote access reviews.</td></tr>
+<tr data-event-row><td><strong>24</strong></td><td>TerminalServices-LocalSessionManager (Operational)</td><td>A Remote Desktop session was disconnected.</td><td>The user may still have programs running in that session.</td></tr>
+<tr data-event-row><td><strong>25</strong></td><td>TerminalServices-LocalSessionManager (Operational)</td><td>A Remote Desktop session was reconnected successfully.</td><td>Pair with 24 to see how long the session was away.</td></tr>
+</tbody></table>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Type an event ID from Event Viewer, or a word like lockout, service or Kerberos. Each entry says where the event appears, what it means in plain terms, and the first check that usually narrows it down.</p><p>One event rarely tells the whole story. Read the events just before and after it, and always open the event details, since they hold the account, service or error code involved.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>Why does the same ID mean different things on different systems?</h3><p>Event IDs are only unique within a source. ID 1000 from Application Error is a crash, while another source may use 1000 for something else. Always read the ID together with its source and log.</p><h3>Where do I find these events?</h3><p>Open Event Viewer and look under Windows Logs for System, Application and Security. Remote Desktop session events live under Applications and Services Logs, then Microsoft, Windows, TerminalServices-LocalSessionManager, Operational.</p><h3>Why is the Security log empty on my PC?</h3><p>Many security events need auditing to be turned on, and reading the Security log needs admin rights. On domain machines this is usually set by policy.</p></section>
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/windows-service-stuck-in-stopping-state.html">Windows Service Stuck in Stopping State</a></li><li><a href="../notes/blue-screen-of-death-bsod.html">Blue Screen of Death (BSOD)</a></li><li><a href="../notes/fixing-corrupted-user-profiles.html">Fixing Corrupted User Profiles</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

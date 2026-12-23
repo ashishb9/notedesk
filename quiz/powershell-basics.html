@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerShell Basics Quiz | NoteDesk</title>
+<meta name="description" content="Ten questions on cmdlets, the pipeline, variables, filtering and everyday PowerShell safety.">
+<link rel="canonical" href="https://notedeskapp.com/quiz/powershell-basics.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PowerShell Basics Quiz | NoteDesk">
+<meta property="og:description" content="Ten questions on cmdlets, the pipeline, variables, filtering and everyday PowerShell safety.">
+<meta property="og:url" content="https://notedeskapp.com/quiz/powershell-basics.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Quizzes", "item": "https://notedeskapp.com/quiz.html"}, {"@type": "ListItem", "position": 3, "name": "PowerShell Basics", "item": "https://notedeskapp.com/quiz/powershell-basics.html"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html" class="active">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../quiz.html">Quizzes</a></nav>
+    <h1>PowerShell Basics</h1>
+    <p class="lede">Ten questions on cmdlets, the pipeline, variables, filtering and everyday PowerShell safety.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout-single">
+    <div class="tool-panel" id="quizMount" aria-live="polite"></div>
+  </div></section>
+</main>
+<script type="application/json" id="quizData">{"title": "PowerShell Basics", "questions": [{"question": "What does Get-Service do?", "options": ["Starts every stopped service", "Installs a Windows service", "Opens the Services window only", "Lists services and their status"], "answer": 3, "explanation": "Get-Service retrieves services and their status. Add a name, like Get-Service Spooler, to check one service."}, {"question": "In the PowerShell pipeline, what passes from one command to the next?", "options": ["Plain text lines", "Screenshots of the output", "Objects with properties", "Only file names"], "answer": 2, "explanation": "PowerShell passes objects, not text. Formatting into a table happens at display time, which is why you can filter and sort on properties before formatting."}, {"question": "In a script block like { $_.Status -eq 'Running' }, what is $_?", "options": ["The last error", "The current object in the pipeline", "The script file name", "An empty variable"], "answer": 1, "explanation": "$_ stands for the current pipeline object being processed, one at a time."}, {"question": "What does the -WhatIf switch do on a command that supports it?", "options": ["Runs the command twice", "Asks for confirmation after running", "Shows what would happen without making the change", "Ignores all errors"], "answer": 2, "explanation": "-WhatIf is a dry run. It reports the intended action without carrying it out, which is handy before a bulk change."}, {"question": "What is PowerShell execution policy mainly for?", "options": ["A security boundary that stops attackers", "Controlling the conditions under which scripts can load and run", "Encrypting script files", "Setting who can log on to the PC"], "answer": 1, "explanation": "Execution policy controls script loading conditions, like requiring signed scripts. It is a safety guard against accidents, not a security boundary, and it can be bypassed."}, {"question": "How do you see examples for Get-Service?", "options": ["Get-Service -Examples", "Help Get-Service /examples", "Get-Help Get-Service -Examples", "Get-Examples Get-Service"], "answer": 2, "explanation": "Get-Help with -Examples shows worked examples. -Detailed and -Full show more, and -Online opens the web version where available."}, {"question": "What does 'ABC' -eq 'abc' return in PowerShell?", "options": ["True, because -eq is case insensitive by default", "False, because the case differs", "An error", "Nothing"], "answer": 0, "explanation": "Comparison operators are case insensitive by default. Use -ceq when case must match exactly."}, {"question": "Which line stores a value in a variable called name?", "options": ["name = 'Sam'", "$name = 'Sam'", "set name 'Sam'", "var name = 'Sam'"], "answer": 1, "explanation": "PowerShell variables start with a dollar sign, so $name = 'Sam' assigns the value and $name reads it back."}, {"question": "Which command lists only running services?", "options": ["Get-Service | Where-Object Status -eq Running", "Get-Service -Running", "Get-Service | Select Running", "Where-Object Get-Service Running"], "answer": 0, "explanation": "Where-Object filters pipeline objects. The longer form is Where-Object { $_.Status -eq 'Running' }."}, {"question": "What does Test-NetConnection -ComputerName example.com -Port 443 check?", "options": ["Whether a TCP connection to port 443 succeeds", "Whether the website content is correct", "The speed of your internet connection", "Whether the TLS certificate is trusted"], "answer": 0, "explanation": "It tests reachability, and with -Port it checks whether that TCP port accepts a connection. It does not validate the website or its certificate."}]}</script>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UUID Generator | NoteDesk</title>
+<meta name="description" content="Generate random version 4 UUIDs in your browser, one at a time or in a batch of up to 100.">
+<link rel="canonical" href="https://notedeskapp.com/tools/uuid-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UUID Generator | NoteDesk">
+<meta property="og:description" content="Generate random version 4 UUIDs in your browser, one at a time or in a batch of up to 100.">
+<meta property="og:url" content="https://notedeskapp.com/tools/uuid-generator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#062a2a">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "UUID Generator", "item": "https://notedeskapp.com/tools/uuid-generator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does version 4 mean?", "acceptedAnswer": {"@type": "Answer", "text": "The UUID is built from random bits, apart from a few fixed bits that mark the version and variant. That is why the third group always starts with 4 and the fourth group starts with 8, 9, a or b."}}, {"@type": "Question", "name": "Could two generated UUIDs clash?", "acceptedAnswer": {"@type": "Answer", "text": "In practice, no. A version 4 UUID has 122 random bits, so a clash is so unlikely that systems treat them as unique without checking a central list."}}, {"@type": "Question", "name": "Is a UUID a password or a secret?", "acceptedAnswer": {"@type": "Answer", "text": "No. Treat a UUID as an identifier, not as proof of identity. If something needs to stay secret, use a proper password or token instead."}}, {"@type": "Question", "name": "Are these sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are generated in your browser and never leave this device unless you paste them somewhere."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="uuid">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>UUID Generator</h1>
+    <p class="lede">Generate random version 4 UUIDs in your browser, one at a time or in a batch of up to 100.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<form id="uuidForm">
+  <div class="form-group"><label for="uuidCount">How many UUIDs</label>
+  <input id="uuidCount" type="number" value="5" min="1" max="100" step="1">
+  <p class="muted">Between 1 and 100. Generated on this device only, nothing is sent anywhere.</p></div>
+  <div class="tree-actions">
+    <button class="btn btn-primary" type="submit">Generate</button>
+    <button class="btn btn-ghost-dark" type="button" data-copy-target="uuidOut">Copy all</button>
+  </div>
+</form>
+<p id="uuidMsg" aria-live="polite"></p>
+<div class="form-group"><label for="uuidOut">Version 4 UUIDs</label>
+<textarea id="uuidOut" rows="8" readonly spellcheck="false"></textarea></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section"><h2>How to use it</h2><p>Pick how many you need and press Generate. Each line is one version 4 UUID, ready to paste into a config file, a test record or a script. Press Generate again for a fresh set, or Copy all to take the whole list.</p><p>The values come from your browser random number source (crypto.getRandomValues), so they are suitable for identifiers in real systems, not just examples.</p></section>
+      <section class="note-section"><h2>Common questions</h2><h3>What does version 4 mean?</h3><p>The UUID is built from random bits, apart from a few fixed bits that mark the version and variant. That is why the third group always starts with 4 and the fourth group starts with 8, 9, a or b.</p><h3>Could two generated UUIDs clash?</h3><p>In practice, no. A version 4 UUID has 122 random bits, so a clash is so unlikely that systems treat them as unique without checking a central list.</p><h3>Is a UUID a password or a secret?</h3><p>No. Treat a UUID as an identifier, not as proof of identity. If something needs to stay secret, use a proper password or token instead.</p><h3>Are these sent to a server?</h3><p>No. They are generated in your browser and never leave this device unless you paste them somewhere.</p></section>
+      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="password-generator.html">Password Generator</a></li><li><a href="../notes/understanding-public-key-encryption.html">Understanding Public Key Encryption</a></li><li><a href="../notes/automating-repetitive-tasks-with-scripts.html">Automating Repetitive Tasks with Scripts</a></li></ul></section>
+    </article>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</p>
+      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../quiz.html">Quizzes</a>
+      <a href="../notes.html">Notes</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script src="../script.js"></script>
+<script src="../tools.js"></script>
+</body>
+</html>

@@ -203,10 +203,133 @@
     return Math.round(length * (Math.log(poolSize) / Math.log(2)));
   }
 
+  function makeUuid(bytes) {
+    if (!bytes || bytes.length !== 16) return null;
+    var b = [];
+    for (var i = 0; i < 16; i++) {
+      var v = Number(bytes[i]);
+      if (!isFinite(v) || v < 0 || v > 255 || Math.floor(v) !== v) return null;
+      b.push(v);
+    }
+    b[6] = (b[6] & 0x0f) | 0x40; // version 4
+    b[8] = (b[8] & 0x3f) | 0x80; // variant 10xx
+    var hex = b.map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) +
+      "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+  }
+  function uuidV4() {
+    var bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return makeUuid(bytes);
+  }
+
+  function base64Encode(str) {
+    var bytes;
+    if (typeof TextEncoder !== "undefined") bytes = new TextEncoder().encode(String(str));
+    else {
+      var utf8 = unescape(encodeURIComponent(String(str)));
+      bytes = new Uint8Array(utf8.length);
+      for (var i = 0; i < utf8.length; i++) bytes[i] = utf8.charCodeAt(i);
+    }
+    var binary = "";
+    for (var j = 0; j < bytes.length; j += 0x8000) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(j, j + 0x8000));
+    }
+    return btoa(binary);
+  }
+  function base64Decode(str) {
+    var clean = String(str).replace(/\s+/g, "");
+    if (!clean) return "";
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(clean) || clean.length % 4 === 1) {
+      throw new Error("That is not valid Base64. Check for stray characters or missing padding.");
+    }
+    while (clean.length % 4 !== 0) clean += "=";
+    var binary;
+    try { binary = atob(clean); }
+    catch (e) { throw new Error("That is not valid Base64. Check for stray characters or missing padding."); }
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    if (typeof TextDecoder !== "undefined") {
+      try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+      catch (e) { throw new Error("Decoded bytes are not valid UTF-8 text. The original may not have been text."); }
+    }
+    try { return decodeURIComponent(escape(binary)); }
+    catch (e) { throw new Error("Decoded bytes are not valid UTF-8 text. The original may not have been text."); }
+  }
+  function urlEncode(str) { return encodeURIComponent(String(str)); }
+  function urlDecode(str) { return decodeURIComponent(String(str)); }
+
+  function detectEpochUnit(value) {
+    // Current time is about 1.7e9 in seconds and 1.7e12 in milliseconds.
+    return Math.abs(Number(value)) >= 1e11 ? "milliseconds" : "seconds";
+  }
+  function epochToParts(value, unit) {
+    var n = Number(value);
+    if (!isFinite(n)) return null;
+    var used = unit === "seconds" || unit === "milliseconds" ? unit : detectEpochUnit(n);
+    var ms = used === "milliseconds" ? n : n * 1000;
+    var d = new Date(ms);
+    if (isNaN(d.getTime())) return null;
+    return {
+      unit: used, milliseconds: Math.round(ms), seconds: Math.round(ms / 1000),
+      iso: d.toISOString(), utc: d.toUTCString(), local: d.toLocaleString()
+    };
+  }
+
+  function splitLines(text) {
+    var s = String(text === null || text === undefined ? "" : text);
+    if (s === "") return [];
+    var lines = s.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    if (lines.length && lines[lines.length - 1] === "") lines.pop();
+    return lines;
+  }
+  function diffLines(a, b, options) {
+    var ignoreWs = !!(options && options.ignoreWhitespace);
+    var left = Array.isArray(a) ? a.slice() : splitLines(a);
+    var right = Array.isArray(b) ? b.slice() : splitLines(b);
+    var limit = 2000;
+    if (left.length > limit || right.length > limit || left.length * right.length > limit * limit) {
+      return { error: "That is too much text to compare here. Keep each side to " + limit +
+        " lines or fewer, or split the text into sections.",
+        ops: [], added: 0, removed: 0, unchanged: 0 };
+    }
+    function key(line) {
+      return ignoreWs ? String(line).trim().replace(/\s+/g, " ") : String(line);
+    }
+    var n = left.length, m = right.length;
+    var lcs = [];
+    for (var i = 0; i <= n; i++) lcs.push(new Array(m + 1).fill(0));
+    for (var x = n - 1; x >= 0; x--) {
+      for (var y = m - 1; y >= 0; y--) {
+        lcs[x][y] = key(left[x]) === key(right[y])
+          ? lcs[x + 1][y + 1] + 1
+          : Math.max(lcs[x + 1][y], lcs[x][y + 1]);
+      }
+    }
+    var ops = [], added = 0, removed = 0, unchanged = 0;
+    var p = 0, q = 0;
+    while (p < n && q < m) {
+      if (key(left[p]) === key(right[q])) {
+        ops.push({ type: "same", text: String(right[q]) }); unchanged++; p++; q++;
+      } else if (lcs[p + 1][q] >= lcs[p][q + 1]) {
+        ops.push({ type: "remove", text: String(left[p]) }); removed++; p++;
+      } else {
+        ops.push({ type: "add", text: String(right[q]) }); added++; q++;
+      }
+    }
+    while (p < n) { ops.push({ type: "remove", text: String(left[p]) }); removed++; p++; }
+    while (q < m) { ops.push({ type: "add", text: String(right[q]) }); added++; q++; }
+    return { ops: ops, added: added, removed: removed, unchanged: unchanged };
+  }
+
   var api = { ipToInt: ipToInt, intToIp: intToIp, maskToCidr: maskToCidr,
     subnetCalc: subnetCalc, parseCron: parseCron, cronNext: cronNext,
     cronDescribe: cronDescribe, chmodCalc: chmodCalc, raidCalc: raidCalc,
-    transferCalc: transferCalc, humanTime: humanTime, passwordEntropy: passwordEntropy };
+    transferCalc: transferCalc, humanTime: humanTime, passwordEntropy: passwordEntropy,
+    makeUuid: makeUuid, uuidV4: uuidV4, base64Encode: base64Encode,
+    base64Decode: base64Decode, urlEncode: urlEncode, urlDecode: urlDecode,
+    detectEpochUnit: detectEpochUnit, epochToParts: epochToParts,
+    splitLines: splitLines, diffLines: diffLines };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -504,5 +627,203 @@
     };
     ["bwSize", "bwSizeUnit", "bwSpeed", "bwSpeedUnit"].forEach(function (id) { $(id).addEventListener("input", runBw); });
     runBw();
+  }
+
+  if (kind === "uuid") {
+    var runUuid = function () {
+      var count = Number($("uuidCount").value);
+      var msg = $("uuidMsg");
+      if (!count || Math.floor(count) !== count || count < 1 || count > 100) {
+        msg.textContent = "Enter a whole number between 1 and 100.";
+        msg.className = "form-error";
+        return;
+      }
+      var list = [];
+      for (var i = 0; i < count; i++) list.push(uuidV4());
+      $("uuidOut").value = list.join("\n");
+      msg.textContent = count + (count === 1 ? " UUID" : " UUIDs") + " generated.";
+      msg.className = "form-success";
+    };
+    $("uuidForm").addEventListener("submit", function (e) { e.preventDefault(); runUuid(); });
+    runUuid();
+  }
+
+  if (kind === "encoding") {
+    var mode = "base64";
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-encoding-tab]"));
+    var setMode = function (next) {
+      mode = next;
+      tabs.forEach(function (tab) {
+        var active = tab.getAttribute("data-encoding-tab") === mode;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.className = active ? "btn btn-primary" : "btn btn-ghost-dark";
+        if (active) $("encPanel").setAttribute("aria-labelledby", tab.id);
+      });
+      $("encInputLabel").textContent = mode === "base64"
+        ? "Text or Base64 to convert" : "Text or URL encoded value to convert";
+      $("encMsg").textContent = "";
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { setMode(tab.getAttribute("data-encoding-tab")); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        setMode(next.getAttribute("data-encoding-tab"));
+        next.focus();
+      });
+    });
+    var runEncoding = function (action) {
+      var input = $("encInput").value;
+      var out = $("encOutput"), msg = $("encMsg");
+      if (!input) {
+        out.value = "";
+        msg.textContent = "Type or paste something first.";
+        msg.className = "form-error";
+        return;
+      }
+      try {
+        if (mode === "base64") {
+          out.value = action === "encode" ? base64Encode(input) : base64Decode(input);
+        } else {
+          out.value = action === "encode" ? urlEncode(input) : urlDecode(input);
+        }
+        msg.textContent = (mode === "base64" ? "Base64 " : "URL ") +
+          (action === "encode" ? "encoding" : "decoding") + " done.";
+        msg.className = "form-success";
+      } catch (e) {
+        out.value = "";
+        msg.textContent = mode === "url" && action === "decode"
+          ? "That is not valid URL encoding. Check for a percent sign that is not followed by two hex digits."
+          : e.message;
+        msg.className = "form-error";
+      }
+    };
+    $("encEncode").addEventListener("click", function () { runEncoding("encode"); });
+    $("encDecode").addEventListener("click", function () { runEncoding("decode"); });
+    setMode("base64");
+  }
+
+  if (kind === "timestamp") {
+    var copyRows = function (pairs) {
+      return '<table class="result-table"><tbody>' + pairs.map(function (p) {
+        return "<tr><th scope=\"row\">" + esc(p[0]) + "</th><td>" + esc(p[1]) +
+          '</td><td><button class="btn btn-ghost-dark" type="button" data-ts-copy="' +
+          esc(p[1]) + '">Copy</button></td></tr>';
+      }).join("") + "</tbody></table>";
+    };
+    var wireCopyButtons = function (container) {
+      container.querySelectorAll("[data-ts-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          copyText(btn.getAttribute("data-ts-copy"), btn);
+        });
+      });
+    };
+    var runEpoch = function () {
+      var raw = $("tsEpoch").value.trim();
+      var out = $("tsEpochOut");
+      if (!/^-?\d+(\.\d+)?$/.test(raw)) {
+        out.innerHTML = '<p class="form-error">Enter a number, like 1700000000 for seconds or 1700000000000 for milliseconds.</p>';
+        return;
+      }
+      var r = epochToParts(Number(raw), $("tsUnit").value);
+      if (!r) {
+        out.innerHTML = '<p class="form-error">That value is outside the range a date can hold. Check the number and the unit.</p>';
+        return;
+      }
+      out.innerHTML = "<p class=\"muted\">Read as " + esc(r.unit) + ".</p>" + copyRows([
+        ["Your local time", r.local],
+        ["UTC", r.utc],
+        ["ISO format", r.iso],
+        ["Epoch seconds", String(r.seconds)],
+        ["Epoch milliseconds", String(r.milliseconds)]
+      ]);
+      wireCopyButtons(out);
+    };
+    $("tsEpochForm").addEventListener("submit", function (e) { e.preventDefault(); runEpoch(); });
+    $("tsUnit").addEventListener("change", function () {
+      if ($("tsEpoch").value.trim()) runEpoch();
+    });
+    $("tsNow").addEventListener("click", function () {
+      $("tsEpoch").value = String(Math.floor(Date.now() / 1000));
+      $("tsUnit").value = "seconds";
+      runEpoch();
+    });
+    $("tsDateForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = $("tsDateOut");
+      var value = $("tsDate").value;
+      var d = value ? new Date(value) : null;
+      if (!d || isNaN(d.getTime())) {
+        out.innerHTML = '<p class="form-error">Pick a date and time first.</p>';
+        return;
+      }
+      out.innerHTML = copyRows([
+        ["Epoch seconds", String(Math.floor(d.getTime() / 1000))],
+        ["Epoch milliseconds", String(d.getTime())],
+        ["ISO format (UTC)", d.toISOString()]
+      ]);
+      wireCopyButtons(out);
+    });
+  }
+
+  function wireSearch(inputId, countId, rowAttr, sectionAttr, noun) {
+    var input = $(inputId);
+    var rowEls = Array.prototype.slice.call(document.querySelectorAll("[" + rowAttr + "]"));
+    var count = $(countId);
+    var filter = function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rowEls.forEach(function (row) {
+        var hit = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+        row.style.display = hit ? "" : "none";
+        if (hit) shown++;
+      });
+      if (sectionAttr) {
+        document.querySelectorAll("[" + sectionAttr + "]").forEach(function (section) {
+          var any = Array.prototype.some.call(
+            section.querySelectorAll("[" + rowAttr + "]"),
+            function (row) { return row.style.display !== "none"; });
+          section.style.display = any ? "" : "none";
+        });
+      }
+      count.textContent = shown + " of " + rowEls.length + " " + noun + " shown";
+    };
+    input.addEventListener("input", filter);
+    filter();
+  }
+
+  if (kind === "httpstatus") {
+    wireSearch("httpSearch", "httpCount", "data-http-row", "data-http-section", "status codes");
+  }
+
+  if (kind === "eventids") {
+    wireSearch("eventSearch", "eventCount", "data-event-row", null, "events");
+  }
+
+  if (kind === "diff") {
+    $("diffCompare").addEventListener("click", function () {
+      var r = diffLines($("diffOriginal").value, $("diffChanged").value,
+        { ignoreWhitespace: $("diffIgnoreWs").checked });
+      var msg = $("diffMsg"), out = $("diffOut");
+      if (r.error) {
+        msg.textContent = r.error;
+        msg.className = "form-error";
+        out.innerHTML = "";
+        return;
+      }
+      msg.textContent = r.added + " added, " + r.removed + " removed, " +
+        r.unchanged + " unchanged.";
+      msg.className = "form-success";
+      if (!r.ops.length) {
+        out.innerHTML = '<p class="muted">Both sides are empty, so there is nothing to compare.</p>';
+        return;
+      }
+      out.innerHTML = '<div class="diff-lines">' + r.ops.map(function (op) {
+        var sign = op.type === "add" ? "+ " : op.type === "remove" ? "- " : "  ";
+        var cls = op.type === "add" ? "diff-add" : op.type === "remove" ? "diff-remove" : "diff-same";
+        return '<div class="' + cls + '">' + esc(sign + op.text) + "</div>";
+      }).join("") + "</div>";
+    });
   }
 })();

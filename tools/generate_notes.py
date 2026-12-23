@@ -53,7 +53,7 @@ def commands_in(fix):
     return cmds
 
 
-def head(title, description, canonical, prefix):
+def head(title, description, canonical, prefix, extra=""):
     t = html.escape(title)
     d = html.escape(description[:160])
     return f"""<!DOCTYPE html>
@@ -73,6 +73,8 @@ def head(title, description, canonical, prefix):
 <meta name="twitter:image" content="{SITE}/img/favicon.png">
 <meta property="og:image:alt" content="NoteDesk logo">
 <link rel="icon" type="image/png" href="{prefix}img/favicon.png">
+<link rel="manifest" href="{prefix}manifest.json">
+<meta name="theme-color" content="#062a2a">{extra}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
@@ -180,7 +182,13 @@ def note_page(note, notes):
         </div>
       </section>"""
 
-    return head(f"{note['title']} | NoteDesk", plain(note["problem"]), canonical, prefix) + header(prefix, "notes") + f"""<main id="main">
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                  {"@type": "ListItem", "position": 2, "name": "Notes", "item": SITE + "/notes.html"},
+                  {"@type": "ListItem", "position": 3, "name": note["title"], "item": canonical}]}
+    extra = "\n<script type=\"application/ld+json\">" + json.dumps(crumbs) + "</script>"
+    return head(f"{note['title']} | NoteDesk", plain(note["problem"]), canonical, prefix, extra) + header(prefix, "notes") + f"""<main id="main">
   <section class="note-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../notes.html">Notes</a> <span aria-hidden="true">/</span> <a href="../notes.html?category={note['category']}">{html.escape(cat)}</a></nav>
