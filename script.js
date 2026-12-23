@@ -32,7 +32,7 @@
   /* Analytics (GoatCounter, privacy friendly, no cookies).
      Set GOATCOUNTER_CODE to your GoatCounter site code to enable.
      While it is empty, nothing is loaded and no requests are made. */
-  var GOATCOUNTER_CODE = "";
+  var GOATCOUNTER_CODE = "notedesk";
   if (GOATCOUNTER_CODE) {
     var gc = document.createElement("script");
     gc.async = true;
