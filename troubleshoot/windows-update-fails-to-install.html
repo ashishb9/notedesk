@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Update fails to install with an error code | NoteDesk</title>
+<meta name="description" content="Resolve Windows Update install errors by checking the code, freeing space, repairing files and retrying cleanly.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/windows-update-fails-to-install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Windows Update fails to install with an error code | NoteDesk">
+<meta property="og:description" content="Resolve Windows Update install errors by checking the code, freeing space, repairing files and retrying cleanly.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/windows-update-fails-to-install.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Windows Update fails to install with an error code | NoteDesk">
+<meta name="twitter:description" content="Resolve Windows Update install errors by checking the code, freeing space, repairing files and retrying cleanly.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Windows Update fails to install with an error code", "item": "https://notedeskapp.com/troubleshoot/windows-update-fails-to-install.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Windows Update fails to install with an error code", "description": "Resolve Windows Update install errors by checking the code, freeing space, repairing files and retrying cleanly.", "step": [{"@type": "HowToStep", "position": 1, "name": "Record the exact error", "text": "Open Settings > Windows Update > Update history and note the KB number and error code. Codes point to different causes, so do not guess from the failure message alone."}, {"@type": "HowToStep", "position": 2, "name": "Free space and disconnect extras", "text": "Keep 20 GB free on C:. Unplug USB drives, docks and SD cards that are not needed, as they can confuse drive letter assignment during setup."}, {"@type": "HowToStep", "position": 3, "name": "Restart and retry once", "text": "Restart, then Settings > Windows Update > Check for updates. Install only the failed update if optional updates are also listed."}, {"@type": "HowToStep", "position": 4, "name": "Run the troubleshooter", "text": "Settings > System > Troubleshoot > Other troubleshooters > Windows Update > Run. Restart afterwards even if it reports no changes."}, {"@type": "HowToStep", "position": 5, "name": "Repair the component store", "text": "Run DISM and SFC in an admin Terminal, in that order. Restart when both finish."}, {"@type": "HowToStep", "position": 6, "name": "Reset update components", "text": "Stop wuauserv, bits and cryptsvc, rename SoftwareDistribution and catroot2, then start the services again. Retry the update."}, {"@type": "HowToStep", "position": 7, "name": "Check setup logs", "text": "Open C:\\Windows\\Logs\\CBS\\CBS.log and C:\\$WINDOWS.~BT\\Sources\\Panther\\setuperr.log if present. Search for the error code and note the failing package name."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I keep retrying the same update?", "acceptedAnswer": {"@type": "Answer", "text": "One retry after a restart is sensible. Repeated retries without a change usually fail the same way and waste time."}}, {"@type": "Question", "name": "Can antivirus cause install failures?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Some endpoint tools block servicing writes. On a work PC, ask IT before disabling any protection."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Windows</nav>
+    <h1>Windows Update fails to install with an error code</h1>
+    <p class="lede">Resolve Windows Update install errors by checking the code, freeing space, repairing files and retrying cleanly.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Update downloads then fails with 0x800f0922 or similar</li><li>PC rolls back changes after restart</li><li>Same KB fails every day</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Insufficient space in the system reserved partition</li><li>Corrupt component store or pending servicing operation</li><li>Third party antivirus blocking servicing</li><li>Driver or firmware incompatibility</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Record the exact error</h3></label>
+          <p>Open Settings &gt; Windows Update &gt; Update history and note the KB number and error code. Codes point to different causes, so do not guess from the failure message alone.</p><p class="step-check"><strong>Check:</strong> You have the KB number, code and date of the failed attempt.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Free space and disconnect extras</h3></label>
+          <p>Keep 20 GB free on C:. Unplug USB drives, docks and SD cards that are not needed, as they can confuse drive letter assignment during setup.</p><p class="step-check"><strong>Check:</strong> Storage shows enough space and only essential devices remain.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Restart and retry once</h3></label>
+          <p>Restart, then Settings &gt; Windows Update &gt; Check for updates. Install only the failed update if optional updates are also listed.</p><p class="step-check"><strong>Check:</strong> Update either installs or fails again with the same code.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Run the troubleshooter</h3></label>
+          <p>Settings &gt; System &gt; Troubleshoot &gt; Other troubleshooters &gt; Windows Update &gt; Run. Restart afterwards even if it reports no changes.</p><p class="step-check"><strong>Check:</strong> Troubleshooter result is recorded.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Repair the component store</h3></label>
+          <p>Run DISM and SFC in an admin Terminal, in that order. Restart when both finish.</p><div class="terminal"><code>DISM /Online /Cleanup-Image /RestoreHealth; sfc /scannow</code><button class="copy-btn" type="button" data-copy="DISM /Online /Cleanup-Image /RestoreHealth; sfc /scannow">Copy</button></div><div class="callout guide-callout"><p><strong>Careful:</strong> Admin rights required. Do not shut down during servicing.</p></div><p class="step-check"><strong>Check:</strong> DISM reports restore completed and SFC reports no integrity violations or repairs made.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Reset update components</h3></label>
+          <p>Stop wuauserv, bits and cryptsvc, rename SoftwareDistribution and catroot2, then start the services again. Retry the update.</p><div class="terminal"><code>net stop wuauserv; net stop bits; net stop cryptsvc; Rename-Item C:\Windows\SoftwareDistribution SoftwareDistribution.old; Rename-Item C:\Windows\System32\catroot2 catroot2.old; net start cryptsvc; net start bits; net start wuauserv</code><button class="copy-btn" type="button" data-copy="net stop wuauserv; net stop bits; net stop cryptsvc; Rename-Item C:\Windows\SoftwareDistribution SoftwareDistribution.old; Rename-Item C:\Windows\System32\catroot2 catroot2.old; net start cryptsvc; net start bits; net start wuauserv">Copy</button></div><div class="callout guide-callout"><p><strong>Careful:</strong> Admin rights required. Rename rather than delete so you can undo the change.</p></div><p class="step-check"><strong>Check:</strong> Fresh folders are created and the download restarts.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Check setup logs</h3></label>
+          <p>Open C:\Windows\Logs\CBS\CBS.log and C:\$WINDOWS.~BT\Sources\Panther\setuperr.log if present. Search for the error code and note the failing package name.</p><p class="step-check"><strong>Check:</strong> You can name the failing package or driver for escalation.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if rollback repeats, the error is 0x800f0922 on a managed device, or BitLocker is involved. Provide KB number, error code, CBS log excerpt, Windows build and free space.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Should I keep retrying the same update?</h3><p>One retry after a restart is sensible. Repeated retries without a change usually fail the same way and waste time.</p><h3>Can antivirus cause install failures?</h3><p>Yes. Some endpoint tools block servicing writes. On a work PC, ask IT before disabling any protection.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="blue-screen-of-death.html"><h3>Blue screen of death (BSOD) on Windows</h3><p>Diagnose Windows blue screens by reading the stop code, checking recent drivers, memory and disk health.</p></a><a class="related-card" href="windows-slow-startup.html"><h3>Windows slow to start up or log in</h3><p>Speed up slow Windows startup by trimming startup apps, checking disk health and finding slow services.</p></a><a class="related-card" href="disk-full-c-drive.html"><h3>C drive full on Windows</h3><p>Free space safely when the C drive is full, using Storage settings, cleanup tools and large folder checks.</p></a><a class="related-card" href="windows-search-not-working.html"><h3>Windows Search not working or no results</h3><p>Fix Windows Search showing no results by restarting the service, rebuilding the index and checking settings.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/powershell-command-builder.html"><h3>PowerShell Command Builder</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

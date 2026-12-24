@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chrome pages will not load | NoteDesk</title>
+<meta name="description" content="Troubleshoot Chrome pages that will not load, from connection checks and DNS to extensions, proxy settings and site errors.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/chrome-pages-not-loading.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Chrome pages will not load | NoteDesk">
+<meta property="og:description" content="Troubleshoot Chrome pages that will not load, from connection checks and DNS to extensions, proxy settings and site errors.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/chrome-pages-not-loading.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chrome pages will not load | NoteDesk">
+<meta name="twitter:description" content="Troubleshoot Chrome pages that will not load, from connection checks and DNS to extensions, proxy settings and site errors.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Chrome pages will not load", "item": "https://notedeskapp.com/troubleshoot/chrome-pages-not-loading.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Chrome pages will not load", "description": "Troubleshoot Chrome pages that will not load, from connection checks and DNS to extensions, proxy settings and site errors.", "step": [{"@type": "HowToStep", "position": 1, "name": "Read the exact error", "text": "Reload the page with Ctrl+R and copy the error code shown, such as ERR_NAME_NOT_RESOLVED or ERR_CERT_DATE_INVALID. The code points to DNS, connection or certificate causes."}, {"@type": "HowToStep", "position": 2, "name": "Test another site and another browser", "text": "Open a well known site in Chrome, then open the failing site in Edge. This separates a Chrome problem from a network or website problem."}, {"@type": "HowToStep", "position": 3, "name": "Check connection, date and time", "text": "Confirm Wi-Fi or Ethernet is connected in Settings, Network and internet. Then open Settings, Time and language, Date and time and turn on Set time automatically."}, {"@type": "HowToStep", "position": 4, "name": "Restart Chrome and clear cache", "text": "Close Chrome fully, reopen it, then clear Cached images and files at chrome://settings/clearBrowserData for All time. Reload the failing page."}, {"@type": "HowToStep", "position": 5, "name": "Flush the DNS cache", "text": "Open Windows Terminal or Command Prompt and run the command, then reload the page. This clears stored name lookups that may be stale."}, {"@type": "HowToStep", "position": 6, "name": "Turn off extensions and VPN", "text": "Disable extensions at chrome://extensions and disconnect any VPN, then test again. Re-enable one at a time to find a blocker."}, {"@type": "HowToStep", "position": 7, "name": "Check proxy settings", "text": "Open Settings, Network and internet, Proxy. On a home network, Automatically detect settings is normally on and manual proxy is off unless IT gave you proxy details."}, {"@type": "HowToStep", "position": 8, "name": "Reset Chrome settings as a last step", "text": "Open chrome://settings/reset and choose Restore settings to their original defaults. Bookmarks and passwords are kept, but extensions are disabled and startup pages reset."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does ERR_NAME_NOT_RESOLVED mean?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome could not turn the site name into an IP address, which usually means a DNS or connection problem rather than a broken page."}}, {"@type": "Question", "name": "Why does one site fail while others load?", "acceptedAnswer": {"@type": "Answer", "text": "That site may be down, blocked by an extension or firewall, or have a certificate problem. Test it in Edge and on another network to narrow it down."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Browser</nav>
+    <h1>Chrome pages will not load</h1>
+    <p class="lede">Troubleshoot Chrome pages that will not load, from connection checks and DNS to extensions, proxy settings and site errors.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Pages show ERR_NAME_NOT_RESOLVED, ERR_CONNECTION_TIMED_OUT or a blank screen</li><li>Some sites load while others never finish</li><li>Other apps may work while Chrome cannot load anything</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>No internet connection or a DNS failure</li><li>A bad extension, proxy or VPN setting</li><li>Corrupt cache or wrong date and time causing certificate errors</li><li>The website itself is down or blocking the network</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Read the exact error</h3></label>
+          <p>Reload the page with Ctrl+R and copy the error code shown, such as ERR_NAME_NOT_RESOLVED or ERR_CERT_DATE_INVALID. The code points to DNS, connection or certificate causes.</p><p class="step-check"><strong>Check:</strong> Note the code and the site address before changing settings.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Test another site and another browser</h3></label>
+          <p>Open a well known site in Chrome, then open the failing site in Edge. This separates a Chrome problem from a network or website problem.</p><p class="step-check"><strong>Check:</strong> If Edge also fails, treat it as network or site related, not Chrome settings.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check connection, date and time</h3></label>
+          <p>Confirm Wi-Fi or Ethernet is connected in Settings, Network and internet. Then open Settings, Time and language, Date and time and turn on Set time automatically.</p><p class="step-check"><strong>Check:</strong> Wrong date or time causes certificate errors on secure sites.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Restart Chrome and clear cache</h3></label>
+          <p>Close Chrome fully, reopen it, then clear Cached images and files at chrome://settings/clearBrowserData for All time. Reload the failing page.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Tick only cached files first. Clearing cookies signs you out of sites.</p></div>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Flush the DNS cache</h3></label>
+          <p>Open Windows Terminal or Command Prompt and run the command, then reload the page. This clears stored name lookups that may be stale.</p><div class="terminal"><code>ipconfig /flushdns</code><button class="copy-btn" type="button" data-copy="ipconfig /flushdns">Copy</button></div><p class="step-check"><strong>Check:</strong> The command reports the DNS Resolver Cache was successfully flushed.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Turn off extensions and VPN</h3></label>
+          <p>Disable extensions at chrome://extensions and disconnect any VPN, then test again. Re-enable one at a time to find a blocker.</p><p class="step-check"><strong>Check:</strong> If pages load with the VPN off, the VPN or its DNS is the cause.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Check proxy settings</h3></label>
+          <p>Open Settings, Network and internet, Proxy. On a home network, Automatically detect settings is normally on and manual proxy is off unless IT gave you proxy details.</p><div class="callout guide-callout"><p><strong>Careful:</strong> On a work device, do not remove a proxy IT configured. Note the setting and ask IT first.</p></div>
+        </li>
+<li class="fix-step" id="step-8">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">8</span><h3>Reset Chrome settings as a last step</h3></label>
+          <p>Open chrome://settings/reset and choose Restore settings to their original defaults. Bookmarks and passwords are kept, but extensions are disabled and startup pages reset.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Reset also clears cookies and site permissions, so you will sign in to sites again.</p></div>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if no browser loads pages on the work network, or if a work site fails only on the company VPN. Provide the error code, site address, time of failure and whether Edge failed too.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>What does ERR_NAME_NOT_RESOLVED mean?</h3><p>Chrome could not turn the site name into an IP address, which usually means a DNS or connection problem rather than a broken page.</p><h3>Why does one site fail while others load?</h3><p>That site may be down, blocked by an extension or firewall, or have a certificate problem. Test it in Edge and on another network to narrow it down.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="edge-not-opening.html"><h3>Microsoft Edge will not open</h3><p>Fix Microsoft Edge not opening, crashing on launch or showing a blank window with repair, profile and update checks.</p></a><a class="related-card" href="browser-redirects-to-ads.html"><h3>Browser keeps redirecting to ads</h3><p>Stop browser redirects to ad pages by removing rogue extensions, checking notifications, search settings, hosts file and malware.</p></a><a class="related-card" href="cookies-blocked-login-loop.html"><h3>Login loop because cookies are blocked</h3><p>Fix sign-in loops caused by blocked cookies, third party cookie settings, site data corruption and browser privacy settings.</p></a><a class="related-card" href="chrome-slow-or-freezing.html"><h3>Chrome is slow or freezing</h3><p>Fix Chrome slowness and freezing by checking tabs, extensions, cache, hardware acceleration and profile problems in a safe order.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/dns-lookup.html"><h3>DNS Record Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/http-status-codes.html"><h3>HTTP Status Codes Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/certificate-expiry-checker.html"><h3>Certificate Expiry Checker</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

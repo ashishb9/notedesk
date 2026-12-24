@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue screen of death (BSOD) on Windows | NoteDesk</title>
+<meta name="description" content="Diagnose Windows blue screens by reading the stop code, checking recent drivers, memory and disk health.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/blue-screen-of-death.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Blue screen of death (BSOD) on Windows | NoteDesk">
+<meta property="og:description" content="Diagnose Windows blue screens by reading the stop code, checking recent drivers, memory and disk health.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/blue-screen-of-death.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Blue screen of death (BSOD) on Windows | NoteDesk">
+<meta name="twitter:description" content="Diagnose Windows blue screens by reading the stop code, checking recent drivers, memory and disk health.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Blue screen of death (BSOD) on Windows", "item": "https://notedeskapp.com/troubleshoot/blue-screen-of-death.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Blue screen of death (BSOD) on Windows", "description": "Diagnose Windows blue screens by reading the stop code, checking recent drivers, memory and disk health.", "step": [{"@type": "HowToStep", "position": 1, "name": "Note the stop code", "text": "Photograph the screen. Record the stop code such as MEMORY_MANAGEMENT or IRQL_NOT_LESS_OR_EQUAL and any driver file named, for example nvlddmkm.sys."}, {"@type": "HowToStep", "position": 2, "name": "Remove recent changes", "text": "If crashes started after a driver, update or new hardware, undo that change first. Settings > Windows Update > Update history > Uninstall updates for a recent KB."}, {"@type": "HowToStep", "position": 3, "name": "Check Event Viewer", "text": "Open Event Viewer > Windows Logs > System and filter for BugCheck and Kernel-Power. Note times and whether crashes cluster around sleep, docking or a specific app."}, {"@type": "HowToStep", "position": 4, "name": "Update key drivers from the maker", "text": "Install chipset, display and network drivers from the PC or component maker, not a driver updater tool. Restart after each major driver."}, {"@type": "HowToStep", "position": 5, "name": "Test memory", "text": "Search Windows Memory Diagnostic, choose Restart now and check for problems. Let both passes finish. Errors mean a RAM module or slot needs attention."}, {"@type": "HowToStep", "position": 6, "name": "Check disk and system files", "text": "Run a disk scan and SFC from an admin Terminal. Back up important files before any disk repair on a drive that is clicking or disappearing."}, {"@type": "HowToStep", "position": 7, "name": "Use Safe Mode to isolate", "text": "Hold Shift while choosing Restart, then Troubleshoot > Advanced options > Startup Settings > Safe Mode with Networking. If crashes stop in Safe Mode, a third party driver or service is likely."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where are crash dumps stored?", "acceptedAnswer": {"@type": "Answer", "text": "Small dumps are usually in C:\\Windows\\Minidump. Do not delete them before IT or support has seen them."}}, {"@type": "Question", "name": "Is one blue screen serious?", "acceptedAnswer": {"@type": "Answer", "text": "A single crash after a driver change can be a one off. Repeated crashes, data loss or boot failures need investigation."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Windows</nav>
+    <h1>Blue screen of death (BSOD) on Windows</h1>
+    <p class="lede">Diagnose Windows blue screens by reading the stop code, checking recent drivers, memory and disk health.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>PC restarts to a blue screen with a stop code</li><li>Crashes during boot, gaming or docking</li><li>Event Viewer shows BugCheck 1001</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Faulty or outdated driver, often display or network</li><li>Failing RAM or storage drive</li><li>Overheating or unstable overclock</li><li>Corrupt system files or recent update</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Note the stop code</h3></label>
+          <p>Photograph the screen. Record the stop code such as MEMORY_MANAGEMENT or IRQL_NOT_LESS_OR_EQUAL and any driver file named, for example nvlddmkm.sys.</p><p class="step-check"><strong>Check:</strong> You have the exact code and named file if shown.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Remove recent changes</h3></label>
+          <p>If crashes started after a driver, update or new hardware, undo that change first. Settings &gt; Windows Update &gt; Update history &gt; Uninstall updates for a recent KB.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Uninstalling a security update leaves a gap. Reinstall a fixed version promptly and tell IT on a work device.</p></div><p class="step-check"><strong>Check:</strong> Crash frequency drops or stops after removal.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check Event Viewer</h3></label>
+          <p>Open Event Viewer &gt; Windows Logs &gt; System and filter for BugCheck and Kernel-Power. Note times and whether crashes cluster around sleep, docking or a specific app.</p><p class="step-check"><strong>Check:</strong> You can link crashes to a trigger or confirm they are random.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Update key drivers from the maker</h3></label>
+          <p>Install chipset, display and network drivers from the PC or component maker, not a driver updater tool. Restart after each major driver.</p><p class="step-check"><strong>Check:</strong> Device Manager shows new driver dates with no warning icons.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Test memory</h3></label>
+          <p>Search Windows Memory Diagnostic, choose Restart now and check for problems. Let both passes finish. Errors mean a RAM module or slot needs attention.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Save work first. The PC restarts and is unusable during the test.</p></div><p class="step-check"><strong>Check:</strong> Diagnostic completes with no errors, or errors are recorded for a warranty claim.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check disk and system files</h3></label>
+          <p>Run a disk scan and SFC from an admin Terminal. Back up important files before any disk repair on a drive that is clicking or disappearing.</p><div class="terminal"><code>chkdsk C: /scan; sfc /scannow</code><button class="copy-btn" type="button" data-copy="chkdsk C: /scan; sfc /scannow">Copy</button></div><div class="callout guide-callout"><p><strong>Careful:</strong> Admin rights required. If the drive reports bad sectors, back up first and plan replacement.</p></div><p class="step-check"><strong>Check:</strong> Scans complete and report health or specific repairs.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Use Safe Mode to isolate</h3></label>
+          <p>Hold Shift while choosing Restart, then Troubleshoot &gt; Advanced options &gt; Startup Settings &gt; Safe Mode with Networking. If crashes stop in Safe Mode, a third party driver or service is likely.</p><p class="step-check"><strong>Check:</strong> You know whether the fault follows Windows itself or added software.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT or the vendor if crashes continue in Safe Mode, memory tests fail, or the drive reports errors. Provide stop codes, minidump files from C:\Windows\Minidump, recent changes and test results.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Where are crash dumps stored?</h3><p>Small dumps are usually in C:\Windows\Minidump. Do not delete them before IT or support has seen them.</p><h3>Is one blue screen serious?</h3><p>A single crash after a driver change can be a one off. Repeated crashes, data loss or boot failures need investigation.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="windows-slow-startup.html"><h3>Windows slow to start up or log in</h3><p>Speed up slow Windows startup by trimming startup apps, checking disk health and finding slow services.</p></a><a class="related-card" href="disk-full-c-drive.html"><h3>C drive full on Windows</h3><p>Free space safely when the C drive is full, using Storage settings, cleanup tools and large folder checks.</p></a><a class="related-card" href="windows-search-not-working.html"><h3>Windows Search not working or no results</h3><p>Fix Windows Search showing no results by restarting the service, rebuilding the index and checking settings.</p></a><a class="related-card" href="start-menu-not-opening.html"><h3>Start menu not opening on Windows</h3><p>Fix a Start menu that will not open by restarting Explorer, re-registering shell apps and checking updates.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/powershell-command-builder.html"><h3>PowerShell Command Builder</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

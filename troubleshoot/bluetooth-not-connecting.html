@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluetooth device will not connect | NoteDesk</title>
+<meta name="description" content="Fix Bluetooth pairing and connection failures by checking pairing mode, removing old pairings, services, drivers and interference.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/bluetooth-not-connecting.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Bluetooth device will not connect | NoteDesk">
+<meta property="og:description" content="Fix Bluetooth pairing and connection failures by checking pairing mode, removing old pairings, services, drivers and interference.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/bluetooth-not-connecting.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bluetooth device will not connect | NoteDesk">
+<meta name="twitter:description" content="Fix Bluetooth pairing and connection failures by checking pairing mode, removing old pairings, services, drivers and interference.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Bluetooth device will not connect", "item": "https://notedeskapp.com/troubleshoot/bluetooth-not-connecting.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Bluetooth device will not connect", "description": "Fix Bluetooth pairing and connection failures by checking pairing mode, removing old pairings, services, drivers and interference.", "step": [{"@type": "HowToStep", "position": 1, "name": "Charge and wake the device", "text": "Charge headphones, mice and keyboards, then turn them off and on. Many devices stop advertising when the battery is low."}, {"@type": "HowToStep", "position": 2, "name": "Put it in pairing mode properly", "text": "Hold the pairing button until the light blinks rapidly or a voice prompt plays. Being switched on is not the same as pairing mode for most headsets."}, {"@type": "HowToStep", "position": 3, "name": "Check Windows Bluetooth is on", "text": "Open Settings, Bluetooth and devices and confirm Bluetooth is on and airplane mode is off in quick settings, Win+A."}, {"@type": "HowToStep", "position": 4, "name": "Remove the old pairing", "text": "In Settings, Bluetooth and devices, open the device menu and choose Remove device. Then choose Add device and pair it fresh."}, {"@type": "HowToStep", "position": 5, "name": "Disconnect it from other devices", "text": "Headphones and mice often stay connected to a phone or another laptop. Turn Bluetooth off there or disconnect, then pair with this PC."}, {"@type": "HowToStep", "position": 6, "name": "Restart the Bluetooth service", "text": "Press Win+R, run services.msc, find Bluetooth Support Service, right click and choose Restart. Set startup type to Automatic if it is disabled."}, {"@type": "HowToStep", "position": 7, "name": "Update or reinstall the Bluetooth driver", "text": "In Device Manager expand Bluetooth, right click the adapter, choose Update driver, then Search automatically. Restart after any install."}, {"@type": "HowToStep", "position": 8, "name": "Reduce interference and distance", "text": "Move within two metres, away from USB 3 hubs and microwaves, and test. USB 3 devices are a known source of 2.4 GHz interference."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does it connect to my phone instead of my laptop?", "acceptedAnswer": {"@type": "Answer", "text": "Many devices reconnect to the last host automatically. Disconnect on the phone or use the device multipoint switch, if it has one."}}, {"@type": "Question", "name": "What pairing code do I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Most modern devices need no code. Older keyboards may show a code to type and confirm with Enter. Common defaults are 0000 or 1234 only if the manual says so."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Hardware</nav>
+    <h1>Bluetooth device will not connect</h1>
+    <p class="lede">Fix Bluetooth pairing and connection failures by checking pairing mode, removing old pairings, services, drivers and interference.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Device does not appear in the Bluetooth list</li><li>Pairing fails or asks for a code repeatedly</li><li>Device connects then drops within minutes</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Device not in pairing mode or already paired elsewhere</li><li>Old corrupt pairing record in Windows</li><li>Bluetooth radio off, in airplane mode or driver fault</li><li>Low battery or wireless interference</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Charge and wake the device</h3></label>
+          <p>Charge headphones, mice and keyboards, then turn them off and on. Many devices stop advertising when the battery is low.</p><p class="step-check"><strong>Check:</strong> The device light should blink in its pairing pattern. Check its manual for the pattern.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Put it in pairing mode properly</h3></label>
+          <p>Hold the pairing button until the light blinks rapidly or a voice prompt plays. Being switched on is not the same as pairing mode for most headsets.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check Windows Bluetooth is on</h3></label>
+          <p>Open Settings, Bluetooth and devices and confirm Bluetooth is on and airplane mode is off in quick settings, Win+A.</p><p class="step-check"><strong>Check:</strong> Other known devices should show as connected or paired.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Remove the old pairing</h3></label>
+          <p>In Settings, Bluetooth and devices, open the device menu and choose Remove device. Then choose Add device and pair it fresh.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Removing a pairing means you must pair again on this PC. It does not affect pairings on your phone.</p></div>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Disconnect it from other devices</h3></label>
+          <p>Headphones and mice often stay connected to a phone or another laptop. Turn Bluetooth off there or disconnect, then pair with this PC.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Restart the Bluetooth service</h3></label>
+          <p>Press Win+R, run services.msc, find Bluetooth Support Service, right click and choose Restart. Set startup type to Automatic if it is disabled.</p><div class="callout guide-callout"><p><strong>Careful:</strong> On managed devices this may need admin rights. If access is denied, note it for IT.</p></div>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Update or reinstall the Bluetooth driver</h3></label>
+          <p>In Device Manager expand Bluetooth, right click the adapter, choose Update driver, then Search automatically. Restart after any install.</p>
+        </li>
+<li class="fix-step" id="step-8">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">8</span><h3>Reduce interference and distance</h3></label>
+          <p>Move within two metres, away from USB 3 hubs and microwaves, and test. USB 3 devices are a known source of 2.4 GHz interference.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if Bluetooth is missing from Settings entirely or the adapter shows errors in Device Manager. Provide the device model, Windows version and whether it pairs with a phone.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why does it connect to my phone instead of my laptop?</h3><p>Many devices reconnect to the last host automatically. Disconnect on the phone or use the device multipoint switch, if it has one.</p><h3>What pairing code do I enter?</h3><p>Most modern devices need no code. Older keyboards may show a code to type and confirm with Enter. Common defaults are 0000 or 1234 only if the manual says so.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="keyboard-not-working.html"><h3>Keyboard is not working</h3><p>Troubleshoot a keyboard that does not type, from connection and batteries to filter keys, drivers and on-screen keyboard checks.</p></a><a class="related-card" href="mouse-not-working.html"><h3>Mouse is not working</h3><p>Fix a mouse that does not move, click or scroll by checking batteries, receiver, surface, pointer settings and drivers.</p></a><a class="related-card" href="laptop-not-charging.html"><h3>Laptop is not charging</h3><p>Troubleshoot a laptop that will not charge, from adapter and cable checks to battery reports, charge limits and port faults.</p></a><a class="related-card" href="laptop-overheating-fan-loud.html"><h3>Laptop is overheating and fan is loud</h3><p>Reduce laptop overheating and loud fans by checking vents, workload, power settings, updates and thermal paste or dust problems.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/mac-address-tools.html"><h3>MAC Address Formatter and Generator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/mac-vendor-lookup.html"><h3>MAC Address Vendor Lookup</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

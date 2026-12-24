@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi network not showing up in the list | NoteDesk</title>
+<meta name="description" content="Your Wi-Fi name is missing from the list while others appear. Check radio switches, bands, hidden SSID and driver state.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/wifi-network-not-showing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Wi-Fi network not showing up in the list | NoteDesk">
+<meta property="og:description" content="Your Wi-Fi name is missing from the list while others appear. Check radio switches, bands, hidden SSID and driver state.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/wifi-network-not-showing.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wi-Fi network not showing up in the list | NoteDesk">
+<meta name="twitter:description" content="Your Wi-Fi name is missing from the list while others appear. Check radio switches, bands, hidden SSID and driver state.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Wi-Fi network not showing up in the list", "item": "https://notedeskapp.com/troubleshoot/wifi-network-not-showing.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Wi-Fi network not showing up in the list", "description": "Your Wi-Fi name is missing from the list while others appear. Check radio switches, bands, hidden SSID and driver state.", "step": [{"@type": "HowToStep", "position": 1, "name": "Check flight mode and the Wi-Fi toggle", "text": "Open Settings, Network and internet. Turn Flight mode off and Wi-Fi on. On some laptops also check for a physical wireless switch or an Fn key with a wireless icon."}, {"@type": "HowToStep", "position": 2, "name": "Confirm the router is broadcasting", "text": "Check the router Wi-Fi light is on. On a phone, see whether your network name appears. If no device sees it, restart the router by unplugging power for 30 seconds."}, {"@type": "HowToStep", "position": 3, "name": "Check band compatibility", "text": "If the router name ends in 5G or 5 GHz, an older laptop with a 2.4 GHz only adapter cannot see it. Enable the 2.4 GHz network in the router settings or use the other network name."}, {"@type": "HowToStep", "position": 4, "name": "Connect to a hidden network manually", "text": "If the SSID is hidden, go to Settings, Network and internet, Wi-Fi, Manage known networks, Add network. Enter the exact name, security type and password. Names are case sensitive."}, {"@type": "HowToStep", "position": 5, "name": "Check the adapter in Device Manager", "text": "Open Device Manager, Network adapters. If your Wi-Fi adapter has a down arrow, right-click and Enable device. If it has a warning icon, open Properties and note the error code."}, {"@type": "HowToStep", "position": 6, "name": "Restart the WLAN service", "text": "Press Windows key plus R, type services.msc, find WLAN AutoConfig, set Startup type to Automatic and Start the service if it is stopped."}, {"@type": "HowToStep", "position": 7, "name": "Reinstall the wireless driver", "text": "Download the driver from the laptop maker first. Then in Device Manager right-click the adapter, Uninstall device, restart Windows and install the downloaded driver."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can my phone see the network but not my laptop?", "acceptedAnswer": {"@type": "Answer", "text": "Phones usually support both bands. An older laptop may only support 2.4 GHz, or its driver or radio may be disabled."}}, {"@type": "Question", "name": "Is hiding the SSID good for security?", "acceptedAnswer": {"@type": "Answer", "text": "Not really. The name can still be discovered, and hiding it causes connection problems. A strong WPA2 or WPA3 password matters more."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Wi-Fi and network</nav>
+    <h1>Wi-Fi network not showing up in the list</h1>
+    <p class="lede">Your Wi-Fi name is missing from the list while others appear. Check radio switches, bands, hidden SSID and driver state.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Your home or office network name is absent from the Wi-Fi list</li><li>Neighbour networks appear but yours does not</li><li>The network appears on a phone but not on the laptop</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Wi-Fi radio off, flight mode on or a hardware switch disabled</li><li>Router broadcasting only on a band the laptop cannot use</li><li>SSID set to hidden on the router</li><li>Wireless driver disabled, failed or missing after an update</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Check flight mode and the Wi-Fi toggle</h3></label>
+          <p>Open Settings, Network and internet. Turn Flight mode off and Wi-Fi on. On some laptops also check for a physical wireless switch or an Fn key with a wireless icon.</p><p class="step-check"><strong>Check:</strong> The Wi-Fi list refreshes and shows nearby networks.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Confirm the router is broadcasting</h3></label>
+          <p>Check the router Wi-Fi light is on. On a phone, see whether your network name appears. If no device sees it, restart the router by unplugging power for 30 seconds.</p><p class="step-check"><strong>Check:</strong> The network name appears on the phone after the router restarts.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check band compatibility</h3></label>
+          <p>If the router name ends in 5G or 5 GHz, an older laptop with a 2.4 GHz only adapter cannot see it. Enable the 2.4 GHz network in the router settings or use the other network name.</p><p class="step-check"><strong>Check:</strong> The 2.4 GHz name appears in the laptop list.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Connect to a hidden network manually</h3></label>
+          <p>If the SSID is hidden, go to Settings, Network and internet, Wi-Fi, Manage known networks, Add network. Enter the exact name, security type and password. Names are case sensitive.</p><p class="step-check"><strong>Check:</strong> The network connects and is saved for next time.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Check the adapter in Device Manager</h3></label>
+          <p>Open Device Manager, Network adapters. If your Wi-Fi adapter has a down arrow, right-click and Enable device. If it has a warning icon, open Properties and note the error code.</p><p class="step-check"><strong>Check:</strong> The adapter shows as working properly with no warning icon.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Restart the WLAN service</h3></label>
+          <p>Press Windows key plus R, type services.msc, find WLAN AutoConfig, set Startup type to Automatic and Start the service if it is stopped.</p><p class="step-check"><strong>Check:</strong> The Wi-Fi list populates within a minute.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Reinstall the wireless driver</h3></label>
+          <p>Download the driver from the laptop maker first. Then in Device Manager right-click the adapter, Uninstall device, restart Windows and install the downloaded driver.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Download the driver before uninstalling, or use an Ethernet cable or phone hotspot, because you will have no Wi-Fi until it is reinstalled.</p></div><p class="step-check"><strong>Check:</strong> Your network appears and connects after the restart.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT or your provider if no device can see the network after a router restart, or the adapter is missing from Device Manager entirely. Provide the router model, light status, adapter model and any Device Manager error code.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why can my phone see the network but not my laptop?</h3><p>Phones usually support both bands. An older laptop may only support 2.4 GHz, or its driver or radio may be disabled.</p><h3>Is hiding the SSID good for security?</h3><p>Not really. The name can still be discovered, and hiding it causes connection problems. A strong WPA2 or WPA3 password matters more.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="ethernet-connected-no-internet.html"><h3>Ethernet connected but no internet on Windows</h3><p>Cable is plugged in and Windows shows connected, but nothing loads. Check link lights, IP address, gateway and DNS in order.</p></a><a class="related-card" href="dns-server-not-responding.html"><h3>DNS server is not responding error</h3><p>Windows says the DNS server is not responding and sites will not open by name. Test DNS directly and fix the server settings.</p></a><a class="related-card" href="ip-address-conflict.html"><h3>IP address conflict on the network</h3><p>Windows reports another device is using the same IP address. Find the duplicate, renew the lease and fix static assignments.</p></a><a class="related-card" href="limited-connectivity-windows.html"><h3>Limited connectivity or No internet access on Windows</h3><p>Windows connects to the network but reports limited or no internet. Work through IP, gateway, DNS and captive portal checks.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/wifi-qr-code-generator.html"><h3>WiFi QR Code Generator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/mac-address-tools.html"><h3>MAC Address Formatter and Generator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/password-generator.html"><h3>Password Generator</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

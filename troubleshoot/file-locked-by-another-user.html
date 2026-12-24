@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File is locked by another user | NoteDesk</title>
+<meta name="description" content="Resolve file locked by another user messages in Office and shared folders, including co-authoring, stale locks and safe copies.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/file-locked-by-another-user.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="File is locked by another user | NoteDesk">
+<meta property="og:description" content="Resolve file locked by another user messages in Office and shared folders, including co-authoring, stale locks and safe copies.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/file-locked-by-another-user.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="File is locked by another user | NoteDesk">
+<meta name="twitter:description" content="Resolve file locked by another user messages in Office and shared folders, including co-authoring, stale locks and safe copies.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "File is locked by another user", "item": "https://notedeskapp.com/troubleshoot/file-locked-by-another-user.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "File is locked by another user", "description": "Resolve file locked by another user messages in Office and shared folders, including co-authoring, stale locks and safe copies.", "step": [{"@type": "HowToStep", "position": 1, "name": "Confirm who has it open", "text": "Note the name in the lock message and ask that person if they still have it open. Often they left it open and walked away."}, {"@type": "HowToStep", "position": 2, "name": "Open read only or notify", "text": "Choose Read Only to view, or Notify if offered, so Word or Excel tells you when the file frees up. Avoid forcing edits in a copy unless agreed."}, {"@type": "HowToStep", "position": 3, "name": "Use co-authoring if available", "text": "Files in OneDrive or SharePoint support simultaneous editing in Office apps. Move shared work there instead of network drives where possible."}, {"@type": "HowToStep", "position": 4, "name": "Close your own other windows", "text": "Check whether you have the file open in another Office window, browser tab or preview pane. Close duplicates and retry saving."}, {"@type": "HowToStep", "position": 5, "name": "Wait for stale locks to clear", "text": "After a crash, lock files can linger for minutes. Wait, refresh the folder and try again before asking IT to force anything."}, {"@type": "HowToStep", "position": 6, "name": "Check for the owner lock file", "text": "In the folder, show hidden items and look for a small file starting with ~$ and the document name. Its presence confirms an Office lock."}, {"@type": "HowToStep", "position": 7, "name": "Check your permissions", "text": "Right click the file or folder, Properties, Security tab. If you only have Read permission, the owner or IT must grant Modify access."}, {"@type": "HowToStep", "position": 8, "name": "Save a copy only as a last resort", "text": "If urgent, Save As a clearly named copy, tell the team, and agree who merges changes back into the original and when."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does it say locked by me when I do not have it open?", "acceptedAnswer": {"@type": "Answer", "text": "A crashed Office session or another device signed in as you left a stale lock. Closing Office everywhere and waiting usually clears it."}}, {"@type": "Question", "name": "Is deleting the ~$ lock file safe?", "acceptedAnswer": {"@type": "Answer", "text": "Only when you are certain nobody is editing, and ideally with IT agreement on shared drives. Deleting a live lock can corrupt the document."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Apps and files</nav>
+    <h1>File is locked by another user</h1>
+    <p class="lede">Resolve file locked by another user messages in Office and shared folders, including co-authoring, stale locks and safe copies.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Office says the file is locked for editing by another user</li><li>You can open read only but cannot save changes</li><li>Lock remains after the other person closed the file</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Colleague genuinely has the file open</li><li>Stale lock file left after a crash</li><li>File open in another app, preview pane or sync client</li><li>Permissions allow read but not write</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Confirm who has it open</h3></label>
+          <p>Note the name in the lock message and ask that person if they still have it open. Often they left it open and walked away.</p><p class="step-check"><strong>Check:</strong> Agree who edits now to avoid overwriting each other.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Open read only or notify</h3></label>
+          <p>Choose Read Only to view, or Notify if offered, so Word or Excel tells you when the file frees up. Avoid forcing edits in a copy unless agreed.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Editing a separate copy creates two versions that someone must merge later.</p></div>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Use co-authoring if available</h3></label>
+          <p>Files in OneDrive or SharePoint support simultaneous editing in Office apps. Move shared work there instead of network drives where possible.</p><p class="step-check"><strong>Check:</strong> Everyone should open the same cloud copy, not downloaded duplicates.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Close your own other windows</h3></label>
+          <p>Check whether you have the file open in another Office window, browser tab or preview pane. Close duplicates and retry saving.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Wait for stale locks to clear</h3></label>
+          <p>After a crash, lock files can linger for minutes. Wait, refresh the folder and try again before asking IT to force anything.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check for the owner lock file</h3></label>
+          <p>In the folder, show hidden items and look for a small file starting with ~$ and the document name. Its presence confirms an Office lock.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Do not delete lock files while someone may genuinely be editing. That risks corruption and lost work.</p></div>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Check your permissions</h3></label>
+          <p>Right click the file or folder, Properties, Security tab. If you only have Read permission, the owner or IT must grant Modify access.</p><p class="step-check"><strong>Check:</strong> Compare with a file in the same folder that you can edit.</p>
+        </li>
+<li class="fix-step" id="step-8">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">8</span><h3>Save a copy only as a last resort</h3></label>
+          <p>If urgent, Save As a clearly named copy, tell the team, and agree who merges changes back into the original and when.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Never overwrite the original later without checking what changed in both versions.</p></div>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if locks persist after everyone closes the file, or permissions look wrong. Provide the full file path, the name shown in the lock message and when it started. Ask before any lock is force removed.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why does it say locked by me when I do not have it open?</h3><p>A crashed Office session or another device signed in as you left a stale lock. Closing Office everywhere and waiting usually clears it.</p><h3>Is deleting the ~$ lock file safe?</h3><p>Only when you are certain nobody is editing, and ideally with IT agreement on shared drives. Deleting a live lock can corrupt the document.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="excel-file-will-not-open.html"><h3>Excel file will not open</h3><p>Fix Excel files that will not open, from file block and repair options to add-ins, protected view and corrupt workbook recovery.</p></a><a class="related-card" href="word-document-corrupt.html"><h3>Word document is corrupt</h3><p>Recover a corrupt Word document using Open and Repair, text recovery, version history and safe copies without losing the original.</p></a><a class="related-card" href="pdf-not-opening.html"><h3>PDF will not open</h3><p>Fix PDFs that will not open in browsers or readers by checking download completeness, default app, reader updates and file damage.</p></a><a class="related-card" href="pdf-printing-error.html"><h3>PDF printing error</h3><p>Fix PDF printing errors such as blank pages, spooler failures and garbled output with print as image, driver and queue checks.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/text-diff.html"><h3>Text Diff Checker</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

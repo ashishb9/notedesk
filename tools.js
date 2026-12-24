@@ -3647,6 +3647,11 @@
 
   if (kind === "dns") {
     var dnsSeq = 0;
+    /* Homepage preview can carry a domain across: ?domain=example.com */
+    try {
+      var dnsParam = new URLSearchParams(window.location.search).get("domain");
+      if (dnsParam && $("dnsName")) $("dnsName").value = dnsParam;
+    } catch (e) {}
     $("dnsForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var seq = ++dnsSeq;
@@ -4565,6 +4570,13 @@
       downloadBlob(qrSvgString(current, $(prefix + "Fg").value, $(prefix + "Bg").value, scale),
         isWifi ? "wifi-qr.svg" : "qr-code.svg", "image/svg+xml");
     });
+    /* Homepage preview can carry text across: ?text=https://example.com */
+    if (!isWifi) {
+      try {
+        var qrParam = new URLSearchParams(window.location.search).get("text");
+        if (qrParam && $("qrText")) $("qrText").value = qrParam;
+      } catch (e) {}
+    }
     run();
   }
   if (kind === "qr") wireQrTool("qr");

@@ -206,7 +206,7 @@ def head(title, description, canonical, prefix, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}style.css?v=13">
+<link rel="stylesheet" href="{prefix}style.css?v=14">
 <script>try{{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 </head>
 """
@@ -223,8 +223,7 @@ def header(prefix, active=""):
     <nav class="site-nav" aria-label="Main">
       <a href="{prefix}tools.html"{cls('tools')}>Tools</a>
       <a href="{prefix}troubleshoot.html"{cls('troubleshoot')}>Troubleshoot</a>
-      <a href="{prefix}quiz.html"{cls('quiz')}>Quizzes</a>
-      <a href="{prefix}notes.html"{cls('notes')}>Notes</a>
+      <a href="{prefix}tools.html#categories">Categories</a>
       <a href="{prefix}about.html"{cls('about')}>About</a>
       <a href="{prefix}contact.html"{cls('contact')}>Contact</a>
     </nav>
@@ -239,13 +238,13 @@ def footer(prefix):
   <div class="wrap footer-inner footer-cols">
     <div>
       <p class="footer-brand"><img class="brand-logo" src="{prefix}img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
-      <p class="muted">Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes. No sign up. Press <kbd>/</kbd> to search.</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
     </div>
     <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
       <a href="{prefix}tools.html">All tools</a><a href="{prefix}categories/networking-tools.html">Networking Tools</a><a href="{prefix}categories/windows-tools.html">Windows and System Tools</a><a href="{prefix}categories/security-tools.html">Security Tools</a><a href="{prefix}categories/developer-tools.html">Developer Tools</a><a href="{prefix}categories/productivity-tools.html">Productivity Tools</a>
     </nav>
     <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
-      <a href="{prefix}troubleshoot.html">Troubleshoot</a><a href="{prefix}quiz.html">Quizzes</a><a href="{prefix}notes.html">Notes</a><a href="{prefix}changelog.html">Changelog</a><a href="{prefix}about.html">About</a><a href="{prefix}contact.html">Contact</a>
+      <a href="{prefix}troubleshoot.html">Troubleshoot</a><a href="{prefix}notes.html">Notes</a><a href="{prefix}changelog.html">Changelog</a><a href="{prefix}about.html">About</a><a href="{prefix}contact.html">Contact</a>
     </nav>
     <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
       <a href="{prefix}privacy.html">Privacy</a><a href="{prefix}terms.html">Terms</a>
@@ -256,7 +255,7 @@ def footer(prefix):
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="{prefix}script.js?v=13"></script>
+<script defer src="{prefix}script.js?v=14"></script>
 </body>
 </html>
 """
@@ -369,9 +368,9 @@ def main():
         with open(os.path.join(out_dir, note["_slug"] + ".html"), "w", encoding="utf-8") as fh:
             fh.write(note_page(note, notes))
     # Sitemap covers every public page on disk, so tools, troubleshooters
-    # and quizzes stay listed when notes are regenerated.
+    # stay listed when notes are regenerated. Quiz redirect pages are excluded.
     priority = {"/": "1.0", "/tools.html": "0.9", "/notes.html": "0.9",
-                "/troubleshoot.html": "0.8", "/quiz.html": "0.8",
+                "/troubleshoot.html": "0.9",
                 "/about.html": "0.7", "/contact.html": "0.6"}
     paths = ["/"]
     for dirpath, _dirs, files in os.walk(ROOT):
@@ -379,7 +378,7 @@ def main():
             if not name.endswith(".html") or name == "404.html":
                 continue
             rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
-            if rel == "index.html":
+            if rel == "index.html" or rel.startswith("quiz"):
                 continue
             paths.append("/" + rel)
     urls = [(path, priority.get(path, "0.8")) for path in sorted(set(paths),

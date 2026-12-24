@@ -1,13 +1,12 @@
 # NoteDesk
 
-Free IT tools, step by step troubleshooters, practice quizzes and plain
-troubleshooting notes. Live at https://notedeskapp.com, hosted on GitHub
+Free IT tools, step by step troubleshooters, step by step troubleshooters. Live at https://notedeskapp.com, hosted on GitHub
 Pages from the `main` branch of this repository. Static HTML, CSS and
 JavaScript only, no build step.
 
 ## Site structure
 
-- `index.html` homepage: tool grid, troubleshooters, quizzes, notes link
+- `index.html` homepage: tool grid and troubleshooters
 - `tools.html` plus `tools/*.html`: 38 tools. Subnet calculator, password
   generator (with character exclusions and a passphrase mode), PowerShell
   command builder, cron expression builder, chmod calculator, JSON

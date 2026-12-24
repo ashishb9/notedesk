@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internal names do not resolve over VPN | NoteDesk</title>
+<meta name="description" content="VPN connects but internal server and intranet names fail. Check DNS servers pushed by the tunnel, suffixes and split DNS behaviour.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/vpn-dns-not-resolving-internal.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Internal names do not resolve over VPN | NoteDesk">
+<meta property="og:description" content="VPN connects but internal server and intranet names fail. Check DNS servers pushed by the tunnel, suffixes and split DNS behaviour.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/vpn-dns-not-resolving-internal.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Internal names do not resolve over VPN | NoteDesk">
+<meta name="twitter:description" content="VPN connects but internal server and intranet names fail. Check DNS servers pushed by the tunnel, suffixes and split DNS behaviour.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Internal names do not resolve over VPN", "item": "https://notedeskapp.com/troubleshoot/vpn-dns-not-resolving-internal.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Internal names do not resolve over VPN", "description": "VPN connects but internal server and intranet names fail. Check DNS servers pushed by the tunnel, suffixes and split DNS behaviour.", "step": [{"@type": "HowToStep", "position": 1, "name": "Prove it is a name problem", "text": "Ping the internal server by name, then by IP address if IT has given you one. IP success with name failure confirms DNS."}, {"@type": "HowToStep", "position": 2, "name": "Query the internal DNS server directly", "text": "Use nslookup with the internal DNS server address from IT, and compare with your default server result."}, {"@type": "HowToStep", "position": 3, "name": "Check DNS on the VPN adapter", "text": "Run ipconfig /all while connected and note DNS servers and connection specific suffix on the VPN adapter."}, {"@type": "HowToStep", "position": 4, "name": "Remove manual public DNS", "text": "If you set 8.8.8.8 or similar on your Wi-Fi adapter, return DNS assignment to Automatic, reconnect the VPN and test internal names again."}, {"@type": "HowToStep", "position": 5, "name": "Use the full internal name", "text": "Try the fully qualified name, such as intranet.company.local, instead of the short name. Short names need the correct DNS suffix search list."}, {"@type": "HowToStep", "position": 6, "name": "Flush cache and reconnect in order", "text": "Disconnect VPN, run ipconfig /flushdns, reconnect, wait a minute, then test the internal name before opening other apps."}, {"@type": "HowToStep", "position": 7, "name": "Check for conflicting VPN or DNS software", "text": "Close other VPN clients and DNS filtering apps that may intercept queries, then test with only the work VPN active."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do public sites work but internal names fail?", "acceptedAnswer": {"@type": "Answer", "text": "Public DNS knows public names only. Internal names exist solely on workplace DNS servers, which the VPN must provide."}}, {"@type": "Question", "name": "Can I add internal entries to my hosts file?", "acceptedAnswer": {"@type": "Answer", "text": "Only if IT asks. Hosts entries go stale when servers move and can hide the real DNS fault."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / VPN</nav>
+    <h1>Internal names do not resolve over VPN</h1>
+    <p class="lede">VPN connects but internal server and intranet names fail. Check DNS servers pushed by the tunnel, suffixes and split DNS behaviour.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Intranet and file server names not found on VPN</li><li>Internal sites open by IP address but not by name</li><li>Public websites resolve normally</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>VPN not pushing internal DNS servers to the client</li><li>DNS suffix for the internal domain missing</li><li>Public DNS set manually overriding VPN DNS</li><li>Split DNS or conditional forwarding misconfigured on the server</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Prove it is a name problem</h3></label>
+          <p>Ping the internal server by name, then by IP address if IT has given you one. IP success with name failure confirms DNS.</p><div class="terminal"><code>ping intranet
+ping 10.0.0.10</code><button class="copy-btn" type="button" data-copy="ping intranet
+ping 10.0.0.10">Copy</button></div><p class="step-check"><strong>Check:</strong> You have isolated DNS from general connectivity.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Query the internal DNS server directly</h3></label>
+          <p>Use nslookup with the internal DNS server address from IT, and compare with your default server result.</p><div class="terminal"><code>nslookup intranet 10.0.0.5</code><button class="copy-btn" type="button" data-copy="nslookup intranet 10.0.0.5">Copy</button></div><p class="step-check"><strong>Check:</strong> Internal server answers, default server does not.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check DNS on the VPN adapter</h3></label>
+          <p>Run ipconfig /all while connected and note DNS servers and connection specific suffix on the VPN adapter.</p><div class="terminal"><code>ipconfig /all</code><button class="copy-btn" type="button" data-copy="ipconfig /all">Copy</button></div><p class="step-check"><strong>Check:</strong> You can show IT exactly what the tunnel assigned.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Remove manual public DNS</h3></label>
+          <p>If you set 8.8.8.8 or similar on your Wi-Fi adapter, return DNS assignment to Automatic, reconnect the VPN and test internal names again.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Note your manual settings before changing them, and follow IT policy on work devices.</p></div><p class="step-check"><strong>Check:</strong> Internal names resolve once manual DNS is removed.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Use the full internal name</h3></label>
+          <p>Try the fully qualified name, such as intranet.company.local, instead of the short name. Short names need the correct DNS suffix search list.</p><p class="step-check"><strong>Check:</strong> Full name works, showing a suffix problem.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Flush cache and reconnect in order</h3></label>
+          <p>Disconnect VPN, run ipconfig /flushdns, reconnect, wait a minute, then test the internal name before opening other apps.</p><div class="terminal"><code>ipconfig /flushdns</code><button class="copy-btn" type="button" data-copy="ipconfig /flushdns">Copy</button></div><p class="step-check"><strong>Check:</strong> Fresh resolution succeeds after reconnect.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Check for conflicting VPN or DNS software</h3></label>
+          <p>Close other VPN clients and DNS filtering apps that may intercept queries, then test with only the work VPN active.</p><p class="step-check"><strong>Check:</strong> Internal resolution works without the conflicting app.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if the VPN adapter receives no internal DNS servers or suffix. Provide nslookup results against default and internal servers, ipconfig /all while connected, the exact names tested and client version.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why do public sites work but internal names fail?</h3><p>Public DNS knows public names only. Internal names exist solely on workplace DNS servers, which the VPN must provide.</p><h3>Can I add internal entries to my hosts file?</h3><p>Only if IT asks. Hosts entries go stale when servers move and can hide the real DNS fault.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="vpn-cannot-access-shared-drive.html"><h3>Cannot access shared drive over VPN</h3><p>Shared drive works in the office but not over VPN. Check tunnel, name resolution, SMB port, credentials and permissions.</p></a><a class="related-card" href="mfa-not-working-vpn.html"><h3>MFA not working for VPN sign-in</h3><p>VPN sign-in fails at the MFA step. Check time sync, authenticator codes, push delivery, account lock and enrolment status.</p></a><a class="related-card" href="vpn-client-will-not-connect.html"><h3>VPN client will not connect at all</h3><p>VPN client fails before connecting or hangs on connecting. Check credentials, server address, client version, services and local network.</p></a><a class="related-card" href="vpn-disconnects-frequently.html"><h3>VPN disconnects frequently while working</h3><p>VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/dns-lookup.html"><h3>DNS Record Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/subnet-calculator.html"><h3>Subnet Calculator</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

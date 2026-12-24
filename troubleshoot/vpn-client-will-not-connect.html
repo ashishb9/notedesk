@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN client will not connect at all | NoteDesk</title>
+<meta name="description" content="VPN client fails before connecting or hangs on connecting. Check credentials, server address, client version, services and local network.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/vpn-client-will-not-connect.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="VPN client will not connect at all | NoteDesk">
+<meta property="og:description" content="VPN client fails before connecting or hangs on connecting. Check credentials, server address, client version, services and local network.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/vpn-client-will-not-connect.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VPN client will not connect at all | NoteDesk">
+<meta name="twitter:description" content="VPN client fails before connecting or hangs on connecting. Check credentials, server address, client version, services and local network.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "VPN client will not connect at all", "item": "https://notedeskapp.com/troubleshoot/vpn-client-will-not-connect.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "VPN client will not connect at all", "description": "VPN client fails before connecting or hangs on connecting. Check credentials, server address, client version, services and local network.", "step": [{"@type": "HowToStep", "position": 1, "name": "Read and record the exact error", "text": "Note the full message and any code, and the stage it fails at: before credentials, during MFA or after. Each stage points elsewhere."}, {"@type": "HowToStep", "position": 2, "name": "Verify account and password elsewhere", "text": "Sign in to email or the company portal with the same credentials. If that fails, fix the account first rather than the client."}, {"@type": "HowToStep", "position": 3, "name": "Check server address and profile", "text": "Compare the gateway name in the client with the one IT issued, character by character. Old profiles often point to retired gateways."}, {"@type": "HowToStep", "position": 4, "name": "Test on a different network", "text": "Try a phone hotspot briefly. Connecting there means your home router or provider is blocking the tunnel."}, {"@type": "HowToStep", "position": 5, "name": "Restart client, PC and router", "text": "Fully exit the client, restart Windows, restart the router, then connect in that order before opening other apps."}, {"@type": "HowToStep", "position": 6, "name": "Update or reinstall the client", "text": "Install the current version IT provides. If reinstalling, restart after uninstalling and after installing, and import the profile IT issued."}, {"@type": "HowToStep", "position": 7, "name": "Check for conflicting software", "text": "Close other VPN clients and check whether antivirus firewall logs show the client blocked. Report findings rather than disabling protection permanently."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know if the VPN gateway itself is down?", "acceptedAnswer": {"@type": "Answer", "text": "Failure on multiple networks, and colleagues failing at the same time, points to the gateway rather than your PC."}}, {"@type": "Question", "name": "Should I delete and recreate the profile?", "acceptedAnswer": {"@type": "Answer", "text": "Only with the current settings from IT. Guessing server names or options usually makes diagnosis harder."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / VPN</nav>
+    <h1>VPN client will not connect at all</h1>
+    <p class="lede">VPN client fails before connecting or hangs on connecting. Check credentials, server address, client version, services and local network.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Client hangs on connecting then times out</li><li>Immediate error before password or MFA prompt</li><li>Worked yesterday, fails on every network today</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Wrong server address, expired account or locked password</li><li>Outdated or corrupt VPN client installation</li><li>Local firewall, antivirus or another VPN blocking the tunnel</li><li>Workplace VPN gateway down or certificate expired</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Read and record the exact error</h3></label>
+          <p>Note the full message and any code, and the stage it fails at: before credentials, during MFA or after. Each stage points elsewhere.</p><p class="step-check"><strong>Check:</strong> You have a precise error for the next steps or IT.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Verify account and password elsewhere</h3></label>
+          <p>Sign in to email or the company portal with the same credentials. If that fails, fix the account first rather than the client.</p><p class="step-check"><strong>Check:</strong> Account is active and password is current.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check server address and profile</h3></label>
+          <p>Compare the gateway name in the client with the one IT issued, character by character. Old profiles often point to retired gateways.</p><p class="step-check"><strong>Check:</strong> Profile matches current IT details.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Test on a different network</h3></label>
+          <p>Try a phone hotspot briefly. Connecting there means your home router or provider is blocking the tunnel.</p><p class="step-check"><strong>Check:</strong> Fault is isolated to one network or follows you everywhere.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Restart client, PC and router</h3></label>
+          <p>Fully exit the client, restart Windows, restart the router, then connect in that order before opening other apps.</p><p class="step-check"><strong>Check:</strong> Clean start connects or fails consistently.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Update or reinstall the client</h3></label>
+          <p>Install the current version IT provides. If reinstalling, restart after uninstalling and after installing, and import the profile IT issued.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Only install VPN software from IT or the vendor official site. Search ads and download sites are a common source of fake VPN installers.</p></div><p class="step-check"><strong>Check:</strong> Current client connects with a fresh profile.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Check for conflicting software</h3></label>
+          <p>Close other VPN clients and check whether antivirus firewall logs show the client blocked. Report findings rather than disabling protection permanently.</p><p class="step-check"><strong>Check:</strong> Conflicting app is identified without leaving the PC unprotected.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if the client fails on several networks with correct credentials and a current version, which can indicate a gateway or certificate problem. Provide exact error, client name and version, gateway address, networks tested and times of attempts.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>How do I know if the VPN gateway itself is down?</h3><p>Failure on multiple networks, and colleagues failing at the same time, points to the gateway rather than your PC.</p><h3>Should I delete and recreate the profile?</h3><p>Only with the current settings from IT. Guessing server names or options usually makes diagnosis harder.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="vpn-disconnects-frequently.html"><h3>VPN disconnects frequently while working</h3><p>VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.</p></a><a class="related-card" href="vpn-error-809.html"><h3>VPN error 809 on Windows</h3><p>Windows VPN error 809 means the network connection could not be established. Check server address, UDP ports, NAT and firewall rules.</p></a><a class="related-card" href="vpn-error-619.html"><h3>VPN error 619 connection terminated</h3><p>VPN error 619 means the connection was terminated, often by PPTP port blocking or server side limits. Check protocol and GRE handling.</p></a><a class="related-card" href="vpn-slow-connection.html"><h3>VPN connection is very slow</h3><p>Everything slows down only when the VPN is connected. Compare speeds, check routing, MTU, server distance and local bandwidth.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/common-ports.html"><h3>Common Ports Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/dns-lookup.html"><h3>DNS Record Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/certificate-expiry-checker.html"><h3>Certificate Expiry Checker</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

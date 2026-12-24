@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN disconnects frequently while working | NoteDesk</title>
+<meta name="description" content="VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/vpn-disconnects-frequently.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="VPN disconnects frequently while working | NoteDesk">
+<meta property="og:description" content="VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/vpn-disconnects-frequently.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VPN disconnects frequently while working | NoteDesk">
+<meta name="twitter:description" content="VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "VPN disconnects frequently while working", "item": "https://notedeskapp.com/troubleshoot/vpn-disconnects-frequently.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "VPN disconnects frequently while working", "description": "VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.", "step": [{"@type": "HowToStep", "position": 1, "name": "Test the connection without the VPN", "text": "Run a speed test and browse for 15 minutes with the VPN off. If the base connection also drops, fix Wi-Fi or the line first."}, {"@type": "HowToStep", "position": 2, "name": "Use a wired connection or move closer", "text": "Connect by Ethernet or sit near the router for a work session and note whether drops stop."}, {"@type": "HowToStep", "position": 3, "name": "Note the pattern of drops", "text": "Record times, whether you were idle or active, and any message shown. Drops after a fixed idle period suggest a timeout policy."}, {"@type": "HowToStep", "position": 4, "name": "Stop the laptop sleeping the adapter", "text": "In Device Manager, Wi-Fi adapter Properties, Power Management, clear Allow the computer to turn off this device. In Windows power settings, avoid sleep during work hours."}, {"@type": "HowToStep", "position": 5, "name": "Update the VPN client", "text": "Install the current client version IT provides and restart Windows. Note the version number before and after."}, {"@type": "HowToStep", "position": 6, "name": "Avoid network switching mid-session", "text": "Stay on one network. Docking, undocking or moving between Wi-Fi names will drop most VPN tunnels and force reconnect."}, {"@type": "HowToStep", "position": 7, "name": "Check home router settings", "text": "Restart the router, install its firmware updates, and disable aggressive energy saving or band steering features if drops match band changes."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the VPN drop when my internet seems fine?", "acceptedAnswer": {"@type": "Answer", "text": "VPN tunnels are sensitive to brief packet loss and address changes that normal browsing hides."}}, {"@type": "Question", "name": "Will split tunnelling help?", "acceptedAnswer": {"@type": "Answer", "text": "It can reduce load, but only IT can enable it. Do not try to configure it yourself on a managed device."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / VPN</nav>
+    <h1>VPN disconnects frequently while working</h1>
+    <p class="lede">VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>VPN disconnects several times a day without warning</li><li>Drops happen during calls or large file transfers</li><li>Reconnecting works immediately each time</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Unstable home Wi-Fi or internet line underneath the VPN</li><li>Idle timeout or session limit set by the workplace</li><li>Laptop sleep, Wi-Fi power saving or switching networks</li><li>Outdated VPN client or conflicting security software</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Test the connection without the VPN</h3></label>
+          <p>Run a speed test and browse for 15 minutes with the VPN off. If the base connection also drops, fix Wi-Fi or the line first.</p><p class="step-check"><strong>Check:</strong> You know whether the VPN or the underlying connection is unstable.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Use a wired connection or move closer</h3></label>
+          <p>Connect by Ethernet or sit near the router for a work session and note whether drops stop.</p><p class="step-check"><strong>Check:</strong> Stable wired session points to Wi-Fi coverage.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Note the pattern of drops</h3></label>
+          <p>Record times, whether you were idle or active, and any message shown. Drops after a fixed idle period suggest a timeout policy.</p><p class="step-check"><strong>Check:</strong> You have times and conditions to report.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Stop the laptop sleeping the adapter</h3></label>
+          <p>In Device Manager, Wi-Fi adapter Properties, Power Management, clear Allow the computer to turn off this device. In Windows power settings, avoid sleep during work hours.</p><p class="step-check"><strong>Check:</strong> VPN survives idle periods without dropping.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Update the VPN client</h3></label>
+          <p>Install the current client version IT provides and restart Windows. Note the version number before and after.</p><p class="step-check"><strong>Check:</strong> Client is current and reconnects cleanly.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Avoid network switching mid-session</h3></label>
+          <p>Stay on one network. Docking, undocking or moving between Wi-Fi names will drop most VPN tunnels and force reconnect.</p><p class="step-check"><strong>Check:</strong> Session stays up while you stay in one place.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Check home router settings</h3></label>
+          <p>Restart the router, install its firmware updates, and disable aggressive energy saving or band steering features if drops match band changes.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Do not change router security settings or port forwarding to fix VPN drops unless IT asks. It rarely helps and can weaken home network security.</p></div><p class="step-check"><strong>Check:</strong> VPN stays connected through a full work session.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if drops continue on a wired connection with a current client. Provide drop times, client version, error messages, whether you were idle, and results of testing without the VPN. Ask whether an idle or maximum session timeout applies to your account.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why does the VPN drop when my internet seems fine?</h3><p>VPN tunnels are sensitive to brief packet loss and address changes that normal browsing hides.</p><h3>Will split tunnelling help?</h3><p>It can reduce load, but only IT can enable it. Do not try to configure it yourself on a managed device.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="vpn-error-809.html"><h3>VPN error 809 on Windows</h3><p>Windows VPN error 809 means the network connection could not be established. Check server address, UDP ports, NAT and firewall rules.</p></a><a class="related-card" href="vpn-error-619.html"><h3>VPN error 619 connection terminated</h3><p>VPN error 619 means the connection was terminated, often by PPTP port blocking or server side limits. Check protocol and GRE handling.</p></a><a class="related-card" href="vpn-slow-connection.html"><h3>VPN connection is very slow</h3><p>Everything slows down only when the VPN is connected. Compare speeds, check routing, MTU, server distance and local bandwidth.</p></a><a class="related-card" href="vpn-no-internet-after-connecting.html"><h3>No internet after connecting to VPN</h3><p>VPN connects but websites stop loading. Check full tunnel routing, DNS assigned by the VPN, proxy and adapter metrics.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/bandwidth-calculator.html"><h3>Bandwidth and Transfer Time Calculator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/common-ports.html"><h3>Common Ports Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

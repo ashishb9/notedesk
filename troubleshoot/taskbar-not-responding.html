@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskbar not responding or frozen | NoteDesk</title>
+<meta name="description" content="Unfreeze a Windows taskbar that ignores clicks, shows wrong icons or hides the system tray.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/taskbar-not-responding.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Taskbar not responding or frozen | NoteDesk">
+<meta property="og:description" content="Unfreeze a Windows taskbar that ignores clicks, shows wrong icons or hides the system tray.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/taskbar-not-responding.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Taskbar not responding or frozen | NoteDesk">
+<meta name="twitter:description" content="Unfreeze a Windows taskbar that ignores clicks, shows wrong icons or hides the system tray.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Taskbar not responding or frozen", "item": "https://notedeskapp.com/troubleshoot/taskbar-not-responding.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Taskbar not responding or frozen", "description": "Unfreeze a Windows taskbar that ignores clicks, shows wrong icons or hides the system tray.", "step": [{"@type": "HowToStep", "position": 1, "name": "Wait, then test the desktop", "text": "Give it 60 seconds if disk activity is high. Press Win+D and Win+Tab to see whether the shell responds at all."}, {"@type": "HowToStep", "position": 2, "name": "Restart Explorer", "text": "Ctrl+Shift+Esc for Task Manager, select Windows Explorer, choose Restart task. Open apps stay open."}, {"@type": "HowToStep", "position": 3, "name": "Check display arrangement", "text": "Settings > System > Display. Confirm the main display and taskbar settings under Settings > Personalization > Taskbar. Disconnect a dock to test."}, {"@type": "HowToStep", "position": 4, "name": "Clear the icon cache", "text": "Close apps, then delete IconCache.db in %LocalAppData% and restart Explorer. Icons rebuild automatically."}, {"@type": "HowToStep", "position": 5, "name": "Remove suspect shell extensions", "text": "If freezes started after installing a context menu or taskbar tool, uninstall it from Settings > Apps and restart."}, {"@type": "HowToStep", "position": 6, "name": "Install updates and drivers", "text": "Windows Update for cumulative fixes, and display drivers from the PC maker."}, {"@type": "HowToStep", "position": 7, "name": "Repair system files", "text": "SFC in an admin Terminal, then restart."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does restarting Explorer close my apps?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open apps keep running. Only the taskbar and desktop icons redraw."}}, {"@type": "Question", "name": "Why is my taskbar on the wrong monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Windows moved the main display. Set the correct screen as main in Settings > System > Display."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Windows</nav>
+    <h1>Taskbar not responding or frozen</h1>
+    <p class="lede">Unfreeze a Windows taskbar that ignores clicks, shows wrong icons or hides the system tray.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Taskbar clicks do nothing</li><li>Clock or tray icons frozen</li><li>Taskbar missing or blank</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Explorer hung or crashed</li><li>Corrupt icon cache or shell extension</li><li>Display driver or multi monitor change</li><li>Pending update restart</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Wait, then test the desktop</h3></label>
+          <p>Give it 60 seconds if disk activity is high. Press Win+D and Win+Tab to see whether the shell responds at all.</p><p class="step-check"><strong>Check:</strong> You know if the whole shell is frozen.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Restart Explorer</h3></label>
+          <p>Ctrl+Shift+Esc for Task Manager, select Windows Explorer, choose Restart task. Open apps stay open.</p><p class="step-check"><strong>Check:</strong> Taskbar redraws and clicks work.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check display arrangement</h3></label>
+          <p>Settings &gt; System &gt; Display. Confirm the main display and taskbar settings under Settings &gt; Personalization &gt; Taskbar. Disconnect a dock to test.</p><p class="step-check"><strong>Check:</strong> Taskbar appears on the expected screen.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Clear the icon cache</h3></label>
+          <p>Close apps, then delete IconCache.db in %LocalAppData% and restart Explorer. Icons rebuild automatically.</p><div class="terminal"><code>Remove-Item &quot;$env:LOCALAPPDATA\IconCache.db&quot; -Force -ErrorAction SilentlyContinue</code><button class="copy-btn" type="button" data-copy="Remove-Item &quot;$env:LOCALAPPDATA\IconCache.db&quot; -Force -ErrorAction SilentlyContinue">Copy</button></div><div class="callout guide-callout"><p><strong>Careful:</strong> Only delete IconCache.db. Do not clear the whole LocalAppData folder.</p></div><p class="step-check"><strong>Check:</strong> Tray and taskbar icons redraw correctly.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Remove suspect shell extensions</h3></label>
+          <p>If freezes started after installing a context menu or taskbar tool, uninstall it from Settings &gt; Apps and restart.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Admin rights may be required to uninstall.</p></div><p class="step-check"><strong>Check:</strong> Taskbar stays responsive after restart.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Install updates and drivers</h3></label>
+          <p>Windows Update for cumulative fixes, and display drivers from the PC maker.</p><p class="step-check"><strong>Check:</strong> Versions are current and freeze does not recur.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Repair system files</h3></label>
+          <p>SFC in an admin Terminal, then restart.</p><div class="terminal"><code>sfc /scannow</code><button class="copy-btn" type="button" data-copy="sfc /scannow">Copy</button></div><div class="callout guide-callout"><p><strong>Careful:</strong> Admin rights required.</p></div><p class="step-check"><strong>Check:</strong> Scan completes clean or repairs files.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if Explorer crashes repeatedly with the same faulting module in Event Viewer. Provide the module name, crash times, dock and monitor setup and recent installs.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Does restarting Explorer close my apps?</h3><p>No. Open apps keep running. Only the taskbar and desktop icons redraw.</p><h3>Why is my taskbar on the wrong monitor?</h3><p>Windows moved the main display. Set the correct screen as main in Settings &gt; System &gt; Display.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="file-explorer-crashing.html"><h3>File Explorer crashing or restarting</h3><p>Stop File Explorer crashes by clearing history, disabling preview handlers and checking shell extensions.</p></a><a class="related-card" href="windows-activation-error.html"><h3>Windows activation error or not activated</h3><p>Fix Windows activation errors by checking the licence type, edition match and activation servers.</p></a><a class="related-card" href="bitlocker-recovery-key-prompt.html"><h3>BitLocker recovery key prompt at startup</h3><p>What to do when Windows asks for a BitLocker recovery key, where to find it and how to prevent repeats.</p></a><a class="related-card" href="windows-sign-in-pin-not-working.html"><h3>Windows Hello PIN not working at sign in</h3><p>Fix a Windows Hello PIN that is rejected, unavailable or loops at the sign in screen.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/powershell-command-builder.html"><h3>PowerShell Command Builder</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

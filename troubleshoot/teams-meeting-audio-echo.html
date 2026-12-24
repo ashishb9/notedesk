@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echo or feedback in Teams meetings | NoteDesk</title>
+<meta name="description" content="Stop echo in Teams calls caused by speakers, multiple devices, room audio and wrong device selection.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/teams-meeting-audio-echo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Echo or feedback in Teams meetings | NoteDesk">
+<meta property="og:description" content="Stop echo in Teams calls caused by speakers, multiple devices, room audio and wrong device selection.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/teams-meeting-audio-echo.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Echo or feedback in Teams meetings | NoteDesk">
+<meta name="twitter:description" content="Stop echo in Teams calls caused by speakers, multiple devices, room audio and wrong device selection.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Echo or feedback in Teams meetings", "item": "https://notedeskapp.com/troubleshoot/teams-meeting-audio-echo.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Echo or feedback in Teams meetings", "description": "Stop echo in Teams calls caused by speakers, multiple devices, room audio and wrong device selection.", "step": [{"@type": "HowToStep", "position": 1, "name": "Use a headset", "text": "Plug in a headset and select it in Teams Settings > Devices for both speaker and microphone. This removes speaker to mic feedback in most cases."}, {"@type": "HowToStep", "position": 2, "name": "Leave duplicate joins", "text": "Check phone, tablet and second laptop are not joined to the same meeting with mic or speaker live. Leave or mute all but one device."}, {"@type": "HowToStep", "position": 3, "name": "Mute when not speaking", "text": "Keep mic muted except when talking, especially in rooms. Ask others with echo to mute and unmute one at a time to find the source."}, {"@type": "HowToStep", "position": 4, "name": "Lower speaker volume and move mic", "text": "Reduce speaker volume, move microphone away from speakers, and avoid placing laptop mic facing external speakers."}, {"@type": "HowToStep", "position": 5, "name": "Select matched devices", "text": "In Teams Devices, avoid mixing laptop mic with room speakers. Choose one coherent headset or room system pair."}, {"@type": "HowToStep", "position": 6, "name": "Turn off audio enhancements", "text": "Settings > System > Sound > device properties: disable enhancements and test. Some enhancements fight Teams echo cancellation."}, {"@type": "HowToStep", "position": 7, "name": "Update audio drivers and Teams", "text": "Install maker audio driver and Teams updates, restart, then test call before a real meeting."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who causes echo, me or the other person?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the person whose speakers feed their mic. Others hear themselves delayed. Mute tests identify the source."}}, {"@type": "Question", "name": "Does Teams echo cancellation not handle this?", "acceptedAnswer": {"@type": "Answer", "text": "It helps, but loud speakers, duplicate joins and room systems can overwhelm it. Headsets remain the reliable fix."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Teams</nav>
+    <h1>Echo or feedback in Teams meetings</h1>
+    <p class="lede">Stop echo in Teams calls caused by speakers, multiple devices, room audio and wrong device selection.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Others hear echo of their own voice</li><li>Feedback squeal when unmuted</li><li>Echo only in meeting rooms</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Speakers picked up by microphone</li><li>Same meeting joined on phone and laptop</li><li>Room system and laptop both unmuted</li><li>Audio enhancements or wrong device pair</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Use a headset</h3></label>
+          <p>Plug in a headset and select it in Teams Settings &gt; Devices for both speaker and microphone. This removes speaker to mic feedback in most cases.</p><p class="step-check"><strong>Check:</strong> Echo stops on test call.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Leave duplicate joins</h3></label>
+          <p>Check phone, tablet and second laptop are not joined to the same meeting with mic or speaker live. Leave or mute all but one device.</p><p class="step-check"><strong>Check:</strong> Only one live audio path remains.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Mute when not speaking</h3></label>
+          <p>Keep mic muted except when talking, especially in rooms. Ask others with echo to mute and unmute one at a time to find the source.</p><p class="step-check"><strong>Check:</strong> Echo source identified by elimination.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Lower speaker volume and move mic</h3></label>
+          <p>Reduce speaker volume, move microphone away from speakers, and avoid placing laptop mic facing external speakers.</p><p class="step-check"><strong>Check:</strong> Feedback reduces or stops.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Select matched devices</h3></label>
+          <p>In Teams Devices, avoid mixing laptop mic with room speakers. Choose one coherent headset or room system pair.</p><p class="step-check"><strong>Check:</strong> Device pair is consistent.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Turn off audio enhancements</h3></label>
+          <p>Settings &gt; System &gt; Sound &gt; device properties: disable enhancements and test. Some enhancements fight Teams echo cancellation.</p><p class="step-check"><strong>Check:</strong> Echo improves with enhancements off.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Update audio drivers and Teams</h3></label>
+          <p>Install maker audio driver and Teams updates, restart, then test call before a real meeting.</p><p class="step-check"><strong>Check:</strong> Test call is echo free.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT or facilities if a meeting room system echoes for everyone. Provide room name, device selected in Teams, whether headset fixes it and meeting time.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Who causes echo, me or the other person?</h3><p>Usually the person whose speakers feed their mic. Others hear themselves delayed. Mute tests identify the source.</p><h3>Does Teams echo cancellation not handle this?</h3><p>It helps, but loud speakers, duplicate joins and room systems can overwhelm it. Headsets remain the reliable fix.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="teams-screen-sharing-not-working.html"><h3>Teams screen sharing not working</h3><p>Fix Teams screen share greyed out, black screen, or sharing the wrong window or monitor.</p></a><a class="related-card" href="teams-notifications-not-working.html"><h3>Teams notifications not working</h3><p>Restore Teams message and meeting notifications on Windows, covering Focus, banner style and quiet hours.</p></a><a class="related-card" href="teams-camera-not-working.html"><h3>Teams camera not working in meetings</h3><p>Fix Teams camera black, missing or blocked, separating Windows permission from Teams device settings.</p></a><a class="related-card" href="teams-microphone-not-working.html"><h3>Teams microphone not working</h3><p>Fix Teams microphone muted, wrong device or no audio input during meetings and test calls.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/bandwidth-calculator.html"><h3>Bandwidth and Transfer Time Calculator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remote Desktop connection failed | NoteDesk</title>
+<meta name="description" content="Remote Desktop cannot connect to the other PC or server. Check power, network path, RDP settings, firewall and account rights.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/remote-desktop-connection-failed.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Remote Desktop connection failed | NoteDesk">
+<meta property="og:description" content="Remote Desktop cannot connect to the other PC or server. Check power, network path, RDP settings, firewall and account rights.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/remote-desktop-connection-failed.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Remote Desktop connection failed | NoteDesk">
+<meta name="twitter:description" content="Remote Desktop cannot connect to the other PC or server. Check power, network path, RDP settings, firewall and account rights.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Remote Desktop connection failed", "item": "https://notedeskapp.com/troubleshoot/remote-desktop-connection-failed.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Remote Desktop connection failed", "description": "Remote Desktop cannot connect to the other PC or server. Check power, network path, RDP settings, firewall and account rights.", "step": [{"@type": "HowToStep", "position": 1, "name": "Confirm the remote PC is on and awake", "text": "Ask someone on site, or check its power state if it is a server. Disable sleep on the remote PC under Settings, System, Power, or wake it before connecting."}, {"@type": "HowToStep", "position": 2, "name": "Connect the VPN if required", "text": "From home, connect the workplace VPN first, then start Remote Desktop. Most office PCs are not reachable directly from the internet, by design."}, {"@type": "HowToStep", "position": 3, "name": "Use the correct host name or address", "text": "Check the Computer field in Remote Desktop Connection for typos. Try the full host name your IT team provided rather than a short name."}, {"@type": "HowToStep", "position": 4, "name": "Enable Remote Desktop on the target", "text": "On the remote PC go to Settings, System, Remote Desktop and turn it on. Note that Windows Home edition cannot accept Remote Desktop connections."}, {"@type": "HowToStep", "position": 5, "name": "Allow your account to connect", "text": "In the same Remote Desktop settings, open Remote Desktop users and confirm your account or group is allowed. Administrators are allowed by default."}, {"@type": "HowToStep", "position": 6, "name": "Check the firewall rule", "text": "On the remote PC, Windows Defender Firewall should allow Remote Desktop on the Private or Domain profile. Avoid opening it on Public networks."}, {"@type": "HowToStep", "position": 7, "name": "Test the port and restart the service", "text": "From your PC test TCP 3389 reachability in PowerShell. On the target, restart the Remote Desktop Services service if connections are refused while the PC is on."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to port forward Remote Desktop at home?", "acceptedAnswer": {"@type": "Answer", "text": "No. Exposed RDP is heavily scanned and attacked. Use a VPN or a managed remote access tool instead."}}, {"@type": "Question", "name": "Why does it work in the office but not at home?", "acceptedAnswer": {"@type": "Answer", "text": "Home access usually needs the VPN first, because the office PC has no public address."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Wi-Fi and network</nav>
+    <h1>Remote Desktop connection failed</h1>
+    <p class="lede">Remote Desktop cannot connect to the other PC or server. Check power, network path, RDP settings, firewall and account rights.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Remote Desktop says it cannot connect to the remote computer</li><li>Connection times out or is refused immediately</li><li>It worked before from the same location</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Remote PC is off, asleep or on a different network</li><li>Remote Desktop disabled or the user not allowed to connect</li><li>VPN required but not connected, or wrong host name</li><li>Firewall blocking TCP 3389 or the service stopped</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Confirm the remote PC is on and awake</h3></label>
+          <p>Ask someone on site, or check its power state if it is a server. Disable sleep on the remote PC under Settings, System, Power, or wake it before connecting.</p><div class="callout guide-callout"><p><strong>Careful:</strong> If you are already connected remotely to fix a problem, changing network, firewall or power settings can cut your own session. Arrange local access or a second way in first.</p></div><p class="step-check"><strong>Check:</strong> The remote PC responds to ping or its screen is on.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Connect the VPN if required</h3></label>
+          <p>From home, connect the workplace VPN first, then start Remote Desktop. Most office PCs are not reachable directly from the internet, by design.</p><p class="step-check"><strong>Check:</strong> The remote host name resolves once the VPN is up.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Use the correct host name or address</h3></label>
+          <p>Check the Computer field in Remote Desktop Connection for typos. Try the full host name your IT team provided rather than a short name.</p><div class="terminal"><code>ping hostname
+nslookup hostname</code><button class="copy-btn" type="button" data-copy="ping hostname
+nslookup hostname">Copy</button></div><p class="step-check"><strong>Check:</strong> The name resolves and the sign-in prompt appears.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Enable Remote Desktop on the target</h3></label>
+          <p>On the remote PC go to Settings, System, Remote Desktop and turn it on. Note that Windows Home edition cannot accept Remote Desktop connections.</p><p class="step-check"><strong>Check:</strong> The setting shows on and the PC name is listed.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Allow your account to connect</h3></label>
+          <p>In the same Remote Desktop settings, open Remote Desktop users and confirm your account or group is allowed. Administrators are allowed by default.</p><p class="step-check"><strong>Check:</strong> Your account appears in the allowed list.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check the firewall rule</h3></label>
+          <p>On the remote PC, Windows Defender Firewall should allow Remote Desktop on the Private or Domain profile. Avoid opening it on Public networks.</p><p class="step-check"><strong>Check:</strong> Connection succeeds from the office network or VPN.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Test the port and restart the service</h3></label>
+          <p>From your PC test TCP 3389 reachability in PowerShell. On the target, restart the Remote Desktop Services service if connections are refused while the PC is on.</p><div class="terminal"><code>Test-NetConnection hostname -Port 3389</code><button class="copy-btn" type="button" data-copy="Test-NetConnection hostname -Port 3389">Copy</button></div><p class="step-check"><strong>Check:</strong> Port test succeeds and the sign-in screen loads.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if the host does not resolve on the VPN, port 3389 is blocked, or your account is denied. Provide host name, exact error, VPN status, ping and port test results, and whether others can connect to the same host. Never expose RDP directly to the internet to work around it.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Is it safe to port forward Remote Desktop at home?</h3><p>No. Exposed RDP is heavily scanned and attacked. Use a VPN or a managed remote access tool instead.</p><h3>Why does it work in the office but not at home?</h3><p>Home access usually needs the VPN first, because the office PC has no public address.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="internet-slow-only-on-one-device.html"><h3>Internet slow only on one device</h3><p>One laptop or phone is slow while everything else is fast. Compare tests, check band, background apps, drivers and malware.</p></a><a class="related-card" href="wifi-keeps-disconnecting.html"><h3>Wi-Fi keeps disconnecting on Windows laptop</h3><p>Fix Wi-Fi that drops every few minutes on Windows. Check signal, power saving, drivers and router settings in a safe order.</p></a><a class="related-card" href="wifi-slow-speed.html"><h3>Wi-Fi is slow but the internet plan is fast</h3><p>Find why Wi-Fi speed is far below your plan speed. Test wired versus wireless, band, channel and background usage.</p></a><a class="related-card" href="wifi-network-not-showing.html"><h3>Wi-Fi network not showing up in the list</h3><p>Your Wi-Fi name is missing from the list while others appear. Check radio switches, bands, hidden SSID and driver state.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/common-ports.html"><h3>Common Ports Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/dns-lookup.html"><h3>DNS Record Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

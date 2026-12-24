@@ -8,14 +8,13 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v13";
+var CACHE_VERSION = "notedesk-v14";
 var CORE = [
   "/",
   "/index.html",
   "/404.html",
   "/tools.html",
   "/troubleshoot.html",
-  "/quiz.html",
   "/notes.html",
   "/about.html",
   "/contact.html",
@@ -42,11 +41,10 @@ var CORE = [
   "/tools/git-cheatsheet.html",
   "/tools/regex-cheatsheet.html",
   "/notes.json",
-  "/style.css?v=13",
-  "/script.js?v=13",
-  "/tools.js?v=13",
-  "/troubleshoot.js?v=13",
-  "/quiz.js?v=13",
+  "/style.css?v=14",
+  "/script.js?v=14",
+  "/tools.js?v=14",
+  "/troubleshoot.js?v=14",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -111,7 +109,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Assets, including versioned ones such as style.css?v=13: ignoreSearch
+  /* Assets, including versioned ones such as style.css?v=14: ignoreSearch
      lets a versioned request hit the precached copy, and the background
      fetch stores the exact versioned URL for next time. */
   event.respondWith(

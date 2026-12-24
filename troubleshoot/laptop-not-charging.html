@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laptop is not charging | NoteDesk</title>
+<meta name="description" content="Troubleshoot a laptop that will not charge, from adapter and cable checks to battery reports, charge limits and port faults.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/laptop-not-charging.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Laptop is not charging | NoteDesk">
+<meta property="og:description" content="Troubleshoot a laptop that will not charge, from adapter and cable checks to battery reports, charge limits and port faults.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/laptop-not-charging.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Laptop is not charging | NoteDesk">
+<meta name="twitter:description" content="Troubleshoot a laptop that will not charge, from adapter and cable checks to battery reports, charge limits and port faults.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Laptop is not charging", "item": "https://notedeskapp.com/troubleshoot/laptop-not-charging.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Laptop is not charging", "description": "Troubleshoot a laptop that will not charge, from adapter and cable checks to battery reports, charge limits and port faults.", "step": [{"@type": "HowToStep", "position": 1, "name": "Check the outlet and adapter", "text": "Plug the adapter into a known working wall outlet, not a switched power strip. Confirm any light on the adapter brick is on."}, {"@type": "HowToStep", "position": 2, "name": "Reseat the charging cable", "text": "Unplug from the laptop and the brick, inspect for bent pins or fraying, then reconnect firmly. USB-C plugs should click in fully."}, {"@type": "HowToStep", "position": 3, "name": "Check the charging light meaning", "text": "Note the light colour and pattern. Many laptops blink amber for a battery or adapter fault. The manual or maker site explains the pattern for your model."}, {"@type": "HowToStep", "position": 4, "name": "Remove the charge limit test", "text": "Some laptops stop at 80 percent by design. Check the maker app, such as Lenovo Vantage, Dell Power Manager or HP support tools, for a battery conservation limit."}, {"@type": "HowToStep", "position": 5, "name": "Restart and check Windows battery icon", "text": "Shut down fully, leave it plugged in for ten minutes, then start and hover the battery icon. It should say charging with a percentage rising over time."}, {"@type": "HowToStep", "position": 6, "name": "Generate a battery report", "text": "Open Windows Terminal and run the command, then open the saved report to see design capacity versus full charge capacity."}, {"@type": "HowToStep", "position": 7, "name": "Try a known good adapter", "text": "Use an adapter with the same or higher wattage and correct connector from IT or a colleague with the same model. Underpowered USB-C chargers may hold charge but not increase it."}, {"@type": "HowToStep", "position": 8, "name": "Check the port for debris", "text": "With the laptop off, look into the charging port with a torch for lint or bent contacts. Remove loose lint gently with a wooden toothpick."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does it say plugged in, not charging?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a charge limit, a battery already near full, or an adapter too weak to charge while running. Check the maker battery app first."}}, {"@type": "Question", "name": "Can I use a phone USB-C charger?", "acceptedAnswer": {"@type": "Answer", "text": "Only if its wattage meets the laptop requirement. Many phone chargers are 20 to 30 W while laptops need 45 W or more, so it may charge very slowly or not at all."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Hardware</nav>
+    <h1>Laptop is not charging</h1>
+    <p class="lede">Troubleshoot a laptop that will not charge, from adapter and cable checks to battery reports, charge limits and port faults.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Battery percentage falls while plugged in</li><li>Charging light off, blinking or amber</li><li>Windows says plugged in, not charging</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Faulty adapter, cable or wall outlet</li><li>Charge limit set to protect battery health</li><li>Loose or damaged charging port</li><li>Worn battery or charging circuit fault</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Check the outlet and adapter</h3></label>
+          <p>Plug the adapter into a known working wall outlet, not a switched power strip. Confirm any light on the adapter brick is on.</p><p class="step-check"><strong>Check:</strong> Try a phone charger in the same outlet to prove the outlet works.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Reseat the charging cable</h3></label>
+          <p>Unplug from the laptop and the brick, inspect for bent pins or fraying, then reconnect firmly. USB-C plugs should click in fully.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Stop using a cable that is frayed, hot or sparking, and report it to IT.</p></div>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check the charging light meaning</h3></label>
+          <p>Note the light colour and pattern. Many laptops blink amber for a battery or adapter fault. The manual or maker site explains the pattern for your model.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Remove the charge limit test</h3></label>
+          <p>Some laptops stop at 80 percent by design. Check the maker app, such as Lenovo Vantage, Dell Power Manager or HP support tools, for a battery conservation limit.</p><p class="step-check"><strong>Check:</strong> If it charges to exactly 80 percent and stops, that is the limit working, not a fault.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Restart and check Windows battery icon</h3></label>
+          <p>Shut down fully, leave it plugged in for ten minutes, then start and hover the battery icon. It should say charging with a percentage rising over time.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Generate a battery report</h3></label>
+          <p>Open Windows Terminal and run the command, then open the saved report to see design capacity versus full charge capacity.</p><div class="terminal"><code>powercfg /batteryreport</code><button class="copy-btn" type="button" data-copy="powercfg /batteryreport">Copy</button></div><p class="step-check"><strong>Check:</strong> Full charge capacity far below design capacity means the battery is worn.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Try a known good adapter</h3></label>
+          <p>Use an adapter with the same or higher wattage and correct connector from IT or a colleague with the same model. Underpowered USB-C chargers may hold charge but not increase it.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Do not use a random adapter with a different voltage barrel plug. Match the label on the original.</p></div>
+        </li>
+<li class="fix-step" id="step-8">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">8</span><h3>Check the port for debris</h3></label>
+          <p>With the laptop off, look into the charging port with a torch for lint or bent contacts. Remove loose lint gently with a wooden toothpick.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Never poke metal objects into the port or use compressed air at close range on a powered laptop.</p></div>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if the battery is swollen, the laptop is hot, or it will not charge with a known good adapter. Provide the model, adapter wattage, light pattern and battery report figures. Stop using a swollen battery at once.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why does it say plugged in, not charging?</h3><p>Usually a charge limit, a battery already near full, or an adapter too weak to charge while running. Check the maker battery app first.</p><h3>Can I use a phone USB-C charger?</h3><p>Only if its wattage meets the laptop requirement. Many phone chargers are 20 to 30 W while laptops need 45 W or more, so it may charge very slowly or not at all.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="laptop-overheating-fan-loud.html"><h3>Laptop is overheating and fan is loud</h3><p>Reduce laptop overheating and loud fans by checking vents, workload, power settings, updates and thermal paste or dust problems.</p></a><a class="related-card" href="battery-draining-fast.html"><h3>Laptop battery drains fast</h3><p>Fix fast battery drain by checking battery usage by app, screen brightness, background activity, sleep settings and battery health.</p></a><a class="related-card" href="external-hard-drive-not-showing.html"><h3>External hard drive is not showing up</h3><p>Fix an external hard drive not showing in File Explorer by checking cables, Disk Management, drive letters and file system errors.</p></a><a class="related-card" href="webcam-black-screen.html"><h3>Webcam shows a black screen</h3><p>Fix a webcam black screen in meetings by checking privacy shutters, app permissions, camera selection, drivers and other apps using it.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

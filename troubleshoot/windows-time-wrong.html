@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows time or date wrong | NoteDesk</title>
+<meta name="description" content="Correct Windows clock drift that breaks sign in, certificates and meetings, and fix time sync.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/windows-time-wrong.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Windows time or date wrong | NoteDesk">
+<meta property="og:description" content="Correct Windows clock drift that breaks sign in, certificates and meetings, and fix time sync.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/windows-time-wrong.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Windows time or date wrong | NoteDesk">
+<meta name="twitter:description" content="Correct Windows clock drift that breaks sign in, certificates and meetings, and fix time sync.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Windows time or date wrong", "item": "https://notedeskapp.com/troubleshoot/windows-time-wrong.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Windows time or date wrong", "description": "Correct Windows clock drift that breaks sign in, certificates and meetings, and fix time sync.", "step": [{"@type": "HowToStep", "position": 1, "name": "Set time automatically", "text": "Settings > Time and language > Date and time. Turn on Set time automatically and Set time zone automatically, then Sync now."}, {"@type": "HowToStep", "position": 2, "name": "Check time zone", "text": "Confirm the zone matches your location, for example (UTC+05:30) Chennai, Kolkata, Mumbai, New Delhi for India. A correct clock in the wrong zone still breaks meetings."}, {"@type": "HowToStep", "position": 3, "name": "Restart the time service", "text": "In an admin Terminal, restart Windows Time and force a resync."}, {"@type": "HowToStep", "position": 4, "name": "Check sync source", "text": "Query the time status to see the source and last sync. Domain joined PCs should sync from the domain."}, {"@type": "HowToStep", "position": 5, "name": "Correct BIOS time if it resets", "text": "If time resets when powered off, check BIOS or UEFI clock and consider CMOS battery replacement on older desktops."}, {"@type": "HowToStep", "position": 6, "name": "Fix dual boot drift", "text": "If Linux dual boot shifts Windows time, align both systems to UTC or local time consistently rather than correcting manually each boot."}, {"@type": "HowToStep", "position": 7, "name": "Verify dependent apps", "text": "After correction, restart Outlook, Teams and browser, then test sign in and a meeting join."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does wrong time break sign in?", "acceptedAnswer": {"@type": "Answer", "text": "Authentication tokens and certificates are time sensitive. A few minutes of drift can cause failures."}}, {"@type": "Question", "name": "Should I set the clock manually?", "acceptedAnswer": {"@type": "Answer", "text": "Only as a short term fix. Automatic sync prevents drift returning."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Windows</nav>
+    <h1>Windows time or date wrong</h1>
+    <p class="lede">Correct Windows clock drift that breaks sign in, certificates and meetings, and fix time sync.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Clock minutes or hours off</li><li>Certificate or sign in errors</li><li>Time resets after every boot</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Time service not syncing</li><li>Wrong time zone or daylight saving setting</li><li>Dead CMOS battery on older hardware</li><li>Dual boot with Linux using UTC differently</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Set time automatically</h3></label>
+          <p>Settings &gt; Time and language &gt; Date and time. Turn on Set time automatically and Set time zone automatically, then Sync now.</p><p class="step-check"><strong>Check:</strong> Sync shows successful and clock is correct.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Check time zone</h3></label>
+          <p>Confirm the zone matches your location, for example (UTC+05:30) Chennai, Kolkata, Mumbai, New Delhi for India. A correct clock in the wrong zone still breaks meetings.</p><p class="step-check"><strong>Check:</strong> Zone and displayed time both correct.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Restart the time service</h3></label>
+          <p>In an admin Terminal, restart Windows Time and force a resync.</p><div class="terminal"><code>Restart-Service W32Time -Force; w32tm /resync</code><button class="copy-btn" type="button" data-copy="Restart-Service W32Time -Force; w32tm /resync">Copy</button></div><div class="callout guide-callout"><p><strong>Careful:</strong> Admin rights required.</p></div><p class="step-check"><strong>Check:</strong> Resync completes without error.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Check sync source</h3></label>
+          <p>Query the time status to see the source and last sync. Domain joined PCs should sync from the domain.</p><div class="terminal"><code>w32tm /query /status</code><button class="copy-btn" type="button" data-copy="w32tm /query /status">Copy</button></div><p class="step-check"><strong>Check:</strong> Source is a domain controller or time.windows.com as expected.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Correct BIOS time if it resets</h3></label>
+          <p>If time resets when powered off, check BIOS or UEFI clock and consider CMOS battery replacement on older desktops.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Opening hardware may void warranty. Ask IT or the vendor for work devices.</p></div><p class="step-check"><strong>Check:</strong> Time survives a full shutdown and power disconnect.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Fix dual boot drift</h3></label>
+          <p>If Linux dual boot shifts Windows time, align both systems to UTC or local time consistently rather than correcting manually each boot.</p><p class="step-check"><strong>Check:</strong> Time stays correct after booting either system.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Verify dependent apps</h3></label>
+          <p>After correction, restart Outlook, Teams and browser, then test sign in and a meeting join.</p><p class="step-check"><strong>Check:</strong> No certificate or token errors remain.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if a domain PC cannot reach its time source or Kerberos errors appear. Provide w32tm status output, time zone, drift amount and whether the PC is domain joined.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why does wrong time break sign in?</h3><p>Authentication tokens and certificates are time sensitive. A few minutes of drift can cause failures.</p><h3>Should I set the clock manually?</h3><p>Only as a short term fix. Automatic sync prevents drift returning.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="clipboard-not-working.html"><h3>Clipboard copy and paste not working</h3><p>Fix Windows clipboard failures, Win+V history, and copy paste breaking between apps or remote sessions.</p></a><a class="related-card" href="windows-notification-not-showing.html"><h3>Windows notifications not showing</h3><p>Restore missing Windows notifications by checking Focus, app permissions and notification settings.</p></a><a class="related-card" href="windows-update-stuck.html"><h3>Windows Update stuck at 0% or downloading</h3><p>Fix Windows Update stuck downloading or installing with service restarts, cache cleanup and repair scans.</p></a><a class="related-card" href="windows-update-fails-to-install.html"><h3>Windows Update fails to install with an error code</h3><p>Resolve Windows Update install errors by checking the code, freeing space, repairing files and retrying cleanly.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/world-clock.html"><h3>World Clock and Time Zone Converter</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/timestamp-converter.html"><h3>Epoch Timestamp Converter</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

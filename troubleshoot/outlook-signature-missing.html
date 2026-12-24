@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outlook signature missing or not inserting | NoteDesk</title>
+<meta name="description" content="Restore a missing Outlook signature and set defaults for new mail, replies and shared mailboxes.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/outlook-signature-missing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Outlook signature missing or not inserting | NoteDesk">
+<meta property="og:description" content="Restore a missing Outlook signature and set defaults for new mail, replies and shared mailboxes.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/outlook-signature-missing.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Outlook signature missing or not inserting | NoteDesk">
+<meta name="twitter:description" content="Restore a missing Outlook signature and set defaults for new mail, replies and shared mailboxes.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Outlook signature missing or not inserting", "item": "https://notedeskapp.com/troubleshoot/outlook-signature-missing.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Outlook signature missing or not inserting", "description": "Restore a missing Outlook signature and set defaults for new mail, replies and shared mailboxes.", "step": [{"@type": "HowToStep", "position": 1, "name": "Check signature assignment", "text": "File > Options > Mail > Signatures. Select your email account at top right, then set defaults for New messages and Replies/forwards."}, {"@type": "HowToStep", "position": 2, "name": "Create or edit the signature", "text": "In the same dialog, choose New, name it, and type details. Keep images small and use text for phone numbers so they remain readable."}, {"@type": "HowToStep", "position": 3, "name": "Check the right account", "text": "If you have multiple accounts, each needs its own default signature. Shared mailbox sending may need a separate signature selected manually."}, {"@type": "HowToStep", "position": 4, "name": "Copy signatures to a new profile", "text": "Copy files from %AppData%\\Microsoft\\Signatures on the old PC or profile to the same folder on the new one, then restart Outlook."}, {"@type": "HowToStep", "position": 5, "name": "Fix broken images", "text": "Replace linked images with embedded small PNG or JPG files stored locally. Test by sending to yourself and viewing on phone."}, {"@type": "HowToStep", "position": 6, "name": "Check webmail signature", "text": "Outlook on the web Settings > Mail > Compose and reply. Desktop and web signatures are separate in some setups, so set both."}, {"@type": "HowToStep", "position": 7, "name": "Test replies and forwards", "text": "Send a test, reply to it, and forward it. Confirm the reply signature is shorter if your organisation uses one."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did my signature vanish on a new laptop?", "acceptedAnswer": {"@type": "Answer", "text": "Signatures are stored per profile and may not roam in older setups. Recreate or copy the signature files."}}, {"@type": "Question", "name": "Should my signature be an image?", "acceptedAnswer": {"@type": "Answer", "text": "No. Text signatures are searchable, accessible and display when images are blocked."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Outlook and Microsoft 365</nav>
+    <h1>Outlook signature missing or not inserting</h1>
+    <p class="lede">Restore a missing Outlook signature and set defaults for new mail, replies and shared mailboxes.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>New mail opens with no signature</li><li>Signature missing after new PC or profile</li><li>Signature shows broken image or old details</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Signature not set as default for the account</li><li>New profile without copied signature files</li><li>Roaming signatures not yet synced</li><li>Image linked from a moved file</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Check signature assignment</h3></label>
+          <p>File &gt; Options &gt; Mail &gt; Signatures. Select your email account at top right, then set defaults for New messages and Replies/forwards.</p><p class="step-check"><strong>Check:</strong> Signature inserts on new mail and replies.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Create or edit the signature</h3></label>
+          <p>In the same dialog, choose New, name it, and type details. Keep images small and use text for phone numbers so they remain readable.</p><p class="step-check"><strong>Check:</strong> Preview looks correct in light and dark mode.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check the right account</h3></label>
+          <p>If you have multiple accounts, each needs its own default signature. Shared mailbox sending may need a separate signature selected manually.</p><p class="step-check"><strong>Check:</strong> Correct signature follows the From account.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Copy signatures to a new profile</h3></label>
+          <p>Copy files from %AppData%\Microsoft\Signatures on the old PC or profile to the same folder on the new one, then restart Outlook.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Copy only signature files you recognise. Do not copy whole AppData between profiles.</p></div><p class="step-check"><strong>Check:</strong> Existing signatures appear in the list.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Fix broken images</h3></label>
+          <p>Replace linked images with embedded small PNG or JPG files stored locally. Test by sending to yourself and viewing on phone.</p><p class="step-check"><strong>Check:</strong> Image displays on desktop and mobile.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check webmail signature</h3></label>
+          <p>Outlook on the web Settings &gt; Mail &gt; Compose and reply. Desktop and web signatures are separate in some setups, so set both.</p><p class="step-check"><strong>Check:</strong> Webmail new mail includes signature.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Test replies and forwards</h3></label>
+          <p>Send a test, reply to it, and forward it. Confirm the reply signature is shorter if your organisation uses one.</p><p class="step-check"><strong>Check:</strong> All three cases show intended signature.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if signatures are centrally managed or a disclaimer is missing. Provide account, Outlook version, whether webmail signature works and a test message example.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why did my signature vanish on a new laptop?</h3><p>Signatures are stored per profile and may not roam in older setups. Recreate or copy the signature files.</p><h3>Should my signature be an image?</h3><p>No. Text signatures are searchable, accessible and display when images are blocked.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="onedrive-not-syncing.html"><h3>OneDrive not syncing files</h3><p>Fix OneDrive stuck syncing, paused, or showing errors, and protect files before resetting the client.</p></a><a class="related-card" href="onedrive-files-missing.html"><h3>Files missing from OneDrive</h3><p>Find missing OneDrive files in recycle bin, version history, other accounts and local folders.</p></a><a class="related-card" href="outlook-not-receiving-emails.html"><h3>Outlook not receiving emails</h3><p>Fix Outlook not receiving mail by checking connection, rules, junk, mailbox quota and cached mode.</p></a><a class="related-card" href="outlook-not-sending-emails.html"><h3>Outlook not sending emails</h3><p>Fix Outlook mail that will not send, covering Outbox, authentication, size limits and connection errors.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/text-statistics-case-converter.html"><h3>Text Statistics and Case Converter</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/qr-code-generator.html"><h3>QR Code Generator</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

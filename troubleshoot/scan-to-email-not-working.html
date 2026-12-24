@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan to email not working on a printer or MFP | NoteDesk</title>
+<meta name="description" content="Scan to email fails from the printer panel. Check SMTP server, authentication, TLS, address book and file size limits.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/scan-to-email-not-working.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Scan to email not working on a printer or MFP | NoteDesk">
+<meta property="og:description" content="Scan to email fails from the printer panel. Check SMTP server, authentication, TLS, address book and file size limits.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/scan-to-email-not-working.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Scan to email not working on a printer or MFP | NoteDesk">
+<meta name="twitter:description" content="Scan to email fails from the printer panel. Check SMTP server, authentication, TLS, address book and file size limits.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Scan to email not working on a printer or MFP", "item": "https://notedeskapp.com/troubleshoot/scan-to-email-not-working.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Scan to email not working on a printer or MFP", "description": "Scan to email fails from the printer panel. Check SMTP server, authentication, TLS, address book and file size limits.", "step": [{"@type": "HowToStep", "position": 1, "name": "Read the exact error on the panel", "text": "Note the error code and message, and print or view the device log if offered. Authentication, connection and size errors need different fixes."}, {"@type": "HowToStep", "position": 2, "name": "Confirm the device is on the network", "text": "Check the printer IP address on its network page and open its web admin page from a PC browser. Scan to email cannot work if the device is offline."}, {"@type": "HowToStep", "position": 3, "name": "Verify SMTP settings with your provider", "text": "In the device web admin page under Scan or Email settings, confirm SMTP server name, port and encryption match current provider guidance. Common secure ports are 587 with STARTTLS or 465 with SSL."}, {"@type": "HowToStep", "position": 4, "name": "Update the sending account credentials", "text": "If the mailbox password changed, enter the new one in the device settings. Where the provider requires it, create an app password or use the provider approved method for devices."}, {"@type": "HowToStep", "position": 5, "name": "Test with a small scan to yourself", "text": "Scan one page at lower resolution, such as 200 dpi black and white PDF, to your own address. This rules out size and recipient problems."}, {"@type": "HowToStep", "position": 6, "name": "Check recipient and size limits", "text": "Confirm the recipient address is typed correctly and the mailbox is not full. Large colour scans can exceed message size limits, so reduce resolution or split pages."}, {"@type": "HowToStep", "position": 7, "name": "Check DNS and gateway on the device", "text": "In network settings confirm gateway and DNS servers are present. A device with a static IP and wrong DNS cannot find the SMTP server by name."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did it stop working when nothing changed on the printer?", "acceptedAnswer": {"@type": "Answer", "text": "Email providers regularly retire older sign-in methods. The printer settings stayed the same, but the provider rules changed."}}, {"@type": "Question", "name": "Is scan to folder a good alternative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, often more reliable inside an office, but it needs share permissions set up correctly."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Printer</nav>
+    <h1>Scan to email not working on a printer or MFP</h1>
+    <p class="lede">Scan to email fails from the printer panel. Check SMTP server, authentication, TLS, address book and file size limits.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Scan fails with server connection or authentication error</li><li>Scans work to USB or folder but not email</li><li>It worked until the email password changed</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>SMTP server, port or TLS settings wrong or outdated</li><li>Mailbox password changed or app password now required</li><li>Provider blocked basic authentication for the device</li><li>Scan file too large or recipient address rejected</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Read the exact error on the panel</h3></label>
+          <p>Note the error code and message, and print or view the device log if offered. Authentication, connection and size errors need different fixes.</p><p class="step-check"><strong>Check:</strong> You have a specific error to work from.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Confirm the device is on the network</h3></label>
+          <p>Check the printer IP address on its network page and open its web admin page from a PC browser. Scan to email cannot work if the device is offline.</p><p class="step-check"><strong>Check:</strong> Web admin page loads and shows network status.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Verify SMTP settings with your provider</h3></label>
+          <p>In the device web admin page under Scan or Email settings, confirm SMTP server name, port and encryption match current provider guidance. Common secure ports are 587 with STARTTLS or 465 with SSL.</p><p class="step-check"><strong>Check:</strong> Settings match the provider published values exactly.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Update the sending account credentials</h3></label>
+          <p>If the mailbox password changed, enter the new one in the device settings. Where the provider requires it, create an app password or use the provider approved method for devices.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Use a dedicated mailbox for the device where possible, not a personal account, and never share its password outside IT.</p></div><p class="step-check"><strong>Check:</strong> A test scan arrives in your inbox.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Test with a small scan to yourself</h3></label>
+          <p>Scan one page at lower resolution, such as 200 dpi black and white PDF, to your own address. This rules out size and recipient problems.</p><p class="step-check"><strong>Check:</strong> Small test scan is delivered.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check recipient and size limits</h3></label>
+          <p>Confirm the recipient address is typed correctly and the mailbox is not full. Large colour scans can exceed message size limits, so reduce resolution or split pages.</p><p class="step-check"><strong>Check:</strong> Scan is under the provider size limit.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Check DNS and gateway on the device</h3></label>
+          <p>In network settings confirm gateway and DNS servers are present. A device with a static IP and wrong DNS cannot find the SMTP server by name.</p><p class="step-check"><strong>Check:</strong> Device can resolve names and reach the gateway.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT or your email provider if authentication is rejected with correct credentials, which often means basic authentication is disabled for your tenant. Provide device model, SMTP server and port, encryption type, exact error and the sending account type. Do not send the password.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why did it stop working when nothing changed on the printer?</h3><p>Email providers regularly retire older sign-in methods. The printer settings stayed the same, but the provider rules changed.</p><h3>Is scan to folder a good alternative?</h3><p>Yes, often more reliable inside an office, but it needs share permissions set up correctly.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="printer-paper-jam-message.html"><h3>Printer says paper jam but there is no paper stuck</h3><p>Paper jam message with no visible jam. Check sensors, torn scraps, rear door, tray guides and rollers in a safe order.</p></a><a class="related-card" href="printer-offline-windows.html"><h3>Printer shows offline in Windows but is switched on</h3><p>Windows says the printer is offline while it is powered on. Clear Use Printer Offline, check the port, IP address and spooler.</p></a><a class="related-card" href="printer-spooler-stops.html"><h3>Print Spooler service keeps stopping</h3><p>Print Spooler stops and printers disappear or jobs fail. Clear corrupt jobs and drivers, then set recovery options.</p></a><a class="related-card" href="printer-queue-stuck.html"><h3>Printer queue stuck with a job that will not delete</h3><p>A print job is stuck deleting or error and blocks everything behind it. Cancel it, clear the spool folder and restart cleanly.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/email-authentication-checker.html"><h3>Email Authentication Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/dns-lookup.html"><h3>DNS Record Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/common-ports.html"><h3>Common Ports Reference</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

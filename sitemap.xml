@@ -50,12 +50,6 @@
   <url><loc>https://notedeskapp.com/notes/windows-service-stuck-in-stopping-state.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/notes/windows-update-stuck-on-checking-for-updates.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/privacy.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/quiz.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/quiz/application-support-interview.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/quiz/cybersecurity-basics.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/quiz/networking-basics.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/quiz/powershell-basics.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/quiz/windows-server-basics.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/terms.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools.html</loc><priority>0.9</priority></url>
   <url><loc>https://notedeskapp.com/tools/bandwidth-calculator.html</loc><priority>0.8</priority></url>
@@ -96,11 +90,119 @@
   <url><loc>https://notedeskapp.com/tools/windows-event-ids.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/world-clock.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/tools/yaml-json-converter.html</loc><priority>0.8</priority></url>
-  <url><loc>https://notedeskapp.com/troubleshoot.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot.html</loc><priority>0.9</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/account-locked-windows.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/antivirus-blocking-program.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/app-crashes-on-startup.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/battery-draining-fast.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/bitlocker-recovery-key-prompt.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/blue-screen-of-death.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/bluetooth-not-connecting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/browser-redirects-to-ads.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/camera-not-working-windows.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/chrome-pages-not-loading.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/chrome-slow-or-freezing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/clipboard-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/computer-infected-malware-signs.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/cookies-blocked-login-loop.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/default-printer-keeps-changing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/disk-full-c-drive.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/dll-missing-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/dns-server-not-responding.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/edge-not-opening.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/ethernet-connected-no-internet.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/excel-file-will-not-open.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/external-hard-drive-not-showing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/file-explorer-crashing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/file-locked-by-another-user.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/firewall-blocking-app.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/forgot-windows-password.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/internet-slow-only-on-one-device.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/ip-address-conflict.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/keyboard-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/laptop-not-charging.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/laptop-overheating-fan-loud.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/limited-connectivity-windows.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/mfa-authenticator-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/mfa-not-working-vpn.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/microphone-not-working-windows.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/microsoft-account-sign-in-loop.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/monitor-no-signal.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/mouse-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/network-drive-not-accessible.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/onedrive-files-missing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/onedrive-not-syncing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-calendar-not-syncing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-not-receiving-emails.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-not-sending-emails.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/outlook-not-sending-or-receiving.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-password-prompt-loop.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-profile-corrupt.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-search-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-shared-mailbox-not-showing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-signature-missing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/outlook-stuck-in-outbox.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/password-expired-cannot-sign-in.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/pc-will-not-turn-on.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/pdf-not-opening.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/pdf-printing-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/ping-request-timed-out.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-driver-unavailable.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-garbled-text.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-not-found-network.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/printer-not-printing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-offline-windows.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-paper-jam-message.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-printing-blank-pages.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-queue-stuck.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/printer-spooler-stops.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/program-will-not-uninstall.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/proxy-server-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/remote-desktop-connection-failed.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/router-no-internet-light.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/scan-to-email-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/second-monitor-not-detected.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/shared-folder-access-denied.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/speakers-no-sound.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/ssl-certificate-error-browser.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/start-menu-not-opening.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/suspicious-email-phishing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/taskbar-not-responding.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/teams-camera-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/teams-cannot-sign-in.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/teams-meeting-audio-echo.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/teams-microphone-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/teams-notifications-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/teams-screen-sharing-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/temporary-profile-windows.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/usb-device-not-recognised.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-cannot-access-shared-drive.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-client-will-not-connect.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/vpn-connected-internal-sites-not-opening.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-disconnects-frequently.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-dns-not-resolving-internal.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-error-619.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-error-809.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-no-internet-after-connecting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/vpn-slow-connection.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/webcam-black-screen.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/website-not-loading-one-site.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/wifi-connected-but-no-internet.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/wifi-keeps-disconnecting.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/wifi-network-not-showing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/wifi-password-incorrect.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/wifi-slow-speed.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-activation-error.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-audio-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-notification-not-showing.html</loc><priority>0.8</priority></url>
   <url><loc>https://notedeskapp.com/troubleshoot/windows-pc-slow-after-update.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-search-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-sign-in-pin-not-working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-slow-startup.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-store-not-opening.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-time-wrong.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-update-fails-to-install.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/windows-update-stuck.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/word-document-corrupt.html</loc><priority>0.8</priority></url>
+  <url><loc>https://notedeskapp.com/troubleshoot/zip-file-will-not-extract.html</loc><priority>0.8</priority></url>
 </urlset>

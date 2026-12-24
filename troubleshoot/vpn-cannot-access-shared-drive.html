@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cannot access shared drive over VPN | NoteDesk</title>
+<meta name="description" content="Shared drive works in the office but not over VPN. Check tunnel, name resolution, SMB port, credentials and permissions.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/vpn-cannot-access-shared-drive.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Cannot access shared drive over VPN | NoteDesk">
+<meta property="og:description" content="Shared drive works in the office but not over VPN. Check tunnel, name resolution, SMB port, credentials and permissions.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/vpn-cannot-access-shared-drive.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cannot access shared drive over VPN | NoteDesk">
+<meta name="twitter:description" content="Shared drive works in the office but not over VPN. Check tunnel, name resolution, SMB port, credentials and permissions.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Cannot access shared drive over VPN", "item": "https://notedeskapp.com/troubleshoot/vpn-cannot-access-shared-drive.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Cannot access shared drive over VPN", "description": "Shared drive works in the office but not over VPN. Check tunnel, name resolution, SMB port, credentials and permissions.", "step": [{"@type": "HowToStep", "position": 1, "name": "Confirm the VPN is fully connected", "text": "Wait for the client to show connected and test an internal site. Opening the drive before the tunnel is ready creates a cached failure."}, {"@type": "HowToStep", "position": 2, "name": "Open the share by UNC path", "text": "Press Windows key plus R and enter \\\\server\\share exactly as IT provided. Note the precise error message."}, {"@type": "HowToStep", "position": 3, "name": "Test name and port reachability", "text": "Ping the server name and test TCP 445 in PowerShell. Name failure is DNS, port failure is firewall or server, success with access denied is permissions."}, {"@type": "HowToStep", "position": 4, "name": "Refresh saved credentials", "text": "In Credential Manager, Windows Credentials, remove entries for the file server only, then open the share and sign in with your current password."}, {"@type": "HowToStep", "position": 5, "name": "Remap after connecting VPN", "text": "Disconnect the old mapped drive, connect the VPN, then map the drive again with Reconnect at sign-in ticked."}, {"@type": "HowToStep", "position": 6, "name": "Check home network conflicts", "text": "If your home network uses the same subnet as the office, such as 192.168.1.0/24 on both sides, routing to office servers can break. Note your home gateway address for IT."}, {"@type": "HowToStep", "position": 7, "name": "Restart and retry in sequence", "text": "Restart Windows, sign in, connect Wi-Fi, connect VPN, then open the drive. Avoid opening File Explorer drives before the VPN."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the drive work in the office but not at home?", "acceptedAnswer": {"@type": "Answer", "text": "Office access may rely on network location, cached credentials or routes that the VPN does not provide in the same way."}}, {"@type": "Question", "name": "Should the share be exposed over the internet instead?", "acceptedAnswer": {"@type": "Answer", "text": "No. SMB should stay behind VPN or a managed file service, never directly on the internet."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / VPN</nav>
+    <h1>Cannot access shared drive over VPN</h1>
+    <p class="lede">Shared drive works in the office but not over VPN. Check tunnel, name resolution, SMB port, credentials and permissions.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Mapped drive fails only when working from home</li><li>Network path not found over VPN</li><li>Other VPN resources work but the share does not</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>VPN connected but file server name does not resolve</li><li>SMB traffic blocked by firewall rules for VPN users</li><li>Saved credentials stale after password change</li><li>Share permissions limited to office network addresses</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Confirm the VPN is fully connected</h3></label>
+          <p>Wait for the client to show connected and test an internal site. Opening the drive before the tunnel is ready creates a cached failure.</p><p class="step-check"><strong>Check:</strong> Internal site loads, proving the tunnel works.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Open the share by UNC path</h3></label>
+          <p>Press Windows key plus R and enter \\server\share exactly as IT provided. Note the precise error message.</p><p class="step-check"><strong>Check:</strong> Share opens or gives a specific error.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Test name and port reachability</h3></label>
+          <p>Ping the server name and test TCP 445 in PowerShell. Name failure is DNS, port failure is firewall or server, success with access denied is permissions.</p><div class="terminal"><code>ping fileserver
+Test-NetConnection fileserver -Port 445</code><button class="copy-btn" type="button" data-copy="ping fileserver
+Test-NetConnection fileserver -Port 445">Copy</button></div><p class="step-check"><strong>Check:</strong> Each layer result points to the right team.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Refresh saved credentials</h3></label>
+          <p>In Credential Manager, Windows Credentials, remove entries for the file server only, then open the share and sign in with your current password.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Remove only that server entry. Clearing all credentials signs you out of other services.</p></div><p class="step-check"><strong>Check:</strong> Access works after the password change is recognised.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Remap after connecting VPN</h3></label>
+          <p>Disconnect the old mapped drive, connect the VPN, then map the drive again with Reconnect at sign-in ticked.</p><p class="step-check"><strong>Check:</strong> Drive opens reliably in the correct order.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check home network conflicts</h3></label>
+          <p>If your home network uses the same subnet as the office, such as 192.168.1.0/24 on both sides, routing to office servers can break. Note your home gateway address for IT.</p><div class="terminal"><code>ipconfig</code><button class="copy-btn" type="button" data-copy="ipconfig">Copy</button></div><p class="step-check"><strong>Check:</strong> You can report a possible subnet overlap.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Restart and retry in sequence</h3></label>
+          <p>Restart Windows, sign in, connect Wi-Fi, connect VPN, then open the drive. Avoid opening File Explorer drives before the VPN.</p><p class="step-check"><strong>Check:</strong> Share opens on a clean sequence.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if port 445 is blocked over VPN or permissions deny you with correct credentials. Provide UNC path, exact error, ping and port test results, home subnet and whether colleagues on VPN can open the same share.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why does the drive work in the office but not at home?</h3><p>Office access may rely on network location, cached credentials or routes that the VPN does not provide in the same way.</p><h3>Should the share be exposed over the internet instead?</h3><p>No. SMB should stay behind VPN or a managed file service, never directly on the internet.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="mfa-not-working-vpn.html"><h3>MFA not working for VPN sign-in</h3><p>VPN sign-in fails at the MFA step. Check time sync, authenticator codes, push delivery, account lock and enrolment status.</p></a><a class="related-card" href="vpn-client-will-not-connect.html"><h3>VPN client will not connect at all</h3><p>VPN client fails before connecting or hangs on connecting. Check credentials, server address, client version, services and local network.</p></a><a class="related-card" href="vpn-disconnects-frequently.html"><h3>VPN disconnects frequently while working</h3><p>VPN drops every few minutes or when idle. Check local connection stability, idle timeout, power saving and client version.</p></a><a class="related-card" href="vpn-error-809.html"><h3>VPN error 809 on Windows</h3><p>Windows VPN error 809 means the network connection could not be established. Check server address, UDP ports, NAT and firewall rules.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/common-ports.html"><h3>Common Ports Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/dns-lookup.html"><h3>DNS Record Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/cidr-overlap-checker.html"><h3>CIDR Overlap and Range Checker</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

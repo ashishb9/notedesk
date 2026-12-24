@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email stuck in Outlook Outbox | NoteDesk</title>
+<meta name="description" content="Clear a message stuck in the Outlook Outbox, including large attachments and corrupt items.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/outlook-stuck-in-outbox.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Email stuck in Outlook Outbox | NoteDesk">
+<meta property="og:description" content="Clear a message stuck in the Outlook Outbox, including large attachments and corrupt items.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/outlook-stuck-in-outbox.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Email stuck in Outlook Outbox | NoteDesk">
+<meta name="twitter:description" content="Clear a message stuck in the Outlook Outbox, including large attachments and corrupt items.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Email stuck in Outlook Outbox", "item": "https://notedeskapp.com/troubleshoot/outlook-stuck-in-outbox.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Email stuck in Outlook Outbox", "description": "Clear a message stuck in the Outlook Outbox, including large attachments and corrupt items.", "step": [{"@type": "HowToStep", "position": 1, "name": "Go offline first", "text": "Send / Receive tab > Work Offline. This stops Outlook retrying so you can move the item."}, {"@type": "HowToStep", "position": 2, "name": "Move the item to Drafts", "text": "Open Outbox, drag the stuck message to Drafts. If it will not move, close Outlook, reopen in safe mode and try again."}, {"@type": "HowToStep", "position": 3, "name": "Check size and recipients", "text": "Open the draft and check attachment size and every recipient address for typos or old distribution lists."}, {"@type": "HowToStep", "position": 4, "name": "Go back online and resend", "text": "Turn off Work Offline, then send the corrected draft. Watch Send/Receive progress for errors."}, {"@type": "HowToStep", "position": 5, "name": "Split or link large files", "text": "For large attachments, upload to OneDrive and share a link with appropriate permissions instead of attaching."}, {"@type": "HowToStep", "position": 6, "name": "Check connection and account", "text": "Confirm status bar Connected and default sending account is correct under File > Account Settings."}, {"@type": "HowToStep", "position": 7, "name": "Test new profile if queue blocks again", "text": "If every message sticks, create a test profile and send from it to prove profile corruption."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can I not delete the stuck mail?", "acceptedAnswer": {"@type": "Answer", "text": "Outlook is actively trying to send it. Work Offline first, then move or delete it."}}, {"@type": "Question", "name": "Does closing Outlook cancel sending?", "acceptedAnswer": {"@type": "Answer", "text": "It pauses sending. The item remains in Outbox and retries next launch unless moved."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Outlook and Microsoft 365</nav>
+    <h1>Email stuck in Outlook Outbox</h1>
+    <p class="lede">Clear a message stuck in the Outlook Outbox, including large attachments and corrupt items.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>One message will not leave Outbox</li><li>Outbox item cannot be deleted</li><li>Sending blocks all other mail</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Attachment too large or still uploading</li><li>Outlook offline or disconnected</li><li>Corrupt message or recipient address</li><li>Antivirus scanning outbound mail</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Go offline first</h3></label>
+          <p>Send / Receive tab &gt; Work Offline. This stops Outlook retrying so you can move the item.</p><p class="step-check"><strong>Check:</strong> Status bar shows Working Offline.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Move the item to Drafts</h3></label>
+          <p>Open Outbox, drag the stuck message to Drafts. If it will not move, close Outlook, reopen in safe mode and try again.</p><div class="terminal"><code>outlook.exe /safe</code><button class="copy-btn" type="button" data-copy="outlook.exe /safe">Copy</button></div><p class="step-check"><strong>Check:</strong> Outbox is empty.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Check size and recipients</h3></label>
+          <p>Open the draft and check attachment size and every recipient address for typos or old distribution lists.</p><p class="step-check"><strong>Check:</strong> Size is under limit and addresses are valid.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Go back online and resend</h3></label>
+          <p>Turn off Work Offline, then send the corrected draft. Watch Send/Receive progress for errors.</p><p class="step-check"><strong>Check:</strong> Message moves to Sent Items.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Split or link large files</h3></label>
+          <p>For large attachments, upload to OneDrive and share a link with appropriate permissions instead of attaching.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Check sharing permissions so external recipients only see what they should.</p></div><p class="step-check"><strong>Check:</strong> Recipient can open the link and mail sends quickly.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check connection and account</h3></label>
+          <p>Confirm status bar Connected and default sending account is correct under File &gt; Account Settings.</p><p class="step-check"><strong>Check:</strong> Test mail sends from correct account.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Test new profile if queue blocks again</h3></label>
+          <p>If every message sticks, create a test profile and send from it to prove profile corruption.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Keep old profile until data and signatures are checked.</p></div><p class="step-check"><strong>Check:</strong> New profile sends without sticking.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if messages stick in a new profile or webmail, or NDRs mention size or policy. Provide message size, recipients, NDR text and whether webmail sends.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why can I not delete the stuck mail?</h3><p>Outlook is actively trying to send it. Work Offline first, then move or delete it.</p><h3>Does closing Outlook cancel sending?</h3><p>It pauses sending. The item remains in Outbox and retries next launch unless moved.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="outlook-shared-mailbox-not-showing.html"><h3>Shared mailbox not showing in Outlook</h3><p>Fix a shared mailbox missing from Outlook by checking permissions, automapping and manual add steps.</p></a><a class="related-card" href="outlook-calendar-not-syncing.html"><h3>Outlook calendar not syncing</h3><p>Fix Outlook calendar events missing, duplicated or not updating between phone, web and desktop.</p></a><a class="related-card" href="outlook-signature-missing.html"><h3>Outlook signature missing or not inserting</h3><p>Restore a missing Outlook signature and set defaults for new mail, replies and shared mailboxes.</p></a><a class="related-card" href="onedrive-not-syncing.html"><h3>OneDrive not syncing files</h3><p>Fix OneDrive stuck syncing, paused, or showing errors, and protect files before resetting the client.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/bandwidth-calculator.html"><h3>Bandwidth and Transfer Time Calculator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/email-authentication-checker.html"><h3>Email Authentication Checker</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

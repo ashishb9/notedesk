@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webcam shows a black screen | NoteDesk</title>
+<meta name="description" content="Fix a webcam black screen in meetings by checking privacy shutters, app permissions, camera selection, drivers and other apps using it.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/webcam-black-screen.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Webcam shows a black screen | NoteDesk">
+<meta property="og:description" content="Fix a webcam black screen in meetings by checking privacy shutters, app permissions, camera selection, drivers and other apps using it.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/webcam-black-screen.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Webcam shows a black screen | NoteDesk">
+<meta name="twitter:description" content="Fix a webcam black screen in meetings by checking privacy shutters, app permissions, camera selection, drivers and other apps using it.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Webcam shows a black screen", "item": "https://notedeskapp.com/troubleshoot/webcam-black-screen.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Webcam shows a black screen", "description": "Fix a webcam black screen in meetings by checking privacy shutters, app permissions, camera selection, drivers and other apps using it.", "step": [{"@type": "HowToStep", "position": 1, "name": "Check the privacy shutter and key", "text": "Look for a sliding cover over the lens and open it. On many laptops a function key or side switch disables the camera; check for a camera icon on F keys."}, {"@type": "HowToStep", "position": 2, "name": "Test in the Windows Camera app", "text": "Open Camera from Start. If it shows video, the hardware works and the meeting app settings or permissions are at fault."}, {"@type": "HowToStep", "position": 3, "name": "Allow camera access in Settings", "text": "Open Settings, Privacy and security, Camera. Turn on Camera access and Let apps access your camera, then allow the specific meeting app below."}, {"@type": "HowToStep", "position": 4, "name": "Close other apps using the camera", "text": "Quit Teams, Zoom, browsers with video tabs and recording tools, then reopen only the meeting app. Most webcams serve one app at a time."}, {"@type": "HowToStep", "position": 5, "name": "Select the correct camera in the app", "text": "In the meeting app video settings, choose the built-in camera by name rather than a virtual camera from old software. Preview before joining."}, {"@type": "HowToStep", "position": 6, "name": "Check antivirus camera protection", "text": "Some security suites block camera access per app. Open the suite privacy or webcam shield section and allow the meeting app if it is listed as blocked."}, {"@type": "HowToStep", "position": 7, "name": "Reinstall the camera driver", "text": "In Device Manager expand Cameras, right click the camera, choose Uninstall device, then restart Windows to reinstall it."}, {"@type": "HowToStep", "position": 8, "name": "Test an external webcam if available", "text": "Plug in a USB webcam and select it in the app. If that works, the built-in camera or its cable may have failed."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is there a crossed camera icon?", "acceptedAnswer": {"@type": "Answer", "text": "That usually means a privacy shutter, function key or permission is blocking the camera rather than a hardware failure."}}, {"@type": "Question", "name": "Why does the camera work in Teams but not Zoom?", "acceptedAnswer": {"@type": "Answer", "text": "Permissions and selected camera are per app in Windows and in each app. Check both places for the failing app."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Hardware</nav>
+    <h1>Webcam shows a black screen</h1>
+    <p class="lede">Fix a webcam black screen in meetings by checking privacy shutters, app permissions, camera selection, drivers and other apps using it.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Camera preview is black or shows a crossed camera icon</li><li>Other people see black while audio works</li><li>Camera works in one app but not another</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Physical privacy shutter or keyboard camera key off</li><li>Windows camera permission blocked for the app</li><li>Another app already using the camera</li><li>Wrong camera selected or driver fault</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Check the privacy shutter and key</h3></label>
+          <p>Look for a sliding cover over the lens and open it. On many laptops a function key or side switch disables the camera; check for a camera icon on F keys.</p><p class="step-check"><strong>Check:</strong> Some models show an on-screen message or light when the camera toggles.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Test in the Windows Camera app</h3></label>
+          <p>Open Camera from Start. If it shows video, the hardware works and the meeting app settings or permissions are at fault.</p><p class="step-check"><strong>Check:</strong> Note the result. It separates hardware from app problems.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Allow camera access in Settings</h3></label>
+          <p>Open Settings, Privacy and security, Camera. Turn on Camera access and Let apps access your camera, then allow the specific meeting app below.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Only allow camera access for apps you trust and use for meetings.</p></div>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Close other apps using the camera</h3></label>
+          <p>Quit Teams, Zoom, browsers with video tabs and recording tools, then reopen only the meeting app. Most webcams serve one app at a time.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Select the correct camera in the app</h3></label>
+          <p>In the meeting app video settings, choose the built-in camera by name rather than a virtual camera from old software. Preview before joining.</p><p class="step-check"><strong>Check:</strong> The preview should show you, not a logo or black box.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check antivirus camera protection</h3></label>
+          <p>Some security suites block camera access per app. Open the suite privacy or webcam shield section and allow the meeting app if it is listed as blocked.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Do not disable antivirus entirely to test. Allow only the one trusted app.</p></div>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Reinstall the camera driver</h3></label>
+          <p>In Device Manager expand Cameras, right click the camera, choose Uninstall device, then restart Windows to reinstall it.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Do not tick delete driver software unless IT provides a replacement driver.</p></div>
+        </li>
+<li class="fix-step" id="step-8">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">8</span><h3>Test an external webcam if available</h3></label>
+          <p>Plug in a USB webcam and select it in the app. If that works, the built-in camera or its cable may have failed.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if the Camera app also shows black after permissions and shutter checks. Provide the laptop model, apps tested and whether the camera light turns on.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why is there a crossed camera icon?</h3><p>That usually means a privacy shutter, function key or permission is blocking the camera rather than a hardware failure.</p><h3>Why does the camera work in Teams but not Zoom?</h3><p>Permissions and selected camera are per app in Windows and in each app. Check both places for the failing app.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="speakers-no-sound.html"><h3>Speakers have no sound</h3><p>Fix no sound from speakers or headphones by checking output device, volume mixer, mute keys, drivers and audio services.</p></a><a class="related-card" href="second-monitor-not-detected.html"><h3>Second monitor is not detected</h3><p>Fix a second monitor that Windows does not detect by checking cables, input source, display mode, drivers and dock connections.</p></a><a class="related-card" href="monitor-no-signal.html"><h3>Monitor shows no signal</h3><p>Troubleshoot a monitor showing no signal by checking power, input, cables, sleep settings and whether the PC is actually running.</p></a><a class="related-card" href="usb-device-not-recognised.html"><h3>USB device not recognised</h3><p>Fix USB device not recognised errors by checking ports, cables, power, Device Manager, drivers and disk management for storage devices.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/windows-event-ids.html"><h3>Windows Event IDs Reference</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

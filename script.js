@@ -946,3 +946,55 @@
     if (el) observer.observe(el);
   });
 })();
+
+/* Version 14: troubleshooter hub search, filters and step checklist */
+(function () {
+  "use strict";
+  var search = document.querySelector("[data-issue-search]");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-issue-card]"));
+  if (search && cards.length) {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-issue-filter]"));
+    var count = document.querySelector("[data-issue-count]");
+    var empty = document.querySelector("[data-issue-empty]");
+    var activeCat = "All";
+    function apply() {
+      var q = search.value.trim().toLowerCase();
+      var terms = q ? q.split(/\s+/) : [];
+      var shown = 0;
+      cards.forEach(function (card) {
+        var hay = card.getAttribute("data-search") || "";
+        var okCat = activeCat === "All" || card.getAttribute("data-cat") === activeCat;
+        var okQ = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        var show = okCat && okQ;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      if (count) count.textContent = shown + (shown === 1 ? " troubleshooter" : " troubleshooters") + (activeCat !== "All" ? " in " + activeCat : "") + (q ? " matching your search" : "");
+      if (empty) empty.hidden = shown !== 0;
+    }
+    search.addEventListener("input", apply);
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeCat = btn.getAttribute("data-issue-filter");
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        apply();
+      });
+    });
+    apply();
+  }
+  var checks = Array.prototype.slice.call(document.querySelectorAll("[data-step-check]"));
+  if (checks.length) {
+    var progress = document.querySelector("[data-step-progress]");
+    function update() {
+      var done = 0;
+      checks.forEach(function (c) {
+        var li = c.closest(".fix-step");
+        if (li) li.classList.toggle("done", c.checked);
+        if (c.checked) done++;
+      });
+      if (progress) progress.textContent = done + " of " + checks.length + " steps done";
+    }
+    checks.forEach(function (c) { c.addEventListener("change", update); });
+    update();
+  }
+})();

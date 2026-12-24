@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network drive not accessible or disconnected | NoteDesk</title>
+<meta name="description" content="Mapped network drive shows a red X or access error. Check VPN, server reachability, credentials and drive mapping.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/network-drive-not-accessible.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Network drive not accessible or disconnected | NoteDesk">
+<meta property="og:description" content="Mapped network drive shows a red X or access error. Check VPN, server reachability, credentials and drive mapping.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/network-drive-not-accessible.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Network drive not accessible or disconnected | NoteDesk">
+<meta name="twitter:description" content="Mapped network drive shows a red X or access error. Check VPN, server reachability, credentials and drive mapping.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Network drive not accessible or disconnected", "item": "https://notedeskapp.com/troubleshoot/network-drive-not-accessible.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Network drive not accessible or disconnected", "description": "Mapped network drive shows a red X or access error. Check VPN, server reachability, credentials and drive mapping.", "step": [{"@type": "HowToStep", "position": 1, "name": "Connect the VPN first", "text": "At home, connect the workplace VPN before opening the drive. Wait until it shows connected, then try the drive again."}, {"@type": "HowToStep", "position": 2, "name": "Open the server path directly", "text": "Press Windows key plus R and type the UNC path your IT team provided, in the form \\\\server\\share. This tests the share without the drive letter."}, {"@type": "HowToStep", "position": 3, "name": "Test name resolution and reachability", "text": "Ping the server name. If the name fails but the IP works, DNS over the VPN is the problem rather than the share itself."}, {"@type": "HowToStep", "position": 4, "name": "Clear stale saved credentials", "text": "Open Control Panel, Credential Manager, Windows Credentials. Remove entries for the file server, then open the share and sign in with your current password."}, {"@type": "HowToStep", "position": 5, "name": "Remap the drive", "text": "In File Explorer choose This PC, Map network drive. Pick the letter, enter the UNC path, tick Reconnect at sign-in and Connect using different credentials only if IT told you to."}, {"@type": "HowToStep", "position": 6, "name": "Check the required port is not blocked", "text": "File sharing uses SMB on TCP 445. Some home routers and guest networks block it, and it should never be exposed to the internet."}, {"@type": "HowToStep", "position": 7, "name": "Restart and sign in fresh", "text": "Restart Windows, sign in, connect the VPN, then open the drive. Mapped drives often fail if opened before the VPN and credentials are ready."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the drive show a red X but still open?", "acceptedAnswer": {"@type": "Answer", "text": "Windows marks it disconnected at sign-in before the network is ready. Opening it usually reconnects it."}}, {"@type": "Question", "name": "Should I map by IP address instead of name?", "acceptedAnswer": {"@type": "Answer", "text": "Only if IT advises it. Names survive server moves and work with Kerberos authentication, IP mappings often break both."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Wi-Fi and network</nav>
+    <h1>Network drive not accessible or disconnected</h1>
+    <p class="lede">Mapped network drive shows a red X or access error. Check VPN, server reachability, credentials and drive mapping.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Mapped drive shows a red X in File Explorer</li><li>Error says the network path was not found</li><li>Drive works in the office but not at home</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>VPN not connected, so the file server is unreachable</li><li>Server name does not resolve over the VPN</li><li>Saved credentials expired after a password change</li><li>Drive mapped to an old server name or IP address</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Connect the VPN first</h3></label>
+          <p>At home, connect the workplace VPN before opening the drive. Wait until it shows connected, then try the drive again.</p><p class="step-check"><strong>Check:</strong> The drive opens once the VPN tunnel is up.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Open the server path directly</h3></label>
+          <p>Press Windows key plus R and type the UNC path your IT team provided, in the form \\server\share. This tests the share without the drive letter.</p><p class="step-check"><strong>Check:</strong> The share opens, or you get a specific error to note.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Test name resolution and reachability</h3></label>
+          <p>Ping the server name. If the name fails but the IP works, DNS over the VPN is the problem rather than the share itself.</p><div class="terminal"><code>ping fileserver
+nslookup fileserver</code><button class="copy-btn" type="button" data-copy="ping fileserver
+nslookup fileserver">Copy</button></div><p class="step-check"><strong>Check:</strong> You know whether it is a name or a connection fault.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Clear stale saved credentials</h3></label>
+          <p>Open Control Panel, Credential Manager, Windows Credentials. Remove entries for the file server, then open the share and sign in with your current password.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Only remove credentials for the affected server. Removing all entries will sign you out of other services.</p></div><p class="step-check"><strong>Check:</strong> Access works with fresh credentials after a password change.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Remap the drive</h3></label>
+          <p>In File Explorer choose This PC, Map network drive. Pick the letter, enter the UNC path, tick Reconnect at sign-in and Connect using different credentials only if IT told you to.</p><p class="step-check"><strong>Check:</strong> The drive appears with a capacity bar and opens files.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Check the required port is not blocked</h3></label>
+          <p>File sharing uses SMB on TCP 445. Some home routers and guest networks block it, and it should never be exposed to the internet.</p><p class="step-check"><strong>Check:</strong> You can tell IT whether port 445 is reachable over the VPN.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Restart and sign in fresh</h3></label>
+          <p>Restart Windows, sign in, connect the VPN, then open the drive. Mapped drives often fail if opened before the VPN and credentials are ready.</p><p class="step-check"><strong>Check:</strong> The drive connects cleanly in the right order.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if the server name does not resolve on the VPN or the share path gives access denied with correct credentials. Provide the full UNC path, exact error, VPN status, ping and nslookup results, and whether colleagues can open the same share.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why does the drive show a red X but still open?</h3><p>Windows marks it disconnected at sign-in before the network is ready. Opening it usually reconnects it.</p><h3>Should I map by IP address instead of name?</h3><p>Only if IT advises it. Names survive server moves and work with Kerberos authentication, IP mappings often break both.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="shared-folder-access-denied.html"><h3>Shared folder access denied on Windows</h3><p>You can see the shared folder but Windows denies access. Separate share permissions, NTFS permissions and credential problems.</p></a><a class="related-card" href="remote-desktop-connection-failed.html"><h3>Remote Desktop connection failed</h3><p>Remote Desktop cannot connect to the other PC or server. Check power, network path, RDP settings, firewall and account rights.</p></a><a class="related-card" href="internet-slow-only-on-one-device.html"><h3>Internet slow only on one device</h3><p>One laptop or phone is slow while everything else is fast. Compare tests, check band, background apps, drivers and malware.</p></a><a class="related-card" href="wifi-keeps-disconnecting.html"><h3>Wi-Fi keeps disconnecting on Windows laptop</h3><p>Fix Wi-Fi that drops every few minutes on Windows. Check signal, power saving, drivers and router settings in a safe order.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/common-ports.html"><h3>Common Ports Reference</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/dns-lookup.html"><h3>DNS Record Checker</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/subnet-calculator.html"><h3>Subnet Calculator</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

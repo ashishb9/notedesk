@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet slow only on one device | NoteDesk</title>
+<meta name="description" content="One laptop or phone is slow while everything else is fast. Compare tests, check band, background apps, drivers and malware.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/internet-slow-only-on-one-device.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Internet slow only on one device | NoteDesk">
+<meta property="og:description" content="One laptop or phone is slow while everything else is fast. Compare tests, check band, background apps, drivers and malware.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/internet-slow-only-on-one-device.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Internet slow only on one device | NoteDesk">
+<meta name="twitter:description" content="One laptop or phone is slow while everything else is fast. Compare tests, check band, background apps, drivers and malware.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Internet slow only on one device", "item": "https://notedeskapp.com/troubleshoot/internet-slow-only-on-one-device.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Internet slow only on one device", "description": "One laptop or phone is slow while everything else is fast. Compare tests, check band, background apps, drivers and malware.", "step": [{"@type": "HowToStep", "position": 1, "name": "Run the same test side by side", "text": "Test the slow device and a known good device in the same spot, on the same network name, minutes apart. Note download, upload and ping for both."}, {"@type": "HowToStep", "position": 2, "name": "Check band and link speed", "text": "On Windows, Settings, Network and internet, Wi-Fi, connected network Properties shows band and link speed. Join the 5 GHz name near the router if available."}, {"@type": "HowToStep", "position": 3, "name": "Pause background activity", "text": "Check Task Manager network usage and pause cloud sync, game downloads, backups and Windows Update activity, then retest."}, {"@type": "HowToStep", "position": 4, "name": "Turn off VPN and test again", "text": "Disconnect any VPN and retest. VPN overhead or a distant gateway affects only the device running it."}, {"@type": "HowToStep", "position": 5, "name": "Restart the device and router connection", "text": "Restart the device, forget and rejoin the Wi-Fi network, then test in the same spot as the good device."}, {"@type": "HowToStep", "position": 6, "name": "Update Wi-Fi driver and system", "text": "Install system updates and the Wi-Fi driver from the device maker. Check Device Manager for adapter warnings."}, {"@type": "HowToStep", "position": 7, "name": "Scan for malware and check power saving", "text": "Run a full Windows Security scan. In Device Manager adapter Power Management, clear Allow the computer to turn off this device."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my old laptop slower than my phone on the same Wi-Fi?", "acceptedAnswer": {"@type": "Answer", "text": "Older adapters support fewer bands and lower maximum link speeds, so the laptop itself is the ceiling."}}, {"@type": "Question", "name": "Can one device slow down the whole network?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it is uploading heavily, such as a backup saturating upload. Pausing it restores speed for everyone."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Wi-Fi and network</nav>
+    <h1>Internet slow only on one device</h1>
+    <p class="lede">One laptop or phone is slow while everything else is fast. Compare tests, check band, background apps, drivers and malware.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>One device gets far lower speed test results</li><li>Other devices on the same Wi-Fi are fast</li><li>Slowness follows the device to other rooms or networks</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Device connected to 2.4 GHz while others use 5 GHz</li><li>Background downloads, sync or updates saturating the device</li><li>Old Wi-Fi adapter, driver or power saving limiting speed</li><li>Malware, VPN or security software inspecting all traffic</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Run the same test side by side</h3></label>
+          <p>Test the slow device and a known good device in the same spot, on the same network name, minutes apart. Note download, upload and ping for both.</p><p class="step-check"><strong>Check:</strong> You have a fair comparison proving the device is the difference.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Check band and link speed</h3></label>
+          <p>On Windows, Settings, Network and internet, Wi-Fi, connected network Properties shows band and link speed. Join the 5 GHz name near the router if available.</p><p class="step-check"><strong>Check:</strong> Link speed is well above your plan speed.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Pause background activity</h3></label>
+          <p>Check Task Manager network usage and pause cloud sync, game downloads, backups and Windows Update activity, then retest.</p><p class="step-check"><strong>Check:</strong> Speed recovers when the heavy app pauses.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Turn off VPN and test again</h3></label>
+          <p>Disconnect any VPN and retest. VPN overhead or a distant gateway affects only the device running it.</p><p class="step-check"><strong>Check:</strong> Speed without VPN matches other devices.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Restart the device and router connection</h3></label>
+          <p>Restart the device, forget and rejoin the Wi-Fi network, then test in the same spot as the good device.</p><p class="step-check"><strong>Check:</strong> Fresh connection performs normally.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Update Wi-Fi driver and system</h3></label>
+          <p>Install system updates and the Wi-Fi driver from the device maker. Check Device Manager for adapter warnings.</p><p class="step-check"><strong>Check:</strong> Driver is current with no warnings.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Scan for malware and check power saving</h3></label>
+          <p>Run a full Windows Security scan. In Device Manager adapter Power Management, clear Allow the computer to turn off this device.</p><p class="step-check"><strong>Check:</strong> Scan is clean and speed stays up on battery.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if a work device stays slow on several networks after updates, or your provider only if all devices slow down together. Provide side by side speed tests, band and link speed, driver version and whether VPN was on.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Why is my old laptop slower than my phone on the same Wi-Fi?</h3><p>Older adapters support fewer bands and lower maximum link speeds, so the laptop itself is the ceiling.</p><h3>Can one device slow down the whole network?</h3><p>Yes, if it is uploading heavily, such as a backup saturating upload. Pausing it restores speed for everyone.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="wifi-keeps-disconnecting.html"><h3>Wi-Fi keeps disconnecting on Windows laptop</h3><p>Fix Wi-Fi that drops every few minutes on Windows. Check signal, power saving, drivers and router settings in a safe order.</p></a><a class="related-card" href="wifi-slow-speed.html"><h3>Wi-Fi is slow but the internet plan is fast</h3><p>Find why Wi-Fi speed is far below your plan speed. Test wired versus wireless, band, channel and background usage.</p></a><a class="related-card" href="wifi-network-not-showing.html"><h3>Wi-Fi network not showing up in the list</h3><p>Your Wi-Fi name is missing from the list while others appear. Check radio switches, bands, hidden SSID and driver state.</p></a><a class="related-card" href="ethernet-connected-no-internet.html"><h3>Ethernet connected but no internet on Windows</h3><p>Cable is plugged in and Windows shows connected, but nothing loads. Check link lights, IP address, gateway and DNS in order.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/bandwidth-calculator.html"><h3>Bandwidth and Transfer Time Calculator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/mac-address-tools.html"><h3>MAC Address Formatter and Generator</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/wifi-qr-code-generator.html"><h3>WiFi QR Code Generator</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>

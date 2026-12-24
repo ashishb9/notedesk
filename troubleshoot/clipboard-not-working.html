@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clipboard copy and paste not working | NoteDesk</title>
+<meta name="description" content="Fix Windows clipboard failures, Win+V history, and copy paste breaking between apps or remote sessions.">
+<link rel="canonical" href="https://notedeskapp.com/troubleshoot/clipboard-not-working.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Clipboard copy and paste not working | NoteDesk">
+<meta property="og:description" content="Fix Windows clipboard failures, Win+V history, and copy paste breaking between apps or remote sessions.">
+<meta property="og:url" content="https://notedeskapp.com/troubleshoot/clipboard-not-working.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clipboard copy and paste not working | NoteDesk">
+<meta name="twitter:description" content="Fix Windows clipboard failures, Win+V history, and copy paste breaking between apps or remote sessions.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Clipboard copy and paste not working", "item": "https://notedeskapp.com/troubleshoot/clipboard-not-working.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Clipboard copy and paste not working", "description": "Fix Windows clipboard failures, Win+V history, and copy paste breaking between apps or remote sessions.", "step": [{"@type": "HowToStep", "position": 1, "name": "Test in Notepad", "text": "Copy plain text from Notepad and paste back. If that works, the fault is app or format specific, not Windows clipboard itself."}, {"@type": "HowToStep", "position": 2, "name": "Turn on clipboard history", "text": "Settings > System > Clipboard. Turn on Clipboard history and test Win+V. Clear history if it shows stale items."}, {"@type": "HowToStep", "position": 3, "name": "Restart Explorer", "text": "Task Manager > Windows Explorer > Restart task, then test copy and paste again."}, {"@type": "HowToStep", "position": 4, "name": "Close clipboard managers", "text": "Quit third party clipboard, screenshot or macro tools temporarily and retest. One tool locking the clipboard blocks all apps."}, {"@type": "HowToStep", "position": 5, "name": "Check Remote Desktop settings", "text": "In Remote Desktop Connection > Show Options > Local Resources, tick Clipboard under local devices. Reconnect to apply."}, {"@type": "HowToStep", "position": 6, "name": "Clear stuck clipboard content", "text": "Run the command to empty the clipboard, then copy fresh text and paste."}, {"@type": "HowToStep", "position": 7, "name": "Repair system files", "text": "If Win+V never opens, run SFC in an admin Terminal and restart."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is clipboard history synced to cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you turn on sync across devices in Clipboard settings. Leave it off for sensitive work unless policy allows."}}, {"@type": "Question", "name": "Why does paste bring formatting I do not want?", "acceptedAnswer": {"@type": "Answer", "text": "Use Ctrl+Shift+V in many apps, or paste as plain text, to strip formatting."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html">Tools</a>
+      <a href="../troubleshoot.html" class="active" aria-current="page">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../troubleshoot.html">Troubleshoot</a> / Windows</nav>
+    <h1>Clipboard copy and paste not working</h1>
+    <p class="lede">Fix Windows clipboard failures, Win+V history, and copy paste breaking between apps or remote sessions.</p>
+  </div></section>
+  <section class="section"><div class="wrap guide-layout">
+    <aside class="guide-toc"><p class="toc-title">On this page</p><nav aria-label="On this page"><ul>
+      <li><a href="#symptoms">Symptoms</a></li><li><a href="#causes">Likely causes</a></li><li><a href="#fixes">Fixes in order</a></li><li><a href="#escalate">When to escalate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#related">Related</a></li>
+    </ul></nav><p class="muted" data-step-progress aria-live="polite"></p></aside>
+    <div class="prose tool-guide">
+      <h2 id="symptoms">Symptoms</h2>
+      <ul><li>Ctrl+C and Ctrl+V do nothing</li><li>Win+V history empty or not opening</li><li>Paste works in one app only</li></ul>
+      <h2 id="causes">Likely causes</h2>
+      <ul><li>Clipboard history disabled</li><li>App holding clipboard locked</li><li>Remote Desktop clipboard redirection off</li><li>Corrupt shell or third party clipboard tool</li></ul>
+      <h2 id="fixes">Fixes, in safe order</h2>
+      <p>Work from the top. Stop when the problem is fixed, and tick each step as you go. Save your work before any restart.</p>
+      <ol class="fix-steps"><li class="fix-step" id="step-1">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">1</span><h3>Test in Notepad</h3></label>
+          <p>Copy plain text from Notepad and paste back. If that works, the fault is app or format specific, not Windows clipboard itself.</p><p class="step-check"><strong>Check:</strong> Plain text copy and paste confirmed.</p>
+        </li>
+<li class="fix-step" id="step-2">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">2</span><h3>Turn on clipboard history</h3></label>
+          <p>Settings &gt; System &gt; Clipboard. Turn on Clipboard history and test Win+V. Clear history if it shows stale items.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Clipboard history can retain passwords and sensitive text. Clear it after copying secrets.</p></div><p class="step-check"><strong>Check:</strong> Win+V opens and shows recent items.</p>
+        </li>
+<li class="fix-step" id="step-3">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">3</span><h3>Restart Explorer</h3></label>
+          <p>Task Manager &gt; Windows Explorer &gt; Restart task, then test copy and paste again.</p><p class="step-check"><strong>Check:</strong> Paste works across apps.</p>
+        </li>
+<li class="fix-step" id="step-4">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">4</span><h3>Close clipboard managers</h3></label>
+          <p>Quit third party clipboard, screenshot or macro tools temporarily and retest. One tool locking the clipboard blocks all apps.</p><p class="step-check"><strong>Check:</strong> Paste returns with the tool closed, identifying the cause.</p>
+        </li>
+<li class="fix-step" id="step-5">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">5</span><h3>Check Remote Desktop settings</h3></label>
+          <p>In Remote Desktop Connection &gt; Show Options &gt; Local Resources, tick Clipboard under local devices. Reconnect to apply.</p><div class="callout guide-callout"><p><strong>Careful:</strong> Clipboard redirection can move sensitive data into a remote session. Follow your organisation policy.</p></div><p class="step-check"><strong>Check:</strong> Copy works between local and remote session.</p>
+        </li>
+<li class="fix-step" id="step-6">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">6</span><h3>Clear stuck clipboard content</h3></label>
+          <p>Run the command to empty the clipboard, then copy fresh text and paste.</p><div class="terminal"><code>cmd /c &quot;echo off | clip&quot;</code><button class="copy-btn" type="button" data-copy="cmd /c &quot;echo off | clip&quot;">Copy</button></div><p class="step-check"><strong>Check:</strong> New copy pastes correctly.</p>
+        </li>
+<li class="fix-step" id="step-7">
+          <label class="fix-step-head"><input type="checkbox" data-step-check> <span class="section-num">7</span><h3>Repair system files</h3></label>
+          <p>If Win+V never opens, run SFC in an admin Terminal and restart.</p><div class="terminal"><code>sfc /scannow</code><button class="copy-btn" type="button" data-copy="sfc /scannow">Copy</button></div><div class="callout guide-callout"><p><strong>Careful:</strong> Admin rights required.</p></div><p class="step-check"><strong>Check:</strong> Clipboard history opens after repair.</p>
+        </li>
+</ol>
+      <h2 id="escalate">When to escalate to IT</h2>
+      <p>Contact IT if clipboard is blocked by policy in remote or virtual desktops. Provide whether local apps work, remote client used and any policy message shown.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Is clipboard history synced to cloud?</h3><p>Only if you turn on sync across devices in Clipboard settings. Leave it off for sensitive work unless policy allows.</p><h3>Why does paste bring formatting I do not want?</h3><p>Use Ctrl+Shift+V in many apps, or paste as plain text, to strip formatting.</p>
+      <h2 id="related">Related troubleshooters</h2>
+      <div class="related-grid"><a class="related-card" href="windows-notification-not-showing.html"><h3>Windows notifications not showing</h3><p>Restore missing Windows notifications by checking Focus, app permissions and notification settings.</p></a><a class="related-card" href="windows-update-stuck.html"><h3>Windows Update stuck at 0% or downloading</h3><p>Fix Windows Update stuck downloading or installing with service restarts, cache cleanup and repair scans.</p></a><a class="related-card" href="windows-update-fails-to-install.html"><h3>Windows Update fails to install with an error code</h3><p>Resolve Windows Update install errors by checking the code, freeing space, repairing files and retrying cleanly.</p></a><a class="related-card" href="blue-screen-of-death.html"><h3>Blue screen of death (BSOD) on Windows</h3><p>Diagnose Windows blue screens by reading the stop code, checking recent drivers, memory and disk health.</p></a></div>
+      <h2>Useful free tools</h2>
+      <div class="related-grid"><a class="related-card" href="../tools/text-statistics-case-converter.html"><h3>Text Statistics and Case Converter</h3><p>Open this free tool.</p></a><a class="related-card" href="../tools/encoding-tools.html"><h3>Base64 and URL Encoding Tools</h3><p>Open this free tool.</p></a></div>
+      <p class="muted">Still stuck? Browse the <a href="../notes.html">troubleshooting notes</a> or search the <a href="../troubleshoot.html">full troubleshooter list</a>.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
+<script defer src="../script.js?v=14"></script>
+</body>
+</html>
