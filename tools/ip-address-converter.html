@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "IP Address Converter", "item": "https://notedeskapp.com/tools/ip-address-converter.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why would a link contain a decimal IP address?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes for innocent internal tools, often to disguise the destination. Converting it shows the real address so you can judge where the link actually goes."}}, {"@type": "Question", "name": "What is an IPv6 mapped address?", "acceptedAnswer": {"@type": "Answer", "text": "It is how an IPv4 address is written inside IPv6, as ::ffff: followed by the IPv4 address. Dual stack servers and logs show addresses this way."}}, {"@type": "Question", "name": "What is the reverse DNS name used for?", "acceptedAnswer": {"@type": "Answer", "text": "It is the name queried in PTR records to turn an address back into a hostname, written with the octets reversed under in-addr.arpa."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why would a link contain a decimal IP address?", "acceptedAnswer": {"@type": "Answer", "text": "Often to disguise the destination, sometimes for internal tools. Converting reveals the real address."}}, {"@type": "Question", "name": "What is an IPv6 mapped address?", "acceptedAnswer": {"@type": "Answer", "text": "An IPv4 address written inside IPv6 as ::ffff: plus the IPv4 address, seen in dual stack logs."}}, {"@type": "Question", "name": "What is the reverse DNS name used for?", "acceptedAnswer": {"@type": "Answer", "text": "The PTR name turning an address into a hostname: octets reversed under in-addr.arpa ."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -68,12 +68,13 @@
 <div id="ipConvOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Enter an address in any of the common forms and get every other form back: dotted decimal, the single decimal number, hexadecimal, binary, the IPv6 mapped address, and the reverse DNS name.</p><p>This is handy when a log, a firewall rule or a piece of malware hides an address as one big number, which is a classic trick to make a suspicious destination look harmless.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Why would a link contain a decimal IP address?</h3><p>Sometimes for innocent internal tools, often to disguise the destination. Converting it shows the real address so you can judge where the link actually goes.</p><h3>What is an IPv6 mapped address?</h3><p>It is how an IPv4 address is written inside IPv6, as ::ffff: followed by the IPv4 address. Dual stack servers and logs show addresses this way.</p><h3>What is the reverse DNS name used for?</h3><p>It is the name queried in PTR records to turn an address back into a hostname, written with the octets reversed under in-addr.arpa.</p></section>
-      <section class="note-section tool-guide"><h2>Why one address has so many forms</h2><p>An IPv4 address is a 32-bit number. Dotted decimal splits it into four bytes for humans, but software happily accepts the whole number in decimal or hex, and some tools write it in binary. Browsers have historically accepted the decimal form in URLs, which is why phishing links sometimes use it.</p><p>Example: 192.168.1.1, 3232235777 and 0xC0A80101 are the same address.</p><p>Common mistake: assuming a decimal number in a link is harmless because it does not look like an IP address. Convert it first, then decide.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Enter an address in any form to get dotted decimal, decimal number, hex, binary, IPv6 mapped and reverse DNS forms. Handy when logs, firewall rules or malware hide an address as one number.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why would a link contain a decimal IP address?</h3><p>Often to disguise the destination, sometimes for internal tools. Converting reveals the real address.</p><h3>What is an IPv6 mapped address?</h3><p>An IPv4 address written inside IPv6 as <code>::ffff:</code> plus the IPv4 address, seen in dual stack logs.</p><h3>What is the reverse DNS name used for?</h3><p>The PTR name turning an address into a hostname: octets reversed under <code>in-addr.arpa</code>.</p></section>
+      <section class="note-section tool-guide" id="guide-why-one-address-has-so-many-forms"><h2>Why one address has so many forms</h2><p>IPv4 is a 32-bit number split into four bytes. Software accepts it in decimal or hex, and browsers have accepted decimal URLs, so phishing links use them.</p><p class="guide-callout">Example: <code>192.168.1.1</code>, <code>3232235777</code> and <code>0xC0A80101</code> are the same address.</p><p>Common mistakes:</p><ul class="plain-list"><li>Trusting a decimal link as harmless. Convert it first.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="subnet-calculator.html">Subnet Calculator</a></li><li><a href="ipv4-range-expander.html">IPv4 Range to CIDR Converter</a></li><li><a href="cidr-overlap-checker.html">CIDR Overlap Checker</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="subnet-calculator.html">Subnet Calculator</a></li><li><a href="ipv4-range-expander.html">IPv4 Range to CIDR Converter</a></li><li><a href="cidr-overlap-checker.html">CIDR Overlap Checker</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-why-one-address-has-so-many-forms">Why one address has so many forms</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -97,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

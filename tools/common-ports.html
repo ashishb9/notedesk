@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Common Ports Reference", "item": "https://notedeskapp.com/tools/common-ports.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between TCP and UDP?", "acceptedAnswer": {"@type": "Answer", "text": "TCP confirms delivery and resends lost data, which suits web, mail and file transfer. UDP sends without confirmation, which suits DNS, voice and streaming where speed matters more."}}, {"@type": "Question", "name": "Are these ports always used by these services?", "acceptedAnswer": {"@type": "Answer", "text": "No, they are conventions. Any program can listen on any free port, which is why you verify rather than assume during an incident."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between TCP and UDP?", "acceptedAnswer": {"@type": "Answer", "text": "TCP confirms delivery and resends losses: web, mail, files. UDP does not: DNS, voice, streaming."}}, {"@type": "Question", "name": "Are these ports always used by these services?", "acceptedAnswer": {"@type": "Answer", "text": "No, they are conventions. Any program can use any free port, so verify."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -107,13 +107,13 @@
 <tr data-port-row><td><strong>27017</strong></td><td>TCP</td><td>MongoDB</td></tr>
 </tbody></table></div>
     </div>
-    <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Type a port number to see what normally uses it, or a service name to find its port. Handy when reading firewall rules, checking what a scan found, or working out which port to open for an application.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>What is the difference between TCP and UDP?</h3><p>TCP confirms delivery and resends lost data, which suits web, mail and file transfer. UDP sends without confirmation, which suits DNS, voice and streaming where speed matters more.</p><h3>Are these ports always used by these services?</h3><p>No, they are conventions. Any program can listen on any free port, which is why you verify rather than assume during an incident.</p></section>
-      <section class="note-section tool-guide"><h2>Ports worth knowing by heart</h2><p>A port is a numbered door on a device, and the well known ones below 1024 are assigned to standard services: 22 for SSH, 53 for DNS, 80 and 443 for web traffic, 3389 for Remote Desktop. Knowing them speeds up firewall rules and log reading.</p><p>Example: if a site loads over HTTPS but not HTTP, check whether port 80 is open and redirecting, since 443 clearly works.</p><p>Common mistake: opening a port on the server but forgetting the cloud security group or the office firewall in between. Every hop needs the rule.</p></section>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Type a port to see its usual service, or a service to find its port, for firewall rules and scan results.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>What is the difference between TCP and UDP?</h3><p>TCP confirms delivery and resends losses: web, mail, files. UDP does not: DNS, voice, streaming.</p><h3>Are these ports always used by these services?</h3><p>No, they are conventions. Any program can use any free port, so verify.</p></section>
+      <section class="note-section tool-guide" id="guide-ports-worth-knowing-by-heart"><h2>Ports worth knowing by heart</h2><p>Below <code>1024</code>, ports are assigned to standard services: <code>22</code> SSH, <code>53</code> DNS, <code>80</code>/<code>443</code> web, <code>3389</code> Remote Desktop.</p><p class="guide-callout">Example: HTTPS works, HTTP does not? Check port <code>80</code> open and redirecting; <code>443</code> works.</p><p>Common mistakes:</p><ul><li>Opening the server port, not the cloud security group.</li><li>Forgetting the office firewall; every hop needs a rule.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/scanning-for-vulnerabilities-with-nmap.html">Scanning for Vulnerabilities with Nmap</a></li><li><a href="../notes/using-wireshark-for-network-analysis.html">Using Wireshark for Network Analysis</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/scanning-for-vulnerabilities-with-nmap.html">Scanning for Vulnerabilities with Nmap</a></li><li><a href="../notes/using-wireshark-for-network-analysis.html">Using Wireshark for Network Analysis</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-ports-worth-knowing-by-heart">Ports worth knowing by heart</a></li><li><a href="#guide-related-notes">Related notes</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -137,7 +137,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

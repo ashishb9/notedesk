@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "JSON Formatter and Validator", "item": "https://notedeskapp.com/tools/json-formatter.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most common JSON errors?", "acceptedAnswer": {"@type": "Answer", "text": "Trailing commas, single quotes instead of double quotes, unquoted keys, and comments. JSON allows none of those."}}, {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing happens in your browser with the built in JSON parser."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most common JSON errors?", "acceptedAnswer": {"@type": "Answer", "text": "Trailing commas, single quotes, unquoted keys and comments. JSON allows none of those."}}, {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing happens in your browser with the built in JSON parser."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -75,12 +75,13 @@
 <button class="btn btn-primary" type="button" data-copy-target="jsonOut">Copy result</button>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste JSON from an API response, a config file or a log. Format spreads it out with indentation, minify squeezes it to one line, and invalid JSON gets an error with the line and column to look at. Nothing is uploaded.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>What are the most common JSON errors?</h3><p>Trailing commas, single quotes instead of double quotes, unquoted keys, and comments. JSON allows none of those.</p><h3>Is my data sent anywhere?</h3><p>No. Parsing happens in your browser with the built in JSON parser.</p></section>
-      <section class="note-section tool-guide"><h2>Why JSON breaks</h2><p>JSON is strict: keys need double quotes, strings need double quotes, and a trailing comma after the last item is an error. Most broken JSON comes from hand editing, copied log fragments, or a config file written in a looser format.</p><p>Example: {"name": "NoteDesk",} fails because of the comma before the closing brace. The validator points at the line and column so you can fix it fast.</p><p>Common mistake: single quotes around strings. That is valid JavaScript and invalid JSON.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste JSON from an API, config file or log. Format with indentation, minify to one line, or see the error line and column.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>What are the most common JSON errors?</h3><p>Trailing commas, single quotes, unquoted keys and comments. JSON allows none of those.</p><h3>Is my data sent anywhere?</h3><p>No. Parsing happens in your browser with the built in JSON parser.</p></section>
+      <section class="note-section tool-guide" id="guide-why-json-breaks"><h2>Why JSON breaks</h2><p>Keys and strings need double quotes, and a trailing comma is an error. Most broken JSON comes from hand editing, copied log fragments, or loose config formats.</p><p class="guide-callout">Example: <code>{"name": "NoteDesk",}</code> fails on that trailing comma.</p><p>Common mistakes:</p><ul class="plain-list"><li>Single quotes around strings: valid JavaScript, invalid JSON.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="../notes/debugging-a-500-internal-server-error.html">Debugging a 500 Internal Server Error</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="../notes/debugging-a-500-internal-server-error.html">Debugging a 500 Internal Server Error</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-why-json-breaks">Why JSON breaks</a></li><li><a href="#guide-related-notes">Related notes</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -104,7 +105,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

@@ -926,3 +926,23 @@
     renderFilters(); renderList();
   }
 })();
+
+/* Guide contents scrollspy (tool pages). */
+(function () {
+  var links = document.querySelectorAll(".guide-toc a[href^='#']");
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove("active"); });
+      var link = map[entry.target.id];
+      if (link) link.classList.add("active");
+    });
+  }, { rootMargin: "-15% 0px -70% 0px" });
+  Object.keys(map).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+})();

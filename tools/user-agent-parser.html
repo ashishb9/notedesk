@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "User Agent Parser and Device Info", "item": "https://notedeskapp.com/tools/user-agent-parser.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Windows 11 show as Windows 10 or 11?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft kept the NT 10.0 token for both, so the user agent alone cannot tell them apart. That is a browser limitation, not a parsing error."}}, {"@type": "Question", "name": "Can this identify a specific person?", "acceptedAnswer": {"@type": "Answer", "text": "No. A user agent describes a browser and device type shared by millions of people. This page also stores and sends nothing."}}, {"@type": "Question", "name": "What are touch points?", "acceptedAnswer": {"@type": "Answer", "text": "How many simultaneous touch contacts the screen reports. Zero usually means a desktop without a touchscreen, ten is typical for phones and tablets."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Windows 11 show as Windows 10 or 11?", "acceptedAnswer": {"@type": "Answer", "text": "Both keep the NT 10.0 token, so user agents cannot separate them. Browser limitation, not parsing error."}}, {"@type": "Question", "name": "Can this identify a specific person?", "acceptedAnswer": {"@type": "Answer", "text": "No: it describes a browser/device type shared by millions, and nothing is sent or stored."}}, {"@type": "Question", "name": "What are touch points?", "acceptedAnswer": {"@type": "Answer", "text": "Simultaneous touch contacts reported. Zero: usually desktop, no touchscreen. Ten: typical phones/tablets."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -70,12 +70,13 @@
 <div id="uaDeviceOut" class="tool-output"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste a user agent from a web log, a ticket or an error report to see the browser, version, operating system and device type in plain language. Or press Use this device to read your own browser, screen, language and time zone.</p><p>Everything is read locally. Nothing is sent or stored, unlike the many device info sites that log every visitor.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Why does Windows 11 show as Windows 10 or 11?</h3><p>Microsoft kept the NT 10.0 token for both, so the user agent alone cannot tell them apart. That is a browser limitation, not a parsing error.</p><h3>Can this identify a specific person?</h3><p>No. A user agent describes a browser and device type shared by millions of people. This page also stores and sends nothing.</p><h3>What are touch points?</h3><p>How many simultaneous touch contacts the screen reports. Zero usually means a desktop without a touchscreen, ten is typical for phones and tablets.</p></section>
-      <section class="note-section tool-guide"><h2>Why user agents lie a little</h2><p>Every browser claims to be several other browsers for compatibility. Chrome says Safari, Edge says Chrome and Safari, and Windows 11 still reports Windows NT 10.0. The parser applies the right order of checks so Edge is not reported as Chrome.</p><p>Example: a string containing both Chrome and Edg tokens is Microsoft Edge, because Edge appends its own token last.</p><p>Common mistake: blocking or allowing users based on the user agent alone. It is trivially spoofed, so use it for support and statistics, not security.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste a user agent from a log, ticket or error report for browser, version, OS and device type. Or Use this device for your browser, screen, language and time zone.</p><p>Read locally; nothing sent or stored.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why does Windows 11 show as Windows 10 or 11?</h3><p>Both keep the <code>NT 10.0</code> token, so user agents cannot separate them. Browser limitation, not parsing error.</p><h3>Can this identify a specific person?</h3><p>No: it describes a browser/device type shared by millions, and nothing is sent or stored.</p><h3>What are touch points?</h3><p>Simultaneous touch contacts reported. Zero: usually desktop, no touchscreen. Ten: typical phones/tablets.</p></section>
+      <section class="note-section tool-guide" id="guide-why-user-agents-lie-a-little"><h2>Why user agents lie a little</h2><p>For compatibility, Chrome claims Safari, Edge claims Chrome/Safari, Windows 11 reports <code>Windows NT 10.0</code>. Check order prevents Edge reading as Chrome.</p><p class="guide-callout">Example: <code>Chrome</code> plus <code>Edg</code> tokens means Edge, which appends its token last.</p><p>Common mistakes:</p><ul class="plain-list"><li>Blocking/allowing by user agent alone; easily spoofed. Support/statistics only, not security.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="windows-event-ids.html">Windows Event ID Lookup</a></li><li><a href="http-status-codes.html">HTTP Status Codes</a></li><li><a href="world-clock.html">World Clock and Time Zone Converter</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="windows-event-ids.html">Windows Event ID Lookup</a></li><li><a href="http-status-codes.html">HTTP Status Codes</a></li><li><a href="world-clock.html">World Clock and Time Zone Converter</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-why-user-agents-lie-a-little">Why user agents lie a little</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -99,7 +100,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

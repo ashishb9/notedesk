@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "HTTP Status Codes Reference", "item": "https://notedeskapp.com/tools/http-status-codes.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between 401 and 403?", "acceptedAnswer": {"@type": "Answer", "text": "401 means the server does not know who you are, or rejected your credentials. 403 means it knows enough and still says no, usually a permission or firewall rule. Signing in again fixes 401, not 403."}}, {"@type": "Question", "name": "What is the difference between 502 and 504?", "acceptedAnswer": {"@type": "Answer", "text": "Both come from a proxy in front of an app. 502 means the app gave a bad response or none at all, often because it is down. 504 means the app took too long to answer."}}, {"@type": "Question", "name": "Should I retry after a 429 or 503?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but wait first. Both may include a Retry-After header that says how long. Retrying immediately usually makes rate limiting worse."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between 401 and 403?", "acceptedAnswer": {"@type": "Answer", "text": "401: unknown user or rejected credentials. 403: known enough, still refused, usually permissions/firewall. Signing in fixes 401 only."}}, {"@type": "Question", "name": "What is the difference between 502 and 504?", "acceptedAnswer": {"@type": "Answer", "text": "Both are proxy errors. 502: bad or no app response, often down. 504: app too slow."}}, {"@type": "Question", "name": "Should I retry after a 429 or 503?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, after waiting; follow Retry-After. Immediate retries worsen rate limiting."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -122,13 +122,13 @@
 </div>
 
     </div>
-    <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Type a code you saw in a browser, a log or an API response, or search by a word like timeout or permission. Each entry gives the plain meaning first, then the usual cause or the first check worth doing.</p><p>The first digit sets the family: 2xx worked, 3xx moved, 4xx means the request needs fixing, and 5xx means the server side needs attention.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>What is the difference between 401 and 403?</h3><p>401 means the server does not know who you are, or rejected your credentials. 403 means it knows enough and still says no, usually a permission or firewall rule. Signing in again fixes 401, not 403.</p><h3>What is the difference between 502 and 504?</h3><p>Both come from a proxy in front of an app. 502 means the app gave a bad response or none at all, often because it is down. 504 means the app took too long to answer.</p><h3>Should I retry after a 429 or 503?</h3><p>Yes, but wait first. Both may include a Retry-After header that says how long. Retrying immediately usually makes rate limiting worse.</p></section>
-      <section class="note-section tool-guide"><h2>Reading status codes by family</h2><p>The first digit tells the story: 2xx means success, 3xx means go elsewhere, 4xx means the request was wrong, 5xx means the server failed. Start troubleshooting by family, then look at the exact code.</p><p>Example: 403 means the server understood you and refused, usually permissions. 404 means the address does not exist. They look similar in a browser and mean opposite things.</p><p>Common mistake: treating 502 and 503 as the same. 502 is a bad reply from an upstream server, 503 is the service being unavailable, often maintenance or overload.</p></section>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Type a code from a browser, log or API, or search a word like <code>timeout</code>. Entries give meaning, usual cause and first check.</p><p>Families: <code>2xx</code> worked, <code>3xx</code> moved, <code>4xx</code> fix the request, <code>5xx</code> server side.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>What is the difference between 401 and 403?</h3><p><code>401</code>: unknown user or rejected credentials. <code>403</code>: known enough, still refused, usually permissions/firewall. Signing in fixes <code>401</code> only.</p><h3>What is the difference between 502 and 504?</h3><p>Both are proxy errors. <code>502</code>: bad or no app response, often down. <code>504</code>: app too slow.</p><h3>Should I retry after a 429 or 503?</h3><p>Yes, after waiting; follow <code>Retry-After</code>. Immediate retries worsen rate limiting.</p></section>
+      <section class="note-section tool-guide" id="guide-reading-status-codes-by-family"><h2>Reading status codes by family</h2><p>The first digit tells the story: <code>2xx</code> success, <code>3xx</code> go elsewhere, <code>4xx</code> request wrong, <code>5xx</code> server failed. Start troubleshooting by family, then look at the exact code.</p><p class="guide-callout">Example: <code>403</code> is understood and refused, usually permissions; <code>404</code> means the address does not exist.</p><p>Common mistakes:</p><ul><li>Treating <code>502</code> and <code>503</code> alike.</li><li><code>502</code>: bad upstream reply. <code>503</code>: unavailable, maintenance/overload.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/debugging-a-500-internal-server-error.html">Debugging a 500 Internal Server Error</a></li><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="common-ports.html">Common Ports Reference</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/debugging-a-500-internal-server-error.html">Debugging a 500 Internal Server Error</a></li><li><a href="../notes/cors-policy-blocked.html">CORS Policy Blocked</a></li><li><a href="common-ports.html">Common Ports Reference</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-reading-status-codes-by-family">Reading status codes by family</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -152,7 +152,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

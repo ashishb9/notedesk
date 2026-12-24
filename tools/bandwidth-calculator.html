@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Bandwidth and Transfer Time Calculator", "item": "https://notedeskapp.com/tools/bandwidth-calculator.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my download slower than the estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Protocol overhead, Wi-Fi quality, a busy server and disk speed all eat into the headline number. Treat the result as a best case."}}, {"@type": "Question", "name": "MB or MiB?", "acceptedAnswer": {"@type": "Answer", "text": "MB is 1,000,000 bytes, MiB is 1,048,576 bytes. Windows shows MiB sized numbers but labels them MB, which explains small mismatches."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my download slower than the estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Overhead, Wi-Fi, a busy server and disk speed reduce it. Treat it as a best case."}}, {"@type": "Question", "name": "MB or MiB?", "acceptedAnswer": {"@type": "Answer", "text": "MB is 1,000,000 bytes; MiB is 1,048,576. Windows labels MiB-sized numbers MB."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,13 +72,13 @@
 </form>
 <div id="bwOut" class="tool-output" aria-live="polite"></div>
     </div>
-    <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Enter the file size and the line or copy speed. Watch the units: internet plans are sold in megabits per second (Mbps), while file copies are shown in megabytes per second (MB/s). 100 Mbps is about 12.5 MB/s at best.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Why is my download slower than the estimate?</h3><p>Protocol overhead, Wi-Fi quality, a busy server and disk speed all eat into the headline number. Treat the result as a best case.</p><h3>MB or MiB?</h3><p>MB is 1,000,000 bytes, MiB is 1,048,576 bytes. Windows shows MiB sized numbers but labels them MB, which explains small mismatches.</p></section>
-      <section class="note-section tool-guide"><h2>Bandwidth and transfer time, explained</h2><p>Bandwidth is a rate, file size is an amount. Divide size by rate to get time, but watch the units: speeds are sold in megabits per second while files are measured in megabytes, and one byte is eight bits. That factor of eight is why a 100 Mbps line moves roughly 12.5 MB each second at best.</p><p>Example: a 4 GB file on a 50 Mbps connection takes about 11 minutes in ideal conditions, longer once overhead and a busy network are counted.</p><p>Common mistake: expecting the advertised speed end to end. The slowest link in the path, often Wi-Fi or a VPN, sets the real rate.</p></section>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Enter file size and speed. Plans use megabits (<code>Mbps</code>); copies use megabytes (<code>MB/s</code>). <code>100 Mbps</code> is about <code>12.5 MB/s</code> at best.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why is my download slower than the estimate?</h3><p>Overhead, Wi-Fi, a busy server and disk speed reduce it. Treat it as a best case.</p><h3>MB or MiB?</h3><p><code>MB</code> is <code>1,000,000</code> bytes; <code>MiB</code> is <code>1,048,576</code>. Windows labels MiB-sized numbers MB.</p></section>
+      <section class="note-section tool-guide" id="guide-bandwidth-and-transfer-time-explained"><h2>Bandwidth and transfer time, explained</h2><p>Bandwidth is a rate, file size an amount: time is size divided by rate. One byte is eight bits, hence the factor of eight above.</p><p class="guide-callout">Example: <code>4 GB</code> at <code>50 Mbps</code> takes about 11 minutes ideally, longer with overhead.</p><p>Common mistakes:</p><ul><li>Expecting advertised speed end to end.</li><li>Ignoring the slowest link, often Wi-Fi or VPN.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/optimizing-website-performance.html">Optimizing Website Performance</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/optimizing-website-performance.html">Optimizing Website Performance</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-bandwidth-and-transfer-time-explained">Bandwidth and transfer time, explained</a></li><li><a href="#guide-related-notes">Related notes</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -102,7 +102,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

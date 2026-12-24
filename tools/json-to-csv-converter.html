@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "JSON to CSV Converter", "item": "https://notedeskapp.com/tools/json-to-csv-converter.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What JSON shape works best?", "acceptedAnswer": {"@type": "Answer", "text": "An array of objects, one object per row. A single object also works and becomes one row. Deeply nested structures flatten into dotted columns."}}, {"@type": "Question", "name": "How are arrays inside records handled?", "acceptedAnswer": {"@type": "Answer", "text": "They are joined with semicolons in one cell, and objects inside arrays are written as JSON text, so nothing is silently dropped."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion is local. That matters for user lists, asset exports and ticket data."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What JSON shape works best?", "acceptedAnswer": {"@type": "Answer", "text": "An array of objects, one per row. A single object becomes one row."}}, {"@type": "Question", "name": "How are arrays inside records handled?", "acceptedAnswer": {"@type": "Answer", "text": "Joined with semicolons in one cell. Objects inside arrays become JSON text, so nothing is dropped."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Local conversion matters for user, asset and ticket data."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -78,12 +78,13 @@
 <button class="btn btn-primary" type="button" id="jsonCsvDownload">Download CSV</button></p>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste a JSON array of objects, like an API response or a ticket export, and get CSV with a header row. Nested objects become dotted columns such as owner.team, arrays are joined with semicolons, and values containing commas or quotes are escaped properly.</p><p>Everything runs in your browser, so exports containing user or asset data stay on your device.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>What JSON shape works best?</h3><p>An array of objects, one object per row. A single object also works and becomes one row. Deeply nested structures flatten into dotted columns.</p><h3>How are arrays inside records handled?</h3><p>They are joined with semicolons in one cell, and objects inside arrays are written as JSON text, so nothing is silently dropped.</p><h3>Is my data uploaded?</h3><p>No. Conversion is local. That matters for user lists, asset exports and ticket data.</p></section>
-      <section class="note-section tool-guide"><h2>Getting clean spreadsheets out of JSON</h2><p>Columns are collected from every record, in the order keys first appear, so records with missing fields get empty cells instead of shifting the row. That is the behaviour you want for messy real exports.</p><p>Example: two server records with a nested owner object become columns name, ip and owner.team.</p><p>Common mistake: opening a comma CSV in a European Excel that expects semicolons, then blaming the file. Pick the semicolon delimiter here and it opens cleanly.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste a JSON array of objects (API response, ticket export) to get CSV with a header row. Nested objects become dotted columns such as <code>owner.team</code>, arrays join with semicolons, and commas or quotes are escaped.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>What JSON shape works best?</h3><p>An array of objects, one per row. A single object becomes one row.</p><h3>How are arrays inside records handled?</h3><p>Joined with semicolons in one cell. Objects inside arrays become JSON text, so nothing is dropped.</p><h3>Is my data uploaded?</h3><p>No. Local conversion matters for user, asset and ticket data.</p></section>
+      <section class="note-section tool-guide" id="guide-getting-clean-spreadsheets-out-of-json"><h2>Getting clean spreadsheets out of JSON</h2><p>Columns come from every record in first-seen key order. Missing fields become empty cells, not shifted rows, suiting messy exports.</p><p class="guide-callout">Example: two server records with nested <code>owner</code> become <code>name</code>, <code>ip</code> and <code>owner.team</code> columns.</p><p>Common mistakes:</p><ul class="plain-list"><li>Opening comma CSV in European Excel expecting semicolons. Pick the semicolon delimiter.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="yaml-json-converter.html">YAML to JSON Converter</a></li><li><a href="list-converter.html">List Converter</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="yaml-json-converter.html">YAML to JSON Converter</a></li><li><a href="list-converter.html">List Converter</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-getting-clean-spreadsheets-out-of-json">Getting clean spreadsheets out of JSON</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -107,7 +108,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

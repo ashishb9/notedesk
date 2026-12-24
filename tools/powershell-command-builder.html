@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "PowerShell Command Builder", "item": "https://notedeskapp.com/tools/powershell-command-builder.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need admin rights?", "acceptedAnswer": {"@type": "Answer", "text": "Reading services, logs and disk space usually works without. Restarting a service normally needs PowerShell opened as administrator."}}, {"@type": "Question", "name": "Why does Test-NetConnection take a while?", "acceptedAnswer": {"@type": "Answer", "text": "When a host does not reply, it waits for a timeout. A quick TcpTestSucceeded result of True or False is what you are looking for."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need admin rights?", "acceptedAnswer": {"@type": "Answer", "text": "Reading services, logs and disk works without. Restarting a service normally needs PowerShell as administrator."}}, {"@type": "Question", "name": "Why does Test-NetConnection take a while?", "acceptedAnswer": {"@type": "Answer", "text": "An unresponsive host waits for a timeout. Look for TcpTestSucceeded True or False ."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -83,10 +83,11 @@
 <p class="muted">Read the command before you run it, especially restart commands. Some need an elevated PowerShell window. Values you type are quoted safely for PowerShell, and semicolons or line breaks in a host or name are rejected because they would start a second command.</p>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Choose the task, type the service, host, folder or drive it applies to, and copy the command into PowerShell. Where the label says so, leaving the box empty is meaningful: disk space shows all drives, processes show the top CPU users, and uptime checks this PC. For other tasks the placeholder is only an example, and the builder asks you to enter a real value instead of silently using the example.</p></section>
-      <section class="note-section"><h2>Guide: PowerShell for support tasks</h2><p>PowerShell is the fastest way to answer support questions on Windows: is that service running, which process is eating CPU, what errors hit the event log, how much disk is left. This builder assembles correct commands for those everyday tasks so you can copy, run and read the output without memorising parameter names.</p><p>Common mistakes: running commands without checking which machine they target, forgetting that some cmdlets need an elevated prompt, and piping output away before reading it. Example: check a service state first, read recent event log errors second, and only then restart anything, so you keep the evidence of why it failed.</p></section><section class="note-section"><h2>Common questions</h2><h3>Do I need admin rights?</h3><p>Reading services, logs and disk space usually works without. Restarting a service normally needs PowerShell opened as administrator.</p><h3>Why does Test-NetConnection take a while?</h3><p>When a host does not reply, it waits for a timeout. A quick TcpTestSucceeded result of True or False is what you are looking for.</p></section>
-      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li><li><a href="../notes/powershell-remoting-access-denied-checklist.html">PowerShell Remoting Access Denied Checklist</a></li><li><a href="../notes/windows-service-stuck-in-stopping-state.html">Windows Service Stuck in Stopping State</a></li></ul></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose the task, enter the service, host, folder or drive, and copy the command into PowerShell. Labelled empty boxes mean: disk space shows all drives, processes top CPU users, uptime this PC. Elsewhere placeholder is an example; enter a real value.</p></section>
+      <section class="note-section" id="guide-powershell-for-support-tasks"><h2>Guide: PowerShell for support tasks</h2><p>PowerShell quickly answers: is a service running, which process eats CPU, what errors hit the event log, how much disk is left. This builder assembles commands without memorising parameter names.</p><p>Common mistakes:</p><ul class="plain-list"><li>Not checking which machine a command targets.</li><li>Forgetting some cmdlets need an elevated prompt.</li><li>Piping output away before reading it.</li></ul><p class="guide-callout">Example: check service state, read event errors, only then restart, keeping failure evidence.</p></section><section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Do I need admin rights?</h3><p>Reading services, logs and disk works without. Restarting a service normally needs PowerShell as administrator.</p><h3>Why does Test-NetConnection take a while?</h3><p>An unresponsive host waits for a timeout. Look for <code>TcpTestSucceeded</code> <code>True</code> or <code>False</code>.</p></section>
+      <section class="note-section" id="guide-related-notes"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li><li><a href="../notes/powershell-remoting-access-denied-checklist.html">PowerShell Remoting Access Denied Checklist</a></li><li><a href="../notes/windows-service-stuck-in-stopping-state.html">Windows Service Stuck in Stopping State</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-powershell-for-support-tasks">Guide: PowerShell for support tasks</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes">Related notes</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -110,7 +111,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

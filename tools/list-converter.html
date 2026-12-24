@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "List Converter", "item": "https://notedeskapp.com/tools/list-converter.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does deduplication keep the first copy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The first occurrence stays in place and later duplicates are removed. Tick ignore case when Server01 and server01 should count as the same."}}, {"@type": "Question", "name": "Can it make a PowerShell or SQL list?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Wrap items in quotes and join with comma and space for arrays, or add a prefix and suffix for query syntax."}}, {"@type": "Question", "name": "Is my list uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is processed in your browser, which matters for user and asset lists."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does deduplication keep the first copy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, first stays, later duplicates go. Ignore case treats Server01 and server01 as same."}}, {"@type": "Question", "name": "Can it make a PowerShell or SQL list?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Quote items and join with comma-space for arrays; add prefix/suffix for queries."}}, {"@type": "Question", "name": "Is my list uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, browser-processed, important for user/asset lists."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -95,12 +95,13 @@ web-server-01</textarea></div>
 <button class="btn btn-ghost-dark" type="button" id="listDownload">Download</button></p>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste a list of hostnames, IPs, usernames or ticket IDs. Sort it, remove duplicates, change case, add quotes or prefixes, and join it into the exact format a script, a firewall object group or a ticket update needs.</p><p>Numbers sort numerically, so 2 comes before 10, which is what you want for server numbers and IPs.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Does deduplication keep the first copy?</h3><p>Yes. The first occurrence stays in place and later duplicates are removed. Tick ignore case when Server01 and server01 should count as the same.</p><h3>Can it make a PowerShell or SQL list?</h3><p>Yes. Wrap items in quotes and join with comma and space for arrays, or add a prefix and suffix for query syntax.</p><h3>Is my list uploaded?</h3><p>No. It is processed in your browser, which matters for user and asset lists.</p></section>
-      <section class="note-section tool-guide"><h2>Everyday list jobs</h2><p>Support work is full of lists that arrive in the wrong shape: a column from Excel that needs to become a comma list for a PowerShell array, a DHCP export with duplicates, asset tags that need quotes for a query.</p><p>Example: four hostnames with one duplicate become three sorted lines, or with quotes and comma joining, a ready to paste array.</p><p>Common mistake: sorting numbers as text, which puts 10 before 2. This converter detects all-number lists and sorts them as numbers.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste hostnames, IPs, usernames or ticket IDs. Sort, dedupe, change case, add quotes or prefixes, and join for scripts, firewall groups or tickets. Numbers sort numerically, so <code>2</code> comes before <code>10</code>.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Does deduplication keep the first copy?</h3><p>Yes, first stays, later duplicates go. Ignore case treats <code>Server01</code> and <code>server01</code> as same.</p><h3>Can it make a PowerShell or SQL list?</h3><p>Yes. Quote items and join with comma-space for arrays; add prefix/suffix for queries.</p><h3>Is my list uploaded?</h3><p>No, browser-processed, important for user/asset lists.</p></section>
+      <section class="note-section tool-guide" id="guide-everyday-list-jobs"><h2>Everyday list jobs</h2><p>Lists arrive misshapen: Excel column for a PowerShell comma list, DHCP export with duplicates, asset tags needing query quotes.</p><p class="guide-callout">Example: four hostnames with one duplicate become three sorted lines, or a quoted comma-joined array.</p><p>Common mistakes:</p><ul class="plain-list"><li>Sorting numbers as text, putting <code>10</code> before <code>2</code>. All-number lists sort numerically.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="text-statistics-case-converter.html">Text Statistics and Case Converter</a></li><li><a href="json-to-csv-converter.html">JSON to CSV Converter</a></li><li><a href="powershell-command-builder.html">PowerShell Command Builder</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="text-statistics-case-converter.html">Text Statistics and Case Converter</a></li><li><a href="json-to-csv-converter.html">JSON to CSV Converter</a></li><li><a href="powershell-command-builder.html">PowerShell Command Builder</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-everyday-list-jobs">Everyday list jobs</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -124,7 +125,7 @@ web-server-01</textarea></div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

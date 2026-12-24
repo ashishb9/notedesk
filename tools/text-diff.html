@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <style>
 .diff-lines{font-family:var(--font-mono);font-size:.9rem;line-height:1.55;border:1px solid var(--border);border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
 .diff-add{background:rgba(34,197,94,.16)}
@@ -37,7 +37,7 @@
 </style>
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Text Diff Checker", "item": "https://notedeskapp.com/tools/text-diff.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this compare word by word?", "acceptedAnswer": {"@type": "Answer", "text": "No, it compares whole lines. A line with one word changed shows as one removed line and one added line, which is how most config and code diffs read too."}}, {"@type": "Question", "name": "Why is there a line limit?", "acceptedAnswer": {"@type": "Answer", "text": "The comparison runs in your browser. Very large inputs would make the page slow, so each side is limited to 2000 lines. Split bigger files into sections and compare those."}}, {"@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The comparison happens on this device, so it is fine to paste internal configs."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this compare word by word?", "acceptedAnswer": {"@type": "Answer", "text": "No, whole lines: one changed word shows as one removed plus one added line, like most config/code diffs."}}, {"@type": "Question", "name": "Why is there a line limit?", "acceptedAnswer": {"@type": "Answer", "text": "It runs in your browser; huge inputs would slow the page. Split bigger files into sections and compare those instead."}}, {"@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No, comparison stays on this device, so internal configs are fine."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -77,12 +77,13 @@
 <div id="diffOut" class="tool-output"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste the original text in the first box and the changed text in the second, then press Compare. Lines only in the changed text are marked with a plus sign, lines only in the original with a minus sign, and the counts are shown above the result.</p><p>It works well for config files, log excerpts and lists. A difference in the trailing newline at the very end is shown as its own line, since that is easy to miss and some tools care about it. Tick Ignore whitespace differences if indentation changes are getting in the way. Each side can hold up to 2000 lines.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Does this compare word by word?</h3><p>No, it compares whole lines. A line with one word changed shows as one removed line and one added line, which is how most config and code diffs read too.</p><h3>Why is there a line limit?</h3><p>The comparison runs in your browser. Very large inputs would make the page slow, so each side is limited to 2000 lines. Split bigger files into sections and compare those.</p><h3>Is my text uploaded anywhere?</h3><p>No. The comparison happens on this device, so it is fine to paste internal configs.</p></section>
-      <section class="note-section tool-guide"><h2>Comparing text line by line</h2><p>A diff shows what changed between two versions: added lines, removed lines, and unchanged context. It is the fastest way to spot what a config edit, script change or document revision actually did.</p><p>Example: paste the old and new versions of a hosts file and the changed entries stand out immediately, instead of reading both files top to bottom.</p><p>Line endings are normalised before comparing, so a Windows CRLF file and a Unix LF file with the same text do not light up line by line. A difference in the final trailing newline is still reported when that is the only difference. If the whole file lights up, look for real content changes, such as changed indentation, and try the ignore whitespace option.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste original text first, changed text second, press Compare. Added lines get <code>+</code>, removed lines <code>-</code>; counts appear above.</p><p>Suits configs, log excerpts and lists. A difference in the trailing newline at the very end shows as its own line, since that is easy to miss and some tools care about it. Tick Ignore whitespace differences if indentation is noise. Limit: 2000 lines per side.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Does this compare word by word?</h3><p>No, whole lines: one changed word shows as one removed plus one added line, like most config/code diffs.</p><h3>Why is there a line limit?</h3><p>It runs in your browser; huge inputs would slow the page. Split bigger files into sections and compare those instead.</p><h3>Is my text uploaded anywhere?</h3><p>No, comparison stays on this device, so internal configs are fine.</p></section>
+      <section class="note-section tool-guide" id="guide-comparing-text-line-by-line"><h2>Comparing text line by line</h2><p>A diff shows added, removed and unchanged lines: the quickest way to see what a config, script or document edit did.</p><p class="guide-callout">Example: compare old/new hosts files; changed entries stand out immediately, instead of reading both files top to bottom.</p><p>Line endings are normalised, so CRLF vs LF alone will not light up. A final trailing-newline difference is still reported if it is the only change. If everything lights up, check indentation/content and try ignoring whitespace.</p></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/advanced-git-rebase-workflow.html">Advanced Git Rebase Workflow</a></li><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="../notes/advanced-git-rebase-workflow.html">Advanced Git Rebase Workflow</a></li><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-comparing-text-line-by-line">Comparing text line by line</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -106,7 +107,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

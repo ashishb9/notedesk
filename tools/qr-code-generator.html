@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "QR Code Generator", "item": "https://notedeskapp.com/tools/qr-code-generator.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the text I enter get sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The code is generated in your browser. Nothing you type leaves this device, which matters when the code contains a private link."}}, {"@type": "Question", "name": "Why does my code get denser when I add more text?", "acceptedAnswer": {"@type": "Answer", "text": "More data needs a higher version code with more modules. Shorter links scan faster and from further away, so keep the encoded text as short as you can."}}, {"@type": "Question", "name": "PNG or SVG, which should I download?", "acceptedAnswer": {"@type": "Answer", "text": "PNG for screens, documents and messaging. SVG for print, signage and anywhere the code will be scaled up, because it never goes blurry."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the text I enter get sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is generated in your browser. Nothing leaves this device, important for private links."}}, {"@type": "Question", "name": "Why does my code get denser when I add more text?", "acceptedAnswer": {"@type": "Answer", "text": "More data needs a higher version with more modules. Shorter links scan faster and further."}}, {"@type": "Question", "name": "PNG or SVG, which should I download?", "acceptedAnswer": {"@type": "Answer", "text": "PNG for screens, documents and messaging. SVG for print, signage and scaling."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -80,12 +80,13 @@
 <button class="btn btn-ghost-dark" type="button" id="qrSvg">Download SVG</button></p>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Type or paste the text or link, pick an error correction level, and the code updates as you type. Download it as a PNG for documents and chat, or as an SVG when it will be printed at a large size, because SVG stays sharp at any size.</p><p>Keep the dark colour clearly darker than the background and leave the white border around the code in place. Scanners need that quiet zone to find the code.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Does the text I enter get sent anywhere?</h3><p>No. The code is generated in your browser. Nothing you type leaves this device, which matters when the code contains a private link.</p><h3>Why does my code get denser when I add more text?</h3><p>More data needs a higher version code with more modules. Shorter links scan faster and from further away, so keep the encoded text as short as you can.</p><h3>PNG or SVG, which should I download?</h3><p>PNG for screens, documents and messaging. SVG for print, signage and anywhere the code will be scaled up, because it never goes blurry.</p></section>
-      <section class="note-section tool-guide"><h2>Choosing error correction and size</h2><p>Error correction lets a code still scan when part of it is dirty, folded or covered. Level M suits screens and clean print. Level H suits stickers, posters and codes with a logo in the middle, at the cost of a denser pattern. Shorter text makes a simpler, easier to scan code, so link to a page instead of encoding a paragraph.</p><p>Example: a short link at level M prints well at 2 cm square. A long URL with tracking parameters may need 4 cm or more.</p><p>Common mistake: light colours on a light background, or cropping the white border off. Both make scanning fail even though the code looks fine to your eyes.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Type or paste text or a link, pick error correction, and the code updates as you type. Download PNG for documents and chat, SVG for print; SVG stays sharp at any size. Keep dark darker than background and leave the white border: scanners need that quiet zone.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Does the text I enter get sent anywhere?</h3><p>No, it is generated in your browser. Nothing leaves this device, important for private links.</p><h3>Why does my code get denser when I add more text?</h3><p>More data needs a higher version with more modules. Shorter links scan faster and further.</p><h3>PNG or SVG, which should I download?</h3><p>PNG for screens, documents and messaging. SVG for print, signage and scaling.</p></section>
+      <section class="note-section tool-guide" id="guide-choosing-error-correction-and-size"><h2>Choosing error correction and size</h2><p>Error correction lets a code scan when dirty, folded or covered. Level M suits screens and clean print; H suits stickers, posters and logo centres, but is denser. Link to a page, not a paragraph.</p><p class="guide-callout">Example: a short link at M prints well at 2 cm square; a long tracking URL may need 4 cm or more.</p><p>Common mistakes:</p><ul class="plain-list"><li>Light colours on a light background.</li><li>Cropping the white border. Both break scanning.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="wifi-qr-code-generator.html">WiFi QR Code Generator</a></li><li><a href="url-parser.html">URL Parser and SafeLink Decoder</a></li><li><a href="password-generator.html">Password Generator</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="wifi-qr-code-generator.html">WiFi QR Code Generator</a></li><li><a href="url-parser.html">URL Parser and SafeLink Decoder</a></li><li><a href="password-generator.html">Password Generator</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-choosing-error-correction-and-size">Choosing error correction and size</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -109,7 +110,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

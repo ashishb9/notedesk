@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "MAC Address Vendor Lookup", "item": "https://notedeskapp.com/tools/mac-vendor-lookup.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my phone show an unknown vendor?", "acceptedAnswer": {"@type": "Answer", "text": "Phones and laptops now use randomised, locally administered MAC addresses on WiFi for privacy. Those prefixes belong to no manufacturer, by design."}}, {"@type": "Question", "name": "What is an OUI?", "acceptedAnswer": {"@type": "Answer", "text": "The Organizationally Unique Identifier: the first three bytes of a MAC address, assigned by the IEEE to a manufacturer. The last three bytes are the device serial part."}}, {"@type": "Question", "name": "Can the vendor be faked?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A MAC address can be changed in software, so treat the vendor as a strong hint for identifying devices, not as proof of identity for security decisions."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my phone show an unknown vendor?", "acceptedAnswer": {"@type": "Answer", "text": "Phones and laptops use randomised, locally administered WiFi MACs for privacy. Those prefixes belong to no manufacturer, by design."}}, {"@type": "Question", "name": "What is an OUI?", "acceptedAnswer": {"@type": "Answer", "text": "The Organizationally Unique Identifier: first three bytes, IEEE-assigned to a manufacturer. The last three are the serial part."}}, {"@type": "Question", "name": "Can the vendor be faked?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a MAC can be changed in software. Treat vendor as a strong identification hint, not security proof."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -68,12 +68,13 @@
 <div id="macVendorOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste a MAC address from a DHCP lease list, a switch table or a WiFi client list. The first three bytes, called the OUI, identify the manufacturer, and this page checks them against a built-in list of common vendors.</p><p>It answers the everyday question of what that unknown device on the network actually is: a virtual machine, a printer, a phone, or something that should not be there.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Why does my phone show an unknown vendor?</h3><p>Phones and laptops now use randomised, locally administered MAC addresses on WiFi for privacy. Those prefixes belong to no manufacturer, by design.</p><h3>What is an OUI?</h3><p>The Organizationally Unique Identifier: the first three bytes of a MAC address, assigned by the IEEE to a manufacturer. The last three bytes are the device serial part.</p><h3>Can the vendor be faked?</h3><p>Yes. A MAC address can be changed in software, so treat the vendor as a strong hint for identifying devices, not as proof of identity for security decisions.</p></section>
-      <section class="note-section tool-guide"><h2>Reading the result honestly</h2><p>The IEEE assigns each manufacturer blocks of prefixes. This page carries a subset of the common ones, covering networking gear, laptops, phones, virtual machines and IoT chips. An unknown result means the prefix is not in this list, not that the address is fake.</p><p>Example: 00:0C:29 is VMware, B8:27:EB is a Raspberry Pi, and 00:15:5D is a Hyper-V virtual machine.</p><p>Common mistake: expecting a vendor for a modern phone. Phones randomise their WiFi MAC address for privacy, producing a locally administered address with no manufacturer at all. This tool tells you when that is the case.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste a MAC address from a DHCP lease, switch table or WiFi client list. The first three bytes, the OUI, identify the manufacturer against a built-in common-vendor list, to identify unknown devices: virtual machine, printer, phone or rogue device.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why does my phone show an unknown vendor?</h3><p>Phones and laptops use randomised, locally administered WiFi MACs for privacy. Those prefixes belong to no manufacturer, by design.</p><h3>What is an OUI?</h3><p>The Organizationally Unique Identifier: first three bytes, IEEE-assigned to a manufacturer. The last three are the serial part.</p><h3>Can the vendor be faked?</h3><p>Yes, a MAC can be changed in software. Treat vendor as a strong identification hint, not security proof.</p></section>
+      <section class="note-section tool-guide" id="guide-reading-the-result-honestly"><h2>Reading the result honestly</h2><p>The IEEE assigns manufacturers prefix blocks. This subset covers networking gear, laptops, phones, virtual machines and IoT chips. Unknown means not in this list, not that the address is fake.</p><p class="guide-callout">Example: <code>00:0C:29</code> is VMware, <code>B8:27:EB</code> Raspberry Pi, <code>00:15:5D</code> Hyper-V.</p><p>Common mistakes:</p><ul class="plain-list"><li>Expecting a vendor for a modern phone. Its randomised WiFi MAC has none; tool flags that.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="mac-address-tools.html">MAC Address Formatter and Generator</a></li><li><a href="common-ports.html">Common Ports Reference</a></li><li><a href="dns-lookup.html">DNS Lookup</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="mac-address-tools.html">MAC Address Formatter and Generator</a></li><li><a href="common-ports.html">Common Ports Reference</a></li><li><a href="dns-lookup.html">DNS Lookup</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-reading-the-result-honestly">Reading the result honestly</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -97,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "WiFi QR Code Generator", "item": "https://notedeskapp.com/tools/wifi-qr-code-generator.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to put my WiFi password in a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "The code is generated in your browser and never uploaded. But anyone who can see the printed code can join the network, so treat it like the password itself and put it where guests, not the street, can see it."}}, {"@type": "Question", "name": "Which security type should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "WPA covers WPA, WPA2 and WPA3 personal networks, which is nearly every home and small office router. Pick WEP only for very old hardware, and Open only when there is truly no password."}}, {"@type": "Question", "name": "What if I change the WiFi password later?", "acceptedAnswer": {"@type": "Answer", "text": "Print a fresh code. The old code still contains the old password and will stop working the moment the router password changes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to put my WiFi password in a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Generated in-browser, never uploaded. Anyone seeing it can join, though: treat it like the password itself and put it where guests, not the street, can see it."}}, {"@type": "Question", "name": "Which security type should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "WPA covers WPA/WPA2/WPA3 personal, nearly all home/small-office routers. WEP: very old hardware only. Open: no password only."}}, {"@type": "Question", "name": "What if I change the WiFi password later?", "acceptedAnswer": {"@type": "Answer", "text": "Print a fresh code; the old contains the old password and stops working."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -82,12 +82,13 @@
 <button class="btn btn-ghost-dark" type="button" id="wifiQrSvg">Download SVG</button></p>
     </div>
     <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Enter the network name and password exactly as they are set on the router, then print or share the code. Guests point their phone camera at it and join without typing anything.</p><p>The password is encoded into the image on this device only. It is never uploaded, but remember the image itself contains the password, so share it like you would share the password.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>Is it safe to put my WiFi password in a QR code?</h3><p>The code is generated in your browser and never uploaded. But anyone who can see the printed code can join the network, so treat it like the password itself and put it where guests, not the street, can see it.</p><h3>Which security type should I pick?</h3><p>WPA covers WPA, WPA2 and WPA3 personal networks, which is nearly every home and small office router. Pick WEP only for very old hardware, and Open only when there is truly no password.</p><h3>What if I change the WiFi password later?</h3><p>Print a fresh code. The old code still contains the old password and will stop working the moment the router password changes.</p></section>
-      <section class="note-section tool-guide"><h2>Getting guests connected first try</h2><p>Phones read a standard format that starts with WIFI: and carries the security type, network name and password, with special characters escaped. This generator handles that escaping for you, including semicolons and colons in passwords.</p><p>Example: SSID HomeNet-5G with WPA2 security scans and joins on both Android and iPhone cameras. Older phones may need a QR scanner app.</p><p>Common mistake: typing the SSID with different capitals than the router uses. Network names are case sensitive, so HomeNet and homenet are different networks.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Enter network name and password exactly as on the router; print or share the code. Guests point their phone camera at it and join without typing anything.</p><p>Encoded on-device, never uploaded, but the image contains the password: share accordingly.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Is it safe to put my WiFi password in a QR code?</h3><p>Generated in-browser, never uploaded. Anyone seeing it can join, though: treat it like the password itself and put it where guests, not the street, can see it.</p><h3>Which security type should I pick?</h3><p>WPA covers WPA/WPA2/WPA3 personal, nearly all home/small-office routers. WEP: very old hardware only. Open: no password only.</p><h3>What if I change the WiFi password later?</h3><p>Print a fresh code; the old contains the old password and stops working.</p></section>
+      <section class="note-section tool-guide" id="guide-getting-guests-connected-first-try"><h2>Getting guests connected first try</h2><p>Phones read <code>WIFI:</code> format: security, SSID and password, special characters escaped. This handles semicolons and colons in passwords.</p><p class="guide-callout">Example: <code>HomeNet-5G</code> on WPA2 joins via Android/iPhone cameras; older phones may need a QR scanner app.</p><p>Common mistakes:</p><ul class="plain-list"><li>Wrong SSID capitals: case-sensitive, so <code>HomeNet</code> and <code>homenet</code> differ.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="qr-code-generator.html">QR Code Generator</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="../troubleshoot/wifi-connected-but-no-internet.html">Wi-Fi Connected but No Internet</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="qr-code-generator.html">QR Code Generator</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="../troubleshoot/wifi-connected-but-no-internet.html">Wi-Fi Connected but No Internet</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-getting-guests-connected-first-try">Getting guests connected first try</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -111,7 +112,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

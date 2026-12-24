@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "DNS Record Checker", "item": "https://notedeskapp.com/tools/dns-lookup.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I changed a record but see the old value. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Caching. Resolvers keep the old answer until its TTL expires. Lower the TTL before a planned change, then raise it again after."}}, {"@type": "Question", "name": "What is the difference between A and CNAME?", "acceptedAnswer": {"@type": "Answer", "text": "An A record points directly to an IP address. A CNAME points to another name, which is then resolved. A CNAME cannot sit next to other records at the same name."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I changed a record but see the old value. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Caching: resolvers keep the old answer until its TTL expires. Lower TTL before a planned change, raise it after."}}, {"@type": "Question", "name": "What is the difference between A and CNAME?", "acceptedAnswer": {"@type": "Answer", "text": "A points directly to an IP address. CNAME points to another name, then resolves it, and cannot sit beside other records at the same name."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -73,11 +73,11 @@
 </form>
 <div id="dnsOut" class="tool-output" aria-live="polite"></div>
     </div>
-    <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Enter a domain and pick a record type. A records point a name to an IPv4 address, AAAA to IPv6, MX controls where email goes, TXT holds verification and SPF or DKIM data, CNAME aliases one name to another, and NS lists the authoritative nameservers. TTL is how many seconds other resolvers may cache the answer.</p><p>This tool makes a network request: the name you enter is sent to Cloudflare's public DNS over HTTPS resolver, which is how the answer is fetched. The email authentication checker does the same. Like the rest of the site, this page also loads its fonts from Google Fonts. Nothing else you type here is sent anywhere.</p></section>
-      <section class="note-section"><h2>Guide: checking DNS records</h2><p>DNS records decide where a domain's website, email and verification checks point. A records map a name to an IPv4 address, CNAME records alias one name to another, MX records route email, and TXT records carry verification and policy data such as SPF. This checker queries a public resolver directly, so you see what the internet sees, not what your local cache remembers.</p><p>Common mistakes: checking only the bare domain when the problem is on www, forgetting that changes take time to propagate based on TTL, and leaving old records behind after a migration. Example: if a site loads on the bare domain but not on www, compare the A records of one with the CNAME of the other.</p></section><section class="note-section"><h2>Common questions</h2><h3>I changed a record but see the old value. Why?</h3><p>Caching. Resolvers keep the old answer until its TTL expires. Lower the TTL before a planned change, then raise it again after.</p><h3>What is the difference between A and CNAME?</h3><p>An A record points directly to an IP address. A CNAME points to another name, which is then resolved. A CNAME cannot sit next to other records at the same name.</p></section>
-      <section class="note-section"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/dns-resolves-internally-but-not-externally.html">DNS Resolves Internally but Not Externally</a></li><li><a href="../notes/wifi-connected-but-no-internet.html">WiFi Connected but No Internet</a></li></ul></section>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Enter a domain and record type. <code>A</code> points to IPv4, <code>AAAA</code> to IPv6, <code>MX</code> routes email, <code>TXT</code> holds verification and SPF/DKIM data, <code>CNAME</code> aliases a name, <code>NS</code> lists authoritative nameservers. <code>TTL</code> is cache time in seconds.</p><p>Privacy: the name is sent to Cloudflare's public DNS over HTTPS resolver to fetch the answer; fonts load from Google Fonts. Nothing else is sent.</p></section>
+      <section class="note-section" id="guide-checking-dns-records"><h2>Guide: checking DNS records</h2><p>Records decide where a domain's website, email and verification checks point. This checker queries a public resolver, so you see what the internet sees, not your local cache.</p><p class="guide-callout">Example: bare domain loads but <code>www</code> does not? Compare the bare domain's <code>A</code> record with <code>www</code>'s <code>CNAME</code>.</p><p>Common mistakes:</p><ul><li>Checking only the bare domain, not <code>www</code>.</li><li>Ignoring TTL while changes propagate.</li><li>Leaving old records after a migration.</li></ul></section><section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>I changed a record but see the old value. Why?</h3><p>Caching: resolvers keep the old answer until its TTL expires. Lower TTL before a planned change, raise it after.</p><h3>What is the difference between A and CNAME?</h3><p><code>A</code> points directly to an IP address. <code>CNAME</code> points to another name, then resolves it, and cannot sit beside other records at the same name.</p></section>
+      <section class="note-section" id="guide-related-notes"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/dns-resolves-internally-but-not-externally.html">DNS Resolves Internally but Not Externally</a></li><li><a href="../notes/wifi-connected-but-no-internet.html">WiFi Connected but No Internet</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-checking-dns-records">Guide: checking DNS records</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes">Related notes</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -101,7 +101,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

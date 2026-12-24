@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Docker Run to Compose Converter", "item": "https://notedeskapp.com/tools/docker-run-to-compose.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens to -d and --rm?", "acceptedAnswer": {"@type": "Answer", "text": "They have no compose file equivalent. Start detached with docker compose up -d, and remove containers with docker compose down. The converter warns you about both."}}, {"@type": "Question", "name": "Are named volumes declared?", "acceptedAnswer": {"@type": "Answer", "text": "Bind mounts and volume mounts are copied as written. If you use a named volume, add it under a top level volumes section so Compose creates it."}}, {"@type": "Question", "name": "Is my command uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion is local, which matters when commands contain passwords in environment variables."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens to -d and --rm?", "acceptedAnswer": {"@type": "Answer", "text": "No file equivalent: use docker compose up -d and docker compose down. Both are warned about."}}, {"@type": "Question", "name": "Are named volumes declared?", "acceptedAnswer": {"@type": "Answer", "text": "Mounts copy as written; add named volumes under top level volumes."}}, {"@type": "Question", "name": "Is my command uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, conversion is local, important with passwords in commands."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -71,13 +71,13 @@
 <p><button class="btn btn-ghost-dark" type="button" data-copy-target="dockerOutput">Copy YAML</button>
 <button class="btn btn-primary" type="button" id="dockerDownload">Download compose.yaml</button></p>
     </div>
-    <article class="note-body">
-      <section class="note-section"><h2>How to use it</h2><p>Paste the docker run command from documentation or a colleague. Ports, volumes, environment variables, restart policy, network, user, hostname, labels, resource limits and the container command become a Compose service you can save as compose.yaml.</p><p>Flags with no Compose equivalent, like -d and --rm, produce a warning explaining the Compose way instead of being silently dropped. Unknown flags are flagged too.</p></section>
-      <section class="note-section"><h2>Common questions</h2><h3>What happens to -d and --rm?</h3><p>They have no compose file equivalent. Start detached with docker compose up -d, and remove containers with docker compose down. The converter warns you about both.</p><h3>Are named volumes declared?</h3><p>Bind mounts and volume mounts are copied as written. If you use a named volume, add it under a top level volumes section so Compose creates it.</p><h3>Is my command uploaded?</h3><p>No. Conversion is local, which matters when commands contain passwords in environment variables.</p></section>
-      <section class="note-section tool-guide"><h2>From one command to a repeatable setup</h2><p>A docker run command lives in shell history and gets lost. A compose file lives with the project, documents itself, and starts the same way every time with docker compose up -d.</p><p>Example: a web container with a port, a read only volume and a restart policy becomes a ten line service definition.</p><p>Common mistake: copying environment secrets into a compose file and committing it. Keep real passwords in an env file that stays out of version control, and reference it with env_file.</p></section>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste a <code>docker run</code> command. Ports, volumes, environment, restart, network, user, hostname, labels, limits and command become a service for <code>compose.yaml</code>. Unsupported flags like <code>-d</code>/<code>--rm</code> and unknown flags get warnings.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>What happens to -d and --rm?</h3><p>No file equivalent: use <code>docker compose up -d</code> and <code>docker compose down</code>. Both are warned about.</p><h3>Are named volumes declared?</h3><p>Mounts copy as written; add named volumes under top level <code>volumes</code>.</p><h3>Is my command uploaded?</h3><p>No, conversion is local, important with passwords in commands.</p></section>
+      <section class="note-section tool-guide" id="guide-from-one-command-to-a-repeatable-setup"><h2>From one command to a repeatable setup</h2><p><code>docker run</code> commands get lost in shell history. A compose file lives with the project, starting identically via <code>docker compose up -d</code>.</p><p class="guide-callout">Example: web container, port, read only volume, restart policy: a ten line service.</p><p>Common mistakes:</p><ul><li>Committing secrets in the compose file.</li><li>Use an env file outside version control, via <code>env_file</code>.</li></ul></section>
 
-      <section class="note-section"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="yaml-json-converter.html">YAML to JSON Converter</a></li><li><a href="common-ports.html">Common Ports Reference</a></li><li><a href="git-cheatsheet.html">Git Cheatsheet</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related notes and tools</h2><ul class="plain-list"><li><a href="yaml-json-converter.html">YAML to JSON Converter</a></li><li><a href="common-ports.html">Common Ports Reference</a></li><li><a href="git-cheatsheet.html">Git Cheatsheet</a></li></ul></section>
     </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-from-one-command-to-a-repeatable-setup">From one command to a repeatable setup</a></li><li><a href="#guide-related-notes-and-tools">Related notes and tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -101,7 +101,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=12"></script>
-<script defer src="../tools.js?v=12"></script>
+<script defer src="../script.js?v=13"></script>
+<script defer src="../tools.js?v=13"></script>
 </body>
 </html>

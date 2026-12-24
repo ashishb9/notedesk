@@ -462,3 +462,29 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   .preview-rows dd{text-align:left}
   .hero-preview{padding:22px}
 }
+
+/* Version 13: modern docs guide sections, shorter copy */
+.note-body{color:var(--muted);line-height:1.75}
+.note-body h2{color:var(--text);letter-spacing:-.01em}
+.note-body h3{color:var(--text);font-size:1.05rem;margin:1.2em 0 .3em}
+.note-body p{margin:.55em 0}
+.note-body ul{margin:.5em 0;padding-left:1.25em}
+.note-body li{margin:.3em 0}
+.note-body li::marker{color:var(--accent)}
+.note-body strong{color:var(--text)}
+.note-body code{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);color:var(--accent);border-radius:6px;padding:1px 7px;font-family:var(--font-mono);font-size:.86em;white-space:nowrap}
+html[data-theme="light"] .note-body code{background:#e6f4f1;border-color:#9fd8cd;color:#0b6b62}
+.guide-callout{border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;color:var(--muted)}
+.guide-callout strong{color:var(--text)}
+.tool-layout{grid-template-columns:minmax(0,1fr) minmax(0,.92fr) 190px;gap:36px}
+.guide-toc{position:sticky;top:96px;font-size:.9rem}
+.guide-toc .toc-title{margin-bottom:8px}
+.guide-toc ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
+.guide-toc li a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);line-height:1.4}
+.guide-toc li a:hover{color:var(--text);text-decoration:none}
+.guide-toc li a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+@media (max-width:1180px){
+  .tool-layout{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
+  .guide-toc{display:none}
+}
+@media (max-width:860px){.tool-layout{grid-template-columns:1fr}}
