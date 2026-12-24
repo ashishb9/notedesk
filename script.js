@@ -242,6 +242,7 @@
     "favicon-generator": '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/>',
     "gitignore-generator": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 13l6 6M15 13l-6 6"/>',
     "nato-phonetic-alphabet": '<path d="M4 10v4h4l6 5V5l-6 5H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
+    "gamepad-tester": '<path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5z"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/>',
     "date-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>'
   };
   function toolSlug(href) {
@@ -506,6 +507,7 @@
       "favicon": "favicon-generator", "gitignore": "gitignore-generator",
       "nato": "nato-phonetic-alphabet", "phonetic": "nato-phonetic-alphabet",
       "business days": "date-calculator", "days between": "date-calculator",
+      "gamepad": "gamepad-tester", "controller": "gamepad-tester", "drift": "gamepad-tester", "deadzone": "gamepad-tester", "xbox": "gamepad-tester", "ps5": "gamepad-tester",
     };
     var EXAMPLES = {
       "powershell-command-builder": ["Task: restart a service", "Restart-Service -Name \"Spooler\" -Force"],
@@ -554,7 +556,8 @@
       "favicon-generator": ["Letter N on teal", "Every PNG size plus the HTML snippet"],
       "gitignore-generator": ["Node, VS Code, Windows", "A clean .gitignore ready to download"],
       "nato-phonetic-alphabet": ["Asset ND-204", "November Delta Dash Two Zero Four"],
-      "date-calculator": ["Friday plus two business days", "Tuesday, weekends skipped, holidays not included"]
+      "date-calculator": ["Friday plus two business days", "Tuesday, weekends skipped, holidays not included"],
+      "gamepad-tester": ["Press any button to connect", "Buttons, triggers, stick drift and deadzone measured live"]
     };
 
     function ipToInt(ip) {

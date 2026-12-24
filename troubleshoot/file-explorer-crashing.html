@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=18">
+<link rel="stylesheet" href="../style.css?v=19">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "File Explorer crashing or restarting", "item": "https://notedeskapp.com/troubleshoot/file-explorer-crashing.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "File Explorer crashing or restarting", "description": "Stop File Explorer crashes by clearing history, disabling preview handlers and checking shell extensions.", "step": [{"@type": "HowToStep", "position": 1, "name": "Note the trigger", "text": "Record whether crashes happen in one folder, on right click, or everywhere. A single folder points to a file or handler for that file type."}, {"@type": "HowToStep", "position": 2, "name": "Clear Explorer history", "text": "File Explorer > ... > Options > General > Clear under Privacy. Also untick show recently used files temporarily to test."}, {"@type": "HowToStep", "position": 3, "name": "Turn off preview and details panes", "text": "In Explorer, View menu: turn off Preview pane and Details pane, then reopen the problem folder. A bad preview handler often crashes on selection."}, {"@type": "HowToStep", "position": 4, "name": "Disconnect stale mapped drives", "text": "In This PC, right click disconnected network drives and choose Disconnect. Reconnect only drives you still use."}, {"@type": "HowToStep", "position": 5, "name": "Check Event Viewer for the module", "text": "Event Viewer > Windows Logs > Application, look for Application Error with explorer.exe. Note the faulting module name."}, {"@type": "HowToStep", "position": 6, "name": "Update or remove the owning app", "text": "If the module belongs to a PDF, archive or cloud app, update it from the maker or uninstall it to test."}, {"@type": "HowToStep", "position": 7, "name": "Run system repair", "text": "SFC and DISM in an admin Terminal, then restart."}]}</script>
@@ -129,6 +129,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script defer src="../script.js?v=18"></script>
+<script defer src="../script.js?v=19"></script>
 </body>
 </html>

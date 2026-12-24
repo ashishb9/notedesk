@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=18">
+<link rel="stylesheet" href="../style.css?v=19">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Windows Hello PIN not working at sign in", "item": "https://notedeskapp.com/troubleshoot/windows-sign-in-pin-not-working.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Windows Hello PIN not working at sign in", "description": "Fix a Windows Hello PIN that is rejected, unavailable or loops at the sign in screen.", "step": [{"@type": "HowToStep", "position": 1, "name": "Try other sign in options", "text": "On the sign in screen choose Sign-in options and use password or fingerprint. Getting in with a password lets you repair the PIN safely."}, {"@type": "HowToStep", "position": 2, "name": "Restart and check keyboard layout", "text": "Restart once. Confirm Caps Lock, Num Lock and keyboard language on the sign in screen, especially after using an external keyboard."}, {"@type": "HowToStep", "position": 3, "name": "Remove and re-add the PIN", "text": "Settings > Accounts > Sign-in options > PIN (Windows Hello) > Remove, then Set up. You will need your account password."}, {"@type": "HowToStep", "position": 4, "name": "Check work policy prompts", "text": "If the device is managed, follow any PIN complexity or reset prompt from your organisation. A policy change can invalidate an old PIN."}, {"@type": "HowToStep", "position": 5, "name": "Clear corrupt PIN data", "text": "If Remove fails, an admin can clear the NGC folder contents after backing up. This forces PIN setup again for all users on the PC."}, {"@type": "HowToStep", "position": 6, "name": "Check TPM status", "text": "Run tpm.msc and confirm the TPM is ready. If it was cleared, Windows Hello and BitLocker may both need re setup."}, {"@type": "HowToStep", "position": 7, "name": "Update firmware and drivers", "text": "Install BIOS and fingerprint or camera drivers from the PC maker, then set up Hello again."}]}</script>
@@ -129,6 +129,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script defer src="../script.js?v=18"></script>
+<script defer src="../script.js?v=19"></script>
 </body>
 </html>

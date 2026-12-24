@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=18">
+<link rel="stylesheet" href="../style.css?v=19">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Mouse Tester", "item": "https://notedeskapp.com/tools/mouse-tester.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is polling only an estimate?", "acceptedAnswer": {"@type": "Answer", "text": "The browser receives batched events at display timing, so it cannot measure the mouse hardware directly."}}, {"@type": "Question", "name": "Does right click open a menu?", "acceptedAnswer": {"@type": "Answer", "text": "Not inside the test area. Outside it, normal browser behaviour returns."}}, {"@type": "Question", "name": "Is movement recorded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Counts stay in this tab."}}]}</script>
@@ -68,7 +68,7 @@
       <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Click each button slowly, scroll both ways, then move in circles for a few seconds. Reset before testing a second mouse.</p></section>
       <section class="note-section tool-guide" id="guide-double-clicks-that-you-did-not-make"><h2>Guide: Double clicks that you did not make</h2><p>A worn switch can register one press as two very fast clicks. This test flags repeats under 80 milliseconds. Intentional double clicks can also land there, so judge it with slow single clicks: repeats during those are the warning sign.</p><p class="guide-callout">Example: ten slow left clicks producing three fast repeats points to switch bounce.</p><p>Common mistakes:</p><ul class="plain-list"><li>Judging polling rate as a lab result. Browsers batch events.</li><li>Testing on a glass desk where the sensor already struggles. Use a mousepad.</li></ul></section>
       <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why is polling only an estimate?</h3><p>The browser receives batched events at display timing, so it cannot measure the mouse hardware directly.</p><h3>Does right click open a menu?</h3><p>Not inside the test area. Outside it, normal browser behaviour returns.</p><h3>Is movement recorded?</h3><p>No. Counts stay in this tab.</p></section>
-      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="keyboard-tester.html">Keyboard Tester</a></li><li><a href="../troubleshoot/usb-device-not-recognised.html">USB device not recognised</a></li><li><a href="../troubleshoot/bluetooth-not-connecting.html">Bluetooth not connecting</a></li></ul></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="keyboard-tester.html">Keyboard Tester</a></li><li><a href="../troubleshoot/usb-device-not-recognised.html">USB device not recognised</a></li><li><a href="gamepad-tester.html">Gamepad Tester and Calibration</a></li><li><a href="../troubleshoot/bluetooth-not-connecting.html">Bluetooth not connecting</a></li></ul></section>
     </article>
     <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-double-clicks-that-you-did-not-make">Guide: Double clicks that you did not make</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
   </div></section>
@@ -94,7 +94,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=18"></script>
-<script defer src="../tools-v18.js?v=18"></script>
+<script defer src="../script.js?v=19"></script>
+<script defer src="../tools-v18.js?v=19"></script>
 </body>
 </html>

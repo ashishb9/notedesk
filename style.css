@@ -589,3 +589,17 @@ html[data-theme="light"] .tool-panel .form-warn{color:#92400e}
 .favicon-previews canvas{image-rendering:pixelated;border:1px solid var(--border)}
 .check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 18px}
 @media (max-width:760px){.split-editor{grid-template-columns:1fr}.keyboard-grid{grid-template-columns:repeat(7,1fr)}.keyboard-grid .key-space{grid-column:span 4}}
+.gp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:12px 0}
+.gp-btn{border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg);min-height:56px}
+.gp-btn strong{display:block;font-size:.88rem}
+.gp-btn span{color:var(--muted);font-size:.8rem}
+.gp-btn.gp-tested{border-color:var(--accent)}
+.gp-btn.gp-on{background:var(--accent);color:#04211d}
+.gp-btn.gp-on span{color:#04211d}
+.gp-trigger{display:grid;grid-template-columns:64px 1fr 48px;align-items:center;gap:10px;margin:8px 0}
+.gp-bar{height:14px;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--bg)}
+.gp-bar>div{height:100%;width:0;background:var(--accent);transition:width .05s linear}
+.gp-sticks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.gp-sticks figure{margin:0;text-align:center}
+.gp-sticks canvas{max-width:100%;height:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px}
+.gp-sticks figcaption{font-weight:600;margin-top:6px}

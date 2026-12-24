@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamepad Tester and Calibration | NoteDesk</title>
+<meta name="description" content="Test a gaming controller in your browser: buttons, triggers, stick drift, deadzone, circularity and vibration for Xbox, PlayStation and generic gamepads.">
+<link rel="canonical" href="https://notedeskapp.com/tools/gamepad-tester.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Gamepad Tester and Calibration | NoteDesk">
+<meta property="og:description" content="Test a gaming controller in your browser: buttons, triggers, stick drift, deadzone, circularity and vibration for Xbox, PlayStation and generic gamepads.">
+<meta property="og:url" content="https://notedeskapp.com/tools/gamepad-tester.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gamepad Tester and Calibration | NoteDesk">
+<meta name="twitter:description" content="Test a gaming controller in your browser: buttons, triggers, stick drift, deadzone, circularity and vibration for Xbox, PlayStation and generic gamepads.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=19">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Gamepad Tester and Calibration", "item": "https://notedeskapp.com/tools/gamepad-tester.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my controller not appear?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers hide gamepads until you press a button on the controller, for privacy. Connect by USB or Bluetooth, then press any button. If it still does not appear, try a USB cable and a current Chrome, Edge or Firefox."}}, {"@type": "Question", "name": "What is stick drift?", "acceptedAnswer": {"@type": "Answer", "text": "The stick reports movement when nobody is touching it, so the camera or character moves on its own. Capture the resting offset here: under about 3 percent is normal, over 15 percent usually needs cleaning, recalibration in the maker app, or repair."}}, {"@type": "Question", "name": "Can this page calibrate my controller?", "acceptedAnswer": {"@type": "Answer", "text": "It can measure drift and help you choose a deadzone, but a web page cannot write calibration into controller firmware. Use Xbox Accessories for Xbox controllers, the PlayStation or Steam controller settings, or DS4Windows for DualShock and DualSense on Windows."}}, {"@type": "Question", "name": "What deadzone should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the smallest deadzone that hides your resting offset. Capture the resting offset first, then set the deadzone a little above it. Too large a deadzone makes fine aim feel numb."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="gamepad">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Gamepad Tester and Calibration</h1>
+    <p class="lede">Test a gaming controller in your browser: buttons, triggers, stick drift, deadzone, circularity and vibration for Xbox, PlayStation and generic gamepads.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript and the browser Gamepad API. The explanations on this page still work without it, but the live test will not.</p></noscript>
+<p><strong id="gpStatus" aria-live="polite">No controller detected. Connect by USB or Bluetooth, then press any button.</strong></p>
+<p class="muted" id="gpName"></p>
+<label for="gpSelect">Controller</label>
+<select id="gpSelect" disabled><option value="">No controller detected yet</option></select>
+<h2 class="result-head">Buttons</h2>
+<p class="muted">Press each button once to tick it off. Labels show Xbox and PlayStation names for the standard mapping.</p>
+<div id="gpButtons" class="gp-grid"></div>
+<h2 class="result-head">Analog triggers</h2>
+<div class="gp-trigger"><span>LT / L2</span><div class="gp-bar"><div id="gpTriggerLBar"></div></div><strong id="gpTriggerLVal">0%</strong></div>
+<div class="gp-trigger"><span>RT / R2</span><div class="gp-bar"><div id="gpTriggerRBar"></div></div><strong id="gpTriggerRVal">0%</strong></div>
+<h2 class="result-head">Sticks, drift and deadzone</h2>
+<div class="gp-sticks">
+  <figure><canvas id="gpStickL" width="200" height="200" aria-label="Left stick position visualizer"></canvas><figcaption>Left stick</figcaption><p class="muted" id="gpStickLVal">Raw X +0.000, Y +0.000.</p></figure>
+  <figure><canvas id="gpStickR" width="200" height="200" aria-label="Right stick position visualizer"></canvas><figcaption>Right stick</figcaption><p class="muted" id="gpStickRVal">Raw X +0.000, Y +0.000.</p></figure>
+</div>
+<label for="gpDeadzone">Deadzone: <strong id="gpDeadzoneLabel">10%</strong></label>
+<input id="gpDeadzone" type="range" min="0" max="30" step="1" value="10">
+<p class="muted">The amber circle is the deadzone. Inside it the stick reads centre. Rotate each stick slowly in a full circle at full tilt to trace circularity.</p>
+<p><button class="btn btn-ghost-dark" type="button" id="gpCapture">Capture resting offset</button>
+<button class="btn btn-ghost-dark" type="button" id="gpVibrate">Test vibration</button>
+<button class="btn btn-ghost-dark" type="button" id="gpReset">Reset test</button></p>
+<p id="gpDrift" aria-live="polite">Resting drift not captured yet. Leave both sticks untouched, then press Capture resting offset.</p>
+<p class="muted" id="gpVibrateMsg"></p>
+<h2 class="result-head">Results</h2>
+<p id="gpCounts">No button presses counted yet.</p>
+<div id="gpOut" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Connect the controller by USB or Bluetooth, then press any button so the browser can see it. Press every button once, squeeze both triggers slowly, rotate each stick in a full circle, then leave the sticks untouched and capture the resting offset.</p></section>
+      <section class="note-section tool-guide" id="guide-drift-deadzone-and-calibration"><h2>Guide: drift, deadzone and calibration</h2><p>Stick drift means the stick reports movement at rest. The resting offset here is the honest measure: under about 3 percent is normal, 3 to 8 percent is slight, and over 15 percent usually needs cleaning, recalibration or repair. A deadzone hides small offsets by ignoring movement near centre. Set it a little above your resting offset, no more, because a large deadzone makes fine aim feel numb.</p><p class="guide-callout">Example: a right stick resting at X +0.062, Y -0.041 has about 7 percent offset. A 10 percent deadzone hides it, and the filtered reading above will sit at centre.</p><p>This page measures and guides, but a browser cannot write calibration into controller firmware. For real calibration use Xbox Accessories for Xbox controllers, Steam controller settings or DS4Windows for DualShock and DualSense on Windows, and the PlayStation settings on console. Clean around the stick base with a dry soft brush first, and test wired to rule out Bluetooth dropouts.</p><p>Common mistakes:</p><ul class="plain-list"><li>Expecting the controller to appear before pressing a button. Browsers hide gamepads until then.</li><li>Capturing the resting offset while a thumb is still on the stick.</li><li>Fixing severe drift with a huge deadzone instead of cleaning or recalibrating.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why does my controller not appear?</h3><p>Browsers hide gamepads until you press a button on the controller, for privacy. Connect by USB or Bluetooth, then press any button. If it still does not appear, try a USB cable and a current Chrome, Edge or Firefox.</p><h3>What is stick drift?</h3><p>The stick reports movement when nobody is touching it, so the camera or character moves on its own. Capture the resting offset here: under about 3 percent is normal, over 15 percent usually needs cleaning, recalibration in the maker app, or repair.</p><h3>Can this page calibrate my controller?</h3><p>It can measure drift and help you choose a deadzone, but a web page cannot write calibration into controller firmware. Use Xbox Accessories for Xbox controllers, the PlayStation or Steam controller settings, or DS4Windows for DualShock and DualSense on Windows.</p><h3>What deadzone should I use?</h3><p>Use the smallest deadzone that hides your resting offset. Capture the resting offset first, then set the deadzone a little above it. Too large a deadzone makes fine aim feel numb.</p></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="keyboard-tester.html">Keyboard Tester</a></li><li><a href="mouse-tester.html">Mouse Tester</a></li><li><a href="dead-pixel-test.html">Dead Pixel Test</a></li><li><a href="../troubleshoot/bluetooth-not-connecting.html">Bluetooth not connecting</a></li><li><a href="../troubleshoot/usb-device-not-recognised.html">USB device not recognised</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-drift-deadzone-and-calibration">Guide: drift, deadzone and calibration</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
+  </div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=19"></script>
+<script defer src="../tools-v19.js?v=19"></script>
+</body>
+</html>
