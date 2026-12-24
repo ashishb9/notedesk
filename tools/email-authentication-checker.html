@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=10">
+<link rel="stylesheet" href="../style.css?v=11">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Email Authentication Checker", "item": "https://notedeskapp.com/tools/email-authentication-checker.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do SPF, DKIM and DMARC each do?", "acceptedAnswer": {"@type": "Answer", "text": "SPF lists which servers may send mail for the domain. DKIM adds a cryptographic signature to each message. DMARC tells receivers what to do when SPF or DKIM fails, and where to send reports. You want all three."}}, {"@type": "Question", "name": "My DMARC policy is p=none. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "It means monitor only: receivers report failures but still deliver the mail. That is a fine starting point, but the goal is to move to p=quarantine and then p=reject once reports show your real mail passing."}}, {"@type": "Question", "name": "Where do I find my DKIM selector?", "acceptedAnswer": {"@type": "Answer", "text": "Open a sent email, view its original headers, and look at the DKIM-Signature line. The s= value is the selector. Common ones are google for Google Workspace and selector1 or selector2 for Microsoft 365."}}]}</script>
@@ -98,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=10"></script>
-<script defer src="../tools.js?v=10"></script>
+<script defer src="../script.js?v=11"></script>
+<script defer src="../tools.js?v=11"></script>
 </body>
 </html>

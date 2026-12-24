@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "NoteDesk", "url": "https://notedeskapp.com/", "description": "Free IT tools, step by step troubleshooters, practice quizzes and plain troubleshooting notes."}</script>
 </head>
@@ -50,17 +50,44 @@
   </div>
 </header>
 <main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-      <h1>Free IT tools that just work.</h1>
-      <p class="lede">Calculators, generators and checkers for everyday IT work. No sign up, no installs. Most tools run in your browser. The DNS and email checkers query Cloudflare to look up records, and fonts load from Google.</p>
-      <form class="search-box" action="tools.html" method="get" role="search">
-        <label for="homeToolSearch">Find a tool</label>
-        <div class="search-row">
-          <input id="homeToolSearch" name="search" type="search" placeholder="Try subnet, password, cron, DNS (press /)">
-          <button class="btn btn-primary" type="submit">Search</button>
+  <section class="hero hero-split">
+    <div class="wrap hero-split-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">NoteDesk toolbox</p>
+        <h1>Free IT tools that just work.</h1>
+        <p class="lede">Calculators, generators and checkers for everyday IT work. No sign up, no installs. Search for the tool you need and it appears here, ready to open. Most tools run in your browser. The DNS and email checkers query Cloudflare to look up records, and fonts load from Google.</p>
+        <form class="search-box" action="tools.html" method="get" role="search">
+          <label for="homeToolSearch">Find a tool</label>
+          <div class="search-row">
+            <input id="homeToolSearch" name="search" type="search" placeholder="Try subnet, password, cron, DNS (press /)" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+        <div class="chips" aria-label="Popular tools">
+          <button class="chip" type="button" data-preview-tool="subnet-calculator">Subnet</button>
+          <button class="chip" type="button" data-preview-tool="password-generator">Password</button>
+          <button class="chip" type="button" data-preview-tool="cron-expression-builder">Cron</button>
+          <button class="chip" type="button" data-preview-tool="dns-lookup">DNS</button>
+          <button class="chip" type="button" data-preview-tool="qr-code-generator">QR code</button>
+          <button class="chip" type="button" data-preview-tool="world-clock">World clock</button>
         </div>
-      </form>
+        <p class="hero-note">Tip: type above and the preview follows your search. Press Enter to see every match.</p>
+      </div>
+      <div class="hero-preview" data-tool-preview aria-live="polite">
+        <div class="preview-head">
+          <span class="preview-icon" data-preview-icon aria-hidden="true"></span>
+          <div>
+            <p class="kicker">Tool preview</p>
+            <h2 data-preview-title>Subnet Calculator</h2>
+          </div>
+        </div>
+        <p class="preview-desc" data-preview-desc>Work out network, broadcast, usable hosts and binary for any IPv4 address and prefix.</p>
+        <div class="preview-body" data-preview-body></div>
+        <div class="preview-actions">
+          <a class="btn btn-primary" data-preview-open href="tools/subnet-calculator.html">Open tool</a>
+          <a class="btn btn-ghost" href="tools.html">Browse all tools</a>
+        </div>
+      </div>
     </div>
   </section>
   <section class="section personal-section" data-personal hidden><div class="wrap">
@@ -81,7 +108,7 @@
     </div>
   </div></section>
   <section class="section" style="padding-bottom:0"><div class="wrap">
-      <div class="section-head"><div><h2>Browse by category</h2><p>Grouped by the job you are doing.</p></div></div>
+      <div class="section-head"><div><h2>Browse by category</h2><p>Grouped by the job you are doing, so the right tool is one click away.</p></div></div>
       <div class="topic-grid"><a class="topic-tile" href="categories/networking-tools.html"><h3>Networking Tools</h3><p>Subnetting, DNS, ports and addressing tools for planning and checking networks.</p><p class="topic-count">12 tools</p></a><a class="topic-tile" href="categories/windows-tools.html"><h3>Windows and System Tools</h3><p>PowerShell commands, event IDs, storage and time tools for everyday Windows admin work.</p><p class="topic-count">7 tools</p></a><a class="topic-tile" href="categories/security-tools.html"><h3>Security Tools</h3><p>Passwords, certificates, hashes, tokens and email authentication checks that run locally where possible.</p><p class="topic-count">8 tools</p></a><a class="topic-tile" href="categories/developer-tools.html"><h3>Developer Tools</h3><p>Formatting, encoding, identifiers, schedules and text tools for building and debugging.</p><p class="topic-count">17 tools</p></a><a class="topic-tile" href="categories/productivity-tools.html"><h3>Productivity Tools</h3><p>Quick everyday helpers for time, text, files and planning, with nothing to install.</p><p class="topic-count">11 tools</p></a></div>
   </div></section>
   <section class="section">
@@ -188,6 +215,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="script.js?v=10" defer></script>
+<script src="script.js?v=11" defer></script>
 </body>
 </html>
