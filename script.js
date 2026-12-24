@@ -406,6 +406,313 @@
     }
   });
 
+
+  /* Homepage split hero preview (Option C). The preview follows the
+     visitor intent: typing in search, or arriving with
+     ?tool=slug or ?q=words preselects that tool. No tracking is used;
+     a referrer is only read for a tool slug in its path, on this device. */
+  (function initHeroPreview() {
+    var panel = document.querySelector("[data-tool-preview]");
+    var search = document.getElementById("homeToolSearch");
+    if (!panel) return;
+    var titleEl = panel.querySelector("[data-preview-title]");
+    var descEl = panel.querySelector("[data-preview-desc]");
+    var bodyEl = panel.querySelector("[data-preview-body]");
+    var openEl = panel.querySelector("[data-preview-open]");
+    var iconEl = panel.querySelector("[data-preview-icon]");
+
+    /* Catalogue comes from the All tools cards already on the page, so
+       the preview can never drift from the real tool list. */
+    var tools = {}, order = [];
+    document.querySelectorAll("[data-tool-card]").forEach(function (card) {
+      var slug = toolSlug(card.getAttribute("href"));
+      if (!slug || tools[slug]) return;
+      var h = card.querySelector("h3"), p = card.querySelector("p");
+      tools[slug] = {
+        slug: slug,
+        title: h ? h.textContent.trim() : slug,
+        desc: p ? p.textContent.trim() : "",
+        search: ((card.getAttribute("data-search") || "") + " " + slug.replace(/-/g, " ")).toLowerCase()
+      };
+      order.push(slug);
+    });
+    if (!order.length) return;
+
+    var SYNONYMS = {
+      "lockout": "windows-event-ids", "4625": "windows-event-ids", "4740": "windows-event-ids",
+      "404": "http-status-codes", "443": "common-ports", "port": "common-ports",
+      "spf": "email-authentication-checker", "dkim": "email-authentication-checker", "dmarc": "email-authentication-checker",
+      "ssl": "certificate-expiry-checker", "tls": "certificate-expiry-checker", "cert": "certificate-expiry-checker",
+      "epoch": "timestamp-converter", "unix": "timestamp-converter",
+      "wifi": "wifi-qr-code-generator", "barcode": "qr-code-generator",
+      "yml": "yaml-json-converter", "excel": "json-to-csv-converter", "csv": "json-to-csv-converter",
+      "safelink": "url-parser", "phishing": "url-parser",
+      "oui": "mac-vendor-lookup", "vendor": "mac-vendor-lookup",
+      "cidr": "subnet-calculator", "netmask": "subnet-calculator",
+      "schedule": "cron-expression-builder", "crontab": "cron-expression-builder",
+      "timezone": "world-clock", "time zone": "world-clock", "clock": "world-clock",
+      "hash": "hash-generator", "sha256": "hash-generator", "sha": "hash-generator",
+      "base64": "encoding-tools", "encode": "encoding-tools",
+      "permissions": "chmod-calculator", "linux permissions": "chmod-calculator",
+      "docker": "docker-run-to-compose", "git": "git-cheatsheet",
+      "word count": "text-statistics-case-converter", "words": "text-statistics-case-converter"
+    };
+    var EXAMPLES = {
+      "powershell-command-builder": ["Task: restart a service", "Restart-Service -Name \"Spooler\" -Force"],
+      "chmod-calculator": ["Owner read/write/execute, group and others read/execute", "chmod 755 script.sh"],
+      "json-formatter": ["{\"name\":\"NoteDesk\",\"free\":true}", "Formatted, validated JSON with error line and column if it breaks"],
+      "common-ports": ["443", "HTTPS, TCP. The port secure websites answer on."],
+      "raid-calculator": ["4 disks of 4 TB, RAID 5", "About 12 TB usable, survives 1 disk failure"],
+      "bandwidth-calculator": ["10 GB file on a 100 Mbps link", "About 13 minutes 20 seconds at full speed"],
+      "uuid-generator": ["Ask for 5 UUIDs", "Five random version 4 UUIDs, ready to copy"],
+      "encoding-tools": ["hello world", "aGVsbG8gd29ybGQ="],
+      "timestamp-converter": ["1735689600", "A readable date and time, and back again"],
+      "http-status-codes": ["404", "Not Found. The server could not find that page."],
+      "windows-event-ids": ["4625", "Failed logon. Check the account and source address first."],
+      "text-diff": ["Two versions of a config file", "Added and removed lines, highlighted side by side"],
+      "certificate-expiry-checker": ["Paste a PEM certificate", "Expiry date, days left, issuer and names covered"],
+      "jwt-decoder": ["Paste a JWT", "Header and payload decoded, expiry checked, nothing sent anywhere"],
+      "hash-generator": ["hello", "SHA-256: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"],
+      "email-authentication-checker": ["example.com", "SPF, DKIM and DMARC records checked with plain verdicts"],
+      "regex-tester": ["Pattern \\d+ on text with numbers", "Matches highlighted with capture groups listed"],
+      "cidr-overlap-checker": ["10.0.0.0/24 and 10.0.0.128/25", "They overlap. The second sits inside the first."],
+      "mac-address-tools": ["aabbccddeeff", "AA:BB:CC:DD:EE:FF and every other common style"],
+      "wifi-qr-code-generator": ["Network name and password", "A QR code guests scan to join, no typing"],
+      "ip-address-converter": ["192.168.1.1", "Decimal, hex, binary and IPv6 mapped forms"],
+      "ipv4-range-expander": ["10.0.0.0 to 10.0.0.255", "10.0.0.0/24, one exact CIDR block"],
+      "mac-vendor-lookup": ["00:1B:44:11:3A:B7", "The manufacturer behind that prefix, if it is in the table"],
+      "yaml-json-converter": ["name: NoteDesk", "{\"name\": \"NoteDesk\"}"],
+      "json-to-csv-converter": ["A list of user records in JSON", "A spreadsheet ready CSV download"],
+      "list-converter": ["A messy list with duplicates", "Sorted, deduped and quoted the way you need it"],
+      "url-parser": ["An Outlook SafeLink", "The real destination, host and parameters laid out"],
+      "user-agent-parser": ["Paste a user agent string", "Browser, version, operating system and device"],
+      "text-statistics-case-converter": ["Paste any text", "Word count, reading time and every case style"],
+      "docker-run-to-compose": ["docker run -d -p 8080:80 nginx", "A clean compose file with ports and image mapped"],
+      "git-cheatsheet": ["Undo the last commit but keep changes", "git reset --soft HEAD~1, with the safe order explained"],
+      "regex-cheatsheet": ["Match an email-like pattern", "Syntax, quantifiers, groups and ready patterns"]
+    };
+
+    function ipToInt(ip) {
+      var parts = ip.split(".");
+      if (parts.length !== 4) return null;
+      var n = 0;
+      for (var i = 0; i < 4; i++) {
+        if (!/^\d{1,3}$/.test(parts[i])) return null;
+        var v = Number(parts[i]);
+        if (v > 255) return null;
+        n = n * 256 + v;
+      }
+      return n;
+    }
+    function intToIp(n) {
+      return [Math.floor(n / 16777216) % 256, Math.floor(n / 65536) % 256, Math.floor(n / 256) % 256, n % 256].join(".");
+    }
+    function subnetPreview() {
+      bodyEl.innerHTML =
+        '<div class="preview-field"><label for="previewSubnet">Try an address and prefix</label>' +
+        '<input id="previewSubnet" type="text" value="10.0.0.5/26" autocomplete="off" spellcheck="false"></div>' +
+        '<div class="preview-result" data-preview-result></div>';
+      var input = bodyEl.querySelector("#previewSubnet");
+      var out = bodyEl.querySelector("[data-preview-result]");
+      var run = function () {
+        var m = input.value.trim().match(/^(\d+\.\d+\.\d+\.\d+)\/(\d{1,2})$/);
+        var ip = m ? ipToInt(m[1]) : null;
+        var prefix = m ? Number(m[2]) : -1;
+        if (ip === null || prefix < 0 || prefix > 32) {
+          out.innerHTML = "<p>Use the form 10.0.0.5/26, an IPv4 address, a slash, then a prefix from 0 to 32.</p>";
+          return;
+        }
+        var size = Math.pow(2, 32 - prefix);
+        var network = Math.floor(ip / size) * size;
+        var broadcast = network + size - 1;
+        var hosts = prefix >= 31 ? size : size - 2;
+        var mask = prefix === 0 ? 0 : 4294967296 - size;
+        out.innerHTML = '<dl class="preview-rows">' +
+          "<div><dt>Network</dt><dd>" + intToIp(network) + "</dd></div>" +
+          "<div><dt>Broadcast</dt><dd>" + intToIp(broadcast) + "</dd></div>" +
+          "<div><dt>Usable hosts</dt><dd>" + hosts.toLocaleString("en-IN") + "</dd></div>" +
+          "<div><dt>Subnet mask</dt><dd>" + intToIp(mask) + "</dd></div></dl>";
+      };
+      input.addEventListener("input", run);
+      run();
+    }
+    function randomPassword() {
+      var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*?";
+      var out = "";
+      var buf = new Uint32Array(16);
+      if (window.crypto && crypto.getRandomValues) {
+        crypto.getRandomValues(buf);
+        for (var i = 0; i < 16; i++) out += chars[buf[i] % chars.length];
+      } else {
+        for (var j = 0; j < 16; j++) out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+    function passwordPreview() {
+      bodyEl.innerHTML =
+        '<div class="preview-result"><p class="preview-mono" data-preview-password></p></div>' +
+        '<button class="btn btn-ghost preview-mini-btn" type="button" data-preview-regen>Generate another</button>' +
+        '<p class="preview-desc">A real sample, generated on this device. The full tool adds length, character sets, presets and history.</p>';
+      var el = bodyEl.querySelector("[data-preview-password]");
+      el.textContent = randomPassword();
+      bodyEl.querySelector("[data-preview-regen]").addEventListener("click", function () {
+        el.textContent = randomPassword();
+      });
+    }
+    function cronWords(expr) {
+      var f = expr.trim().split(/\s+/);
+      if (f.length !== 5) return "Cron uses 5 fields: minute, hour, day of month, month, day of week. For example 0 9 * * 1.";
+      var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      var time = function () {
+        var h = Number(f[1]), min = Number(f[0]);
+        if (isNaN(h) || isNaN(min)) return null;
+        var suffix = h >= 12 ? "PM" : "AM";
+        var h12 = h % 12 === 0 ? 12 : h % 12;
+        return h12 + ":" + (min < 10 ? "0" : "") + min + " " + suffix;
+      };
+      if (f.join(" ") === "* * * * *") return "Runs every minute.";
+      if (/^\*\/\d+$/.test(f[0]) && f[1] === "*" && f[2] === "*" && f[3] === "*" && f[4] === "*")
+        return "Runs every " + f[0].slice(2) + " minutes.";
+      if (/^\d+$/.test(f[0]) && f[1] === "*" && f[2] === "*" && f[3] === "*" && f[4] === "*")
+        return "Runs every hour at minute " + f[0] + ".";
+      if (time() && f[2] === "*" && f[3] === "*" && f[4] === "*") return "Runs every day at " + time() + ".";
+      if (time() && f[2] === "*" && f[3] === "*" && /^[0-7]$/.test(f[4]))
+        return "Runs every " + days[Number(f[4])] + " at " + time() + ".";
+      if (time() && /^\d+$/.test(f[2]) && f[3] === "*" && f[4] === "*")
+        return "Runs on day " + f[2] + " of every month at " + time() + ".";
+      return "Fields read as minute " + f[0] + ", hour " + f[1] + ", day of month " + f[2] +
+        ", month " + f[3] + ", day of week " + f[4] + ". Open the builder for next run times.";
+    }
+    function cronPreview() {
+      bodyEl.innerHTML =
+        '<div class="preview-field"><label for="previewCron">Try a cron expression</label>' +
+        '<input id="previewCron" type="text" value="0 9 * * 1" autocomplete="off" spellcheck="false"></div>' +
+        '<div class="preview-result"><p data-preview-result></p></div>';
+      var input = bodyEl.querySelector("#previewCron");
+      var out = bodyEl.querySelector("[data-preview-result]");
+      var run = function () { out.textContent = cronWords(input.value); };
+      input.addEventListener("input", run);
+      run();
+    }
+    function promptPreview(slug, label, placeholder, param) {
+      bodyEl.innerHTML =
+        '<div class="preview-field"><label for="previewPrompt">' + esc(label) + "</label>" +
+        '<input id="previewPrompt" type="text" placeholder="' + esc(placeholder) + '" autocomplete="off" spellcheck="false"></div>' +
+        '<p class="preview-desc">Type it here and Open tool carries it across, so the full tool starts with your input already filled in.</p>';
+      var input = bodyEl.querySelector("#previewPrompt");
+      input.addEventListener("input", function () {
+        var v = input.value.trim();
+        openEl.href = "tools/" + slug + ".html" + (v ? "?" + param + "=" + encodeURIComponent(v) : "");
+      });
+    }
+    var clockTimer = null;
+    function clockPreview() {
+      var zones = [["Hyderabad", "Asia/Kolkata"], ["London", "Europe/London"], ["New York", "America/New_York"], ["Sydney", "Australia/Sydney"]];
+      bodyEl.innerHTML = '<div class="preview-clocks">' + zones.map(function (z) {
+        return '<div class="preview-clock"><span>' + z[0] + '</span><strong data-zone="' + z[1] + '">--:--</strong></div>';
+      }).join("") + "</div>" +
+        '<p class="preview-desc">Live times, updated every second. The full tool converts between any two zones.</p>';
+      var tick = function () {
+        bodyEl.querySelectorAll("[data-zone]").forEach(function (el) {
+          try {
+            el.textContent = new Intl.DateTimeFormat("en-IN", {
+              hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true, timeZone: el.getAttribute("data-zone")
+            }).format(new Date());
+          } catch (e) { el.textContent = "--:--"; }
+        });
+      };
+      tick();
+      clockTimer = setInterval(tick, 1000);
+    }
+    function examplePreview(slug) {
+      var ex = EXAMPLES[slug];
+      if (!ex) {
+        bodyEl.innerHTML = '<div class="preview-result"><p>Open the tool to use it right away. It runs in your browser, with a short guide and examples on its page.</p></div>';
+        return;
+      }
+      bodyEl.innerHTML = '<div class="preview-example">' +
+        '<div class="preview-result"><span>You give it</span><p class="preview-mono">' + esc(ex[0]) + "</p></div>" +
+        '<div class="preview-result"><span>You get</span><p>' + esc(ex[1]) + "</p></div></div>";
+    }
+
+    var current = null;
+    function show(slug) {
+      var tool = tools[slug];
+      if (!tool || slug === current) { if (tool) current = slug; return; }
+      current = slug;
+      if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+      titleEl.textContent = tool.title;
+      descEl.textContent = tool.desc;
+      openEl.href = "tools/" + slug + ".html";
+      openEl.textContent = "Open " + tool.title;
+      iconEl.innerHTML = ICON_PATHS[slug]
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[slug] + "</svg>" : "";
+      if (slug === "subnet-calculator") subnetPreview();
+      else if (slug === "password-generator") passwordPreview();
+      else if (slug === "cron-expression-builder") cronPreview();
+      else if (slug === "dns-lookup") promptPreview(slug, "Domain to check", "example.com", "domain");
+      else if (slug === "qr-code-generator") promptPreview(slug, "Link or text for the QR code", "https://notedeskapp.com", "text");
+      else if (slug === "world-clock") clockPreview();
+      else examplePreview(slug);
+    }
+
+    function bestMatch(query) {
+      var q = String(query || "").toLowerCase().trim();
+      if (!q) return null;
+      if (tools[q]) return q;
+      var slugGuess = q.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      if (tools[slugGuess]) return slugGuess;
+      if (SYNONYMS[q] && tools[SYNONYMS[q]]) return SYNONYMS[q];
+      var words = q.split(/[^a-z0-9]+/).filter(Boolean);
+      var best = null, bestScore = 0;
+      order.forEach(function (slug) {
+        var tool = tools[slug];
+        var score = 0;
+        if (tool.title.toLowerCase().indexOf(q) !== -1) score += 50;
+        if (slug.replace(/-/g, " ").indexOf(q) !== -1) score += 40;
+        words.forEach(function (w) {
+          if (SYNONYMS[w] === slug) score += 30;
+          if (tool.title.toLowerCase().indexOf(w) !== -1) score += 12;
+          if (tool.search.indexOf(w) !== -1) score += 4;
+        });
+        if (score > bestScore) { bestScore = score; best = slug; }
+      });
+      return bestScore > 0 ? best : null;
+    }
+
+    if (search) {
+      search.addEventListener("input", function () {
+        var match = bestMatch(search.value);
+        if (match) show(match);
+      });
+    }
+
+    /* Arrival intent: explicit parameters first, then a tool slug in
+       the referrer path, then the visitor recent tool, then a daily
+       rotation among popular tools so the default is never fixed. */
+    var params = new URLSearchParams(window.location.search);
+    var initial = null;
+    var toolParam = (params.get("tool") || "").toLowerCase();
+    if (tools[toolParam]) initial = toolParam;
+    if (!initial) initial = bestMatch(params.get("q") || params.get("search") || "");
+    if (!initial && document.referrer) {
+      var refSlug = toolSlug(document.referrer);
+      if (refSlug && tools[refSlug]) initial = refSlug;
+    }
+    if (!initial) {
+      try {
+        var recent = JSON.parse(localStorage.getItem("notedesk-recent") || "[]");
+        if (Array.isArray(recent) && recent[0] && tools[recent[0].slug]) initial = recent[0].slug;
+      } catch (e) {}
+    }
+    if (!initial) {
+      var popular = ["subnet-calculator", "password-generator", "cron-expression-builder", "dns-lookup", "qr-code-generator", "world-clock"];
+      var day = Math.floor(Date.now() / 86400000);
+      initial = popular[day % popular.length];
+    }
+    show(initial);
+  })();
+
   var needsNotes = document.querySelector("[data-notes-index]");
   if (!needsNotes) return;
 
