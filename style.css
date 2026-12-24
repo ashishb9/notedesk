@@ -511,3 +511,11 @@ html[data-theme="light"] .terminal{background:#0b2422}
 .filters .filter-btn[aria-pressed="true"]{background:var(--accent);color:#04211d;font-weight:600;border-color:var(--accent)}
 .tool-card .tag{display:inline-block;margin-bottom:10px}
 @media (max-width:1180px){.guide-layout{grid-template-columns:1fr}}
+
+/* Hero contrast: heroes stay dark teal in both themes, so muted text and
+   filter buttons inside them need light colours, not theme muted/text. */
+.hero .muted,.page-hero .muted,.note-hero .muted{color:#c8ded9}
+.page-hero .filters .filter-btn{color:#eefaf7;border-color:rgba(200,222,217,.45)}
+.page-hero .filters .filter-btn:hover{background:rgba(255,255,255,.08)}
+.page-hero .filters .filter-btn[aria-pressed="true"]{background:var(--accent);color:#04211d;border-color:var(--accent)}
+html[data-theme="light"] .page-hero .filters .filter-btn[aria-pressed="true"]{background:#2dd4bf;color:#04211d;border-color:#2dd4bf}

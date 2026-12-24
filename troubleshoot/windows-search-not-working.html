@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=14">
+<link rel="stylesheet" href="../style.css?v=15">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Windows Search not working or no results", "item": "https://notedeskapp.com/troubleshoot/windows-search-not-working.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Windows Search not working or no results", "description": "Fix Windows Search showing no results by restarting the service, rebuilding the index and checking settings.", "step": [{"@type": "HowToStep", "position": 1, "name": "Restart SearchHost", "text": "Open Task Manager > Details, end SearchHost.exe if present, then open Search again. It restarts automatically."}, {"@type": "HowToStep", "position": 2, "name": "Check search settings", "text": "Settings > Privacy and security > Search permissions. Confirm cloud content and file search options match what you expect, and SafeSearch is not hiding results."}, {"@type": "HowToStep", "position": 3, "name": "Restart the Search service", "text": "In an admin Terminal, restart Windows Search. Then test a known file name."}, {"@type": "HowToStep", "position": 4, "name": "Run the troubleshooter", "text": "Settings > System > Troubleshoot > Other troubleshooters > Search and Indexing > Run. Choose the option that matches your symptom."}, {"@type": "HowToStep", "position": 5, "name": "Rebuild the index", "text": "Control Panel > Indexing Options > Advanced > Rebuild. Indexing can take an hour on a large profile, and results improve gradually."}, {"@type": "HowToStep", "position": 6, "name": "Check included locations", "text": "In Indexing Options > Modify, confirm your user folders and Outlook are ticked, and no work folder you need is excluded."}, {"@type": "HowToStep", "position": 7, "name": "Repair system files", "text": "Run SFC and DISM in an admin Terminal if search UI itself crashes."}]}</script>
@@ -129,6 +129,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script defer src="../script.js?v=14"></script>
+<script defer src="../script.js?v=15"></script>
 </body>
 </html>
