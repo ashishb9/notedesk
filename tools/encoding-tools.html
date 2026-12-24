@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=16">
+<link rel="stylesheet" href="../style.css?v=17">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Base64 and URL Encoding Tools", "item": "https://notedeskapp.com/tools/encoding-tools.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 encryption?", "acceptedAnswer": {"@type": "Answer", "text": "No, it writes bytes with safe characters. Anyone can decode it; never treat it as secret."}}, {"@type": "Question", "name": "Why does my decoded text look garbled?", "acceptedAnswer": {"@type": "Answer", "text": "The original bytes may not be UTF-8 text. Some systems Base64-encode files or data in another character set, and this tool expects text."}}, {"@type": "Question", "name": "What happens to a plus sign when decoding a URL?", "acceptedAnswer": {"@type": "Answer", "text": "It stays plus. Forms often use + for space, but URL paths/queries can contain real plus signs. For form values, replace plus with spaces first."}}, {"@type": "Question", "name": "Why did decoding fail?", "acceptedAnswer": {"@type": "Answer", "text": "Base64: invalid characters, or length 1 over a multiple of four. Missing padding is restored; Base64url - and _ replace + and /. URL: each % needs two hex digits."}}]}</script>
@@ -108,7 +108,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=16"></script>
-<script defer src="../tools.js?v=16"></script>
+<script defer src="../script.js?v=17"></script>
+<script defer src="../tools.js?v=17"></script>
 </body>
 </html>

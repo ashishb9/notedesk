@@ -80,6 +80,28 @@
     });
   });
   applyThemeLabel();
+  function resyncTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("notedesk-theme"); } catch (e) {}
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    else if (window.matchMedia) {
+      document.documentElement.dataset.theme =
+        window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    applyThemeLabel();
+  }
+  window.addEventListener("storage", function (e) {
+    if (e.key === "notedesk-theme") resyncTheme();
+  });
+  window.addEventListener("pageshow", resyncTheme);
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: light)");
+    if (mq.addEventListener) mq.addEventListener("change", function () {
+      var saved = null;
+      try { saved = localStorage.getItem("notedesk-theme"); } catch (e) {}
+      if (saved !== "light" && saved !== "dark") resyncTheme();
+    });
+  }
 
   /* Footer year and back to top */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -376,6 +398,10 @@
     });
   });
   syncFavButtons(); renderPersonal();
+  window.addEventListener("storage", function (e) {
+    if (e.key === FAV_KEY || e.key === RECENT_KEY) { syncFavButtons(); renderPersonal(); }
+  });
+  window.addEventListener("pageshow", function () { syncFavButtons(); renderPersonal(); });
   } catch (e) { /* Personal tools are an enhancement; never break the page. */ }
   })();
   /* The footer promises press / to search. Only keep that promise on
@@ -636,9 +662,23 @@
     }
 
     var current = null;
+    var previewCache = {};
+    function cachePreviewInput() {
+      if (!current) return;
+      var input = bodyEl.querySelector("input");
+      if (input) previewCache[current] = input.value;
+    }
+    function restorePreviewInput(slug) {
+      var input = bodyEl.querySelector("input");
+      if (input && previewCache[slug] !== undefined) {
+        input.value = previewCache[slug];
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
     function show(slug) {
       var tool = tools[slug];
       if (!tool || slug === current) { if (tool) current = slug; return; }
+      cachePreviewInput();
       current = slug;
       if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
       titleEl.textContent = tool.title;
@@ -654,36 +694,56 @@
       else if (slug === "qr-code-generator") promptPreview(slug, "Link or text for the QR code", "https://notedeskapp.com", "text");
       else if (slug === "world-clock") clockPreview();
       else examplePreview(slug);
+      restorePreviewInput(slug);
+    }
+    function showNoMatch(query) {
+      cachePreviewInput();
+      current = null;
+      if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+      titleEl.textContent = "No tool matches that yet";
+      descEl.textContent = "Try a shorter word, like subnet, password, cron or DNS. Or browse all tools.";
+      bodyEl.innerHTML = '<div class="preview-result"><p>Nothing matches "' + esc(query) + '". The search button still checks the full tool list.</p></div>';
+      openEl.href = "tools.html?search=" + encodeURIComponent(query);
+      openEl.textContent = "Search all tools";
+      iconEl.innerHTML = "";
     }
 
     function bestMatch(query) {
       var q = String(query || "").toLowerCase().trim();
-      if (!q) return null;
+      if (!q || q.length < 2) return null;
       if (tools[q]) return q;
       var slugGuess = q.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       if (tools[slugGuess]) return slugGuess;
       if (SYNONYMS[q] && tools[SYNONYMS[q]]) return SYNONYMS[q];
-      var words = q.split(/[^a-z0-9]+/).filter(Boolean);
+      var words = q.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 2; });
+      if (!words.length) return null;
       var best = null, bestScore = 0;
       order.forEach(function (slug) {
         var tool = tools[slug];
-        var score = 0;
-        if (tool.title.toLowerCase().indexOf(q) !== -1) score += 50;
-        if (slug.replace(/-/g, " ").indexOf(q) !== -1) score += 40;
+        var tokens = (tool.title.toLowerCase() + " " + slug.replace(/-/g, " ") + " " + tool.search)
+          .split(/[^a-z0-9]+/).filter(Boolean);
+        var score = 0, allHit = true;
         words.forEach(function (w) {
-          if (SYNONYMS[w] === slug) score += 30;
-          if (tool.title.toLowerCase().indexOf(w) !== -1) score += 12;
-          if (tool.search.indexOf(w) !== -1) score += 4;
+          if (SYNONYMS[w] === slug) { score += 30; return; }
+          var exact = tokens.indexOf(w) !== -1;
+          var prefix = w.length >= 3 && tokens.some(function (t) { return t.indexOf(w) === 0; });
+          if (!exact && !prefix) { allHit = false; return; }
+          score += exact ? 12 : 6;
+          if (tool.title.toLowerCase().split(/[^a-z0-9]+/).indexOf(w) !== -1) score += 8;
         });
-        if (score > bestScore) { bestScore = score; best = slug; }
+        if (allHit && score > bestScore) { bestScore = score; best = slug; }
       });
-      return bestScore > 0 ? best : null;
+      return best;
     }
 
+    var initialSlug = null;
     if (search) {
       search.addEventListener("input", function () {
-        var match = bestMatch(search.value);
+        var q = search.value.trim();
+        if (!q) { if (initialSlug) show(initialSlug); return; }
+        var match = bestMatch(q);
         if (match) show(match);
+        else if (q.length >= 2) showNoMatch(q);
       });
     }
 
@@ -692,9 +752,12 @@
        rotation among popular tools so the default is never fixed. */
     var params = new URLSearchParams(window.location.search);
     var initial = null;
+    var qParam = params.get("q") || params.get("search") || "";
+    if (search && qParam && !search.value) search.value = qParam;
+    if (search && search.value.trim()) initial = bestMatch(search.value);
     var toolParam = (params.get("tool") || "").toLowerCase();
     if (tools[toolParam]) initial = toolParam;
-    if (!initial) initial = bestMatch(params.get("q") || params.get("search") || "");
+    if (!initial) initial = bestMatch(qParam);
     if (!initial && document.referrer) {
       var refSlug = toolSlug(document.referrer);
       if (refSlug && tools[refSlug]) initial = refSlug;
@@ -710,6 +773,7 @@
       var day = Math.floor(Date.now() / 86400000);
       initial = popular[day % popular.length];
     }
+    initialSlug = initial;
     show(initial);
   })();
 
@@ -752,9 +816,14 @@
   function renderIndex(notes) {
     var params = new URLSearchParams(window.location.search);
     var activeCategory = params.get("category") || "all";
-    if (activeCategory !== "all" && !CATEGORIES[activeCategory]) activeCategory = "all";
+    if (activeCategory !== "all" && !CATEGORIES[activeCategory]) {
+      activeCategory = "all";
+      var cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("category");
+      window.history.replaceState(null, "", cleanUrl);
+    }
     var searchInput = document.getElementById("noteSearch");
-    if (searchInput && params.get("search")) searchInput.value = params.get("search");
+    if (searchInput && params.get("search") && !searchInput.value) searchInput.value = params.get("search");
     var list = document.querySelector("[data-note-list]");
     var filterBox = document.querySelector("[data-filters]");
     var resultCount = document.querySelector("[data-result-count]");
@@ -957,6 +1026,21 @@
     var count = document.querySelector("[data-issue-count]");
     var empty = document.querySelector("[data-issue-empty]");
     var activeCat = "All";
+    var hubParams = new URLSearchParams(window.location.search);
+    if (hubParams.get("search") && !search.value) search.value = hubParams.get("search");
+    var hubCat = hubParams.get("category");
+    if (hubCat && buttons.some(function (b) { return b.getAttribute("data-issue-filter") === hubCat; })) {
+      activeCat = hubCat;
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-issue-filter") === activeCat ? "true" : "false"); });
+    }
+    function syncHubUrl() {
+      var url = new URL(window.location.href);
+      if (search.value.trim()) url.searchParams.set("search", search.value.trim());
+      else url.searchParams.delete("search");
+      if (activeCat !== "All") url.searchParams.set("category", activeCat);
+      else url.searchParams.delete("category");
+      window.history.replaceState(null, "", url);
+    }
     function apply() {
       var q = search.value.trim().toLowerCase();
       var terms = q ? q.split(/\s+/) : [];
@@ -970,13 +1054,20 @@
         if (show) shown++;
       });
       if (count) count.textContent = shown + (shown === 1 ? " troubleshooter" : " troubleshooters") + (activeCat !== "All" ? " in " + activeCat : "") + (q ? " matching your search" : "");
-      if (empty) empty.hidden = shown !== 0;
+      if (empty) {
+        empty.hidden = shown !== 0;
+        if (shown === 0) empty.textContent = "No troubleshooters match" +
+          (q ? ' "' + search.value.trim() + '"' : "") +
+          (activeCat !== "All" ? " in " + activeCat : "") +
+          ". Try fewer words, or clear the search and category.";
+      }
     }
-    search.addEventListener("input", apply);
+    search.addEventListener("input", function () { syncHubUrl(); apply(); });
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         activeCat = btn.getAttribute("data-issue-filter");
         buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        syncHubUrl();
         apply();
       });
     });

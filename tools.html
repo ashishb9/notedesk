@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Free IT Tools | NoteDesk", "description": "Free browser based IT tools: subnet calculator, password generator, PowerShell and cron builders, chmod calculator, JSON formatter and DNS checker.", "url": "https://notedeskapp.com/tools.html", "isPartOf": {"@type": "WebSite", "name": "NoteDesk", "url": "https://notedeskapp.com/"}}</script>
 </head>
@@ -168,8 +168,15 @@
       return tokensOf(alt).every(function (t) { return tokenHit(t, tokens); });
     });
   }
+  var mainSearchBySlug = {};
+  document.querySelectorAll("[data-tool-grid] [data-tool-card]").forEach(function (card) {
+    var m = (card.getAttribute("href") || "").match(/tools\/([a-z0-9-]+)\.html/);
+    if (m) mainSearchBySlug[m[1]] = (card.getAttribute("data-search") || "") + " " + card.textContent;
+  });
   function cardHit(card, words) {
-    var text = (card.getAttribute("data-search") || "") + " " + card.textContent;
+    var m = (card.getAttribute("href") || "").match(/tools\/([a-z0-9-]+)\.html/);
+    var text = (card.getAttribute("data-search") || "") + " " + card.textContent +
+      (m && mainSearchBySlug[m[1]] ? " " + mainSearchBySlug[m[1]] : "");
     var tokens = tokensOf(text);
     var joined = tokens.join("");
     return words.every(function (w) { return wordHit(w, tokens, joined); });
@@ -178,6 +185,7 @@
     /* The favourite star sits in a wrapper around the card link, so
        hide the wrapper or an empty grid cell is left behind. */
     var wrap = card.closest ? card.closest(".tool-card-wrap") : null;
+    card.style.display = "";
     (wrap || card).style.display = hit ? "" : "none";
   }
   function filter() {
@@ -211,7 +219,13 @@
     if (count) count.textContent = shown + (shown === 1 ? " tool" : " tools") + " shown";
     if (empty) empty.hidden = shown !== 0;
   }
-  input.addEventListener("input", filter);
+  input.addEventListener("input", function () {
+    var url = new URL(window.location.href);
+    if (input.value.trim()) url.searchParams.set("search", input.value.trim());
+    else url.searchParams.delete("search");
+    window.history.replaceState(null, "", url);
+    filter();
+  });
   /* Personal cards render after this inline script (script.js is
      deferred), and re-render when a favourite changes. Re-filter then. */
   document.addEventListener("notedesk:personal-rendered", filter);
@@ -239,6 +253,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="script.js?v=16" defer></script>
+<script src="script.js?v=17" defer></script>
 </body>
 </html>

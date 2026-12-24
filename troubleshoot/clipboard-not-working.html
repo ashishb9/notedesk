@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=16">
+<link rel="stylesheet" href="../style.css?v=17">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Clipboard copy and paste not working", "item": "https://notedeskapp.com/troubleshoot/clipboard-not-working.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Clipboard copy and paste not working", "description": "Fix Windows clipboard failures, Win+V history, and copy paste breaking between apps or remote sessions.", "step": [{"@type": "HowToStep", "position": 1, "name": "Test in Notepad", "text": "Copy plain text from Notepad and paste back. If that works, the fault is app or format specific, not Windows clipboard itself."}, {"@type": "HowToStep", "position": 2, "name": "Turn on clipboard history", "text": "Settings > System > Clipboard. Turn on Clipboard history and test Win+V. Clear history if it shows stale items."}, {"@type": "HowToStep", "position": 3, "name": "Restart Explorer", "text": "Task Manager > Windows Explorer > Restart task, then test copy and paste again."}, {"@type": "HowToStep", "position": 4, "name": "Close clipboard managers", "text": "Quit third party clipboard, screenshot or macro tools temporarily and retest. One tool locking the clipboard blocks all apps."}, {"@type": "HowToStep", "position": 5, "name": "Check Remote Desktop settings", "text": "In Remote Desktop Connection > Show Options > Local Resources, tick Clipboard under local devices. Reconnect to apply."}, {"@type": "HowToStep", "position": 6, "name": "Clear stuck clipboard content", "text": "Run the command to empty the clipboard, then copy fresh text and paste."}, {"@type": "HowToStep", "position": 7, "name": "Repair system files", "text": "If Win+V never opens, run SFC in an admin Terminal and restart."}]}</script>
@@ -129,6 +129,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script defer src="../script.js?v=16"></script>
+<script defer src="../script.js?v=17"></script>
 </body>
 </html>

@@ -23,8 +23,9 @@
     if (depthMemo[id] !== undefined) return depthMemo[id];
     seen = seen || {};
     if (seen[id]) return 0;
-    seen[id] = true;
-    var depth = 1 + Math.max(depthOf(node.yes, seen), depthOf(node.no, seen));
+    var nextSeen = Object.assign({}, seen);
+    nextSeen[id] = true;
+    var depth = 1 + Math.max(depthOf(node.yes, nextSeen), depthOf(node.no, nextSeen));
     depthMemo[id] = depth;
     return depth;
   }
