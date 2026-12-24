@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV to JSON Converter | NoteDesk</title>
+<meta name="description" content="Convert CSV to JSON with delimiter detection, header row control and optional type inference.">
+<link rel="canonical" href="https://notedeskapp.com/tools/csv-to-json-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="CSV to JSON Converter | NoteDesk">
+<meta property="og:description" content="Convert CSV to JSON with delimiter detection, header row control and optional type inference.">
+<meta property="og:url" content="https://notedeskapp.com/tools/csv-to-json-converter.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CSV to JSON Converter | NoteDesk">
+<meta name="twitter:description" content="Convert CSV to JSON with delimiter detection, header row control and optional type inference.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=18">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "CSV to JSON Converter", "item": "https://notedeskapp.com/tools/csv-to-json-converter.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it detect semicolon CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Automatic detection checks comma, semicolon, tab and pipe on the first line."}}, {"@type": "Question", "name": "What if there is no header row?", "acceptedAnswer": {"@type": "Answer", "text": "Untick the header option and columns become column1, column2 and so on."}}, {"@type": "Question", "name": "Is data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion is local."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="csvjson">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>CSV to JSON Converter</h1>
+    <p class="lede">Convert CSV to JSON with delimiter detection, header row control and optional type inference.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
+<form id="csvForm"><div class="form-group"><label for="csvInput">CSV input</label>
+<textarea id="csvInput" rows="8" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">name,ip,active
+Web server,10.0.0.5,true
+DB server,10.0.0.6,false</textarea></div>
+<div class="field-grid"><div class="form-group"><label for="csvDelimiter">Delimiter</label>
+<select id="csvDelimiter"><option value="auto" selected>Detect automatically</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option><option value="|">Pipe</option></select></div>
+<div class="form-group check-group"><label><input id="csvHeader" type="checkbox" checked> First row is headers</label>
+<label><input id="csvInfer" type="checkbox" checked> Infer numbers, booleans and null</label></div></div></form>
+<div class="form-group tool-output"><label for="csvOutput">JSON output</label>
+<textarea id="csvOutput" rows="10" readonly autocapitalize="none" autocorrect="off"></textarea></div>
+<p id="csvMsg" class="muted" aria-live="polite"></p>
+<p><button class="btn btn-ghost-dark" type="button" data-copy-target="csvOutput">Copy JSON</button>
+<button class="btn btn-primary" type="button" id="csvDownload">Download JSON</button>
+<a class="btn btn-ghost-dark" href="json-to-csv-converter.html">Need JSON to CSV?</a></p>
+    </div>
+    <article class="note-body">
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Paste CSV from Excel, an export or a ticket list. Quoted fields containing commas and line breaks are handled.</p></section>
+      <section class="note-section tool-guide" id="guide-types-only-when-you-ask"><h2>Guide: Types only when you ask</h2><p>Type inference turns true into a boolean, whole and decimal numbers into numbers, and empty cells into null. Turn it off when values like employee IDs or phone numbers must stay exact text, especially with leading zeros.</p><p class="guide-callout">Example: active true becomes a JSON boolean with inference on, and stays the string true with it off.</p><p>Common mistakes:</p><ul class="plain-list"><li>Leaving inference on for IDs with leading zeros. Those should stay text.</li><li>Duplicate headers. They are made unique and the message tells you.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Can it detect semicolon CSV?</h3><p>Yes. Automatic detection checks comma, semicolon, tab and pipe on the first line.</p><h3>What if there is no header row?</h3><p>Untick the header option and columns become column1, column2 and so on.</p><h3>Is data uploaded?</h3><p>No. Conversion is local.</p></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="json-to-csv-converter.html">JSON to CSV Converter</a></li><li><a href="json-formatter.html">JSON Formatter and Validator</a></li><li><a href="list-converter.html">List Converter</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-types-only-when-you-ask">Guide: Types only when you ask</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=18"></script>
+<script defer src="../tools-v18.js?v=18"></script>
+</body>
+</html>

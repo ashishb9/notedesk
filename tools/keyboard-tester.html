@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboard Tester | NoteDesk</title>
+<meta name="description" content="Test keyboard keys, rollover and possible switch chatter in your browser, with a visual key map.">
+<link rel="canonical" href="https://notedeskapp.com/tools/keyboard-tester.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Keyboard Tester | NoteDesk">
+<meta property="og:description" content="Test keyboard keys, rollover and possible switch chatter in your browser, with a visual key map.">
+<meta property="og:url" content="https://notedeskapp.com/tools/keyboard-tester.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Keyboard Tester | NoteDesk">
+<meta name="twitter:description" content="Test keyboard keys, rollover and possible switch chatter in your browser, with a visual key map.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=18">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Keyboard Tester", "item": "https://notedeskapp.com/tools/keyboard-tester.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is rollover?", "acceptedAnswer": {"@type": "Answer", "text": "How many keys the keyboard can report at the same time. The result shows the most held together in this test."}}, {"@type": "Question", "name": "What is chatter?", "acceptedAnswer": {"@type": "Answer", "text": "One physical press registering as repeated presses. Slow single presses should not trigger it."}}, {"@type": "Question", "name": "Does it record what I type?", "acceptedAnswer": {"@type": "Answer", "text": "No. Key names stay in this tab for the test and are not stored or sent."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="keyboard">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Keyboard Tester</h1>
+    <p class="lede">Test keyboard keys, rollover and possible switch chatter in your browser, with a visual key map.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
+<div id="keyboardArea" class="test-area" tabindex="0" role="application" aria-label="Keyboard test area. Click here then press keys.">
+<strong id="keyboardLast">Click here, then press keys to test them.</strong>
+<span class="muted">Tested keys get a teal border. Keys held now fill teal.</span></div>
+<div class="keyboard-grid" aria-hidden="true"><span class="key" data-key="Escape">Esc</span><span class="key" data-key="F1">F1</span><span class="key" data-key="F2">F2</span><span class="key" data-key="F3">F3</span><span class="key" data-key="F4">F4</span><span class="key" data-key="F5">F5</span><span class="key" data-key="F6">F6</span><span class="key" data-key="F7">F7</span><span class="key" data-key="F8">F8</span><span class="key" data-key="F9">F9</span><span class="key" data-key="F10">F10</span><span class="key" data-key="F11">F11</span><span class="key" data-key="F12">F12</span><span class="key" data-key="Delete">Del</span><span class="key" data-key="Digit1">1</span><span class="key" data-key="Digit2">2</span><span class="key" data-key="Digit3">3</span><span class="key" data-key="Digit4">4</span><span class="key" data-key="Digit5">5</span><span class="key" data-key="Digit6">6</span><span class="key" data-key="Digit7">7</span><span class="key" data-key="Digit8">8</span><span class="key" data-key="Digit9">9</span><span class="key" data-key="Digit0">0</span><span class="key" data-key="Minus">-</span><span class="key" data-key="Equal">=</span><span class="key key-wide" data-key="Backspace">Backspace</span><span class="key" data-key="Tab">Tab</span><span class="key" data-key="KeyQ">Q</span><span class="key" data-key="KeyW">W</span><span class="key" data-key="KeyE">E</span><span class="key" data-key="KeyR">R</span><span class="key" data-key="KeyT">T</span><span class="key" data-key="KeyY">Y</span><span class="key" data-key="KeyU">U</span><span class="key" data-key="KeyI">I</span><span class="key" data-key="KeyO">O</span><span class="key" data-key="KeyP">P</span><span class="key" data-key="BracketLeft">[</span><span class="key" data-key="BracketRight">]</span><span class="key key-wide" data-key="CapsLock">Caps</span><span class="key" data-key="KeyA">A</span><span class="key" data-key="KeyS">S</span><span class="key" data-key="KeyD">D</span><span class="key" data-key="KeyF">F</span><span class="key" data-key="KeyG">G</span><span class="key" data-key="KeyH">H</span><span class="key" data-key="KeyJ">J</span><span class="key" data-key="KeyK">K</span><span class="key" data-key="KeyL">L</span><span class="key" data-key="Semicolon">;</span><span class="key" data-key="Quote">&#x27;</span><span class="key key-wide" data-key="Enter">Enter</span><span class="key key-wide" data-key="ShiftLeft">Shift</span><span class="key" data-key="KeyZ">Z</span><span class="key" data-key="KeyX">X</span><span class="key" data-key="KeyC">C</span><span class="key" data-key="KeyV">V</span><span class="key" data-key="KeyB">B</span><span class="key" data-key="KeyN">N</span><span class="key" data-key="KeyM">M</span><span class="key" data-key="Comma">,</span><span class="key" data-key="Period">.</span><span class="key" data-key="Slash">/</span><span class="key key-wide" data-key="ShiftRight">Shift</span><span class="key" data-key="ControlLeft">Ctrl</span><span class="key" data-key="MetaLeft">Win</span><span class="key" data-key="AltLeft">Alt</span><span class="key key-space" data-key="Space">Space</span><span class="key" data-key="AltRight">Alt</span><span class="key" data-key="ControlRight">Ctrl</span><span class="key" data-key="ArrowLeft">Left</span><span class="key" data-key="ArrowUp">Up</span><span class="key" data-key="ArrowDown">Down</span><span class="key" data-key="ArrowRight">Right</span></div>
+<p><button class="btn btn-ghost-dark" type="button" id="keyboardReset">Reset keyboard test</button></p>
+<h2 class="result-head">Results</h2><div id="keyboardOut" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Click the test area, then press each key. Hold several keys together to check rollover. Reset clears the map.</p></section>
+      <section class="note-section tool-guide" id="guide-what-the-browser-can-and-cannot-prove"><h2>Guide: What the browser can and cannot prove</h2><p>The page sees key events the browser receives. Windows shortcuts, function key layers and some laptop special keys may never reach it. Chatter here means the same key registered again within 45 milliseconds, a hint to test slowly, not a final diagnosis.</p><p class="guide-callout">Example: if Space lights up but never clears after release, test with another keyboard to separate switch and software causes.</p><p>Common mistakes:</p><ul class="plain-list"><li>Testing without clicking the area first. The page needs keyboard focus.</li><li>Calling a Windows shortcut key faulty because the browser never saw it.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>What is rollover?</h3><p>How many keys the keyboard can report at the same time. The result shows the most held together in this test.</p><h3>What is chatter?</h3><p>One physical press registering as repeated presses. Slow single presses should not trigger it.</p><h3>Does it record what I type?</h3><p>No. Key names stay in this tab for the test and are not stored or sent.</p></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="../troubleshoot/keyboard-not-working.html">Keyboard not working</a></li><li><a href="../troubleshoot/bluetooth-not-connecting.html">Bluetooth not connecting</a></li><li><a href="mouse-tester.html">Mouse Tester</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-what-the-browser-can-and-cannot-prove">Guide: What the browser can and cannot prove</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=18"></script>
+<script defer src="../tools-v18.js?v=18"></script>
+</body>
+</html>

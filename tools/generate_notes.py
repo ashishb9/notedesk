@@ -206,7 +206,7 @@ def head(title, description, canonical, prefix, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}style.css?v=17">
+<link rel="stylesheet" href="{prefix}style.css?v=18">
 <script>try{{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 </head>
 """
@@ -255,7 +255,7 @@ def footer(prefix):
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="{prefix}script.js?v=17"></script>
+<script defer src="{prefix}script.js?v=18"></script>
 </body>
 </html>
 """

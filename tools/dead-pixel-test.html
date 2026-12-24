@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dead Pixel Test | NoteDesk</title>
+<meta name="description" content="Check a monitor for dead or stuck pixels with fullscreen solid colours and a refresh rate estimate.">
+<link rel="canonical" href="https://notedeskapp.com/tools/dead-pixel-test.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Dead Pixel Test | NoteDesk">
+<meta property="og:description" content="Check a monitor for dead or stuck pixels with fullscreen solid colours and a refresh rate estimate.">
+<meta property="og:url" content="https://notedeskapp.com/tools/dead-pixel-test.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dead Pixel Test | NoteDesk">
+<meta name="twitter:description" content="Check a monitor for dead or stuck pixels with fullscreen solid colours and a refresh rate estimate.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=18">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Dead Pixel Test", "item": "https://notedeskapp.com/tools/dead-pixel-test.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can this fix a stuck pixel?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only helps you find and describe the fault for warranty or replacement decisions."}}, {"@type": "Question", "name": "Is the refresh rate exact?", "acceptedAnswer": {"@type": "Answer", "text": "It is a browser frame estimate, close on most displays but not a measurement instrument."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fullscreen support varies, but colour cycling works."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="deadpixel">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Dead Pixel Test</h1>
+    <p class="lede">Check a monitor for dead or stuck pixels with fullscreen solid colours and a refresh rate estimate.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
+<div id="pixelStage" class="pixel-stage" role="button" tabindex="0" aria-label="Pixel test screen. Activate to change colour.">
+<p id="pixelLabel">Black screen. Look for dots that stay a different colour.</p></div>
+<p><button class="btn btn-primary" type="button" id="pixelNext">Next colour</button>
+<button class="btn btn-ghost-dark" type="button" id="pixelFullscreen">Fullscreen test</button></p>
+<p id="pixelRate" class="muted" aria-live="polite">Measuring display refresh estimate.</p>
+    </div>
+    <article class="note-body">
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Clean the screen first, dim the room, then cycle black, white, red, green, blue and grey. Fullscreen gives the clearest view. Press Esc to leave fullscreen.</p></section>
+      <section class="note-section tool-guide" id="guide-dead-stuck-or-just-dust"><h2>Guide: Dead, stuck, or just dust</h2><p>A dead pixel stays black on bright colours. A stuck pixel glows one colour on dark screens. Dust moves or smears when cleaned gently. Check each colour slowly, especially corners and edges.</p><p class="guide-callout">Example: a bright green dot on the black screen that vanishes on green is likely a stuck green subpixel.</p><p>Common mistakes:</p><ul class="plain-list"><li>Pressing on the panel to fix it. Pressure can damage the display.</li><li>Testing on a dirty screen and chasing dust.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Can this fix a stuck pixel?</h3><p>No. It only helps you find and describe the fault for warranty or replacement decisions.</p><h3>Is the refresh rate exact?</h3><p>It is a browser frame estimate, close on most displays but not a measurement instrument.</p><h3>Does it work on a phone?</h3><p>Yes. Fullscreen support varies, but colour cycling works.</p></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="../troubleshoot/second-monitor-not-detected.html">Second monitor not detected</a></li><li><a href="../troubleshoot/pc-will-not-turn-on.html">PC will not turn on or no display</a></li><li><a href="webcam-test.html">Webcam Test</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-dead-stuck-or-just-dust">Guide: Dead, stuck, or just dust</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=18"></script>
+<script defer src="../tools-v18.js?v=18"></script>
+</body>
+</html>

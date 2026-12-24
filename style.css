@@ -566,3 +566,26 @@ html[data-theme="light"] .tool-panel .form-warn{color:#92400e}
   .chmod-table td{padding:6px 4px}
   .uuid-list{font-size:.8rem}
 }
+
+/* Version 18 tools */
+.md-preview{border:1px solid var(--border);border-radius:12px;padding:18px;min-height:320px;overflow-wrap:anywhere;background:var(--bg)}
+.md-preview img{max-width:100%;height:auto}
+.md-preview pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.split-editor{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.keyboard-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:14px 0}
+.keyboard-grid .key{border:1px solid var(--border);border-radius:8px;padding:10px 2px;text-align:center;font-size:.78rem;background:var(--bg);min-height:44px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.keyboard-grid .key-wide{grid-column:span 2}
+.keyboard-grid .key-space{grid-column:span 6}
+.keyboard-grid .key-active{background:var(--accent);color:#04211d;font-weight:700}
+.keyboard-grid .key-tested{border-color:var(--accent)}
+.test-area{border:2px dashed var(--border);border-radius:14px;padding:22px;min-height:150px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.test-area:focus{outline:3px solid var(--accent);outline-offset:3px}
+.pixel-stage{min-height:320px;border-radius:14px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
+.pixel-stage:fullscreen{border-radius:0}
+.level-track{height:22px;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--bg)}
+.level-fill{height:100%;width:0;background:var(--accent);transition:width .08s linear}
+.media-video{width:100%;max-height:480px;background:#000;border-radius:14px;border:1px solid var(--border)}
+.favicon-previews{display:flex;gap:18px;align-items:end;flex-wrap:wrap;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.favicon-previews canvas{image-rendering:pixelated;border:1px solid var(--border)}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 18px}
+@media (max-width:760px){.split-editor{grid-template-columns:1fr}.keyboard-grid{grid-template-columns:repeat(7,1fr)}.keyboard-grid .key-space{grid-column:span 4}}

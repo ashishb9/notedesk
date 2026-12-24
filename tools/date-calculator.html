@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Calculator | NoteDesk</title>
+<meta name="description" content="Count days and business days between dates, and add or subtract days, weeks, months and years.">
+<link rel="canonical" href="https://notedeskapp.com/tools/date-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Date Calculator | NoteDesk">
+<meta property="og:description" content="Count days and business days between dates, and add or subtract days, weeks, months and years.">
+<meta property="og:url" content="https://notedeskapp.com/tools/date-calculator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Date Calculator | NoteDesk">
+<meta name="twitter:description" content="Count days and business days between dates, and add or subtract days, weeks, months and years.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=18">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Date Calculator", "item": "https://notedeskapp.com/tools/date-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are holidays included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Business days skip weekends only. Adjust for your local holiday calendar."}}, {"@type": "Question", "name": "What happens on 31 January plus one month?", "acceptedAnswer": {"@type": "Answer", "text": "It clamps to the last valid day of February instead of spilling into March."}}, {"@type": "Question", "name": "Does time zone affect the result?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dates are treated as calendar dates, not moments in time."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="dates">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Date Calculator</h1>
+    <p class="lede">Count days and business days between dates, and add or subtract days, weeks, months and years.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
+<h2 class="result-head">Days between dates</h2>
+<div class="field-grid"><div class="form-group"><label for="dateStart">Start date</label>
+<input id="dateStart" type="date"></div>
+<div class="form-group"><label for="dateEnd">End date</label>
+<input id="dateEnd" type="date"></div></div>
+<div id="dateDiffOut" aria-live="polite"></div>
+<h2 class="result-head">Add or subtract</h2>
+<div class="field-grid"><div class="form-group"><label for="dateAddStart">Start date</label>
+<input id="dateAddStart" type="date"></div>
+<div class="form-group"><label for="dateDirection">Direction</label>
+<select id="dateDirection"><option value="add" selected>Add</option><option value="subtract">Subtract</option></select></div>
+<div class="form-group"><label for="dateAmount">Amount</label>
+<input id="dateAmount" type="number" value="30" min="0" max="100000" step="1"></div>
+<div class="form-group"><label for="dateUnit">Unit</label>
+<select id="dateUnit"><option value="days" selected>Calendar days</option><option value="business">Business days</option><option value="weeks">Weeks</option><option value="months">Months</option><option value="years">Years</option></select></div></div>
+<div id="dateAddOut" aria-live="polite"></div>
+    </div>
+    <article class="note-body">
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Pick start and end dates for the difference, or use the second section to move a date forward or back. Business days skip Saturdays and Sundays.</p></section>
+      <section class="note-section tool-guide" id="guide-sla-and-warranty-dates-without-spreadsheet-pain"><h2>Guide: SLA and warranty dates without spreadsheet pain</h2><p>Date-only maths is done in UTC, so daylight saving changes cannot steal or add a day. Business days exclude weekends but not public holidays, which vary by country and company calendar.</p><p class="guide-callout">Example: a ticket opened Friday with a two business day target lands on Tuesday, before holidays are considered.</p><p>Common mistakes:</p><ul class="plain-list"><li>Counting both end dates when a contract counts elapsed days. Both figures are shown, pick the contract wording.</li><li>Forgetting public holidays in business day targets.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Are holidays included?</h3><p>No. Business days skip weekends only. Adjust for your local holiday calendar.</p><h3>What happens on 31 January plus one month?</h3><p>It clamps to the last valid day of February instead of spilling into March.</p><h3>Does time zone affect the result?</h3><p>No. Dates are treated as calendar dates, not moments in time.</p></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="timestamp-converter.html">Unix Timestamp Converter</a></li><li><a href="world-clock.html">World Clock and Time Zone Converter</a></li><li><a href="bandwidth-calculator.html">Bandwidth and Transfer Time Calculator</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-sla-and-warranty-dates-without-spreadsheet-pain">Guide: SLA and warranty dates without spreadsheet pain</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=18"></script>
+<script defer src="../tools-v18.js?v=18"></script>
+</body>
+</html>

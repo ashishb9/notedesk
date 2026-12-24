@@ -8,7 +8,7 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v17";
+var CACHE_VERSION = "notedesk-v18";
 var CORE = [
   "/",
   "/index.html",
@@ -40,11 +40,27 @@ var CORE = [
   "/tools/docker-run-to-compose.html",
   "/tools/git-cheatsheet.html",
   "/tools/regex-cheatsheet.html",
+  "/tools/email-header-analyzer.html",
+  "/tools/sql-formatter.html",
+  "/tools/xml-formatter.html",
+  "/tools/markdown-editor.html",
+  "/tools/number-base-converter.html",
+  "/tools/csv-to-json-converter.html",
+  "/tools/keyboard-tester.html",
+  "/tools/mouse-tester.html",
+  "/tools/dead-pixel-test.html",
+  "/tools/microphone-test.html",
+  "/tools/webcam-test.html",
+  "/tools/favicon-generator.html",
+  "/tools/gitignore-generator.html",
+  "/tools/nato-phonetic-alphabet.html",
+  "/tools/date-calculator.html",
   "/notes.json",
-  "/style.css?v=17",
-  "/script.js?v=17",
-  "/tools.js?v=17",
-  "/troubleshoot.js?v=17",
+  "/style.css?v=18",
+  "/script.js?v=18",
+  "/tools.js?v=18",
+  "/tools-v18.js?v=18",
+  "/troubleshoot.js?v=18",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -109,7 +125,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Assets, including versioned ones such as style.css?v=17: ignoreSearch
+  /* Assets, including versioned ones such as style.css?v=18: ignoreSearch
      lets a versioned request hit the precached copy, and the background
      fetch stores the exact versioned URL for next time. */
   event.respondWith(

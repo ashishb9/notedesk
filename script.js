@@ -227,7 +227,22 @@
     "text-statistics-case-converter": '<path d="M5 19L10 5l5 14M6.5 14h7M16 19V9M16 9l3 3M19 9l-3 3"/>',
     "docker-run-to-compose": '<rect x="3" y="10" width="5" height="5"/><rect x="9" y="10" width="5" height="5"/><rect x="15" y="10" width="5" height="5"/><rect x="9" y="4" width="5" height="5"/><path d="M3 19c3 2 15 2 18-2"/>',
     "git-cheatsheet": '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-9 5"/>',
-    "regex-cheatsheet": '<path d="M12 3v18M5 7l14 10M19 7L5 17"/>'
+    "regex-cheatsheet": '<path d="M12 3v18M5 7l14 10M19 7L5 17"/>',
+    "email-header-analyzer": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 6 9-6M7 21h10"/>',
+    "sql-formatter": '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 4 3 8 3s8-1 8-3V6M4 12c0 2 4 3 8 3s8-1 8-3"/>',
+    "xml-formatter": '<path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/>',
+    "markdown-editor": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15V9l3 3 3-3v6M17 9v6M15 13l2 2 2-2"/>',
+    "number-base-converter": '<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>',
+    "csv-to-json-converter": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16M16 4v16"/>',
+    "keyboard-tester": '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01M7 15h10"/>',
+    "mouse-tester": '<rect x="8" y="3" width="8" height="18" rx="4"/><path d="M12 7v4"/>',
+    "dead-pixel-test": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4M8 8h.01M16 12h.01"/>',
+    "microphone-test": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    "webcam-test": '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+    "favicon-generator": '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/>',
+    "gitignore-generator": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 13l6 6M15 13l-6 6"/>',
+    "nato-phonetic-alphabet": '<path d="M4 10v4h4l6 5V5l-6 5H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
+    "date-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>'
   };
   function toolSlug(href) {
     var m = String(href || "").match(/tools\/([a-z0-9-]+)\.html/);
@@ -481,7 +496,16 @@
       "base64": "encoding-tools", "encode": "encoding-tools",
       "permissions": "chmod-calculator", "linux permissions": "chmod-calculator",
       "docker": "docker-run-to-compose", "git": "git-cheatsheet",
-      "word count": "text-statistics-case-converter", "words": "text-statistics-case-converter"
+      "word count": "text-statistics-case-converter", "words": "text-statistics-case-converter",
+      "headers": "email-header-analyzer", "phishing headers": "email-header-analyzer",
+      "sql": "sql-formatter", "query": "sql-formatter", "xml": "xml-formatter",
+      "markdown": "markdown-editor", "readme": "markdown-editor",
+      "binary": "number-base-converter", "hex": "number-base-converter", "octal": "number-base-converter",
+      "keyboard": "keyboard-tester", "mouse": "mouse-tester", "pixel": "dead-pixel-test",
+      "mic": "microphone-test", "microphone": "microphone-test", "webcam": "webcam-test", "camera": "webcam-test",
+      "favicon": "favicon-generator", "gitignore": "gitignore-generator",
+      "nato": "nato-phonetic-alphabet", "phonetic": "nato-phonetic-alphabet",
+      "business days": "date-calculator", "days between": "date-calculator",
     };
     var EXAMPLES = {
       "powershell-command-builder": ["Task: restart a service", "Restart-Service -Name \"Spooler\" -Force"],
@@ -515,7 +539,22 @@
       "text-statistics-case-converter": ["Paste any text", "Word count, reading time and every case style"],
       "docker-run-to-compose": ["docker run -d -p 8080:80 nginx", "A clean compose file with ports and image mapped"],
       "git-cheatsheet": ["Undo the last commit but keep changes", "git reset --soft HEAD~1, with the safe order explained"],
-      "regex-cheatsheet": ["Match an email-like pattern", "Syntax, quantifiers, groups and ready patterns"]
+      "regex-cheatsheet": ["Match an email-like pattern", "Syntax, quantifiers, groups and ready patterns"],
+      "email-header-analyzer": ["Paste raw headers", "Delivery hops, delays and SPF, DKIM, DMARC verdicts"],
+      "sql-formatter": ["select name from users where active = 1", "Readable clauses with keyword casing you choose"],
+      "xml-formatter": ["<server><ip>10.0.0.5</ip></server>", "Formatted XML, or the exact line of a tag mismatch"],
+      "markdown-editor": ["# Runbook heading", "Safe live preview, copy HTML or download the file"],
+      "number-base-converter": ["Hex FF", "Decimal 255, binary 1111 1111, octal 377"],
+      "csv-to-json-converter": ["name,ip rows from a spreadsheet", "JSON records with optional type inference"],
+      "keyboard-tester": ["Press keys in the test area", "Visual map, rollover count and chatter hints"],
+      "mouse-tester": ["Click and scroll in the test area", "Button counts and fast repeat click warnings"],
+      "dead-pixel-test": ["Fullscreen solid colours", "Spot dead or stuck pixels colour by colour"],
+      "microphone-test": ["Press Start and speak", "Live level, waveform and five second playback, local only"],
+      "webcam-test": ["Press Start camera", "Local preview with resolution, frame rate and snapshot"],
+      "favicon-generator": ["Letter N on teal", "Every PNG size plus the HTML snippet"],
+      "gitignore-generator": ["Node, VS Code, Windows", "A clean .gitignore ready to download"],
+      "nato-phonetic-alphabet": ["Asset ND-204", "November Delta Dash Two Zero Four"],
+      "date-calculator": ["Friday plus two business days", "Tuesday, weekends skipped, holidays not included"]
     };
 
     function ipToInt(ip) {

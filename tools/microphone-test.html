@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microphone Test | NoteDesk</title>
+<meta name="description" content="Test your microphone locally with a live level meter, waveform and a five second playback recording.">
+<link rel="canonical" href="https://notedeskapp.com/tools/microphone-test.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Microphone Test | NoteDesk">
+<meta property="og:description" content="Test your microphone locally with a live level meter, waveform and a five second playback recording.">
+<meta property="og:url" content="https://notedeskapp.com/tools/microphone-test.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Microphone Test | NoteDesk">
+<meta name="twitter:description" content="Test your microphone locally with a live level meter, waveform and a five second playback recording.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=18">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Microphone Test", "item": "https://notedeskapp.com/tools/microphone-test.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is audio uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The meter, waveform and recording stay in this tab. Reloading clears the recording."}}, {"@type": "Question", "name": "Why was permission denied?", "acceptedAnswer": {"@type": "Answer", "text": "The browser or Windows blocked it. The message on the page gives the settings path to check."}}, {"@type": "Question", "name": "What level should I aim for?", "acceptedAnswer": {"@type": "Answer", "text": "Normal speech should move the bar clearly without pinning it at maximum."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="microphone">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Microphone Test</h1>
+    <p class="lede">Test your microphone locally with a live level meter, waveform and a five second playback recording.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
+<p><button class="btn btn-primary" type="button" id="micStart">Start microphone</button>
+<button class="btn btn-ghost-dark" type="button" id="micStop" disabled>Stop</button>
+<button class="btn btn-ghost-dark" type="button" id="micRecord" disabled>Record 5 seconds</button></p>
+<p id="micMsg" class="muted" aria-live="polite">The microphone stays off until you press Start and allow permission. Audio is never uploaded.</p>
+<div class="level-track" aria-hidden="true"><div id="micLevel" class="level-fill"></div></div>
+<p id="micReading" class="muted">Level will appear here after the microphone starts.</p>
+<canvas id="micWave" width="720" height="140" style="width:100%;height:140px;border:1px solid var(--border);border-radius:12px;background:var(--bg)" aria-label="Microphone waveform"></canvas>
+<p><audio id="micPlayback" controls hidden></audio></p>
+    </div>
+    <article class="note-body">
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Press Start, allow permission, and speak at normal volume. Record five seconds and play it back before a Teams or Zoom call. Press Stop when done.</p></section>
+      <section class="note-section tool-guide" id="guide-before-blaming-teams"><h2>Guide: Before blaming Teams</h2><p>If the meter moves here but not in Teams, the microphone works and the problem is device selection or app permission. If nothing moves here, check the headset mute switch, Windows input device, and Privacy settings for microphone access.</p><p class="guide-callout">Example: a flat meter with a wired headset often means the wrong input is selected, such as a disconnected dock.</p><p>Common mistakes:</p><ul class="plain-list"><li>Leaving the microphone running. Press Stop and check the browser indicator clears.</li><li>Testing while another app holds the device exclusively. Close it and retry.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Is audio uploaded or stored?</h3><p>No. The meter, waveform and recording stay in this tab. Reloading clears the recording.</p><h3>Why was permission denied?</h3><p>The browser or Windows blocked it. The message on the page gives the settings path to check.</p><h3>What level should I aim for?</h3><p>Normal speech should move the bar clearly without pinning it at maximum.</p></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="../troubleshoot/teams-microphone-not-working.html">Teams microphone not working</a></li><li><a href="webcam-test.html">Webcam Test</a></li><li><a href="../troubleshoot/bluetooth-not-connecting.html">Bluetooth not connecting</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-before-blaming-teams">Guide: Before blaming Teams</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=18"></script>
+<script defer src="../tools-v18.js?v=18"></script>
+</body>
+</html>

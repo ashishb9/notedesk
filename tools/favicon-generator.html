@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favicon Generator | NoteDesk</title>
+<meta name="description" content="Create favicon PNG sizes from text, an emoji or your own image, with the HTML snippet to paste.">
+<link rel="canonical" href="https://notedeskapp.com/tools/favicon-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Favicon Generator | NoteDesk">
+<meta property="og:description" content="Create favicon PNG sizes from text, an emoji or your own image, with the HTML snippet to paste.">
+<meta property="og:url" content="https://notedeskapp.com/tools/favicon-generator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Favicon Generator | NoteDesk">
+<meta name="twitter:description" content="Create favicon PNG sizes from text, an emoji or your own image, with the HTML snippet to paste.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=18">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Favicon Generator", "item": "https://notedeskapp.com/tools/favicon-generator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is drawn locally in your browser."}}, {"@type": "Question", "name": "Which sizes do I need?", "acceptedAnswer": {"@type": "Answer", "text": "16 and 32 for browsers, 180 for Apple touch, 192 and 512 for Android and install prompts."}}, {"@type": "Question", "name": "Why separate downloads?", "acceptedAnswer": {"@type": "Answer", "text": "Individual PNG files avoid needing a zip library and let you take only the sizes you use."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="favicon">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Favicon Generator</h1>
+    <p class="lede">Create favicon PNG sizes from text, an emoji or your own image, with the HTML snippet to paste.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
+<form id="faviconForm"><div class="field-grid">
+<div class="form-group"><label for="faviconMode">Source</label>
+<select id="faviconMode"><option value="text" selected>Text or emoji</option><option value="image">Uploaded image</option></select></div>
+<div class="form-group" id="faviconTextWrap"><label for="faviconText">Letter, initials or emoji</label>
+<input id="faviconText" type="text" value="N" maxlength="3" autocomplete="off"></div>
+<div class="form-group" id="faviconImageWrap" hidden><label for="faviconFile">Image file, stays on this device</label>
+<input id="faviconFile" type="file" accept="image/*"></div>
+<div class="form-group"><label for="faviconBg">Background colour</label>
+<input id="faviconBg" type="color" value="#063b36"></div>
+<div class="form-group"><label for="faviconFg">Text colour</label>
+<input id="faviconFg" type="color" value="#2dd4bf"></div></div></form>
+<h2 class="result-head">Preview</h2><div id="faviconPreview" class="favicon-previews"></div>
+<p id="faviconMsg" class="muted" aria-live="polite"></p>
+<p><button class="btn btn-primary" type="button" data-favicon-size="16">Download 16</button>
+<button class="btn btn-primary" type="button" data-favicon-size="32">Download 32</button>
+<button class="btn btn-primary" type="button" data-favicon-size="180">Download Apple 180</button>
+<button class="btn btn-primary" type="button" data-favicon-size="192">Download 192</button>
+<button class="btn btn-primary" type="button" data-favicon-size="512">Download 512</button></p>
+<div class="form-group tool-output"><label for="faviconSnippet">HTML snippet</label>
+<textarea id="faviconSnippet" rows="6" readonly autocapitalize="none" autocorrect="off"></textarea></div>
+<p><button class="btn btn-ghost-dark" type="button" data-copy-target="faviconSnippet">Copy HTML snippet</button></p>
+    </div>
+    <article class="note-body">
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Pick text or upload an image, choose colours, then download each size. Place the files at your site root or adjust the snippet paths.</p></section>
+      <section class="note-section tool-guide" id="guide-readable-at-sixteen-pixels"><h2>Guide: Readable at sixteen pixels</h2><p>A favicon is read at tiny sizes in tabs and bookmarks. One bold letter or simple shape beats a detailed logo. Check the 16 pixel preview before downloading the full set.</p><p class="guide-callout">Example: white initials on a dark teal square stay readable in both browser themes.</p><p>Common mistakes:</p><ul class="plain-list"><li>Using a full sentence or detailed photo. It turns to mush at 16 pixels.</li><li>Forgetting cache. Browsers may show the old icon until a hard refresh.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Is my image uploaded?</h3><p>No. It is drawn locally in your browser.</p><h3>Which sizes do I need?</h3><p>16 and 32 for browsers, 180 for Apple touch, 192 and 512 for Android and install prompts.</p><h3>Why separate downloads?</h3><p>Individual PNG files avoid needing a zip library and let you take only the sizes you use.</p></section>
+      <section class="note-section" id="guide-related-notes-and-tools"><h2>Related tools and troubleshooters</h2><ul class="plain-list"><li><a href="qr-code-generator.html">QR Code Generator</a></li><li><a href="markdown-editor.html">Markdown Editor</a></li><li><a href="gitignore-generator.html">.gitignore Generator</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-readable-at-sixteen-pixels">Guide: Readable at sixteen pixels</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-notes-and-tools">Related tools and troubleshooters</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=18"></script>
+<script defer src="../tools-v18.js?v=18"></script>
+</body>
+</html>
