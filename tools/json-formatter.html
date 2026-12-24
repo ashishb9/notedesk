@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "JSON Formatter and Validator", "item": "https://notedeskapp.com/tools/json-formatter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most common JSON errors?", "acceptedAnswer": {"@type": "Answer", "text": "Trailing commas, single quotes, unquoted keys and comments. JSON allows none of those."}}, {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing happens in your browser with the built in JSON parser."}}]}</script>
@@ -61,16 +61,18 @@
 
 <form id="jsonForm" onsubmit="return false">
   <div class="form-group"><label for="jsonIn">JSON input</label>
-  <textarea id="jsonIn" rows="9" spellcheck="false" placeholder='{"name":"example","values":[1,2,3]}'></textarea></div>
+  <textarea id="jsonIn" rows="7" spellcheck="false" placeholder='{"name":"example","values":[1,2,3]}' autocapitalize="none" autocorrect="off">{"name":"NoteDesk","tools":["subnet","cron"],"free":true}</textarea></div>
+  <div class="field-grid"><div class="form-group"><label for="jsonIndent">Indent</label><select id="jsonIndent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div></div>
   <div class="tree-actions">
     <button class="btn btn-primary" type="button" id="jsonFormat">Format</button>
     <button class="btn btn-ghost-dark" type="button" id="jsonMinify">Minify</button>
     <button class="btn btn-ghost-dark" type="button" id="jsonSample">Load sample</button>
+    <button class="btn btn-ghost-dark" type="button" id="jsonClear">Clear</button>
   </div>
 </form>
 <p id="jsonMsg" aria-live="polite"></p>
 <div class="form-group"><label for="jsonOut">Result</label>
-<textarea id="jsonOut" rows="9" readonly spellcheck="false"></textarea></div>
+<textarea id="jsonOut" rows="7" readonly spellcheck="false" autocapitalize="none" autocorrect="off"></textarea></div>
 <button class="btn btn-primary" type="button" data-copy-target="jsonOut">Copy result</button>
     </div>
     <article class="note-body">
@@ -104,7 +106,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

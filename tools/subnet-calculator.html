@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Subnet Calculator", "item": "https://notedeskapp.com/tools/subnet-calculator.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does /24 mean?", "acceptedAnswer": {"@type": "Answer", "text": "First 24 bits are network, 8 are hosts: 256 addresses, 254 usable."}}, {"@type": "Question", "name": "Why are two addresses not usable?", "acceptedAnswer": {"@type": "Answer", "text": "First names the network, last is broadcast; hosts sit between. Exceptions: /31 router links, /32 single-host routes."}}, {"@type": "Question", "name": "What is a wildcard mask?", "acceptedAnswer": {"@type": "Answer", "text": "It is the inverse of the subnet mask, used in some Cisco access lists and OSPF configuration. This calculator shows it next to the mask."}}]}</script>
@@ -61,13 +61,25 @@
 
 <form id="subnetForm">
   <div class="form-group"><label for="subnetIp">IP address</label>
-  <input id="subnetIp" type="text" value="192.168.1.10" inputmode="decimal" autocomplete="off"></div>
-  <div class="form-group"><label for="subnetCidr">Prefix or subnet mask</label>
-  <input id="subnetCidr" type="text" value="24" autocomplete="off">
-  <p class="muted">Examples: 24, /24, or 255.255.255.0. Octets with leading zeros like 010 are rejected, because some tools read them as octal.</p></div>
+  <input id="subnetIp" type="text" value="192.168.1.10" inputmode="decimal" autocomplete="off" autocapitalize="none" autocorrect="off"></div>
+  <div class="field-grid">
+  <div class="form-group"><label for="subnetPrefix">Prefix length</label>
+  <select id="subnetPrefix">
+    <option value="8">/8 (large network)</option><option value="16">/16</option>
+    <option value="24" selected>/24 (most home and office networks)</option>
+    <option value="25">/25</option><option value="26">/26</option><option value="27">/27</option>
+    <option value="28">/28</option><option value="29">/29</option>
+    <option value="30">/30 (small link, 2 hosts)</option><option value="31">/31 (point to point)</option>
+    <option value="32">/32 (single host)</option><option value="custom">Custom prefix or mask...</option>
+  </select></div>
+  <div class="form-group" id="subnetCustomWrap" hidden><label for="subnetCidr">Custom prefix or subnet mask</label>
+  <input id="subnetCidr" type="text" value="24" inputmode="decimal" autocomplete="off" autocapitalize="none" autocorrect="off">
+  <p class="muted">Examples: 24, /24, or 255.255.255.0.</p></div>
+  </div>
+  <p class="muted">Octets with leading zeros like 010 are rejected, because some tools read them as octal. Write 10 instead. The result updates as you type.</p>
   <button class="btn btn-primary" type="submit">Calculate</button>
 </form>
-<div id="subnetOut" class="tool-output" aria-live="polite"></div>
+<h2 class="result-head">Result</h2><div id="subnetOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body">
       <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Type an IPv4 address plus prefix length (<code>24</code>) or mask (<code>255.255.255.0</code>). Shows network, broadcast, first/last usable host, host count and the binary view that helps when checking subnetting by hand.</p><p>Try <code>10.0.0.5</code> with <code>8</code> (large private network) or <code>192.168.1.10</code> with <code>30</code> (small point-to-point block).</p></section>
@@ -98,7 +110,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

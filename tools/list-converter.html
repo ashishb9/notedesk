@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "List Converter", "item": "https://notedeskapp.com/tools/list-converter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does deduplication keep the first copy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, first stays, later duplicates go. Ignore case treats Server01 and server01 as same."}}, {"@type": "Question", "name": "Can it make a PowerShell or SQL list?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Quote items and join with comma-space for arrays; add prefix/suffix for queries."}}, {"@type": "Question", "name": "Is my list uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, browser-processed, important for user/asset lists."}}]}</script>
@@ -61,11 +61,11 @@
 
 <form id="listForm">
   <div class="form-group"><label for="listInput">Your list</label>
-  <textarea id="listInput" rows="10" autocomplete="off" spellcheck="false" placeholder="One item per line">web-server-02
+  <textarea id="listInput" rows="8" autocomplete="off" spellcheck="false" placeholder="One item per line" autocapitalize="none" autocorrect="off">web-server-02
 web-server-01
 db-server-01
 web-server-01</textarea></div>
-  <div class="form-group"><label for="listSplit">Input is separated by</label>
+  <div class="example-chips chips-dark" role="group" aria-label="Presets"><button type="button" class="chip" data-list-preset="sql">SQL IN list</button><button type="button" class="chip" data-list-preset="ps">PowerShell array</button><button type="button" class="chip" data-list-preset="comma">Comma list</button></div><div class="field-grid"><div class="form-group"><label for="listSplit">Input is separated by</label>
   <select id="listSplit"><option value="newline" selected>New lines</option><option value="comma">Commas</option><option value="semicolon">Semicolons</option><option value="tab">Tabs</option></select></div>
   <div class="form-group"><label for="listSort">Sort</label>
   <select id="listSort"><option value="none" selected>Keep original order</option><option value="asc">A to Z (numbers sort numerically)</option><option value="desc">Z to A</option></select></div>
@@ -74,21 +74,21 @@ web-server-01</textarea></div>
   <div class="form-group"><label for="listJoin">Join output with</label>
   <select id="listJoin"><option value="newline" selected>New lines</option><option value="comma">Comma and space</option><option value="commaNoSpace">Comma only</option><option value="semicolon">Semicolon and space</option><option value="space">Space</option><option value="tab">Tab</option></select></div>
   <div class="form-group"><label for="listPrefix">Prefix each item</label>
-  <input id="listPrefix" type="text" autocomplete="off" placeholder="Optional"></div>
+  <input id="listPrefix" type="text" autocomplete="off" placeholder="For example a quote or https://" autocapitalize="none" autocorrect="off"></div>
   <div class="form-group"><label for="listSuffix">Suffix each item</label>
-  <input id="listSuffix" type="text" autocomplete="off" placeholder="Optional"></div>
-  <div class="check-group">
+  <input id="listSuffix" type="text" autocomplete="off" placeholder="For example ' or ;" autocapitalize="none" autocorrect="off"></div>
+  </div><fieldset class="check-group"><legend>Options</legend>
     <label><input id="listDedupe" type="checkbox" checked> Remove duplicates</label>
     <label><input id="listDedupeCi" type="checkbox"> Duplicates ignore case</label>
     <label><input id="listReverse" type="checkbox"> Reverse order</label>
     <label><input id="listTrim" type="checkbox" checked> Trim spaces</label>
     <label><input id="listRemoveEmpty" type="checkbox" checked> Remove empty items</label>
     <label><input id="listQuote" type="checkbox"> Wrap each item in quotes</label>
-  </div>
+  </fieldset>
   <button class="btn btn-primary" type="submit">Convert list</button>
 </form>
 <div class="form-group tool-output"><label for="listOutput">Result</label>
-<textarea id="listOutput" rows="10" readonly></textarea></div>
+<textarea id="listOutput" rows="8" readonly autocapitalize="none" autocorrect="off"></textarea></div>
 <p id="listCount" class="muted" aria-live="polite"></p>
 <p><button class="btn btn-ghost-dark" type="button" data-copy-target="listOutput">Copy result</button>
 <button class="btn btn-ghost-dark" type="button" id="listDownload">Download</button></p>
@@ -124,7 +124,7 @@ web-server-01</textarea></div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

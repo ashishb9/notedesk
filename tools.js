@@ -1447,14 +1447,14 @@
     service: { label: "Service name", placeholder: "Spooler" },
     restart: { label: "Service name", placeholder: "Spooler" },
     ping: { label: "Host name or IP", placeholder: "8.8.8.8" },
-    port: { label: "Host and port, like server01 443", placeholder: "server01 443" },
+    port: { label: "Host name or IP address", placeholder: "server01" },
     eventlog: { label: "Log name", placeholder: "System" },
     largefiles: { label: "Folder path", placeholder: "C:\\Users" },
     disk: { label: "Drive letter, or leave blank for all drives", placeholder: "C" },
     process: { label: "Process name, or leave blank for top CPU", placeholder: "chrome" },
     uptime: { label: "Computer name, or leave blank for this PC", placeholder: "" }
   };
-  function buildPowerShellCommand(taskName, rawValue) {
+  function buildPowerShellCommand(taskName, rawValue, rawPort) {
     var task = PS_TASKS[taskName];
     if (!task) return { error: "Pick a task first." };
     var v = String(rawValue === null || rawValue === undefined ? "" : rawValue).trim();
@@ -1480,12 +1480,17 @@
         if (/\s/.test(v)) return { error: "Enter one host name or IP, with no spaces." };
         return { command: "Test-NetConnection -ComputerName " + psQuote(v) };
       case "port": {
-        if (!v) return need("a host and a port, like server01 443");
-        var parts = v.split(/\s+/);
-        if (parts.length !== 2) return { error: "Enter a host and one port, like server01 443." };
-        var portCheck = parseWholeNumber(parts[1], 1, 65535, "Port");
-        if (portCheck.error) return { error: "Port must be a whole number between 1 and 65535." };
-        return { command: "Test-NetConnection -ComputerName " + psQuote(parts[0]) + " -Port " + portCheck.value };
+        var host = v, portText = rawPort === null || rawPort === undefined ? "" : String(rawPort).trim();
+        if (!portText && /\s/.test(v)) {
+          var parts = v.split(/\s+/);
+          if (parts.length === 2) { host = parts[0]; portText = parts[1]; }
+        }
+        if (!host) return need("a host name or IP address in the Host box, like server01");
+        if (/\s/.test(host)) return { error: "Host box: enter one host name or IP address, with no spaces. Pick the port from the Port dropdown." };
+        if (!portText) return { error: "Pick a port from the Port dropdown, or choose Custom port and type a number." };
+        var portCheck = parseWholeNumber(portText, 1, 65535, "Port");
+        if (portCheck.error) return { error: "Port must be a whole number between 1 and 65535. Check the Port dropdown or the custom port box." };
+        return { command: "Test-NetConnection -ComputerName " + psQuote(host) + " -Port " + portCheck.value };
       }
       case "eventlog":
         if (!v) return need("a log name, like System");
@@ -3299,11 +3304,16 @@
   if (kind === "subnet") {
     var run = function () {
       var ip = $("subnetIp").value.trim();
-      var cidrText = $("subnetCidr").value.trim().replace(/^\//, "");
+      var custom = $("subnetPrefix").value === "custom";
+      $("subnetCustomWrap").hidden = !custom;
+      var cidrText = custom ? $("subnetCidr").value.trim().replace(/^\//, "") : $("subnetPrefix").value;
       var cidr = /^\d{1,2}$/.test(cidrText) ? Number(cidrText) : maskToCidr(cidrText);
       var out = $("subnetOut");
       var r = cidr === null ? null : subnetCalc(ip, cidr);
-      if (!r) { out.innerHTML = '<p class="form-error">Enter a valid IPv4 address and a prefix like 24, or a mask like 255.255.255.0. Octets with leading zeros like 010 are rejected, because some tools read them as octal. Write 10 instead.</p>'; return; }
+      if (!r) {
+        out.innerHTML = '<p class="form-error">Check the IP address box first: enter a valid IPv4 address like 192.168.1.10. Then check the prefix: pick one from the dropdown, or use Custom with 24, /24, or a mask like 255.255.255.0. Octets with leading zeros like 010 are rejected, write 10 instead.</p>';
+        return;
+      }
       out.innerHTML = rows([
         ["IP address", r.ip + " /" + r.cidr + (r.isPrivate ? " (private range)" : "")],
         ["Network address", r.network], ["Broadcast address", r.broadcast],
@@ -3312,9 +3322,14 @@
         ["Subnet mask", r.netmask], ["Wildcard mask", r.wildcard],
         ["IP in binary", r.ipBinary], ["Mask in binary", r.maskBinary],
         ["Network in binary", r.networkBinary]
-      ]);
+      ]) + '<p style="margin-top:14px">Copy network' + copyBtn(r.network, "network address") +
+        " broadcast" + copyBtn(r.broadcast, "broadcast address") +
+        " host range" + copyBtn(r.firstHost + " to " + r.lastHost, "usable host range") + "</p>";
     };
     $("subnetForm").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    ["subnetIp", "subnetPrefix", "subnetCidr"].forEach(function (id) {
+      $(id).addEventListener("input", run); $(id).addEventListener("change", run);
+    });
     run();
   }
 
@@ -3402,9 +3417,9 @@
       $("pwOut").value = pwCurrent[0];
       $("pwList").innerHTML = pwCurrent.map(function (pw, i) {
         return '<div class="search-row" style="margin-top:8px">' +
-          '<input type="text" readonly autocomplete="off" aria-label="Generated password ' + (i + 1) +
-          '" id="pwItem' + i + '" value="' + esc(pw) + '">' +
-          '<button class="btn btn-ghost-dark" type="button" data-pw-copy="' + i + '">Copy</button></div>';
+          '<textarea rows="2" readonly autocomplete="off" autocapitalize="none" autocorrect="off" aria-label="Generated password ' + (i + 1) +
+          '" id="pwItem' + i + '">' + esc(pw) + '</textarea>' +
+          '<button class="btn btn-ghost-dark" type="button" data-pw-copy="' + i + '" aria-label="Copy generated password ' + (i + 1) + '">Copy</button></div>';
       }).join("");
       $("pwList").querySelectorAll("[data-pw-copy]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -3479,19 +3494,31 @@
     });
     $("pwCount").addEventListener("blur", function () { clampField("pwCount", 1, 50, 1); });
     $("pwWords").addEventListener("blur", function () { clampField("pwWords", 3, 12, 6); });
-    ["pw-lower", "pw-upper", "pw-digits", "pw-symbols", "pwRequireEach"].forEach(function (id) {
-      $(id).addEventListener("change", updatePoolPreview);
+    var pwStale = function () {
+      updatePoolPreview();
+      if (pwCurrent.length) {
+        $("pwMeta").textContent = "Options changed. Press Generate new password to make a fresh password with these settings. The password above still uses the old settings.";
+      }
+    };
+    ["pw-lower", "pw-upper", "pw-digits", "pw-symbols", "pwRequireEach",
+     "pwCapitalize", "pwAddNumber"].forEach(function (id) {
+      if ($(id)) $(id).addEventListener("change", pwStale);
     });
-    ["pwExclude", "pwCustom"].forEach(function (id) {
-      $(id).addEventListener("input", updatePoolPreview);
+    ["pwExclude", "pwCustom", "pwLength", "pwWords", "pwCount", "pwSeparator"].forEach(function (id) {
+      if ($(id)) $(id).addEventListener("input", pwStale);
+      if ($(id)) $(id).addEventListener("change", pwStale);
     });
     $("pwForm").addEventListener("submit", function (e) { e.preventDefault(); generate(); });
     $("pwRegenerate").addEventListener("click", generate);
     $("pwCopyAll").addEventListener("click", function () {
+      if (!pwCurrent.length) { $("pwMeta").textContent = "Generate a password first, then copy."; return; }
       copyText(pwCurrent.join("\n"), $("pwCopyAll"), $("pwOut"));
     });
     $("pwDownload").addEventListener("click", function () {
-      if (!pwCurrent.length) return;
+      if (!pwCurrent.length) {
+        $("pwMeta").textContent = "Generate a password first, then download.";
+        return;
+      }
       var blob = new Blob([pwCurrent.join("\n") + "\n"], { type: "text/plain" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -3512,14 +3539,40 @@
   }
 
   if (kind === "powershell") {
+    var PS_EXAMPLES = {
+      service: ["Spooler", "wuauserv", "BITS"], restart: ["Spooler", "wuauserv"],
+      ping: ["8.8.8.8", "server01"], eventlog: ["System", "Application", "Security"],
+      largefiles: ["C:\\Users", "C:\\Windows\\Temp"], disk: ["C", "D"],
+      process: ["chrome", "Outlook"], uptime: ["server01"]
+    };
+    var psPortValue = function () {
+      return $("psPortSelect").value === "custom" ? $("psPortCustom").value : $("psPortSelect").value;
+    };
     var buildPs = function () {
-      var task = PS_TASKS[$("psTask").value];
+      var taskName = $("psTask").value;
+      var task = PS_TASKS[taskName];
+      var isPort = taskName === "port";
+      $("psValueWrap").hidden = isPort;
+      $("psPortWrap").hidden = !isPort;
+      $("psCustomPortWrap").hidden = $("psPortSelect").value !== "custom";
       $("psLabel").textContent = task.label;
       $("psValue").placeholder = task.placeholder ? "For example " + task.placeholder : "Leave blank for this PC";
-      var result = buildPowerShellCommand($("psTask").value, $("psValue").value);
+      var chips = $("psExamples");
+      chips.innerHTML = (PS_EXAMPLES[taskName] || []).map(function (ex) {
+        return '<button type="button" class="chip" data-ps-example="' + esc(ex) + '">' + esc(ex) + "</button>";
+      }).join("");
+      chips.querySelectorAll("[data-ps-example]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          $("psValue").value = btn.getAttribute("data-ps-example");
+          buildPs();
+        });
+      });
+      var result = isPort
+        ? buildPowerShellCommand(taskName, $("psHost").value, psPortValue())
+        : buildPowerShellCommand(taskName, $("psValue").value);
       var out = $("psOut"), msg = $("psMsg"), copyBtnEl = $("psCopy");
       if (result.error) {
-        out.textContent = "";
+        out.textContent = "Your command will appear here once the boxes above are filled in.";
         msg.textContent = result.error;
         msg.className = "form-error";
         if (copyBtnEl) copyBtnEl.disabled = true;
@@ -3530,8 +3583,11 @@
         if (copyBtnEl) copyBtnEl.disabled = false;
       }
     };
-    $("psTask").addEventListener("change", function () { $("psValue").value = ""; buildPs(); });
-    $("psValue").addEventListener("input", buildPs);
+    $("psTask").addEventListener("change", buildPs);
+    ["psValue", "psHost", "psPortSelect", "psPortCustom"].forEach(function (id) {
+      $(id).addEventListener("input", buildPs);
+      $(id).addEventListener("change", buildPs);
+    });
     buildPs();
   }
 
@@ -3551,7 +3607,7 @@
       var desc = cronDescribe(expr);
       if (!desc) {
         if (cronCopyBtn) cronCopyBtn.disabled = true;
-        out.innerHTML = '<p class="form-error">That expression is not valid. Each field takes whole numbers in range, a range like 1-5, a list like 1,3,5 with no empty items, a step like */15 or 5/15, or * for every. Decimals, negatives and out of range numbers are not allowed.</p>';
+        out.innerHTML = '<p class="form-error">One of the five boxes above is not valid. Check each labelled box. That expression is not valid. Each field takes whole numbers in range, a range like 1-5, a list like 1,3,5 with no empty items, a step like */15 or 5/15, or * for every. Decimals, negatives and out of range numbers are not allowed.</p>';
         return;
       }
       if (cronCopyBtn) cronCopyBtn.disabled = false;
@@ -3582,6 +3638,16 @@
       out.innerHTML = html;
     };
     fields.forEach(function (id) { $(id).addEventListener("input", runCron); });
+    var cronPaste = $("cronPaste");
+    if (cronPaste) cronPaste.addEventListener("input", function () {
+      var parts = cronPaste.value.trim().split(/\s+/);
+      if (parts.length === 5) {
+        fields.forEach(function (id, i) { $(id).value = parts[i]; });
+        runCron();
+      } else if (cronPaste.value.trim()) {
+        $("cronOut").innerHTML = '<p class="form-error">Paste box: a cron expression has 5 parts, like 0 9 * * 1-5 (minute, hour, day of month, month, day of week).</p>';
+      }
+    });
     document.querySelectorAll("[data-cron-preset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var parts = btn.getAttribute("data-cron-preset").split(" ");
@@ -3599,9 +3665,11 @@
       var r = chmodCalc(bits);
       $("chmodOctal").textContent = r.octal;
       $("chmodSymbolic").textContent = r.symbolic;
-      $("chmodCmd").textContent = "chmod " + r.octal + " filename";
+      var fname = ($("chmodFile") && $("chmodFile").value.trim()) || "filename";
+      $("chmodCmd").textContent = "chmod " + r.octal + " " + fname;
     };
     boxes.forEach(function (b) { b.addEventListener("change", runChmod); });
+    if ($("chmodFile")) $("chmodFile").addEventListener("input", runChmod);
     document.querySelectorAll("[data-chmod-preset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var oct = btn.getAttribute("data-chmod-preset");
@@ -3631,7 +3699,8 @@
         return;
       }
       var data = result.data;
-      out.value = mode === "minify" ? JSON.stringify(data) : JSON.stringify(data, null, 2);
+      var ind = $("jsonIndent") ? $("jsonIndent").value : "2";
+      out.value = mode === "minify" ? JSON.stringify(data) : JSON.stringify(data, null, ind === "tab" ? "\t" : Number(ind));
       var warnings = result.warnings || [];
       msg.textContent = "Valid JSON. Top level is " + jsonTypeLabel(data) + "." +
         (warnings.length ? " Warning: " + warnings.join(" ") : "");
@@ -3639,10 +3708,21 @@
     };
     $("jsonFormat").addEventListener("click", function () { process("format"); });
     $("jsonMinify").addEventListener("click", function () { process("minify"); });
+    if ($("jsonClear")) $("jsonClear").addEventListener("click", function () {
+      $("jsonIn").value = ""; $("jsonOut").value = ""; $("jsonMsg").textContent = "Cleared. Paste JSON or load the sample.";
+      $("jsonMsg").className = "muted"; $("jsonIn").focus();
+    });
+    var jsonTimer = null;
+    $("jsonIn").addEventListener("input", function () {
+      clearTimeout(jsonTimer);
+      jsonTimer = setTimeout(function () { if ($("jsonIn").value.trim()) process("format"); }, 400);
+    });
+    if ($("jsonIndent")) $("jsonIndent").addEventListener("change", function () { process("format"); });
     $("jsonSample").addEventListener("click", function () {
       $("jsonIn").value = '{"name":"NoteDesk","tools":["subnet","cron"],"free":true}';
       process("format");
     });
+    process("format");
   }
 
   if (kind === "dns") {
@@ -3665,10 +3745,12 @@
       var name = checked.name;
       out.innerHTML = '<p class="muted">Looking up ' + esc(type) + " records for " + esc(name) +
         " via Cloudflare DNS over HTTPS...</p>";
+      var dnsBtn = $("dnsSubmit"); if (dnsBtn) { dnsBtn.disabled = true; dnsBtn.textContent = "Looking up..."; }
       fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + type,
         { headers: { accept: "application/dns-json" } })
         .then(function (r) { if (!r.ok) throw new Error("resolver returned " + r.status); return r.json(); })
         .then(function (data) {
+          var b1 = $("dnsSubmit"); if (b1) { b1.disabled = false; b1.textContent = "Look up"; }
           if (seq !== dnsSeq) return; // a newer submission wins
           var answers = (data.Answer || []).filter(function (a) { return a.data !== undefined; });
           if (!answers.length) {
@@ -3677,14 +3759,15 @@
               esc(info.message) + "</p>";
             return;
           }
-          out.innerHTML = '<div class="table-scroll"><table class="result-table"><thead><tr><th>Name</th><th>TTL</th><th>Value</th></tr></thead><tbody>' +
+          out.innerHTML = '<h2 class="result-head">Result</h2><div class="table-scroll"><table class="result-table"><thead><tr><th scope="col">Name</th><th scope="col">TTL</th><th scope="col">Value</th><th scope="col">Copy</th></tr></thead><tbody>' +
             answers.map(function (a) {
               var value = type === "TXT" ? stripTxtQuotes(a.data) : a.data;
-              return "<tr><td>" + esc(a.name) + "</td><td>" + esc(a.TTL) + "s</td><td>" + esc(value) + "</td></tr>";
+              return "<tr><td>" + esc(a.name) + "</td><td>" + esc(a.TTL) + "s</td><td>" + esc(value) + "</td><td>" + copyBtn(value, type + " record value") + "</td></tr>";
             }).join("") + "</tbody></table></div>" +
             (checked.hadTrailingDot ? '<p class="muted">The trailing dot was accepted and removed for the lookup. It means the name is fully qualified.</p>' : "");
         })
         .catch(function (err) {
+          var b2 = $("dnsSubmit"); if (b2) { b2.disabled = false; b2.textContent = "Look up"; }
           if (seq !== dnsSeq) return;
           out.innerHTML = '<p class="form-error">Lookup failed (' + esc(err.message) +
             "). Check your connection and try again. You can also run nslookup -type=" + esc(type) + " " + esc(name) + " in a terminal.</p>";
@@ -3697,22 +3780,31 @@
     var rowsEls = Array.prototype.slice.call(document.querySelectorAll("[data-port-row]"));
     var count = $("portCount");
     var filter = function () {
-      var q = input.value;
+      var q = input.value.trim();
       var shown = 0;
       rowsEls.forEach(function (row) {
-        var hit = searchMatches(q, row.textContent);
+        var hit;
+        if (/^\d+$/.test(q)) {
+          var first = row.querySelector("td");
+          hit = first && first.textContent.trim() === q;
+        } else hit = searchMatches(q, row.textContent);
         row.style.display = hit ? "" : "none";
         if (hit) shown++;
       });
-      count.textContent = shown + " of " + rowsEls.length + " ports shown";
+      count.textContent = shown + " of " + rowsEls.length + " ports shown" +
+        (shown === 0 ? ". No ports match that search. Try a port number like 443, or a word like mail, DNS or SQL, or clear the search box." : "");
     };
     input.addEventListener("input", filter);
+    document.querySelectorAll("[data-search-chip]").forEach(function (btn) {
+      btn.addEventListener("click", function () { input.value = btn.getAttribute("data-search-chip"); filter(); input.focus(); });
+    });
     filter();
   }
 
   if (kind === "raid") {
     var runRaid = function () {
-      var r = raidCalc($("raidLevel").value, $("raidDisks").value, $("raidSize").value);
+      var raidSizeGb = Number($("raidSize").value) * ($("raidUnit") && $("raidUnit").value === "TB" ? 1000 : 1);
+      var r = raidCalc($("raidLevel").value, $("raidDisks").value, raidSizeGb);
       var out = $("raidOut");
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
       function tb(gb) { return gb >= 1000 ? " (" + (gb / 1000).toFixed(2) + " TB)" : ""; }
@@ -3721,9 +3813,10 @@
         ["Raw capacity", fmt(r.rawGB) + " GB" + tb(r.rawGB)],
         ["Storage efficiency", r.efficiency + "%"],
         ["Disks that can fail", String(r.faultTolerance)]
-      ]) + '<p class="' + (r.warning ? "form-error" : "") + '">' + esc(r.note) + "</p>";
+      ]) + '<p class="' + (r.warning ? "form-warn" : "") + '">' + esc(r.note) + "</p>" +
+        '<p>Copy result' + copyBtn("Usable " + fmt(r.usableGB) + " GB, raw " + fmt(r.rawGB) + " GB, efficiency " + r.efficiency + " percent", "RAID result") + "</p>";
     };
-    ["raidLevel", "raidDisks", "raidSize"].forEach(function (id) { $(id).addEventListener("input", runRaid); });
+    ["raidLevel", "raidDisks", "raidSize", "raidUnit"].forEach(function (id) { $(id).addEventListener("input", runRaid); });
     runRaid();
   }
 
@@ -3732,7 +3825,7 @@
       var r = transferCalc(Number($("bwSize").value), $("bwSizeUnit").value,
         Number($("bwSpeed").value), $("bwSpeedUnit").value);
       var out = $("bwOut");
-      if (!r) { out.innerHTML = '<p class="form-error">Enter a realistic file size and a speed above zero. Extremely large values are rejected instead of showing a nonsense time.</p>'; return; }
+      if (!r) { out.innerHTML = '<p class="form-error">Check the File size and Speed boxes: enter a realistic file size and a speed above zero. Extremely large values are rejected instead of showing a nonsense time.</p>'; return; }
       out.innerHTML = rows([
         ["Estimated time", r.human],
         ["In seconds", fmt(Math.round(r.seconds))],
@@ -3740,6 +3833,14 @@
       ]);
     };
     ["bwSize", "bwSizeUnit", "bwSpeed", "bwSpeedUnit"].forEach(function (id) { $(id).addEventListener("input", runBw); });
+    document.querySelectorAll("[data-bw-speed]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var v = Number(btn.getAttribute("data-bw-speed"));
+        if (v >= 1000) { $("bwSpeed").value = v / 1000; $("bwSpeedUnit").value = "Gbps"; }
+        else { $("bwSpeed").value = v; $("bwSpeedUnit").value = "Mbps"; }
+        runBw();
+      });
+    });
     runBw();
   }
 
@@ -3755,12 +3856,22 @@
       }
       var count = check.value;
       var list = [];
-      for (var i = 0; i < count; i++) list.push(uuidV4());
+      var fmtMode = $("uuidFormat") ? $("uuidFormat").value : "standard";
+      for (var i = 0; i < count; i++) {
+        var u = uuidV4();
+        if (fmtMode === "upper") u = u.toUpperCase();
+        else if (fmtMode === "nohyphen") u = u.replace(/-/g, "");
+        else if (fmtMode === "braces") u = "{" + u + "}";
+        list.push(u);
+      }
       $("uuidOut").value = list.join("\n");
       msg.textContent = count + (count === 1 ? " UUID" : " UUIDs") + " generated.";
       msg.className = "form-success";
     };
     $("uuidForm").addEventListener("submit", function (e) { e.preventDefault(); runUuid(); });
+    ["uuidCount", "uuidFormat"].forEach(function (id) {
+      if ($(id)) { $(id).addEventListener("input", runUuid); $(id).addEventListener("change", runUuid); }
+    });
     runUuid();
   }
 
@@ -3778,6 +3889,7 @@
       $("encInputLabel").textContent = mode === "base64"
         ? "Text or Base64 to convert" : "Text or URL encoded value to convert";
       $("encMsg").textContent = "";
+      tabs.forEach(function (tab, i) { tab.tabIndex = tab.getAttribute("data-encoding-tab") === mode ? 0 : -1; });
     };
     tabs.forEach(function (tab, i) {
       tab.addEventListener("click", function () { setMode(tab.getAttribute("data-encoding-tab")); });
@@ -3817,9 +3929,21 @@
         msg.className = "form-error";
       }
     };
+    if ($("encSwap")) $("encSwap").addEventListener("click", function () {
+      if ($("encOutput").value) { $("encInput").value = $("encOutput").value; runEncoding("decode"); }
+    });
+    if ($("encClear")) $("encClear").addEventListener("click", function () {
+      $("encInput").value = ""; $("encOutput").value = ""; $("encMsg").textContent = "Cleared."; $("encMsg").className = "muted"; $("encInput").focus();
+    });
+    var encTimer = null;
+    $("encInput").addEventListener("input", function () {
+      clearTimeout(encTimer);
+      encTimer = setTimeout(function () { if ($("encInput").value.trim()) runEncoding("encode"); }, 350);
+    });
     $("encEncode").addEventListener("click", function () { runEncoding("encode"); });
     $("encDecode").addEventListener("click", function () { runEncoding("decode"); });
     setMode("base64");
+    runEncoding("encode");
   }
 
   if (kind === "timestamp") {
@@ -3827,7 +3951,7 @@
       return '<div class="table-scroll"><table class="result-table"><tbody>' + pairs.map(function (p) {
         return "<tr><th scope=\"row\">" + esc(p[0]) + "</th><td>" + esc(p[1]) +
           '</td><td><button class="btn btn-ghost-dark" type="button" data-ts-copy="' +
-          esc(p[1]) + '">Copy</button></td></tr>';
+          esc(p[1]) + '" aria-label="Copy ' + esc(p[0]) + '">Copy</button></td></tr>';
       }).join("") + "</tbody></table></div>";
     };
     var wireCopyButtons = function (container) {
@@ -3863,11 +3987,18 @@
     $("tsUnit").addEventListener("change", function () {
       if ($("tsEpoch").value.trim()) runEpoch();
     });
-    $("tsNow").addEventListener("click", function () {
+    var tsSetNow = function () {
       $("tsEpoch").value = String(Math.floor(Date.now() / 1000));
       $("tsUnit").value = "seconds";
       runEpoch();
+    };
+    $("tsNow").addEventListener("click", tsSetNow);
+    var tsTimer = null;
+    $("tsEpoch").addEventListener("input", function () {
+      clearTimeout(tsTimer);
+      tsTimer = setTimeout(function () { if ($("tsEpoch").value.trim()) runEpoch(); }, 350);
     });
+    tsSetNow();
     $("tsDateForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var out = $("tsDateOut");
@@ -3906,9 +4037,13 @@
           section.style.display = any ? "" : "none";
         });
       }
-      count.textContent = shown + " of " + rowEls.length + " " + noun + " shown";
+      count.textContent = shown + " of " + rowEls.length + " " + noun + " shown" +
+        (shown === 0 ? ". No match for that search. Try a shorter word or a number, or use Show all." : "");
     };
     input.addEventListener("input", filter);
+    document.querySelectorAll("[data-search-chip]").forEach(function (btn) {
+      btn.addEventListener("click", function () { input.value = btn.getAttribute("data-search-chip"); filter(); input.focus(); });
+    });
     filter();
   }
 
@@ -3921,7 +4056,7 @@
   }
 
   if (kind === "diff") {
-    $("diffCompare").addEventListener("click", function () {
+    var runDiff = function () {
       var r = diffLines($("diffOriginal").value, $("diffChanged").value,
         { ignoreWhitespace: $("diffIgnoreWs").checked });
       var msg = $("diffMsg"), out = $("diffOut");
@@ -3947,12 +4082,28 @@
         var shown = op.text === "" && op.type !== "same" ? "(empty line)" : op.text;
         return '<div class="' + cls + '">' + esc(sign + shown) + "</div>";
       }).join("") + "</div>";
+    };
+    $("diffCompare").addEventListener("click", runDiff);
+    if ($("diffSwap")) $("diffSwap").addEventListener("click", function () {
+      var t = $("diffOriginal").value; $("diffOriginal").value = $("diffChanged").value; $("diffChanged").value = t; runDiff();
     });
+    if ($("diffClear")) $("diffClear").addEventListener("click", function () {
+      $("diffOriginal").value = ""; $("diffChanged").value = ""; $("diffOut").innerHTML = "";
+      $("diffMsg").textContent = "Cleared. Paste the first version and the changed version."; $("diffMsg").className = "muted";
+    });
+    if ($("diffCopy")) $("diffCopy").addEventListener("click", function () {
+      copyText($("diffOut").textContent.trim(), $("diffCopy"));
+    });
+    ["diffOriginal", "diffChanged", "diffIgnoreWs"].forEach(function (id) {
+      $(id).addEventListener("input", runDiff); $(id).addEventListener("change", runDiff);
+    });
+    runDiff();
   }
 
-  function copyBtn(text) {
-    return ' <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="' +
-      esc(text) + '">Copy</button>';
+  function copyBtn(text, label) {
+    var name = label ? "Copy " + label : "Copy";
+    return ' <button class="btn btn-ghost-dark copy-btn" type="button" aria-label="' + esc(name) +
+      '" data-copy-text="' + esc(text) + '">Copy</button>';
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("[data-copy-text]") : null;
@@ -4118,6 +4269,7 @@
         return;
       }
       fromPicker.set(b); toPicker.set(a);
+      $("wcForm").requestSubmit ? $("wcForm").requestSubmit() : $("wcForm").dispatchEvent(new Event("submit", { cancelable: true }));
     });
 
     var setNow = function () {
@@ -4170,10 +4322,27 @@
         ["In " + zoneInfo(to).label, fmtIn(to) + " " + tzAbbreviation(instant, to) +
           " (" + offsetLabel(tzOffsetMinutes(instant, to)) + ")"],
         ["In UTC", instant.toISOString().replace("T", " ").replace(".000Z", " UTC")]
-      ]);
+      ]) + '<p style="margin-top:14px">Copy result' + copyBtn(sentence, "converted time") + "</p>";
     });
+    $("wcNow").addEventListener("click", function () {
+      $("wcForm").requestSubmit ? $("wcForm").requestSubmit() : $("wcForm").dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+    $("wcWhen").addEventListener("change", function () {
+      $("wcForm").requestSubmit ? $("wcForm").requestSubmit() : $("wcForm").dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+    if ($("wcForm").requestSubmit) $("wcForm").requestSubmit();
   }
   if (kind === "cert") {
+    if ($("certFile")) $("certFile").addEventListener("change", function () {
+      var file = $("certFile").files && $("certFile").files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        $("certPem").value = String(reader.result || "");
+        $("certForm").requestSubmit ? $("certForm").requestSubmit() : $("certForm").dispatchEvent(new Event("submit", { cancelable: true }));
+      };
+      reader.readAsText(file);
+    });
     $("certForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var out = $("certOut");
@@ -4219,14 +4388,13 @@
         rows([["1. Download the certificate", fetchCmd],
               ["2. Show subject, issuer and dates", datesCmd],
               ["3. Check 30 days of validity", checkCmd]]) +
-        '<p style="margin-top:14px">Copy step 1' + copyBtn(fetchCmd) + " step 2" + copyBtn(datesCmd) +
-        " step 3" + copyBtn(checkCmd) + "</p>" +
+        '<p style="margin-top:14px">Copy step 1' + copyBtn(fetchCmd, "OpenSSL step 1 command") + " step 2" + copyBtn(datesCmd, "OpenSSL step 2 command") +
+        " step 3" + copyBtn(checkCmd, "OpenSSL step 3 command") + "</p>" +
         '<p class="muted">You can also open ' + esc(host) + ".pem and paste its contents into the checker above.</p>";
     });
   }
   if (kind === "jwt") {
-    $("jwtForm").addEventListener("submit", function (e) {
-      e.preventDefault();
+    var runJwt = function () {
       var out = $("jwtOut"), r = decodeJwt($("jwtInput").value);
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
       var p = r.payload, nowSec = Math.floor(Date.now() / 1000), lines = [], notes = [];
@@ -4277,12 +4445,26 @@
         ". Decoding is not verification.</p>" +
         "<h3>Header</h3><pre class=\"code-block\">" + esc(JSON.stringify(r.header, null, 2)) + "</pre>" +
         "<h3>Payload</h3><pre class=\"code-block\">" + esc(JSON.stringify(p, null, 2)) + "</pre>" +
-        (lines.length ? rows(lines) : "");
+        (lines.length ? rows(lines) : "") +
+        '<p style="margin-top:14px">Copy header' + copyBtn(JSON.stringify(r.header, null, 2), "JWT header") +
+        " payload" + copyBtn(JSON.stringify(p, null, 2), "JWT payload") + "</p>";
+    };
+    $("jwtForm").addEventListener("submit", function (e) { e.preventDefault(); runJwt(); });
+    var jwtTimer = null;
+    $("jwtInput").addEventListener("input", function () {
+      clearTimeout(jwtTimer);
+      jwtTimer = setTimeout(function () { if ($("jwtInput").value.trim()) runJwt(); }, 350);
+    });
+    if ($("jwtExample")) $("jwtExample").addEventListener("click", function () {
+      var b64 = function (o) { return btoa(JSON.stringify(o)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_"); };
+      var now = Math.floor(Date.now() / 1000);
+      $("jwtInput").value = b64({ alg: "HS256", typ: "JWT" }) + "." +
+        b64({ sub: "1234567890", name: "Example User", iat: now, exp: now + 3600 }) + ".example-signature-not-verified";
+      runJwt();
     });
   }
   if (kind === "hash") {
-    $("hashForm").addEventListener("submit", function (e) {
-      e.preventDefault();
+    var runHash = function () {
       var out = $("hashOut"), text = $("hashInput").value;
       if (!window.crypto || !crypto.subtle) {
         out.innerHTML = '<p class="form-error">Web Crypto is not available in this browser context. It needs a secure https page.</p>';
@@ -4303,13 +4485,19 @@
           })) + '<p style="margin-top:14px">' + algos.map(function (a, i) {
             var hex = Array.prototype.map.call(new Uint8Array(bufs[i]),
               function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-            return "Copy " + a + copyBtn(hex);
+            return "Copy " + a + copyBtn(hex, a + " hash");
           }).join(" ") + "</p>";
         })
         .catch(function () {
           out.innerHTML = '<p class="form-error">Hashing failed in this browser. Try a shorter input.</p>';
         });
+    };
+    $("hashForm").addEventListener("submit", function (e) { e.preventDefault(); runHash(); });
+    var hashTimer = null;
+    $("hashInput").addEventListener("input", function () {
+      clearTimeout(hashTimer); hashTimer = setTimeout(runHash, 300);
     });
+    runHash();
   }
 
   if (kind === "emailauth") {
@@ -4323,6 +4511,9 @@
         });
     };
     var eaSeq = 0;
+    document.querySelectorAll("[data-selector-chip]").forEach(function (btn) {
+      btn.addEventListener("click", function () { $("eaSelector").value = btn.getAttribute("data-selector-chip"); $("eaSelector").focus(); });
+    });
     $("eaForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var seq = ++eaSeq;
@@ -4345,7 +4536,7 @@
         if (seq !== eaSeq) return; // a newer submission wins
         var block = function (title, r) {
           return "<h3>" + title + " " + statusBadge(r.status) + "</h3><p>" + esc(r.detail) + "</p>" +
-            (r.record ? '<pre class="code-block">' + esc(r.record) + "</pre>" : "");
+            (r.record ? '<pre class="code-block">' + esc(r.record) + "</pre><p>Copy " + title + " record" + copyBtn(r.record, title + " record") + "</p>" : "");
         };
         var html = block("SPF", assessSpf(res[0])) + block("DMARC", assessDmarc(res[1]));
         html += selector ? block("DKIM (" + esc(selector) + ")", assessDkim(res[2]))
@@ -4359,8 +4550,7 @@
   }
 
   if (kind === "regex") {
-    $("rxForm").addEventListener("submit", function (e) {
-      e.preventDefault();
+    var runRegex = function () {
       var text = $("rxText").value, out = $("rxOut");
       var r = regexTest($("rxPattern").value, $("rxFlags").value, text);
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
@@ -4392,17 +4582,44 @@
           return ["Match " + (i + 1) + " at index " + mt.index,
             mt.match + (groups ? "   [" + groups + "]" : "")];
         })) +
-        (r.matches.length > 50 ? '<p class="muted">Showing the first 50 matches in the list. All are highlighted above.</p>' : "");
+        (r.matches.length > 50 ? '<p class="muted">Showing the first 50 matches in the list. All are highlighted above.</p>' : "") +
+        '<p style="margin-top:14px">Copy all matches' + copyBtn(r.matches.map(function (m) { return m.match; }).join("\n"), "all regex matches") + "</p>";
+    };
+    $("rxForm").addEventListener("submit", function (e) { e.preventDefault(); runRegex(); });
+    var syncRxFlags = function () {
+      var flags = "";
+      document.querySelectorAll("[data-rx-flag]").forEach(function (box) { if (box.checked) flags += box.getAttribute("data-rx-flag"); });
+      var extra = $("rxFlags").value.split("").filter(function (c) { return "dyv".indexOf(c) !== -1 && flags.indexOf(c) === -1; }).join("");
+      $("rxFlags").value = flags + extra;
+    };
+    document.querySelectorAll("[data-rx-flag]").forEach(function (box) {
+      box.addEventListener("change", function () { syncRxFlags(); runRegex(); });
     });
+    var RX_EXAMPLES = {
+      date: ["(\\d{4})-(\\d{2})-(\\d{2})", "Backup finished 2026-12-23, next run 2026-12-24."],
+      email: ["[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "Contact support@example.com or admin@notedeskapp.com for help."],
+      ip: ["\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b", "Server 10.0.0.5 talked to 192.168.1.10 and 8.8.8.8."]
+    };
+    document.querySelectorAll("[data-rx-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ex = RX_EXAMPLES[btn.getAttribute("data-rx-example")];
+        if (ex) { $("rxPattern").value = ex[0]; $("rxText").value = ex[1]; runRegex(); }
+      });
+    });
+    var rxTimer = null;
+    ["rxPattern", "rxFlags", "rxText"].forEach(function (id) {
+      $(id).addEventListener("input", function () { clearTimeout(rxTimer); rxTimer = setTimeout(runRegex, 300); });
+    });
+    runRegex();
   }
 
   if (kind === "cidr") {
-    $("cidrForm").addEventListener("submit", function (e) {
-      e.preventDefault();
+    var runCidr = function () {
       var out = $("cidrOut");
       var a = parseCidr($("cidrA").value), b = parseCidr($("cidrB").value);
       if (!a || !b) {
-        out.innerHTML = '<p class="form-error">Enter networks like 10.0.0.0/16, or a network and a plain IP like 10.0.5.42. Octets with leading zeros like 010 are rejected, because some tools read them as octal.</p>';
+        out.innerHTML = '<p class="form-error">' + (!a ? "First network box: " : "Second network box: ") +
+          'enter a network like 10.0.0.0/16, or a plain IP like 10.0.5.42 in the second box. Octets with leading zeros like 010 are rejected, because some tools read them as octal.</p>';
         return;
       }
       var describe = function (label, r) {
@@ -4423,13 +4640,16 @@
         : r.bContainsA ? "Overlap: the first network sits fully inside the second."
         : "Partial overlap. The shared range is " + r.overlapStart + " to " + r.overlapEnd + ".";
       out.innerHTML = '<p class="' + (r.overlap ? "form-error" : "form-success") + '">' + esc(verdict) + "</p>" +
-        rows([describe("First network", a), describe("Second network", b)]);
-    });
+        rows([describe("First network", a), describe("Second network", b)]) +
+        '<p style="margin-top:14px">Copy verdict' + copyBtn(verdict, "CIDR verdict") + "</p>";
+    };
+    $("cidrForm").addEventListener("submit", function (e) { e.preventDefault(); runCidr(); });
+    ["cidrA", "cidrB"].forEach(function (id) { $(id).addEventListener("input", runCidr); });
+    runCidr();
   }
 
   if (kind === "mac") {
-    $("macForm").addEventListener("submit", function (e) {
-      e.preventDefault();
+    var runMac = function () {
       var out = $("macOut"), bytes = parseMac($("macInput").value);
       if (!bytes) {
         out.innerHTML = '<p class="form-error">Enter a MAC address with 12 hex digits, in colon, hyphen, Cisco dotted or plain style.</p>';
@@ -4441,9 +4661,12 @@
         ["Cisco dotted style", f.cisco], ["Plain hex", f.plain],
         ["Type", (f.multicast ? "Multicast" : "Unicast") + ", " +
           (f.locallyAdministered ? "locally administered" : "globally administered (vendor assigned)")]
-      ]) + '<p style="margin-top:14px">Copy colon' + copyBtn(f.colon) + " hyphen" + copyBtn(f.hyphen) +
-        " Cisco" + copyBtn(f.cisco) + "</p>";
-    });
+      ]) + '<p style="margin-top:14px">Copy colon' + copyBtn(f.colon, "colon MAC address") + " hyphen" + copyBtn(f.hyphen, "hyphen MAC address") +
+        " Cisco" + copyBtn(f.cisco, "Cisco MAC address") + " plain" + copyBtn(f.plain, "plain hex MAC address") + "</p>";
+    };
+    $("macForm").addEventListener("submit", function (e) { e.preventDefault(); runMac(); });
+    $("macInput").addEventListener("input", runMac);
+    runMac();
     $("macGenForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var check = parseWholeNumber($("macCount").value, 1, 100, "MAC count");
@@ -4456,10 +4679,12 @@
       for (var i = 0; i < count; i++) {
         var rand = new Uint8Array(6);
         crypto.getRandomValues(rand);
-        list.push(formatMac(randomMacBytes(rand)).colon);
+        var fm = formatMac(randomMacBytes(rand));
+        var mode2 = $("macGenFormat") ? $("macGenFormat").value : "colon";
+        list.push(fm[mode2] || fm.colon);
       }
       $("macGenOut").innerHTML = '<pre class="code-block">' + esc(list.join("\n")) + "</pre>" +
-        '<p style="margin-top:14px">Copy all' + copyBtn(list.join("\n")) + "</p>";
+        '<p style="margin-top:14px">Copy all' + copyBtn(list.join("\n"), "all generated MAC addresses") + "</p>";
     });
   }
 
@@ -4511,6 +4736,10 @@
     var isWifi = kindName === "wifiqr";
     var prefix = isWifi ? "wifiQr" : "qr";
     var current = null;
+    var touched = false;
+    var setDownloads = function (enabled) {
+      [prefix + "Png", prefix + "Svg"].forEach(function (id) { if ($(id)) $(id).disabled = !enabled; });
+    };
     var run = function () {
       var out = $(prefix + "Out"), meta = $(prefix + "Meta");
       var text, level = $(prefix + "Level").value;
@@ -4518,13 +4747,14 @@
         var ssid = $("wifiSsid").value;
         var security = $("wifiSecurity").value;
         var password = $("wifiPassword").value;
-        if (!ssid.trim()) {
-          out.innerHTML = '<p class="form-error">Enter the WiFi network name (SSID) exactly as it appears, including capitals.</p>';
-          meta.textContent = ""; current = null; return;
-        }
-        if (security !== "open" && !password) {
-          out.innerHTML = '<p class="form-error">Enter the WiFi password, or choose Open network if there is no password.</p>';
-          meta.textContent = ""; current = null; return;
+        if (!ssid.trim() || (security !== "open" && !password)) {
+          $(prefix + "Box").innerHTML = "";
+          out.innerHTML = touched
+            ? '<p class="form-error">' + (!ssid.trim()
+              ? "Network name box: enter the WiFi network name (SSID) exactly as it appears, including capitals."
+              : "WiFi password box: enter the password, or choose Open network if there is no password.") + "</p>"
+            : '<p class="muted">Enter your WiFi password above and the QR code will appear here. The network name shown is an example, replace it with yours.</p>';
+          meta.textContent = ""; current = null; setDownloads(false); return;
         }
         text = wifiQrPayload(ssid, password, security, $("wifiHidden").checked);
       } else {
@@ -4532,18 +4762,28 @@
       }
       var qr = qrEncode(text, level);
       if (qr.error) {
+        $(prefix + "Box").innerHTML = "";
         out.innerHTML = '<p class="form-error">' + esc(qr.error) + "</p>";
-        meta.textContent = ""; current = null; return;
+        meta.textContent = ""; current = null; setDownloads(false); return;
       }
-      current = qr;
+      current = qr; setDownloads(true);
       renderQrInto(prefix + "Box", qr, $(prefix + "Fg").value, $(prefix + "Bg").value);
       out.innerHTML = "";
-      meta.textContent = "Version " + qr.version + " code, " + qr.size + " by " + qr.size +
+      var lum = function (hex) {
+        var n = parseInt(String(hex).replace("#", ""), 16);
+        if (isNaN(n)) return 0;
+        var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      };
+      var contrastWarn = Math.abs(lum($(prefix + "Fg").value) - lum($(prefix + "Bg").value)) < 0.35
+        ? " Warning: code and background colours are too similar and scanners may fail. Use a dark code on a light background." : "";
+      meta.textContent = contrastWarn + "Version " + qr.version + " code, " + qr.size + " by " + qr.size +
         " modules, error correction level " + qr.level + ", " + qr.byteLength +
         " bytes encoded. Generated on this device. Nothing was sent anywhere." +
         (isWifi ? " Anyone who scans this code can join the network, so treat the image like the password itself." : "");
     };
-    $(prefix + "Form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    $(prefix + "Form").addEventListener("submit", function (e) { e.preventDefault(); touched = true; run(); });
+    $(prefix + "Form").addEventListener("input", function () { touched = true; });
     [prefix + "Level", prefix + "Fg", prefix + "Bg"].forEach(function (id) {
       $(id).addEventListener("input", run);
       $(id).addEventListener("change", run);
@@ -4555,6 +4795,9 @@
       });
       $("wifiSecurity").addEventListener("change", function () {
         $("wifiPasswordWrap").hidden = $("wifiSecurity").value === "open";
+      });
+      if ($("wifiShowPw")) $("wifiShowPw").addEventListener("change", function () {
+        $("wifiPassword").type = $("wifiShowPw").checked ? "text" : "password";
       });
     } else {
       $("qrText").addEventListener("input", run);
@@ -4602,11 +4845,15 @@
         ["IPv6 mapped", r.ipv6Mapped],
         ["IPv6 mapped, hex form", r.ipv6MappedHex],
         ["Reverse DNS name", r.reverseDns]
-      ]) + '<p style="margin-top:14px">Copy IPv4' + copyBtn(r.ipv4) +
-        " decimal" + copyBtn(r.decimal) + " hex" + copyBtn(r.hex) + "</p>";
+      ]) + '<p style="margin-top:14px">Copy IPv4' + copyBtn(r.ipv4, "IPv4 address") +
+        " decimal" + copyBtn(r.decimal, "decimal IP value") + " hex" + copyBtn(r.hex, "hex IP value") +
+        " binary" + copyBtn(r.binary, "binary IP value") + " reverse DNS" + copyBtn(r.reverseDns, "reverse DNS name") + "</p>";
     };
     $("ipConvForm").addEventListener("submit", function (e) { e.preventDefault(); runIpConvert(); });
     $("ipConvInput").addEventListener("input", runIpConvert);
+    document.querySelectorAll("[data-ip-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () { $("ipConvInput").value = btn.getAttribute("data-ip-example"); runIpConvert(); });
+    });
     runIpConvert();
   }
 
@@ -4616,16 +4863,20 @@
       var r = ipRangeToCidrs($("ipRangeStart").value, $("ipRangeEnd").value);
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
       var list = r.blocks.map(function (b) { return b.cidr; }).join("\n");
-      out.innerHTML = "<p><strong>" + fmt(r.totalAddresses) + " addresses</strong> from " +
+      out.innerHTML = '<p style="margin-bottom:12px">Copy CIDR list' + copyBtn(list, "CIDR list") + "</p>" +
+        "<p><strong>" + fmt(r.totalAddresses) + " addresses</strong> from " +
         esc(r.start) + " to " + esc(r.end) + ", covered exactly by " + r.blocks.length +
         (r.blocks.length === 1 ? " CIDR block:" : " CIDR blocks:") + "</p>" +
         rows(r.blocks.map(function (b) {
           return [b.cidr, b.network + " to " + b.broadcast + ", " + fmt(b.addresses) + " addresses"];
-        })) + '<p style="margin-top:14px">Copy CIDR list' + copyBtn(list) + "</p>";
+        }));
     };
     $("ipRangeForm").addEventListener("submit", function (e) { e.preventDefault(); runIpRange(); });
     ["ipRangeStart", "ipRangeEnd"].forEach(function (id) {
       $(id).addEventListener("input", runIpRange);
+    });
+    if ($("ipRangeSwap")) $("ipRangeSwap").addEventListener("click", function () {
+      var t = $("ipRangeStart").value; $("ipRangeStart").value = $("ipRangeEnd").value; $("ipRangeEnd").value = t; runIpRange();
     });
     runIpRange();
   }
@@ -4637,17 +4888,23 @@
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
       var verdict = r.known
         ? '<p class="form-success">Manufacturer: ' + esc(r.vendor) + "</p>"
-        : '<p class="form-error">Manufacturer not in the built-in list for prefix ' + esc(r.oui) + ".</p>";
+        : '<p class="form-warn">Manufacturer not in the built-in list for prefix ' + esc(r.oui) + ". That can be normal for newer, virtual or locally administered addresses.</p>";
       out.innerHTML = verdict + rows([
         ["MAC address", r.mac],
         ["OUI prefix (first 3 bytes)", r.oui],
         ["Manufacturer", r.vendor || "Unknown from this list"],
         ["Address type", r.type],
         ["Prefixes in this list", fmt(r.tableSize) + " common manufacturer prefixes"]
-      ]) + (r.note ? '<p class="muted" style="margin-top:12px">' + esc(r.note) + "</p>" : "");
+      ]) + '<p style="margin-top:14px">Copy MAC' + copyBtn(r.mac, "MAC address") +
+        " OUI prefix" + copyBtn(r.oui, "OUI prefix") +
+        (r.vendor ? " manufacturer" + copyBtn(r.vendor, "manufacturer name") : "") + "</p>" +
+        (r.note ? '<p class="muted" style="margin-top:12px">' + esc(r.note) + "</p>" : "");
     };
     $("macVendorForm").addEventListener("submit", function (e) { e.preventDefault(); runMacVendor(); });
     $("macVendorInput").addEventListener("input", runMacVendor);
+    document.querySelectorAll("[data-macv-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () { $("macVendorInput").value = btn.getAttribute("data-macv-example"); runMacVendor(); });
+    });
     runMacVendor();
   }
 
@@ -4658,7 +4915,7 @@
       $("yamlInputLabel").textContent = dir === "yaml2json" ? "YAML input" : "JSON input";
       $("yamlOutputLabel").textContent = dir === "yaml2json" ? "JSON output" : "YAML output";
       document.querySelectorAll("[data-yaml-dir]").forEach(function (btn) {
-        btn.setAttribute("aria-selected", btn.getAttribute("data-yaml-dir") === dir ? "true" : "false");
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-yaml-dir") === dir ? "true" : "false");
       });
     };
     var runYaml = function () {
@@ -4678,7 +4935,16 @@
     };
     document.querySelectorAll("[data-yaml-dir]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setYamlDirection(btn.getAttribute("data-yaml-dir"));
+        var dir = btn.getAttribute("data-yaml-dir");
+        if (dir === yamlDirection) return;
+        if ($("yamlOutput").value) {
+          $("yamlInput").value = $("yamlOutput").value;
+        } else {
+          $("yamlInput").value = dir === "json2yaml"
+            ? '{\n  "server": {\n    "host": "example.com",\n    "ports": [80, 443],\n    "tls": true\n  }\n}'
+            : "server:\n  host: example.com\n  ports:\n    - 80\n    - 443\n  tls: true";
+        }
+        setYamlDirection(dir);
         runYaml();
       });
     });
@@ -4690,7 +4956,11 @@
     $("yamlForm").addEventListener("submit", function (e) { e.preventDefault(); runYaml(); });
     $("yamlInput").addEventListener("input", runYaml);
     $("yamlDownload").addEventListener("click", function () {
-      if (!$("yamlOutput").value) return;
+      if (!$("yamlOutput").value) {
+        $("yamlMsg").textContent = "Convert something first, then download the result.";
+        $("yamlMsg").className = "form-warn";
+        return;
+      }
       downloadBlob($("yamlOutput").value,
         yamlDirection === "yaml2json" ? "converted.json" : "converted.yaml",
         yamlDirection === "yaml2json" ? "application/json" : "text/yaml");
@@ -4710,7 +4980,7 @@
       });
       if (result.error) {
         out.value = ""; lastCsv = "";
-        msg.textContent = result.error;
+        msg.textContent = "JSON input box: " + String(result.error).replace(/^JSON parse error:\s*/i, "this is not valid JSON yet. Check for missing quotes, commas or brackets. Detail: ");
         msg.className = "form-error";
         return;
       }
@@ -4727,6 +4997,7 @@
     });
     $("jsonCsvDownload").addEventListener("click", function () {
       if (lastCsv) downloadBlob(lastCsv, "converted.csv", "text/csv");
+      else { $("jsonCsvMsg").textContent = "Convert valid JSON first, then download the CSV."; $("jsonCsvMsg").className = "form-warn"; }
     });
     runJsonCsv();
   }
@@ -4748,7 +5019,9 @@
         suffix: $("listSuffix").value
       });
       $("listOutput").value = result.output;
-      $("listCount").textContent = result.count + (result.count === 1 ? " item" : " items") + " in the result.";
+      $("listCount").textContent = result.count === 0
+        ? "No items yet. Paste your list in the box above, one item per line, or tap a preset."
+        : result.count + (result.count === 1 ? " item" : " items") + " in the result.";
     };
     $("listForm").addEventListener("submit", function (e) { e.preventDefault(); runList(); });
     ["listInput","listSplit","listJoin","listSort","listCase","listDedupe","listDedupeCi",
@@ -4756,8 +5029,23 @@
       $(id).addEventListener("input", runList);
       $(id).addEventListener("change", runList);
     });
+    document.querySelectorAll("[data-list-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var preset = btn.getAttribute("data-list-preset");
+        $("listSplit").value = "newline";
+        $("listQuote").checked = preset !== "comma";
+        $("listJoin").value = "comma";
+        $("listPrefix").value = "";
+        $("listSuffix").value = "";
+        if (preset === "sql") $("listCount").textContent = "SQL preset set. Your result below is ready to paste inside IN ( ).";
+        runList();
+        if (preset === "sql") $("listCount").textContent += " Paste it inside IN ( ) in your query.";
+        if (preset === "ps") $("listCount").textContent += " Paste it after @() style array syntax, for example $servers = @( result ).";
+      });
+    });
     $("listDownload").addEventListener("click", function () {
       if ($("listOutput").value) downloadBlob($("listOutput").value + "\n", "list.txt");
+      else $("listCount").textContent = "Add items to the list first, then download.";
     });
     runList();
   }
@@ -4771,14 +5059,16 @@
       if (r.isSafelink && r.safelinkOriginal) {
         html += '<p class="form-success">This is an Outlook SafeLink. The original address it points to is:</p>' +
           '<pre class="code-block">' + esc(r.safelinkOriginal) + "</pre>" +
-          '<p style="margin-top:10px">Copy original' + copyBtn(r.safelinkOriginal) + "</p>" +
+          '<p style="margin-top:10px">Copy original' + copyBtn(r.safelinkOriginal, "original URL") + "</p>" +
           '<p class="muted">Check that original host carefully before opening it. SafeLinks scanning does not make a bad site safe, it only rewrites the link.</p>';
       } else if (r.isSafelink) {
         html += '<p class="form-error">This looks like an Outlook SafeLink, but it has no url parameter to decode.</p>';
       }
       r.warnings.forEach(function (w) {
-        html += '<p class="form-error">' + esc(w) + "</p>";
+        html += '<p class="form-warn">' + esc(w) + "</p>";
       });
+      html += '<p style="margin-bottom:12px">Copy host' + copyBtn(r.host, "URL host") +
+        " full URL" + copyBtn(r.href, "full URL") + "</p>";
       html += rows([
         ["Full URL", r.href],
         ["Protocol", r.protocol],
@@ -4793,7 +5083,9 @@
       if (r.params.length) {
         html += "<h3>Query parameters</h3>" + rows(r.params.map(function (p) {
           return [p[0], p[1]];
-        }));
+        })) + '<p style="margin-top:14px">' + r.params.map(function (p) {
+          return "Copy " + esc(p[0]) + copyBtn(p[1], "value of " + p[0]);
+        }).join(" ") + "</p>";
       }
       out.innerHTML = html;
     };
@@ -4807,16 +5099,33 @@
       var out = $("uaOut");
       var r = parseUserAgent($("uaInput").value);
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
-      out.innerHTML = rows([
+      var unknownUa = /unknown/i.test(r.browser) && /unknown/i.test(r.os);
+      var summary = unknownUa
+        ? "Unknown browser and operating system. This does not look like a standard browser user agent string. Check it was copied in full."
+        : r.browser + (r.browserVersion ? " " + r.browserVersion : "") + " on " + r.os +
+          (r.osVersion ? " " + r.osVersion : "") + ", " + String(r.device).toLowerCase() +
+          (r.isBot ? ", looks like a bot" : "");
+      out.innerHTML = '<p class="' + (unknownUa ? "form-warn" : "form-success") + '">' + esc(summary) + "</p>" + rows([
         ["Browser", r.browser + (r.browserVersion ? " " + r.browserVersion : "")],
         ["Operating system", r.os + (r.osVersion ? " (" + r.osVersion + ")" : "")],
-        ["Device type", r.device],
+        ["Device type", unknownUa ? "Unknown" : r.device],
         ["Rendering engine", r.engine || "Not identified"],
         ["Looks like a bot", r.isBot ? "Yes" : "No"]
-      ]);
+      ]) + '<p style="margin-top:14px">Copy summary' + copyBtn(summary, "user agent summary") + "</p>";
     };
     $("uaForm").addEventListener("submit", function (e) { e.preventDefault(); runUa(); });
     $("uaInput").addEventListener("input", runUa);
+    var UA_EXAMPLES = {
+      android: "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+      iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1",
+      bot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+    };
+    document.querySelectorAll("[data-ua-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        $("uaInput").value = UA_EXAMPLES[btn.getAttribute("data-ua-example")] || "";
+        runUa();
+      });
+    });
     $("uaMine").addEventListener("click", function () {
       $("uaInput").value = navigator.userAgent;
       runUa();
@@ -4863,10 +5172,13 @@
         ["snake_case", c.snake], ["kebab-case", c.kebab],
         ["CONSTANT_CASE", c.constant], ["dot.case", c.dot]
       ];
-      $("textCaseOut").innerHTML = cases.map(function (entry) {
-        return '<div class="form-group"><label>' + esc(entry[0]) + copyBtn(entry[1]) +
-          '</label><input type="text" readonly value="' + esc(entry[1]) + '"></div>';
-      }).join("");
+      $("textCaseOut").innerHTML = (value.trim() ? "" : '<p class="muted">Type or paste text above and every case version will appear here.</p>') +
+        cases.map(function (entry, i) {
+          var id = "textCase" + i;
+          return '<div class="form-group"><label for="' + id + '">' + esc(entry[0]) + "</label>" +
+            '<div class="search-row"><textarea id="' + id + '" rows="2" readonly autocapitalize="none" autocorrect="off">' +
+            esc(entry[1]) + "</textarea>" + copyBtn(entry[1], entry[0] + " version") + "</div></div>";
+        }).join("");
     };
     $("textForm").addEventListener("submit", function (e) { e.preventDefault(); runText(); });
     $("textInput").addEventListener("input", runText);
@@ -4877,6 +5189,15 @@
     var runDocker = function () {
       var out = $("dockerOutput"), msg = $("dockerMsg");
       var result = dockerRunToCompose($("dockerInput").value);
+      var svcOverride = $("dockerService") ? $("dockerService").value.trim() : "";
+      if (!result.error && svcOverride) {
+        if (!/^[A-Za-z0-9_.-]+$/.test(svcOverride)) {
+          out.value = "";
+          msg.innerHTML = '<span class="form-error">Service name box: use only letters, numbers, dots, dashes and underscores, with no spaces.</span>';
+          return;
+        }
+        result.yaml = result.yaml.replace(/^ {2}[^:\n]+:/m, "  " + svcOverride + ":");
+      }
       if (result.error) {
         out.value = "";
         msg.innerHTML = '<span class="form-error">' + esc(result.error) + "</span>";
@@ -4885,15 +5206,70 @@
       out.value = result.yaml;
       msg.innerHTML = result.warnings.length
         ? result.warnings.map(function (w) {
-            return '<span class="form-error" style="display:block">' + esc(w) + "</span>";
+            return '<span class="form-warn" style="display:block">' + esc(w) + "</span>";
           }).join("")
         : '<span class="muted">Converted on this device. Save it as compose.yaml, then run docker compose up -d.</span>';
     };
     $("dockerForm").addEventListener("submit", function (e) { e.preventDefault(); runDocker(); });
     $("dockerInput").addEventListener("input", runDocker);
+    if ($("dockerService")) $("dockerService").addEventListener("input", runDocker);
+    var DOCKER_EXAMPLES = {
+      nginx: "docker run -d --name web -p 8080:80 nginx:1.27",
+      postgres: "docker run -d --name db -e POSTGRES_PASSWORD=change-me -v pgdata:/var/lib/postgresql/data -p 5432:5432 postgres:16",
+      redis: "docker run -d --name cache -p 6379:6379 redis:7"
+    };
+    document.querySelectorAll("[data-docker-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        $("dockerInput").value = DOCKER_EXAMPLES[btn.getAttribute("data-docker-example")] || "";
+        if ($("dockerService")) $("dockerService").value = "";
+        runDocker();
+      });
+    });
     $("dockerDownload").addEventListener("click", function () {
       if ($("dockerOutput").value) downloadBlob($("dockerOutput").value, "compose.yaml", "text/yaml");
+      else $("dockerMsg").innerHTML = '<span class="form-warn">Convert a docker run command first, then download compose.yaml.</span>';
     });
     runDocker();
+  }
+
+  document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
+    var txt = btn.getAttribute("data-copy-text") || "";
+    if (txt && !btn.getAttribute("aria-label")) btn.setAttribute("aria-label", "Copy " + txt);
+  });
+
+  if ($("cheatSearch")) {
+    var cheatRows = Array.prototype.slice.call(document.querySelectorAll(".tool-panel table tbody tr"));
+    var cheatHeads = Array.prototype.slice.call(document.querySelectorAll(".tool-panel h2, .tool-panel h3"));
+    var runCheatFilter = function () {
+      var q = $("cheatSearch").value.trim().toLowerCase();
+      var shown = 0;
+      cheatRows.forEach(function (row) {
+        var hit = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+        row.hidden = !hit;
+        if (hit) shown++;
+      });
+      document.querySelectorAll(".tool-panel table").forEach(function (table) {
+        var any = Array.prototype.some.call(table.querySelectorAll("tbody tr"), function (r) { return !r.hidden; });
+        table.hidden = !any;
+        var wrap = table.closest ? table.closest(".table-scroll") : null;
+        if (wrap) wrap.hidden = !any;
+      });
+      cheatHeads.forEach(function (head) {
+        var el = head.nextElementSibling, any = false;
+        while (el && !/^(H2|H3)$/.test(el.tagName)) {
+          if (el.tagName === "TABLE" && !el.hidden) any = true;
+          if (el.querySelector && el.querySelector("table:not([hidden])")) any = true;
+          el = el.nextElementSibling;
+        }
+        head.hidden = q ? !any : false;
+      });
+      if ($("cheatCount")) {
+        $("cheatCount").textContent = q
+          ? shown + " matching " + (shown === 1 ? "entry" : "entries") + (shown === 0 ? ". No match. Try a shorter word." : ".")
+          : cheatRows.length + " entries. Type above to filter.";
+      }
+    };
+    $("cheatSearch").addEventListener("input", runCheatFilter);
+    runCheatFilter();
   }
 })();

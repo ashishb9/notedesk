@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PowerShell Command Builder | NoteDesk</title>
-<meta name="description" content="Pick a common admin task, fill in one box, and copy a ready to run PowerShell command.">
+<meta name="description" content="Pick a common admin task, fill in the labelled boxes, and copy a ready to run PowerShell command.">
 <link rel="canonical" href="https://notedeskapp.com/tools/powershell-command-builder.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NoteDesk">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="PowerShell Command Builder | NoteDesk">
-<meta property="og:description" content="Pick a common admin task, fill in one box, and copy a ready to run PowerShell command.">
+<meta property="og:description" content="Pick a common admin task, fill in the labelled boxes, and copy a ready to run PowerShell command.">
 <meta property="og:url" content="https://notedeskapp.com/tools/powershell-command-builder.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
 <meta property="og:image:width" content="960">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="PowerShell Command Builder | NoteDesk">
-<meta name="twitter:description" content="Pick a common admin task, fill in one box, and copy a ready to run PowerShell command.">
+<meta name="twitter:description" content="Pick a common admin task, fill in the labelled boxes, and copy a ready to run PowerShell command.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="apple-touch-icon" href="../img/favicon.png">
@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "PowerShell Command Builder", "item": "https://notedeskapp.com/tools/powershell-command-builder.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need admin rights?", "acceptedAnswer": {"@type": "Answer", "text": "Reading services, logs and disk works without. Restarting a service normally needs PowerShell as administrator."}}, {"@type": "Question", "name": "Why does Test-NetConnection take a while?", "acceptedAnswer": {"@type": "Answer", "text": "An unresponsive host waits for a timeout. Look for TcpTestSucceeded True or False ."}}]}</script>
@@ -53,7 +53,7 @@
   <section class="page-hero"><div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
     <h1>PowerShell Command Builder</h1>
-    <p class="lede">Pick a common admin task, fill in one box, and copy a ready to run PowerShell command.</p>
+    <p class="lede">Pick a common admin task, fill in the labelled boxes, and copy a ready to run PowerShell command.</p>
   </div></section>
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
@@ -72,17 +72,39 @@
     <option value="process">Find heavy processes</option>
     <option value="uptime">Check last boot time</option>
   </select></div>
-  <div class="form-group"><label for="psValue"><span id="psLabel">Service name</span></label>
-  <input id="psValue" type="text" autocomplete="off"></div>
+  <div class="form-group" id="psValueWrap"><label for="psValue"><span id="psLabel">Service name</span></label>
+  <input id="psValue" type="text" value="Spooler" autocomplete="off" autocapitalize="none" autocorrect="off">
+  <div class="example-chips chips-dark" id="psExamples" role="group" aria-label="Examples"></div></div>
+  <div id="psPortWrap" hidden>
+    <div class="field-grid">
+      <div class="form-group"><label for="psHost">Host name or IP address</label>
+      <input id="psHost" type="text" value="server01" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="For example server01 or 10.0.0.5"></div>
+      <div class="form-group"><label for="psPortSelect">Port</label>
+      <select id="psPortSelect">
+        <option value="443" selected>443 HTTPS (secure web)</option>
+        <option value="80">80 HTTP (web)</option>
+        <option value="3389">3389 RDP (remote desktop)</option>
+        <option value="445">445 SMB (file sharing)</option>
+        <option value="53">53 DNS</option>
+        <option value="22">22 SSH</option>
+        <option value="5985">5985 WinRM (PowerShell remoting)</option>
+        <option value="25">25 SMTP (mail sending)</option>
+        <option value="custom">Custom port...</option>
+      </select></div>
+    </div>
+    <div class="form-group" id="psCustomPortWrap" hidden><label for="psPortCustom">Custom port number (1 to 65535)</label>
+    <input id="psPortCustom" type="number" min="1" max="65535" step="1" inputmode="numeric" placeholder="For example 8443"></div>
+  </div>
+  <p id="psMsg" aria-live="polite"></p>
 </form>
+<h2 class="result-head">Your command</h2>
 <div class="terminal"><div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
 <span class="terminal-title">PowerShell</span><button class="copy-btn" type="button" id="psCopy" data-copy-target="psOut">Copy</button></div>
 <pre><code id="psOut"></code></pre></div>
-<p id="psMsg" aria-live="polite"></p>
 <p class="muted">Read the command before you run it, especially restart commands. Some need an elevated PowerShell window. Values you type are quoted safely for PowerShell, and semicolons or line breaks in a host or name are rejected because they would start a second command.</p>
     </div>
     <article class="note-body">
-      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose the task, enter the service, host, folder or drive, and copy the command into PowerShell. Labelled empty boxes mean: disk space shows all drives, processes top CPU users, uptime this PC. Elsewhere placeholder is an example; enter a real value.</p></section>
+      <section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose the task, fill in the labelled boxes, and copy the command into PowerShell. For a TCP port test, type the host in its own box and pick the port from the dropdown, or choose Custom port and type a number. Leaving disk, process or computer blank means all drives, top CPU users, or this PC.</p></section>
       <section class="note-section" id="guide-powershell-for-support-tasks"><h2>Guide: PowerShell for support tasks</h2><p>PowerShell quickly answers: is a service running, which process eats CPU, what errors hit the event log, how much disk is left. This builder assembles commands without memorising parameter names.</p><p>Common mistakes:</p><ul class="plain-list"><li>Not checking which machine a command targets.</li><li>Forgetting some cmdlets need an elevated prompt.</li><li>Piping output away before reading it.</li></ul><p class="guide-callout">Example: check service state, read event errors, only then restart, keeping failure evidence.</p></section><section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Do I need admin rights?</h3><p>Reading services, logs and disk works without. Restarting a service normally needs PowerShell as administrator.</p><h3>Why does Test-NetConnection take a while?</h3><p>An unresponsive host waits for a timeout. Look for <code>TcpTestSucceeded</code> <code>True</code> or <code>False</code>.</p></section>
       <section class="note-section" id="guide-related-notes"><h2>Related notes</h2><ul class="plain-list"><li><a href="../notes/using-powershell-for-system-administration.html">Using PowerShell for System Administration</a></li><li><a href="../notes/powershell-remoting-access-denied-checklist.html">PowerShell Remoting Access Denied Checklist</a></li><li><a href="../notes/windows-service-stuck-in-stopping-state.html">Windows Service Stuck in Stopping State</a></li></ul></section>
     </article>
@@ -110,7 +132,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

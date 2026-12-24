@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Printer queue stuck with a job that will not delete", "item": "https://notedeskapp.com/troubleshoot/printer-queue-stuck.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Printer queue stuck with a job that will not delete", "description": "A print job is stuck deleting or error and blocks everything behind it. Cancel it, clear the spool folder and restart cleanly.", "step": [{"@type": "HowToStep", "position": 1, "name": "Cancel all documents from the queue", "text": "Open the print queue, choose Printer, Cancel All Documents. Wait a full minute, as large jobs take time to clear."}, {"@type": "HowToStep", "position": 2, "name": "Fix the printer error first", "text": "Check paper, toner, cover open and jam messages on the printer display. A job often clears once the printer is ready again."}, {"@type": "HowToStep", "position": 3, "name": "Restart the printer", "text": "Turn the printer off for 30 seconds and back on. This clears its internal memory of the stuck job."}, {"@type": "HowToStep", "position": 4, "name": "Stop the spooler and clear job files", "text": "In services.msc stop Print Spooler. Delete files in C:\\Windows\\System32\\spool\\PRINTERS. Start Print Spooler again."}, {"@type": "HowToStep", "position": 5, "name": "Print a small test page", "text": "From Printer properties print a Windows test page before resending the original document. This proves the path works."}, {"@type": "HowToStep", "position": 6, "name": "Resend the document differently", "text": "If the same document sticks again, print fewer pages at a time, or save as PDF and print the PDF. Large images and unusual fonts can hang drivers."}, {"@type": "HowToStep", "position": 7, "name": "Update the driver if it repeats", "text": "Install the current driver from the printer maker. Repeated stuck jobs with different documents point to the driver."}]}</script>
@@ -129,6 +129,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script defer src="../script.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
 </body>
 </html>

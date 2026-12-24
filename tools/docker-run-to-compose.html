@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Docker Run to Compose Converter", "item": "https://notedeskapp.com/tools/docker-run-to-compose.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens to -d and --rm?", "acceptedAnswer": {"@type": "Answer", "text": "No file equivalent: use docker compose up -d and docker compose down. Both are warned about."}}, {"@type": "Question", "name": "Are named volumes declared?", "acceptedAnswer": {"@type": "Answer", "text": "Mounts copy as written; add named volumes under top level volumes."}}, {"@type": "Question", "name": "Is my command uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, conversion is local, important with passwords in commands."}}]}</script>
@@ -61,11 +61,12 @@
 
 <form id="dockerForm">
   <div class="form-group"><label for="dockerInput">docker run command</label>
-  <textarea id="dockerInput" rows="5" autocomplete="off" spellcheck="false" placeholder="docker run -d --name web -p 8080:80 nginx">docker run -d --name web -p 8080:80 -v /data:/usr/share/nginx/html:ro -e MODE=prod --restart unless-stopped nginx:1.27</textarea></div>
-  <button class="btn btn-primary" type="submit">Convert to Compose</button>
+  <textarea id="dockerInput" rows="4" autocomplete="off" spellcheck="false" placeholder="docker run -d --name web -p 8080:80 nginx" autocapitalize="none" autocorrect="off">docker run -d --name web -p 8080:80 -v /data:/usr/share/nginx/html:ro -e MODE=prod --restart unless-stopped nginx:1.27</textarea></div>
+  <div class="example-chips chips-dark" role="group" aria-label="Examples"><button type="button" class="chip" data-docker-example="nginx">nginx example</button><button type="button" class="chip" data-docker-example="postgres">Postgres example</button><button type="button" class="chip" data-docker-example="redis">Redis example</button></div>
+<div class="form-group"><label for="dockerService">Service name in compose.yaml (optional, overrides the name from the command)</label><input id="dockerService" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="Leave blank to use the name from the command"></div><button class="btn btn-primary" type="submit">Convert to Compose</button>
 </form>
 <div class="form-group tool-output"><label for="dockerOutput">compose.yaml</label>
-<textarea id="dockerOutput" rows="14" readonly></textarea></div>
+<textarea id="dockerOutput" rows="11" readonly autocapitalize="none" autocorrect="off"></textarea></div>
 <p id="dockerMsg" aria-live="polite"></p>
 <p><button class="btn btn-ghost-dark" type="button" data-copy-target="dockerOutput">Copy YAML</button>
 <button class="btn btn-primary" type="button" id="dockerDownload">Download compose.yaml</button></p>
@@ -100,7 +101,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

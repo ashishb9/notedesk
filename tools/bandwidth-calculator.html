@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Bandwidth and Transfer Time Calculator", "item": "https://notedeskapp.com/tools/bandwidth-calculator.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my download slower than the estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Overhead, Wi-Fi, a busy server and disk speed reduce it. Treat it as a best case."}}, {"@type": "Question", "name": "MB or MiB?", "acceptedAnswer": {"@type": "Answer", "text": "MB is 1,000,000 bytes; MiB is 1,048,576. Windows labels MiB-sized numbers MB."}}]}</script>
@@ -61,14 +61,21 @@
 
 <form id="bwForm" onsubmit="return false">
   <div class="cron-fields">
-    <div class="form-group"><label for="bwSize">File size</label><input id="bwSize" type="number" value="10" min="0" step="any"></div>
+    <div class="form-group"><label for="bwSize">File size</label><input id="bwSize" type="number" inputmode="decimal" value="10" min="0" step="any" autocapitalize="none" autocorrect="off"></div>
     <div class="form-group"><label for="bwSizeUnit">Size unit</label>
       <select id="bwSizeUnit"><option>KB</option><option>MB</option><option selected>GB</option><option>TB</option><option>KiB</option><option>MiB</option><option>GiB</option><option>TiB</option></select></div>
-    <div class="form-group"><label for="bwSpeed">Speed</label><input id="bwSpeed" type="number" value="100" min="0" step="any"></div>
+    <div class="form-group"><label for="bwSpeed">Speed</label><input id="bwSpeed" type="number" inputmode="decimal" value="100" min="0" step="any" autocapitalize="none" autocorrect="off"></div>
     <div class="form-group"><label for="bwSpeedUnit">Speed unit</label>
       <select id="bwSpeedUnit"><option>Kbps</option><option selected>Mbps</option><option>Gbps</option><option>KB/s</option><option>MB/s</option><option>GB/s</option></select></div>
   </div>
+  <div class="example-chips chips-dark" role="group" aria-label="Common speeds">
+    <button type="button" class="chip" data-bw-speed="25">25 Mbps</button>
+    <button type="button" class="chip" data-bw-speed="100">100 Mbps</button>
+    <button type="button" class="chip" data-bw-speed="300">300 Mbps</button>
+    <button type="button" class="chip" data-bw-speed="1000">1 Gbps</button>
+  </div>
 </form>
+<h2 class="result-head">Result</h2>
 <div id="bwOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Enter file size and speed. Plans use megabits (<code>Mbps</code>); copies use megabytes (<code>MB/s</code>). <code>100 Mbps</code> is about <code>12.5 MB/s</code> at best.</p></section>
@@ -101,7 +108,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

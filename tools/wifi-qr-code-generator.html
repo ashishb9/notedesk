@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "WiFi QR Code Generator", "item": "https://notedeskapp.com/tools/wifi-qr-code-generator.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to put my WiFi password in a QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Generated in-browser, never uploaded. Anyone seeing it can join, though: treat it like the password itself and put it where guests, not the street, can see it."}}, {"@type": "Question", "name": "Which security type should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "WPA covers WPA/WPA2/WPA3 personal, nearly all home/small-office routers. WEP: very old hardware only. Open: no password only."}}, {"@type": "Question", "name": "What if I change the WiFi password later?", "acceptedAnswer": {"@type": "Answer", "text": "Print a fresh code; the old contains the old password and stops working."}}]}</script>
@@ -61,11 +61,11 @@
 
 <form id="wifiQrForm">
   <div class="form-group"><label for="wifiSsid">Network name (SSID)</label>
-  <input id="wifiSsid" type="text" autocomplete="off" spellcheck="false" placeholder="For example HomeNet-5G" value="HomeNet-5G"></div>
+  <input id="wifiSsid" type="text" autocomplete="off" spellcheck="false" placeholder="For example HomeNet-5G" value="HomeNet-5G" autocapitalize="none" autocorrect="off"></div>
   <div class="form-group"><label for="wifiSecurity">Security type</label>
   <select id="wifiSecurity"><option value="WPA" selected>WPA, WPA2 or WPA3</option><option value="WEP">WEP (old)</option><option value="open">Open network, no password</option></select></div>
   <div class="form-group" id="wifiPasswordWrap"><label for="wifiPassword">WiFi password</label>
-  <input id="wifiPassword" type="text" autocomplete="off" spellcheck="false" placeholder="The exact password, capitals matter"></div>
+  <input id="wifiPassword" type="password" autocomplete="off" spellcheck="false" placeholder="The exact password, capitals matter" autocapitalize="none" autocorrect="off"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wifiShowPw"> Show password while typing</label><p class="muted">The network name above is an example. Replace it with your real network name and password.</p></div>
   <div class="form-group"><label><input id="wifiHidden" type="checkbox"> Hidden network (SSID not broadcast)</label></div>
   <div class="form-group"><label for="wifiQrLevel">Error correction level</label>
   <select id="wifiQrLevel"><option value="L">L, low</option><option value="M" selected>M, medium</option><option value="Q">Q, quartile</option><option value="H">H, high (best for print)</option></select></div>
@@ -74,7 +74,7 @@
   <input id="wifiQrFg" type="hidden" value="#000000"><input id="wifiQrBg" type="hidden" value="#ffffff">
   <button class="btn btn-primary" type="submit">Generate WiFi QR code</button>
 </form>
-<div id="wifiQrBox" class="tool-output" style="text-align:center;padding-top:18px"></div>
+<h2 class="result-head">Your WiFi QR code</h2><div id="wifiQrBox" class="tool-output" style="text-align:center;padding-top:18px"></div>
 <div id="wifiQrOut" class="tool-output" aria-live="polite"></div>
 <p class="muted" id="wifiQrMeta" aria-live="polite"></p>
 <p><button class="btn btn-primary" type="button" id="wifiQrPng">Download PNG</button>
@@ -111,7 +111,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

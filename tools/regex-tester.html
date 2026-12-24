@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Regex Tester", "item": "https://notedeskapp.com/tools/regex-tester.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "My pattern is valid but finds nothing. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Usually escaping: write \\d for a digit, not double-escaped. Check i flag for case; test a short known sample first."}}, {"@type": "Question", "name": "What is a capture group?", "acceptedAnswer": {"@type": "Answer", "text": "Parentheses capture separately; the match list shows each group, e.g. year, month and day from a date."}}, {"@type": "Question", "name": "Can a regex hang the page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: badly nested patterns on long text cause catastrophic backtracking. Input is limited here; simplify patterns slow on small text."}}]}</script>
@@ -61,13 +61,25 @@
 
 <form id="rxForm">
   <div class="form-group"><label for="rxPattern">Pattern</label>
-  <input id="rxPattern" type="text" autocomplete="off" spellcheck="false" placeholder="For example (\d{4})-(\d{2})-(\d{2})"></div>
+  <input id="rxPattern" type="text" value="(\d{4})-(\d{2})-(\d{2})" autocomplete="off" spellcheck="false" placeholder="For example (\d{4})-(\d{2})-(\d{2})" autocapitalize="none" autocorrect="off"></div>
   <div class="form-group"><label for="rxFlags">Flags</label>
-  <input id="rxFlags" type="text" autocomplete="off" spellcheck="false" value="g" placeholder="Any of d g i m s u v y">
+  <input id="rxFlags" type="text" autocomplete="off" spellcheck="false" value="g" placeholder="Any of d g i m s u v y" autocapitalize="none" autocorrect="off">
   <p class="muted">g finds all matches, i ignores case, m makes ^ and $ match per line, s lets . match new lines, u and v enable Unicode modes, y sticks to the last position, d reports match indices. An invalid or repeated flag is reported, never silently dropped.</p></div>
   <div class="form-group"><label for="rxText">Test text</label>
-  <textarea id="rxText" rows="6" spellcheck="false" placeholder="Paste sample text, for example log lines with dates like 2026-12-23"></textarea></div>
-  <button class="btn btn-primary" type="submit">Test pattern</button>
+  <textarea id="rxText" rows="6" spellcheck="false" placeholder="Paste sample text" autocapitalize="none" autocorrect="off">Backup finished 2026-12-23, next run 2026-12-24.</textarea></div>
+  <fieldset class="check-group"><legend>Common flags (tick instead of typing letters)</legend>
+  <label><input type="checkbox" data-rx-flag="g" checked> g, find all matches</label>
+  <label><input type="checkbox" data-rx-flag="i"> i, ignore case</label>
+  <label><input type="checkbox" data-rx-flag="m"> m, ^ and $ match per line</label>
+  <label><input type="checkbox" data-rx-flag="s"> s, dot matches new lines</label>
+  <label><input type="checkbox" data-rx-flag="u"> u, Unicode mode</label>
+</fieldset>
+<div class="example-chips chips-dark" role="group" aria-label="Example patterns">
+  <button type="button" class="chip" data-rx-example="date">Date pattern</button>
+  <button type="button" class="chip" data-rx-example="email">Email pattern</button>
+  <button type="button" class="chip" data-rx-example="ip">IP address pattern</button>
+</div>
+<button class="btn btn-primary" type="submit">Test pattern</button><h2 class="result-head">Result</h2>
 </form>
 <div id="rxOut" class="tool-output" aria-live="polite"></div>
     </div>
@@ -102,7 +114,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

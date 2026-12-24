@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Common Ports Reference", "item": "https://notedeskapp.com/tools/common-ports.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between TCP and UDP?", "acceptedAnswer": {"@type": "Answer", "text": "TCP confirms delivery and resends losses: web, mail, files. UDP does not: DNS, voice, streaming."}}, {"@type": "Question", "name": "Are these ports always used by these services?", "acceptedAnswer": {"@type": "Answer", "text": "No, they are conventions. Any program can use any free port, so verify."}}]}</script>
@@ -60,7 +60,8 @@
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
 
 <div class="form-group"><label for="portSearch">Search by port, protocol or service</label>
-<input id="portSearch" type="search" placeholder="Try 443, DNS, mail, SQL" autocomplete="off"></div>
+<input id="portSearch" type="search" placeholder="Try 443, DNS, mail, SQL" autocomplete="off" autocapitalize="none" autocorrect="off"></div>
+<div class="example-chips chips-dark" role="group" aria-label="Quick filters"><button type="button" class="chip" data-search-chip="443">443 HTTPS</button><button type="button" class="chip" data-search-chip="mail">Mail</button><button type="button" class="chip" data-search-chip="DNS">DNS</button><button type="button" class="chip" data-search-chip="3389">3389 RDP</button><button type="button" class="chip" data-search-chip="SQL">SQL</button><button type="button" class="chip" data-search-chip="">Show all</button></div>
 <p class="muted" id="portCount" aria-live="polite"></p>
 <div class="table-scroll"><table class="result-table"><thead><tr><th>Port</th><th>Protocol</th><th>Service</th></tr></thead>
 <tbody>
@@ -136,7 +137,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

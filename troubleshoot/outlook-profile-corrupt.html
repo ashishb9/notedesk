@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshoot", "item": "https://notedeskapp.com/troubleshoot.html"}, {"@type": "ListItem", "position": 3, "name": "Outlook profile corrupt or will not open", "item": "https://notedeskapp.com/troubleshoot/outlook-profile-corrupt.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Outlook profile corrupt or will not open", "description": "Recover from a corrupt Outlook profile that will not open, hangs on loading or loses settings.", "step": [{"@type": "HowToStep", "position": 1, "name": "Start Outlook in safe mode", "text": "Press Win+R, run outlook.exe /safe. If it opens, an add in is likely. Disable add ins via File > Options > Add-ins > COM Add-ins > Go."}, {"@type": "HowToStep", "position": 2, "name": "Check for hung process", "text": "Task Manager: end OUTLOOK.EXE if it is running without a window, then open Outlook once."}, {"@type": "HowToStep", "position": 3, "name": "Repair Office", "text": "Settings > Apps > Microsoft 365 > Modify > Quick Repair, then restart and test."}, {"@type": "HowToStep", "position": 4, "name": "Create a new profile", "text": "Control Panel > Mail > Show Profiles > Add. Name it clearly, set up the account, and set Always use this profile only after testing."}, {"@type": "HowToStep", "position": 5, "name": "Copy signatures and settings", "text": "Copy signature files from %AppData%\\Microsoft\\Signatures to the new profile if needed, then set default signature in File > Options > Mail > Signatures."}, {"@type": "HowToStep", "position": 6, "name": "Reconnect local data files", "text": "File > Account Settings > Data Files > Add, only for PST files you recognise. Check each opens without repair prompts."}, {"@type": "HowToStep", "position": 7, "name": "Check disk and antivirus", "text": "Ensure C: has free space and run Defender scan. Repeated OST corruption can signal disk failure."}]}</script>
@@ -129,6 +129,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script defer src="../script.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
 </body>
 </html>

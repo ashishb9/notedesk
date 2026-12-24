@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Base64 and URL Encoding Tools", "item": "https://notedeskapp.com/tools/encoding-tools.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 encryption?", "acceptedAnswer": {"@type": "Answer", "text": "No, it writes bytes with safe characters. Anyone can decode it; never treat it as secret."}}, {"@type": "Question", "name": "Why does my decoded text look garbled?", "acceptedAnswer": {"@type": "Answer", "text": "The original bytes may not be UTF-8 text. Some systems Base64-encode files or data in another character set, and this tool expects text."}}, {"@type": "Question", "name": "What happens to a plus sign when decoding a URL?", "acceptedAnswer": {"@type": "Answer", "text": "It stays plus. Forms often use + for space, but URL paths/queries can contain real plus signs. For form values, replace plus with spaces first."}}, {"@type": "Question", "name": "Why did decoding fail?", "acceptedAnswer": {"@type": "Answer", "text": "Base64: invalid characters, or length 1 over a multiple of four. Missing padding is restored; Base64url - and _ replace + and /. URL: each % needs two hex digits."}}]}</script>
@@ -65,15 +65,17 @@
 </div>
 <div id="encPanel" role="tabpanel" aria-labelledby="encTabBase64">
   <div class="form-group"><label for="encInput" id="encInputLabel">Text or Base64 to convert</label>
-  <textarea id="encInput" rows="6" spellcheck="false" placeholder="Type or paste here"></textarea></div>
+  <textarea id="encInput" rows="6" spellcheck="false" placeholder="Type or paste here" autocapitalize="none" autocorrect="off">Hello NoteDesk</textarea></div>
   <div class="tree-actions">
     <button class="btn btn-primary" type="button" id="encEncode">Encode</button>
     <button class="btn btn-ghost-dark" type="button" id="encDecode">Decode</button>
+    <button class="btn btn-ghost-dark" type="button" id="encSwap">Use result as input</button>
+    <button class="btn btn-ghost-dark" type="button" id="encClear">Clear</button>
     <button class="btn btn-ghost-dark" type="button" data-copy-target="encOutput">Copy result</button>
   </div>
   <p id="encMsg" aria-live="polite"></p>
   <div class="form-group"><label for="encOutput">Result</label>
-  <textarea id="encOutput" rows="6" readonly spellcheck="false"></textarea></div>
+  <textarea id="encOutput" rows="6" readonly spellcheck="false" autocapitalize="none" autocorrect="off"></textarea></div>
 </div>
     </div>
     <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose Base64 or URL, paste text, Encode or Decode, then copy the result below with one button. Everything runs in your browser, so values from your own logs and configs stay local. Base64 uses UTF-8, handling any language and emoji; URL encoding follows query value rules.</p></section>
@@ -106,7 +108,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

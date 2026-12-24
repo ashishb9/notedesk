@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Email Authentication Checker", "item": "https://notedeskapp.com/tools/email-authentication-checker.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do SPF, DKIM and DMARC each do?", "acceptedAnswer": {"@type": "Answer", "text": "SPF lists which servers may send mail for the domain. DKIM adds a cryptographic signature to each message. DMARC tells receivers what to do when SPF or DKIM fails, and where to send reports. You want all three."}}, {"@type": "Question", "name": "My DMARC policy is p=none. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Monitor only: failures reported, mail delivered. Move to p=quarantine, then p=reject, once real mail passes."}}, {"@type": "Question", "name": "Where do I find my DKIM selector?", "acceptedAnswer": {"@type": "Answer", "text": "In a sent email's headers: s= in DKIM-Signature. Common: google for Google Workspace, selector1/selector2 (Microsoft 365)."}}]}</script>
@@ -61,11 +61,12 @@
 
 <form id="eaForm">
   <div class="form-group"><label for="eaDomain">Domain</label>
-  <input id="eaDomain" type="text" autocomplete="off" spellcheck="false" placeholder="For example example.com"></div>
+  <input id="eaDomain" type="text" inputmode="url" autocomplete="off" spellcheck="false" value="example.com" placeholder="For example example.com" autocapitalize="none" autocorrect="off"></div>
   <div class="form-group"><label for="eaSelector">DKIM selector (optional)</label>
-  <input id="eaSelector" type="text" autocomplete="off" spellcheck="false" placeholder="For example google, selector1, default">
+  <input id="eaSelector" type="text" autocomplete="off" spellcheck="false" placeholder="For example google, selector1, default" autocapitalize="none" autocorrect="off">
   <p class="muted">The selector is in the DKIM-Signature header of a sent email, shown as s= value. Leave it blank to check SPF and DMARC only. Lookups send the domain (and selector) to Cloudflare DNS over HTTPS. Like the rest of the site, this page also loads its fonts from Google Fonts.</p></div>
-  <button class="btn btn-primary" type="submit">Check records</button>
+  <div class="example-chips chips-dark" role="group" aria-label="Quick filters"><button type="button" class="chip" data-selector-chip="google">google</button><button type="button" class="chip" data-selector-chip="selector1">selector1</button><button type="button" class="chip" data-selector-chip="default">default</button><button type="button" class="chip" data-selector-chip="">No selector</button></div>
+<button class="btn btn-primary" type="submit">Check records</button><h2 class="result-head">Result</h2>
 </form>
 <div id="eaOut" class="tool-output" aria-live="polite"></div>
     </div>
@@ -97,7 +98,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

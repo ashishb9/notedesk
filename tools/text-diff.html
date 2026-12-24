@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <style>
 .diff-lines{font-family:var(--font-mono);font-size:.9rem;line-height:1.55;border:1px solid var(--border);border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
 .diff-add{background:rgba(34,197,94,.16)}
@@ -65,13 +65,18 @@
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
 
 <div class="form-group"><label for="diffOriginal">Original text</label>
-<textarea id="diffOriginal" rows="8" spellcheck="false" placeholder="Paste the first version"></textarea></div>
+<textarea id="diffOriginal" rows="6" spellcheck="false" placeholder="Paste the first version" autocapitalize="none" autocorrect="off">Server: web01
+Status: running
+Port: 80</textarea></div>
 <div class="form-group"><label for="diffChanged">Changed text</label>
-<textarea id="diffChanged" rows="8" spellcheck="false" placeholder="Paste the second version"></textarea></div>
+<textarea id="diffChanged" rows="6" spellcheck="false" placeholder="Paste the second version" autocapitalize="none" autocorrect="off">Server: web01
+Status: stopped
+Port: 443
+Owner: infra</textarea></div>
 <fieldset class="check-group"><legend>Options</legend>
   <label><input type="checkbox" id="diffIgnoreWs"> Ignore whitespace differences</label>
 </fieldset>
-<button class="btn btn-primary" type="button" id="diffCompare">Compare</button>
+<div class="tree-actions"><button class="btn btn-primary" type="button" id="diffCompare">Compare</button><button class="btn btn-ghost-dark" type="button" id="diffSwap">Swap sides</button><button class="btn btn-ghost-dark" type="button" id="diffClear">Clear both</button><button class="btn btn-ghost-dark" type="button" id="diffCopy">Copy diff</button></div><h2 class="result-head">Result</h2>
 <p id="diffMsg" aria-live="polite"></p>
 <div id="diffOut" class="tool-output"></div>
     </div>
@@ -106,7 +111,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

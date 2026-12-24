@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Text Statistics and Case Converter", "item": "https://notedeskapp.com/tools/text-statistics-case-converter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is reading time estimated?", "acceptedAnswer": {"@type": "Answer", "text": "About 200 words/minute reading, 130 speaking aloud. Dense technical text takes longer."}}, {"@type": "Question", "name": "Are words with apostrophes counted properly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in most-used words: outer punctuation stripped, inner apostrophes kept, so do not and don't differ."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, counting and conversion run in your browser."}}]}</script>
@@ -61,10 +61,10 @@
 
 <form id="textForm">
   <div class="form-group"><label for="textInput">Your text</label>
-  <textarea id="textInput" rows="8" autocomplete="off" placeholder="Paste an email, ticket update, document or variable name">The quick brown fox jumps over the lazy dog. NoteDesk tools run in your browser.</textarea></div>
+  <textarea id="textInput" rows="6" autocomplete="off" placeholder="Paste an email, ticket update, document or variable name" autocapitalize="none" autocorrect="off">The quick brown fox jumps over the lazy dog. NoteDesk tools run in your browser.</textarea></div>
   <button class="btn btn-primary" type="submit">Analyse text</button>
 </form>
-<div id="textStatsOut" class="tool-output" aria-live="polite"></div>
+<h2 class="result-head">Statistics</h2><div id="textStatsOut" class="tool-output" aria-live="polite"></div>
 <h3>Case conversions</h3>
 <div id="textCaseOut" class="tool-output"></div>
     </div>
@@ -99,7 +99,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

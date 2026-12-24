@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Regex Cheatsheet", "item": "https://notedeskapp.com/tools/regex-cheatsheet.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my pattern match too much?", "acceptedAnswer": {"@type": "Answer", "text": "Greedy .* or .+ takes maximum possible while rest matches. Use lazy ? or restrict character class."}}, {"@type": "Question", "name": "Do all languages support lookbehind?", "acceptedAnswer": {"@type": "Answer", "text": "No. Modern JavaScript and Python do; some tools/older browsers do not. Test in target language."}}, {"@type": "Question", "name": "Should I validate email with regex?", "acceptedAnswer": {"@type": "Answer", "text": "Rough shape check only. Confirmation email is real validation; full rules defy sane patterns."}}]}</script>
@@ -58,6 +58,7 @@
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+<div class="form-group"><label for="cheatSearch">Search regex patterns</label><input id="cheatSearch" type="search" placeholder="Type to filter, for example undo, branch, email" autocomplete="off" autocapitalize="none" autocorrect="off"></div><p class="muted cheat-hint">Replace example text in a copied pattern with your own values, then test it in the regex tester.</p><p class="muted" id="cheatCount" aria-live="polite"></p>
 
 <h2>Building blocks</h2>
 <div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>.</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text=".">Copy</button></th><td>Any single character except a newline.</td></tr><tr><th scope="row"><code>\d  \D</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\d  \D">Copy</button></th><td>A digit, or anything that is not a digit.</td></tr><tr><th scope="row"><code>\w  \W</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\w  \W">Copy</button></th><td>A word character (letters, digits, underscore), or the opposite.</td></tr><tr><th scope="row"><code>\s  \S</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\s  \S">Copy</button></th><td>Whitespace, or anything that is not whitespace.</td></tr><tr><th scope="row"><code>[abc]  [^abc]</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="[abc]  [^abc]">Copy</button></th><td>One character from the set, or one character not in the set.</td></tr><tr><th scope="row"><code>[a-z]  [0-9]</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="[a-z]  [0-9]">Copy</button></th><td>A character range. Combine them: [A-Za-z0-9].</td></tr><tr><th scope="row"><code>^  $</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="^  $">Copy</button></th><td>Start and end of the string, or of a line with the multiline flag.</td></tr><tr><th scope="row"><code>\b</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="\b">Copy</button></th><td>A word boundary, between a word character and a non-word character.</td></tr></tbody></table></div>
@@ -103,7 +104,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

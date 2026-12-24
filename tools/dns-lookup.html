@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "DNS Record Checker", "item": "https://notedeskapp.com/tools/dns-lookup.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I changed a record but see the old value. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Caching: resolvers keep the old answer until its TTL expires. Lower TTL before a planned change, raise it after."}}, {"@type": "Question", "name": "What is the difference between A and CNAME?", "acceptedAnswer": {"@type": "Answer", "text": "A points directly to an IP address. CNAME points to another name, then resolves it, and cannot sit beside other records at the same name."}}]}</script>
@@ -61,14 +61,17 @@
 
 <form id="dnsForm">
   <div class="form-group"><label for="dnsName">Domain</label>
-  <input id="dnsName" type="text" value="example.com" autocomplete="off" spellcheck="false">
+  <input id="dnsName" type="text" inputmode="url" value="example.com" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">
   <p class="muted">A trailing dot and underscore names like _dmarc.example.com are accepted. The result says plainly whether the name does not exist at all (NXDOMAIN) or exists with no record of the type you picked.</p></div>
   <div class="form-group"><label for="dnsType">Record type</label>
   <select id="dnsType">
-    <option>A</option><option>AAAA</option><option>MX</option>
-    <option>TXT</option><option>CNAME</option><option>NS</option>
+    <option value="A">A (IPv4 address)</option><option value="AAAA">AAAA (IPv6 address)</option>
+    <option value="MX">MX (mail servers)</option><option value="TXT">TXT (verification, SPF, DKIM)</option>
+    <option value="CNAME">CNAME (alias)</option><option value="NS">NS (name servers)</option>
+    <option value="SOA">SOA (zone authority)</option><option value="PTR">PTR (reverse lookup)</option>
+    <option value="SRV">SRV (service location)</option><option value="CAA">CAA (certificate authority)</option>
   </select></div>
-  <button class="btn btn-primary" type="submit">Look up</button>
+  <button class="btn btn-primary" type="submit" id="dnsSubmit">Look up</button>
 </form>
 <div id="dnsOut" class="tool-output" aria-live="polite"></div>
     </div>
@@ -100,7 +103,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>

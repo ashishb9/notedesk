@@ -519,3 +519,49 @@ html[data-theme="light"] .terminal{background:#0b2422}
 .page-hero .filters .filter-btn:hover{background:rgba(255,255,255,.08)}
 .page-hero .filters .filter-btn[aria-pressed="true"]{background:var(--accent);color:#04211d;border-color:var(--accent)}
 html[data-theme="light"] .page-hero .filters .filter-btn[aria-pressed="true"]{background:#2dd4bf;color:#04211d;border-color:#2dd4bf}
+
+/* Version 16: tool usability. Results wrap, never scroll sideways. */
+.terminal:has(.terminal-bar){display:block;overflow:hidden;padding:0}
+.terminal .terminal-bar{flex-wrap:wrap}
+.terminal pre{overflow-x:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.terminal code{white-space:pre-wrap;overflow-wrap:anywhere}
+.terminal:not(:has(.terminal-bar)){flex-wrap:wrap;overflow-x:visible}
+.terminal:not(:has(.terminal-bar)) code{flex:1 1 220px;min-width:0}
+.terminal .copy-btn{flex:none;min-height:44px}
+.copy-btn{min-height:44px;padding:8px 16px}
+.tool-panel{overflow-wrap:anywhere}
+.tool-panel textarea{max-width:100%;resize:vertical}
+.tool-panel .form-warn{color:#f59e0b;font-weight:600}
+html[data-theme="light"] .tool-panel .form-warn{color:#92400e}
+.result-table th,.result-table td{overflow-wrap:anywhere}
+.result-table th{width:38%}
+.code-block{overflow-x:visible;overflow-wrap:anywhere}
+.note-body code{white-space:normal;overflow-wrap:anywhere}
+.diff-lines{font-family:var(--font-mono);font-size:.9rem;border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:520px;background:var(--bg);padding:8px 0}
+.diff-add,.diff-remove,.diff-same{padding:3px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff-add{background:rgba(34,197,94,.16)}
+.diff-remove{background:rgba(239,68,68,.16)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field-grid .form-group{margin-bottom:14px}
+.result-head{font-size:1.05rem;margin:20px 0 8px}
+.example-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.example-chips .chip{cursor:pointer;font:inherit;min-height:40px}
+.check-group label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#pwPool,#pwHistory code,.check-group code{overflow-wrap:anywhere}
+.search-row{min-width:0}
+.search-row input{min-width:0}
+#pwOut{overflow-wrap:anywhere}
+.uuid-list{overflow-wrap:anywhere}
+.table-scroll{max-width:100%}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .tool-panel{padding:20px}
+  .tool-panel input,.tool-panel select,.tool-panel textarea{font-size:16px}
+  .cron-fields{grid-template-columns:1fr 1fr}
+  .field-grid{grid-template-columns:1fr 1fr}
+  .result-table th,.result-table td{padding:9px 8px}
+  .result-table:not(.chmod-table) tr{display:block;padding:6px 0;border-bottom:1px solid var(--border)}
+  .result-table:not(.chmod-table) th,.result-table:not(.chmod-table) td{display:block;width:auto;border-bottom:0;padding:4px 8px}
+  .chmod-table td{padding:6px 4px}
+  .uuid-list{font-size:.8rem}
+}

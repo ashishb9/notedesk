@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Git Cheatsheet", "item": "https://notedeskapp.com/tools/git-cheatsheet.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between merge and rebase?", "acceptedAnswer": {"@type": "Answer", "text": "Merge joins histories with a merge commit. Rebase replays commits for a straight line. Rebase unpushed work; merge shared work."}}, {"@type": "Question", "name": "I committed to the wrong branch. Now what?", "acceptedAnswer": {"@type": "Answer", "text": "Take the hash from git log, switch branch, git cherry-pick it, then reset it off the wrong branch if unpushed."}}, {"@type": "Question", "name": "Is force push ever safe?", "acceptedAnswer": {"@type": "Answer", "text": "Only on solo branches, with --force-with-lease. Shared branches: revert."}}]}</script>
@@ -58,6 +58,7 @@
   <section class="section"><div class="wrap tool-layout">
     <div class="tool-panel">
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
+<div class="form-group"><label for="cheatSearch">Search Git commands</label><input id="cheatSearch" type="search" placeholder="Type to filter, for example undo, branch, email" autocomplete="off" autocapitalize="none" autocorrect="off"></div><p class="muted cheat-hint">Replace anything in angle brackets, like &lt;file&gt; or &lt;branch&gt;, with your own name before running a copied command.</p><p class="muted" id="cheatCount" aria-live="polite"></p>
 
 <h2>Everyday flow</h2>
 <div class="table-scroll"><table class="result-table"><tbody><tr><th scope="row"><code>git status</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git status">Copy</button></th><td>See what has changed, what is staged, and which branch you are on. Run this first, always.</td></tr><tr><th scope="row"><code>git add &lt;file&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git add &lt;file&gt;">Copy</button></th><td>Stage one file for the next commit. Use git add -p to stage parts of a file.</td></tr><tr><th scope="row"><code>git add .</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git add .">Copy</button></th><td>Stage everything changed in this folder. Check git status first so secrets and build output stay out.</td></tr><tr><th scope="row"><code>git commit -m &quot;message&quot;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git commit -m &quot;message&quot;">Copy</button></th><td>Commit staged changes. Write what changed and why, in the imperative: Fix login timeout.</td></tr><tr><th scope="row"><code>git pull</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git pull">Copy</button></th><td>Fetch and merge the latest from the remote branch.</td></tr><tr><th scope="row"><code>git push</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git push">Copy</button></th><td>Send your commits to the remote.</td></tr><tr><th scope="row"><code>git push -u origin &lt;branch&gt;</code> <button class="btn btn-ghost-dark copy-btn" type="button" data-copy-text="git push -u origin &lt;branch&gt;">Copy</button></th><td>Push a new branch and remember its upstream, so later pushes need no arguments.</td></tr></tbody></table></div>
@@ -100,7 +101,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=15"></script>
-<script defer src="../tools.js?v=15"></script>
+<script defer src="../script.js?v=16"></script>
+<script defer src="../tools.js?v=16"></script>
 </body>
 </html>
