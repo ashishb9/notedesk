@@ -1209,3 +1209,47 @@
     update();
   }
 })();
+
+/* Version 34: homepage category search filters the all tools list, typo tolerant */
+(function () {
+  var input = document.querySelector("[data-directory-search]");
+  if (!input) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-tool-card]"));
+  var count = document.querySelector("[data-directory-count]");
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    var prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function matches(card, words) {
+    var hay = ((card.getAttribute("data-search") || "") + " " + card.textContent).toLowerCase();
+    var tokens = hay.split(/[^a-z0-9]+/).filter(Boolean);
+    return words.every(function (w) {
+      if (hay.indexOf(w) !== -1) return true;
+      if (w.length < 5) return false;
+      var limit = w.length >= 8 ? 2 : 1;
+      return tokens.some(function (t) { return dist(w, t) <= limit; });
+    });
+  }
+  input.addEventListener("input", function () {
+    var q = input.value.trim().toLowerCase();
+    var words = q.split(/[^a-z0-9]+/).filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var show = !words.length || matches(card, words);
+      card.style.display = show ? "" : "none";
+      if (show) shown++;
+    });
+    document.querySelectorAll("[data-cat-group]").forEach(function (g) {
+      var any = Array.prototype.some.call(g.querySelectorAll("[data-tool-card]"), function (c) { return c.style.display !== "none"; });
+      g.style.display = any ? "" : "none";
+    });
+    if (count) count.textContent = !words.length ? "" : shown ? shown + (shown === 1 ? " tool matches" : " tools match") : "No tool matches that search. Try a shorter word, like subnet, password, cron, DNS, PDF or JSON.";
+  });
+})();
