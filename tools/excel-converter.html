@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Converter (CSV and JSON) | NoteDesk</title>
+<meta name="description" content="Convert between CSV and JSON for Excel and Sheets workflows in your browser. This build handles CSV and JSON only, not .xlsx workbooks.">
+<link rel="canonical" href="https://notedeskapp.com/tools/excel-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Excel Converter (CSV and JSON) | NoteDesk">
+<meta property="og:description" content="Convert between CSV and JSON for Excel and Sheets workflows in your browser. This build handles CSV and JSON only, not .xlsx workbooks.">
+<meta property="og:url" content="https://notedeskapp.com/tools/excel-converter.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Excel Converter (CSV and JSON) | NoteDesk">
+<meta name="twitter:description" content="Convert between CSV and JSON for Excel and Sheets workflows in your browser. This build handles CSV and JSON only, not .xlsx workbooks.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=32">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Excel Converter (CSV and JSON)", "item": "https://notedeskapp.com/tools/excel-converter.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it open my .xlsx file?", "acceptedAnswer": {"@type": "Answer", "text": "Not in this build. Export the sheet as CSV from Excel or Sheets first, then convert that CSV here."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion happens in your browser, including loaded files."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="v32-excel">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Excel Converter (CSV and JSON)</h1>
+    <p class="lede">Convert between CSV and JSON for Excel and Sheets workflows in your browser. This build handles CSV and JSON only, not .xlsx workbooks.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="v32Form">
+<p class="callout">Honest limit: this build converts CSV and JSON only. It does not read or write .xlsx workbook files. In Excel or Google Sheets, use File, then Save As or Download, and choose CSV. Convert here, then open the result in Excel and save as .xlsx there if you need a workbook. Renaming a .xlsx file to .csv does not convert it.</p><div class="form-group"><label for="xlFile">Load a CSV or JSON file (optional, stays on this device)</label>
+<input id="xlFile" type="file" accept=".csv,.json,.txt,text/csv,application/json,text/plain" data-v32-file="xlInput" data-v32-file-msg="xlMsg"></div><div class="form-group"><label for="xlMode">Conversion</label>
+<select id="xlMode"><option value="csv-json" selected>CSV to JSON</option><option value="json-csv">JSON to CSV (opens in Excel)</option><option value="csv-csv">CSV to comma CSV (fix delimiter)</option></select></div><div class="form-group"><label for="xlInput">Input</label>
+<textarea maxlength="1000000" id="xlInput" rows="8" spellcheck="false" autocapitalize="none" autocorrect="off">name,city,visits
+Asha,Hyderabad,12
+Ravi,Kochi,7</textarea></div><fieldset class="check-group"><legend>Options</legend>
+<label><input id="xlHeader" type="checkbox" checked> First CSV row is a header</label>
+<label><input id="xlInfer" type="checkbox" checked> Convert numbers and true/false in JSON output</label>
+</fieldset><div class="tree-actions"><button class="btn btn-primary" type="button" id="xlRun">Convert</button></div><p id="xlMsg" class="muted" aria-live="polite"></p><div class="form-group"><label for="xlOutput">Result</label>
+<textarea maxlength="1000000" id="xlOutput" rows="10" spellcheck="false" autocapitalize="none" autocorrect="off" readonly></textarea></div><p><button class="btn btn-ghost-dark" type="button" data-v32-copy="xlOutput">Copy result</button>
+<button class="btn btn-ghost-dark" type="button" id="xlDownload">Download result</button></p>
+</form>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-0"><h2>How to use it</h2><p>Export a sheet as CSV, convert it to JSON for an app or script, or turn a JSON array of records into CSV that Excel and Sheets open directly. The delimiter is detected, so semicolon and tab files work too.</p><p class="guide-callout">Why no .xlsx here? A patched spreadsheet library with a verifiable integrity hash is not available from the content delivery networks this site allows, and shipping an outdated parser for untrusted workbook files would be unsafe. CSV covers the data in most sheets.</p></section><section class="note-section" id="guide-1"><h2>Common questions</h2><h3>Can it open my .xlsx file?</h3><p>Not in this build. Export the sheet as CSV from Excel or Sheets first, then convert that CSV here.</p><h3>Is my data uploaded?</h3><p>No. Conversion happens in your browser, including loaded files.</p></section><section class="note-section" id="guide-2"><h2>What CSV cannot carry</h2><p>CSV holds one sheet of values. Formulas, formatting, multiple sheets, charts and merged cells do not survive a CSV round trip. Keep the original workbook when those matter, and check dates and long ID numbers after opening CSV in Excel, which likes to reinterpret them.</p></section><section class="note-section" id="guide-3"><h2>Related tools</h2><ul class="plain-list"><li><a href="csv-cleaner.html">CSV Cleaner</a></li><li><a href="csv-to-json-converter.html">CSV to JSON Converter</a></li><li><a href="json-to-csv-converter.html">JSON to CSV Converter</a></li></ul></section></article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-0">How to use it</a></li><li><a href="#guide-1">Common questions</a></li><li><a href="#guide-2">What CSV cannot carry</a></li><li><a href="#guide-3">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=32"></script>
+<script defer src="../tools.js?v=32"></script>
+<script defer src="../tools-v32.js?v=32"></script>
+</body>
+</html>

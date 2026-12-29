@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AES Encrypt and Decrypt Text | NoteDesk</title>
+<meta name="description" content="Encrypt text with AES-256-GCM and a PBKDF2 stretched password in your browser. If the password is lost, the text cannot be recovered.">
+<link rel="canonical" href="https://notedeskapp.com/tools/aes-encrypt-decrypt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="AES Encrypt and Decrypt Text | NoteDesk">
+<meta property="og:description" content="Encrypt text with AES-256-GCM and a PBKDF2 stretched password in your browser. If the password is lost, the text cannot be recovered.">
+<meta property="og:url" content="https://notedeskapp.com/tools/aes-encrypt-decrypt.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AES Encrypt and Decrypt Text | NoteDesk">
+<meta name="twitter:description" content="Encrypt text with AES-256-GCM and a PBKDF2 stretched password in your browser. If the password is lost, the text cannot be recovered.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=32">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "AES Encrypt and Decrypt Text", "item": "https://notedeskapp.com/tools/aes-encrypt-decrypt.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if I lose the password?", "acceptedAnswer": {"@type": "Answer", "text": "The text cannot be recovered. Not by this site, not by anyone. That is how strong encryption works, so store the password safely before you rely on the block."}}, {"@type": "Question", "name": "Is my text or password uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Encryption and decryption run in your browser with the WebCrypto API. The password is never stored by this page."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="v32-aes">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>AES Encrypt and Decrypt Text</h1>
+    <p class="lede">Encrypt text with AES-256-GCM and a PBKDF2 stretched password in your browser. If the password is lost, the text cannot be recovered.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="v32Form">
+<p class="callout"><strong>Read this first.</strong> If you forget the password, the encrypted text is gone for good. There is no reset and no recovery, by design. Store the password in a password manager, separately from the encrypted block. Do not send the password and the encrypted block through the same chat or email. This tool is not a password manager and not a safe way to share secrets with strangers: anyone who gets both the block and the password can read the text, and a compromised device defeats any of this.</p><div class="form-group"><label for="aesInput">Text to encrypt, or encrypted block to decrypt</label>
+<textarea maxlength="1000000" id="aesInput" rows="7" spellcheck="false" autocapitalize="none" autocorrect="off">Meeting notes that should stay private.</textarea></div><div class="field-grid"><div class="form-group"><label for="aesPassword">Password (at least 12 characters to encrypt)</label>
+<input id="aesPassword" type="password" value="" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="Use a passphrase from your password manager" ></div><div class="form-group"><label for="aesConfirm">Confirm password (encrypting only)</label>
+<input id="aesConfirm" type="password" value="" autocomplete="off" autocapitalize="none" autocorrect="off" ></div></div><fieldset class="check-group"><legend>Options</legend>
+<label><input id="aesShow" type="checkbox"> Show password while typing</label>
+</fieldset><div class="tree-actions"><button class="btn btn-primary" type="button" id="aesEncryptBtn">Encrypt</button><button class="btn btn-ghost-dark" type="button" id="aesDecryptBtn">Decrypt</button><button class="btn btn-ghost-dark" type="button" id="aesClear">Clear everything</button></div><p id="aesMsg" class="muted" aria-live="polite"></p>
+<div class="form-group"><label for="aesOutput">Result</label>
+<textarea maxlength="1000000" id="aesOutput" rows="8" spellcheck="false" autocapitalize="none" autocorrect="off" readonly></textarea></div>
+<p><button class="btn btn-ghost-dark" type="button" data-v32-copy="aesOutput">Copy result</button>
+<button class="btn btn-ghost-dark" type="button" data-v32-download="aesOutput" data-v32-filename="encrypted.txt">Download result</button></p>
+</form>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-0"><h2>How it works</h2><p>Your password is stretched with PBKDF2 using SHA-256 and 600,000 rounds, with a fresh random salt, into an AES-256-GCM key. A fresh random IV is used every time, so encrypting the same text twice gives different blocks. The result is a small JSON block holding the salt, IV and ciphertext. Keep the whole block exactly as produced.</p></section><section class="note-section" id="guide-1"><h2>Common questions</h2><h3>What if I lose the password?</h3><p>The text cannot be recovered. Not by this site, not by anyone. That is how strong encryption works, so store the password safely before you rely on the block.</p><h3>Is my text or password uploaded?</h3><p>No. Encryption and decryption run in your browser with the WebCrypto API. The password is never stored by this page.</p></section><section class="note-section" id="guide-2"><h2>Using it responsibly</h2><p>Use a long passphrase you do not reuse elsewhere, stored in a password manager. Share the password through a different channel than the block, and confirm the recipient identity before sending either. For team secrets, use a proper secret manager with access control and audit logs instead of pasted blocks. Clear this page when finished on a shared device.</p></section><section class="note-section" id="guide-3"><h2>Related tools</h2><ul class="plain-list"><li><a href="password-strength-checker.html">Password Strength Checker</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="file-checksum-generator.html">File Checksum Generator</a></li></ul></section></article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-0">How it works</a></li><li><a href="#guide-1">Common questions</a></li><li><a href="#guide-2">Using it responsibly</a></li><li><a href="#guide-3">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=32"></script>
+<script defer src="../tools.js?v=32"></script>
+<script defer src="../tools-v32.js?v=32"></script>
+</body>
+</html>
