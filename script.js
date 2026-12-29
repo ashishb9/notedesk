@@ -299,6 +299,15 @@
     "ifsc-validator": '<path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6M4 21h16"/>',
     "working-days-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15l2 2 4-4"/>',
     "time-duration-calculator": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+    "image-cropper": '<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/><path d="M9 9h6v6H9z"/>',
+    "image-rotate-flip": '<path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+    "passport-photo-maker": '<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 18c1-2 6-2 7 0"/>',
+    "color-picker-from-image": '<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',
+    "blur-image-region": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 12h18"/>',
+    "photo-collage-maker": '<rect x="3" y="3" width="8" height="10"/><rect x="13" y="3" width="8" height="6"/><rect x="13" y="11" width="8" height="10"/><rect x="3" y="15" width="8" height="6"/>',
+    "svg-to-png": '<path d="M8 4c-3 4-3 12 0 16M16 4c3 4 3 12 0 16M12 8l-2 8M12 8l2 8"/>',
+    "heic-to-jpg": '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',
+    "image-to-text-ocr": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h7"/>',
     "date-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>'
   };
   function toolSlug(href) {
@@ -384,7 +393,7 @@
       "yml": "yaml-json-converter", "excel": "json-to-csv-converter", "csv": "json-to-csv-converter",
       "safelink": "url-parser", "phishing": "url-parser",
       "oui": "mac-vendor-lookup", "vendor": "mac-vendor-lookup",
-      "cidr": "subnet-calculator", "ipv6": "ipv6-subnet-planner", "ipv6 subnet": "ipv6-subnet-planner", "json diff": "json-diff", "compare json": "json-diff", "json schema": "json-schema-validator", "schema": "json-schema-validator", "netmask": "subnet-calculator", "bmi": "bmi-calculator", "age": "age-calculator", "fd": "fd-rd-calculator", "sip": "sip-calculator", "income tax": "income-tax-calculator",
+      "cidr": "subnet-calculator", "ipv6": "ipv6-subnet-planner", "ipv6 subnet": "ipv6-subnet-planner", "json diff": "json-diff", "compare json": "json-diff", "json schema": "json-schema-validator", "schema": "json-schema-validator", "netmask": "subnet-calculator", "ocr": "image-to-text-ocr", "passport photo": "passport-photo-maker", "bmi": "bmi-calculator", "age": "age-calculator", "fd": "fd-rd-calculator", "sip": "sip-calculator", "income tax": "income-tax-calculator",
       "schedule": "cron-expression-builder", "crontab": "cron-expression-builder",
       "timezone": "world-clock", "time zone": "world-clock", "clock": "world-clock",
       "hash": "hash-generator", "sha256": "hash-generator", "sha": "hash-generator",

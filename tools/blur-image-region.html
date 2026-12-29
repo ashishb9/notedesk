@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blur Image Region | NoteDesk</title>
+<meta name="description" content="Blur or pixelate part of an image in your browser. Hide faces, number plates and account numbers. No upload.">
+<link rel="canonical" href="https://notedeskapp.com/tools/blur-image-region.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Blur Image Region | NoteDesk">
+<meta property="og:description" content="Blur or pixelate part of an image in your browser. Hide faces, number plates and account numbers. No upload.">
+<meta property="og:url" content="https://notedeskapp.com/tools/blur-image-region.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Blur Image Region | NoteDesk">
+<meta name="twitter:description" content="Blur or pixelate part of an image in your browser. Hide faces, number plates and account numbers. No upload.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=31">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Blur Image Region", "item": "https://notedeskapp.com/tools/blur-image-region.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Editing happens in your browser with canvas. NoteDesk never sees the file."}}, {"@type": "Question", "name": "Can a blurred area be unblurred?", "acceptedAnswer": {"@type": "Answer", "text": "Strong pixelation and solid boxes cannot be reversed from the downloaded file. Light blur on text is weaker, so this tool defaults to pixelate."}}, {"@type": "Question", "name": "Does the download keep location data?", "acceptedAnswer": {"@type": "Answer", "text": "No. The edited image is rebuilt from pixels, so EXIF location metadata is dropped."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="blur-image-region">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Blur Image Region</h1>
+    <p class="lede">Blur or pixelate part of an image in your browser. Hide faces, number plates and account numbers. No upload.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="v31BlurForm">
+  <div class="form-group"><label for="v31BlurFile">Choose an image</label><input type="file" id="v31BlurFile" accept="image/*"><p class="muted">Runs on this device. The image is not uploaded. Drag a rectangle over each area to hide.</p></div>
+  <div class="form-group"><label for="v31BlurMode">Hide style</label><select id="v31BlurMode"><option value="pixelate">Pixelate, strong and safe</option><option value="blur">Blur</option><option value="black">Solid black box, safest for text</option></select></div>
+  <div class="form-group"><label for="v31BlurStrength">Strength: <span id="v31BlurStrengthVal">16</span></label><input type="range" id="v31BlurStrength" min="4" max="40" value="16"><p class="muted">Higher is stronger. For account numbers and OTP screenshots, use a solid box.</p></div>
+  <canvas id="v31BlurCanvas" style="max-width:100%;height:auto;touch-action:none;cursor:crosshair" aria-label="Image preview. Drag rectangles over areas to hide."></canvas>
+  <p><button class="btn" type="button" id="v31BlurUndo">Undo last region</button> <button class="btn" type="button" id="v31BlurClear">Clear all regions</button></p>
+  <div class="form-group"><label for="v31BlurFormat">Output format</label><select id="v31BlurFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG, lossless</option><option value="image/webp">WebP</option></select></div>
+  <p><button class="btn btn-primary" type="button" id="v31BlurDl">Download edited image</button></p>
+</form>
+<div id="v31BlurOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Pick an image and drag a rectangle over each face, number plate, address or account number you want to hide. Pixelate and blur keep the picture looking natural, a solid black box is safest for text because nothing can be recovered from it. Download bakes the hiding into the pixels and drops location metadata.</p><p class="guide-callout">Example: before posting a delivery photo, pixelate the number plate and the house number, then download and share the edited copy.</p><p>Common mistakes:</p><ul><li>Using a light blur on text. Weak blur can sometimes be sharpened back, use strong pixelate or a solid box for numbers.</li><li>Hiding the main detail but leaving a reflection, shadow or second copy visible elsewhere in the frame.</li><li>Sharing the original file by mistake instead of the downloaded edited copy.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Is my image uploaded?</h3><p>No. Editing happens in your browser with canvas. NoteDesk never sees the file.</p><h3>Can a blurred area be unblurred?</h3><p>Strong pixelation and solid boxes cannot be reversed from the downloaded file. Light blur on text is weaker, so this tool defaults to pixelate.</p><h3>Does the download keep location data?</h3><p>No. The edited image is rebuilt from pixels, so EXIF location metadata is dropped.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="exif-viewer-remover.html">EXIF Viewer and Remover</a></li><li><a href="image-cropper.html">Image Cropper</a></li><li><a href="image-compressor.html">Image Compressor</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=31"></script>
+<script defer src="../tools-v31.js?v=31"></script>
+</body>
+</html>

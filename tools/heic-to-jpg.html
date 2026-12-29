@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEIC to JPG Converter | NoteDesk</title>
+<meta name="description" content="Convert iPhone HEIC photos to JPG or PNG in your browser. Files stay on your device, no upload, no sign up.">
+<link rel="canonical" href="https://notedeskapp.com/tools/heic-to-jpg.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="HEIC to JPG Converter | NoteDesk">
+<meta property="og:description" content="Convert iPhone HEIC photos to JPG or PNG in your browser. Files stay on your device, no upload, no sign up.">
+<meta property="og:url" content="https://notedeskapp.com/tools/heic-to-jpg.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HEIC to JPG Converter | NoteDesk">
+<meta name="twitter:description" content="Convert iPhone HEIC photos to JPG or PNG in your browser. Files stay on your device, no upload, no sign up.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=31">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "HEIC to JPG Converter", "item": "https://notedeskapp.com/tools/heic-to-jpg.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding runs in your browser. Only the decoder library code is downloaded, your photos stay on this device."}}, {"@type": "Question", "name": "Why does the first conversion take longer?", "acceptedAnswer": {"@type": "Answer", "text": "The browser downloads the HEIC decoder, about 1.4 MB, the first time. Later conversions in the same visit start instantly."}}, {"@type": "Question", "name": "Will quality drop?", "acceptedAnswer": {"@type": "Answer", "text": "At 90 percent JPG quality the difference is hard to see. Choose PNG if you need a lossless copy and do not mind the size."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="heic-to-jpg">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>HEIC to JPG Converter</h1>
+    <p class="lede">Convert iPhone HEIC photos to JPG or PNG in your browser. Files stay on your device, no upload, no sign up.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="v31HeicForm">
+  <div class="form-group"><label for="v31HeicFiles">Choose HEIC photos, up to 10</label><input type="file" id="v31HeicFiles" accept=".heic,.heif,image/heic,image/heif" multiple><p class="muted">Runs on this device. Photos are not uploaded. The first conversion downloads a decoder library of about 1.4 MB, then everything happens locally.</p></div>
+  <div class="form-group"><label for="v31HeicFormat">Output format</label><select id="v31HeicFormat"><option value="image/jpeg">JPG, works everywhere</option><option value="image/png">PNG, lossless, much larger</option></select></div>
+  <div class="form-group"><label for="v31HeicQuality">JPG quality: <span id="v31HeicQualityVal">90%</span></label><input type="range" id="v31HeicQuality" min="50" max="100" value="90"></div>
+  <p><button class="btn btn-primary" type="button" id="v31HeicBtn">Convert photos</button></p>
+</form>
+<div id="v31HeicOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>iPhones save photos as HEIC, which many Windows PCs, forms and websites still refuse. Pick up to 10 HEIC files and each is decoded on your device and offered as a JPG download. The decoder library downloads once from a public CDN, your photos themselves never leave the browser.</p><p class="guide-callout">Example: a 3 MB iPhone photo usually becomes a 1 to 2 MB JPG at 90 percent quality, ready for a government form upload that only accepts JPG.</p><p>Common mistakes:</p><ul><li>Choosing PNG for photos and getting files many times larger than the original.</li><li>Converting a Live Photo and expecting motion. Only the still image converts.</li><li>Renaming a .heic file to .jpg without converting. The data inside is still HEIC and will not open.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Are my photos uploaded?</h3><p>No. Decoding runs in your browser. Only the decoder library code is downloaded, your photos stay on this device.</p><h3>Why does the first conversion take longer?</h3><p>The browser downloads the HEIC decoder, about 1.4 MB, the first time. Later conversions in the same visit start instantly.</p><h3>Will quality drop?</h3><p>At 90 percent JPG quality the difference is hard to see. Choose PNG if you need a lossless copy and do not mind the size.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="image-compressor.html">Image Compressor</a></li><li><a href="image-resize-convert.html">Image Resize and Convert</a></li><li><a href="exif-viewer-remover.html">EXIF Viewer and Remover</a></li><li><a href="jpg-to-pdf.html">JPG to PDF</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=31"></script>
+<script defer src="../tools-v31.js?v=31"></script>
+</body>
+</html>

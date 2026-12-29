@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Cropper | NoteDesk</title>
+<meta name="description" content="Crop JPG, PNG and WebP images in your browser with free or fixed aspect ratios. No upload, no sign up.">
+<link rel="canonical" href="https://notedeskapp.com/tools/image-cropper.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Image Cropper | NoteDesk">
+<meta property="og:description" content="Crop JPG, PNG and WebP images in your browser with free or fixed aspect ratios. No upload, no sign up.">
+<meta property="og:url" content="https://notedeskapp.com/tools/image-cropper.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image Cropper | NoteDesk">
+<meta name="twitter:description" content="Crop JPG, PNG and WebP images in your browser with free or fixed aspect ratios. No upload, no sign up.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=31">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Image Cropper", "item": "https://notedeskapp.com/tools/image-cropper.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cropping happens in your browser with canvas. NoteDesk never sees the file."}}, {"@type": "Question", "name": "Does cropping reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "The kept area keeps its original pixels. Only the output format can change quality, JPG at high quality is close to the original."}}, {"@type": "Question", "name": "Can I crop for a passport photo?", "acceptedAnswer": {"@type": "Answer", "text": "The 35:45 ratio matches the Indian passport photo shape. For exact millimetre size and print sheets, use the Passport Photo Maker."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="image-cropper">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Image Cropper</h1>
+    <p class="lede">Crop JPG, PNG and WebP images in your browser with free or fixed aspect ratios. No upload, no sign up.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="v31CropForm">
+  <div class="form-group"><label for="v31CropFile">Choose an image</label><input type="file" id="v31CropFile" accept="image/*"><p class="muted">Runs on this device. The image is not uploaded. Drag on the preview to select the crop area.</p></div>
+  <div class="form-group"><label for="v31CropAspect">Aspect ratio</label><select id="v31CropAspect"><option value="0">Free, any shape</option><option value="1">Square 1:1, profile photos</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9, widescreen</option><option value="0.5625">9:16, reels and stories</option><option value="0.7778">35:45, Indian passport photo shape</option></select></div>
+  <div class="form-group"><label for="v31CropFormat">Output format</label><select id="v31CropFormat"><option value="image/jpeg">JPG, smallest for photos</option><option value="image/png">PNG, lossless</option><option value="image/webp">WebP</option></select></div>
+  <canvas id="v31CropCanvas" style="max-width:100%;height:auto;touch-action:none;cursor:crosshair" aria-label="Crop preview. Drag to select an area."></canvas>
+  <p><button class="btn btn-primary" type="button" id="v31CropDl">Crop and download</button> <button class="btn" type="button" id="v31CropReset">Reset selection</button></p>
+</form>
+<div id="v31CropOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Pick an image, drag a rectangle over the part you want to keep, then download. Choose an aspect ratio first if the crop must fit a fixed shape such as a square profile photo or a 9:16 reel cover. The download is cut from the original pixels, so quality stays as good as the source allows.</p><p class="guide-callout">Example: choose 1:1, drag over a face in a group photo, and download a square profile picture without stretching it.</p><p>Common mistakes:</p><ul><li>Cropping a tiny area and expecting it to stay sharp when enlarged. Fewer pixels means a softer result.</li><li>Saving a photo crop as PNG and getting a much larger file than JPG.</li><li>Forgetting that cropping removes metadata such as location, which is usually good before sharing.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Are my images uploaded?</h3><p>No. Cropping happens in your browser with canvas. NoteDesk never sees the file.</p><h3>Does cropping reduce quality?</h3><p>The kept area keeps its original pixels. Only the output format can change quality, JPG at high quality is close to the original.</p><h3>Can I crop for a passport photo?</h3><p>The 35:45 ratio matches the Indian passport photo shape. For exact millimetre size and print sheets, use the Passport Photo Maker.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="passport-photo-maker.html">Passport Photo Maker</a></li><li><a href="image-compressor.html">Image Compressor</a></li><li><a href="image-resize-convert.html">Image Resize and Convert</a></li><li><a href="image-rotate-flip.html">Image Rotate and Flip</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=31"></script>
+<script defer src="../tools-v31.js?v=31"></script>
+</body>
+</html>
