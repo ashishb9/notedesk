@@ -648,3 +648,10 @@ html[data-theme="light"] .cat-pill{border-color:#0b6b62;color:#0b6b62}
   .directory-row h3{font-size:1.05rem}
   .cat-pill{justify-self:start;margin-top:4px}
 }
+
+/* Phase 1 fixes v28: unbroken button labels, intact binary octets */
+.btn{white-space:nowrap;flex-shrink:0}
+.search-row textarea{flex:1;min-width:0}
+.binary-octets{white-space:normal}
+.binary-octets .octet{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+.result-table td.binary-cell{word-break:normal;overflow-wrap:normal}

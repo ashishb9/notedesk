@@ -3294,8 +3294,15 @@
   });
   function rows(pairs) {
     return '<div class="table-scroll"><table class="result-table"><tbody>' + pairs.map(function (p) {
-      return "<tr><th scope=\"row\">" + esc(p[0]) + "</th><td>" + esc(p[1]) + "</td></tr>";
+      var cell = p[2] ? p[1] : esc(p[1]);
+      var cls = p[2] ? ' class="binary-cell"' : "";
+      return "<tr><th scope=\"row\">" + esc(p[0]) + "</th><td" + cls + ">" + cell + "</td></tr>";
     }).join("") + "</tbody></table></div>";
+  }
+  function binaryOctets(value) {
+    return '<span class="binary-octets">' + String(value).split(".").map(function (o) {
+      return '<span class="octet">' + esc(o) + "</span>";
+    }).join(".") + "</span>";
   }
   function fmt(n) { return Number(n).toLocaleString("en-IN"); }
 
@@ -3322,9 +3329,9 @@
         ["First usable host", r.firstHost], ["Last usable host", r.lastHost],
         ["Usable hosts", fmt(r.usableHosts)], ["Total addresses", fmt(r.totalAddresses)],
         ["Subnet mask", r.netmask], ["Wildcard mask", r.wildcard],
-        ["IP in binary", r.ipBinary], ["Mask in binary", r.maskBinary],
-        ["Network in binary", r.networkBinary]
-      ]) + '<p style="margin-top:14px">Copy network' + copyBtn(r.network, "network address") +
+        ["IP in binary", binaryOctets(r.ipBinary), true], ["Mask in binary", binaryOctets(r.maskBinary), true],
+        ["Network in binary", binaryOctets(r.networkBinary), true]
+      ]) + (r.cidr === 31 ? '<p class="muted" style="margin-top:12px">On a /31 point-to-point link both addresses are usable endpoints, one for each end of the link. The broadcast row above is the second endpoint here, not a reserved broadcast address.</p>' : "") + '<p style="margin-top:14px">Copy network' + copyBtn(r.network, "network address") +
         " broadcast" + copyBtn(r.broadcast, "broadcast address") +
         " host range" + copyBtn(r.firstHost + " to " + r.lastHost, "usable host range") + "</p>";
     };
@@ -3729,10 +3736,17 @@
       var result = parseJsonLocated(input);
       if (result.error) {
         out.value = "";
+        var cleanError = String(result.error)
+          .replace(/\s+in JSON at position \d+(?:\s*\(line \d+ column \d+\))?/i, "")
+          .replace(/\s+at position \d+(?:\s*\(line \d+ column \d+\))?/i, "")
+          .replace(/\s*\(?line \d+ column \d+\)?/i, "")
+          .trim();
         var where = result.location
           ? " Near line " + result.location.line + ", column " + result.location.column + "."
           : "";
-        msg.textContent = "Invalid JSON: " + result.error + where;
+        msg.innerHTML = "Invalid JSON: " + esc(cleanError) + esc(where) +
+          " Check that spot for a trailing comma, single quotes, an unquoted key or a missing comma or bracket." +
+          ' <a href="#guide-why-json-breaks">Why JSON breaks</a> and the common errors below explain the usual causes.';
         msg.className = "form-error";
         return;
       }
