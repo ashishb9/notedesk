@@ -286,6 +286,19 @@
     "ipv6-subnet-planner": '<path d="M12 3v18M5 8c2 2 12 2 14 0M5 16c2-2 12-2 14 0"/><circle cx="12" cy="12" r="2.5"/>',
     "json-diff": '<path d="M8 4c-2 0-3 1-3 3v3c0 1-1 2-2 2 1 0 2 1 2 2v3c0 2 1 3 3 3"/><path d="M14 6h7M14 12h7M14 18h4M17 9l3 3-3 3"/>',
     "json-schema-validator": '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    "age-calculator": '<circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/>',
+    "sip-calculator": '<path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/>',
+    "fd-rd-calculator": '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18M7 15h4"/>',
+    "compound-interest-calculator": '<path d="M5 19a8 8 0 1 1 14 0"/><path d="M12 15l4-6"/>',
+    "income-tax-calculator": '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12l2 2 4-4"/>',
+    "salary-in-hand-calculator": '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/>',
+    "hra-calculator": '<path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/>',
+    "bmi-calculator": '<circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M7 11h10M9 21l3-7 3 7"/>',
+    "number-to-words": '<path d="M5 6h14M5 12h9M5 18h12"/>',
+    "gstin-validator": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6M17 14l1.5 1.5L21 13"/>',
+    "ifsc-validator": '<path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6M4 21h16"/>',
+    "working-days-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15l2 2 4-4"/>',
+    "time-duration-calculator": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
     "date-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>'
   };
   function toolSlug(href) {
@@ -314,6 +327,7 @@
     });
   }
 
+  document.addEventListener("input",function(e){if(e.target&&e.target.type==="search"){setTimeout(function(){document.querySelectorAll("[data-cat-group]").forEach(function(g){var any=[].some.call(g.querySelectorAll("[data-tool-card]"),function(c){return c.style.display!=="none"});g.style.display=any?"":"none";});},0);}});
   /* Keyboard: press / to jump to search, Esc clears it. */
   document.addEventListener("keydown", function (ev) {
     var tag = (ev.target && ev.target.tagName) || "";
@@ -370,7 +384,7 @@
       "yml": "yaml-json-converter", "excel": "json-to-csv-converter", "csv": "json-to-csv-converter",
       "safelink": "url-parser", "phishing": "url-parser",
       "oui": "mac-vendor-lookup", "vendor": "mac-vendor-lookup",
-      "cidr": "subnet-calculator", "ipv6": "ipv6-subnet-planner", "ipv6 subnet": "ipv6-subnet-planner", "json diff": "json-diff", "compare json": "json-diff", "json schema": "json-schema-validator", "schema": "json-schema-validator", "netmask": "subnet-calculator",
+      "cidr": "subnet-calculator", "ipv6": "ipv6-subnet-planner", "ipv6 subnet": "ipv6-subnet-planner", "json diff": "json-diff", "compare json": "json-diff", "json schema": "json-schema-validator", "schema": "json-schema-validator", "netmask": "subnet-calculator", "bmi": "bmi-calculator", "age": "age-calculator", "fd": "fd-rd-calculator", "sip": "sip-calculator", "income tax": "income-tax-calculator",
       "schedule": "cron-expression-builder", "crontab": "cron-expression-builder",
       "timezone": "world-clock", "time zone": "world-clock", "clock": "world-clock",
       "hash": "hash-generator", "sha256": "hash-generator", "sha": "hash-generator",

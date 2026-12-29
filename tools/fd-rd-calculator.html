@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FD and RD Calculator | NoteDesk</title>
+<meta name="description" content="Fixed deposit and recurring deposit maturity amount and interest for Indian banks, with compounding options.">
+<link rel="canonical" href="https://notedeskapp.com/tools/fd-rd-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="FD and RD Calculator | NoteDesk">
+<meta property="og:description" content="Fixed deposit and recurring deposit maturity amount and interest for Indian banks, with compounding options.">
+<meta property="og:url" content="https://notedeskapp.com/tools/fd-rd-calculator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FD and RD Calculator | NoteDesk">
+<meta name="twitter:description" content="Fixed deposit and recurring deposit maturity amount and interest for Indian banks, with compounding options.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=30">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "FD and RD Calculator", "item": "https://notedeskapp.com/tools/fd-rd-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is better, FD or RD?", "acceptedAnswer": {"@type": "Answer", "text": "An FD suits money you already have. An RD suits saving a fixed amount from monthly income. The better choice depends on your cash flow, not only the rate."}}, {"@type": "Question", "name": "Is FD interest taxable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, interest is taxed at your income tax slab. TDS may also be deducted by the bank above the applicable threshold."}}, {"@type": "Question", "name": "Why does my bank maturity figure differ slightly?", "acceptedAnswer": {"@type": "Answer", "text": "Day count, exact deposit date, rounding and the compounding method can shift the figure by a small amount. Verify with your bank."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="fd-rd">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>FD and RD Calculator</h1>
+    <p class="lede">Fixed deposit and recurring deposit maturity amount and interest for Indian banks, with compounding options.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="fdrdForm"><div class="form-group"><label for="fdrdMode">Deposit type</label><select id="fdrdMode"><option value="fd" selected>Fixed Deposit (FD), one lump sum</option><option value="rd">Recurring Deposit (RD), monthly</option></select></div><div id="fdFields"><div class="form-group"><label for="fdPrincipal">Deposit amount (₹)</label><input type="number" id="fdPrincipal" value="100000" min="1" step="any"></div><div class="form-group"><label for="fdRate">Yearly interest rate (%)</label><input type="number" id="fdRate" value="7" min="0" max="30" step="any"></div><div class="field-grid"><div class="form-group"><label for="fdTenure">Tenure</label><input type="number" id="fdTenure" value="5" min="1" step="any"></div><div class="form-group"><label for="fdTenureUnit">Tenure unit</label><select id="fdTenureUnit"><option value="years" selected>Years</option><option value="months">Months</option></select></div></div><div class="form-group"><label for="fdCompounding">Compounding</label><select id="fdCompounding"><option value="4" selected>Quarterly, most Indian banks</option><option value="1">Yearly</option><option value="2">Half yearly</option><option value="12">Monthly</option></select></div></div><div id="rdFields" hidden><div class="form-group"><label for="rdMonthly">Monthly deposit (₹)</label><input type="number" id="rdMonthly" value="5000" min="1" step="any"></div><div class="form-group"><label for="rdRate">Yearly interest rate (%)</label><input type="number" id="rdRate" value="7" min="0" max="30" step="any"></div><div class="field-grid"><div class="form-group"><label for="rdTenure">Tenure</label><input type="number" id="rdTenure" value="5" min="1" step="any"></div><div class="form-group"><label for="rdTenureUnit">Tenure unit</label><select id="rdTenureUnit"><option value="years" selected>Years</option><option value="months">Months</option></select></div></div></div></form>
+<p class="guide-callout"><strong>Disclaimer:</strong> This calculator gives an estimate for general information only. It is not tax, financial or investment advice. Rates, rules and your personal situation vary, so verify with a chartered accountant, your bank or the official source before acting.</p>
+<div id="fdrdOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose FD for a one-time lump sum or RD for a fixed monthly deposit. Enter the amount, the yearly rate your bank offers and the tenure. You get the maturity amount, total deposited and interest earned.</p><p class="guide-callout">Example: ₹1,00,000 in an FD at 7 percent for 5 years with quarterly compounding matures at about ₹1,41,478.</p><p>Common mistakes:</p><ul><li>Comparing only the rate. Tenure, compounding and premature withdrawal penalty also matter.</li><li>Forgetting tax. FD and RD interest is taxable at your slab rate every year, even if it is paid at maturity.</li><li>Assuming the senior citizen rate applies to everyone. It is usually 0.5 percent extra for eligible seniors.</li></ul></section>
+      <section class="note-section" id="guide-formula-and-assumptions"><h2>Formula and assumptions</h2><p>FD uses A = P(1 + r/n) raised to the power nt, where P is the deposit, r the yearly rate, n the number of times interest compounds in a year and t the tenure in years. Most Indian banks compound FD interest quarterly. RD assumes a deposit at the start of each month, interest accrued monthly on the balance and credited every quarter, which matches the product method banks commonly use. Bank and post office rates vary by tenure and change over time, and the exact maturity can differ by a few rupees due to day count and rounding.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Which is better, FD or RD?</h3><p>An FD suits money you already have. An RD suits saving a fixed amount from monthly income. The better choice depends on your cash flow, not only the rate.</p><h3>Is FD interest taxable?</h3><p>Yes, interest is taxed at your income tax slab. TDS may also be deducted by the bank above the applicable threshold.</p><h3>Why does my bank maturity figure differ slightly?</h3><p>Day count, exact deposit date, rounding and the compounding method can shift the figure by a small amount. Verify with your bank.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="sip-calculator.html">SIP Calculator</a></li><li><a href="income-tax-calculator.html">Income Tax Calculator</a></li><li><a href="emi-calculator.html">EMI Calculator</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-formula-and-assumptions">Formula and assumptions</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=30"></script>
+<script defer src="../tools.js?v=30"></script>
+<script defer src="../tools-v29.js?v=30"></script>
+<script defer src="../tools-v30.js?v=30"></script>
+</body>
+</html>

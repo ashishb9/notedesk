@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator | NoteDesk</title>
+<meta name="description" content="Body mass index from height and weight with adult category and healthy weight range. Metric and imperial units.">
+<link rel="canonical" href="https://notedeskapp.com/tools/bmi-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="BMI Calculator | NoteDesk">
+<meta property="og:description" content="Body mass index from height and weight with adult category and healthy weight range. Metric and imperial units.">
+<meta property="og:url" content="https://notedeskapp.com/tools/bmi-calculator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BMI Calculator | NoteDesk">
+<meta name="twitter:description" content="Body mass index from height and weight with adult category and healthy weight range. Metric and imperial units.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=30">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "BMI Calculator", "item": "https://notedeskapp.com/tools/bmi-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is BMI accurate?", "acceptedAnswer": {"@type": "Answer", "text": "It is a useful first screen for groups and a rough guide for individuals, but it does not distinguish muscle from fat. A doctor can assess your actual health risks."}}, {"@type": "Question", "name": "What is a healthy BMI?", "acceptedAnswer": {"@type": "Answer", "text": "For most adults, 18.5 to 24.9 is the healthy range used by the World Health Organization."}}, {"@type": "Question", "name": "Does BMI work for children?", "acceptedAnswer": {"@type": "Answer", "text": "No, children and teenagers need BMI for age charts that account for growth. Ask a paediatrician."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="bmi">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>BMI Calculator</h1>
+    <p class="lede">Body mass index from height and weight with adult category and healthy weight range. Metric and imperial units.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="bmiForm"><div class="form-group"><label for="bmiUnit">Units</label><select id="bmiUnit"><option value="metric" selected>Metric, kg and cm</option><option value="imperial">Imperial, lb and feet/inches</option></select></div><div id="bmiMetricFields"><div class="field-grid"><div class="form-group"><label for="bmiWeightKg">Weight (kg)</label><input type="number" id="bmiWeightKg" value="70" min="1" step="any"></div><div class="form-group"><label for="bmiHeightCm">Height (cm)</label><input type="number" id="bmiHeightCm" value="175" min="50" max="300" step="any"></div></div></div><div id="bmiImperialFields" hidden><div class="field-grid"><div class="form-group"><label for="bmiWeightLb">Weight (lb)</label><input type="number" id="bmiWeightLb" value="154" min="1" step="any"></div><div class="form-group"><label for="bmiHeightFt">Height, feet</label><input type="number" id="bmiHeightFt" value="5" min="1" step="1"></div><div class="form-group"><label for="bmiHeightIn">Height, inches</label><input type="number" id="bmiHeightIn" value="9" min="0" max="11" step="any"></div></div></div></form>
+
+<div id="bmiOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose metric or imperial units, then enter weight and height. You get your BMI, the adult category and the healthy weight range for your height.</p><p class="guide-callout"><strong>Health disclaimer:</strong> BMI is a rough screening number for adults, not a diagnosis and not medical advice. It does not measure body fat, muscle, fitness or where weight is carried. Talk to a doctor about your health.</p><p>Common mistakes:</p><ul><li>Using adult categories for children and teenagers, who need age and sex specific charts.</li><li>Treating BMI as exact for athletes and bodybuilders, whose muscle raises BMI.</li><li>Reacting to small day to day weight changes, which are mostly water.</li></ul></section>
+      <section class="note-section" id="guide-formula-and-categories"><h2>Formula and categories</h2><p>BMI equals weight in kilograms divided by height in metres squared. Adult categories used here: below 18.5 underweight, 18.5 to 24.9 healthy weight, 25 to 29.9 overweight, 30 and above obesity. The healthy weight range shown is 18.5 and 24.9 multiplied by height squared. BMI can mislead during pregnancy, in older adults, and for people with high muscle mass. Waist size, blood pressure, blood sugar and a doctor's assessment give a fuller picture.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Is BMI accurate?</h3><p>It is a useful first screen for groups and a rough guide for individuals, but it does not distinguish muscle from fat. A doctor can assess your actual health risks.</p><h3>What is a healthy BMI?</h3><p>For most adults, 18.5 to 24.9 is the healthy range used by the World Health Organization.</p><h3>Does BMI work for children?</h3><p>No, children and teenagers need BMI for age charts that account for growth. Ask a paediatrician.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="age-calculator.html">Age Calculator</a></li><li><a href="percentage-calculator.html">Percentage Calculator</a></li><li><a href="unit-converter.html">Unit Converter</a></li><li><a href="date-calculator.html">Date Calculator</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-formula-and-categories">Formula and categories</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=30"></script>
+<script defer src="../tools.js?v=30"></script>
+<script defer src="../tools-v29.js?v=30"></script>
+<script defer src="../tools-v30.js?v=30"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Duration Calculator | NoteDesk</title>
+<meta name="description" content="Duration between two times with break deduction, total hours and minutes, plus add or subtract time from a start.">
+<link rel="canonical" href="https://notedeskapp.com/tools/time-duration-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Time Duration Calculator | NoteDesk">
+<meta property="og:description" content="Duration between two times with break deduction, total hours and minutes, plus add or subtract time from a start.">
+<meta property="og:url" content="https://notedeskapp.com/tools/time-duration-calculator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Time Duration Calculator | NoteDesk">
+<meta name="twitter:description" content="Duration between two times with break deduction, total hours and minutes, plus add or subtract time from a start.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=30">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Time Duration Calculator", "item": "https://notedeskapp.com/tools/time-duration-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate an overnight shift?", "acceptedAnswer": {"@type": "Answer", "text": "Set the start on the first date and the end on the next date. The duration then crosses midnight correctly."}}, {"@type": "Question", "name": "Can I deduct a lunch break?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter break minutes and the net duration, total hours and total minutes all exclude it."}}, {"@type": "Question", "name": "What time zone is used?", "acceptedAnswer": {"@type": "Answer", "text": "Your device time zone for both start and end."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="time-duration">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Time Duration Calculator</h1>
+    <p class="lede">Duration between two times with break deduction, total hours and minutes, plus add or subtract time from a start.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="tdForm"><div class="form-group"><label for="tdMode">Calculation</label><select id="tdMode"><option value="between" selected>Duration between start and end</option><option value="add">Add or subtract time from a start</option></select></div><div id="tdBetweenFields"><div class="field-grid"><div class="form-group"><label for="tdStart">Start date and time</label><input type="datetime-local" id="tdStart"></div><div class="form-group"><label for="tdEnd">End date and time</label><input type="datetime-local" id="tdEnd"></div></div><div class="form-group"><label for="tdBreak">Break to deduct (minutes)</label><input type="number" id="tdBreak" value="0" min="0" step="any"><p class="muted">Optional, for example a lunch break in a work shift.</p></div></div><div id="tdAddFields" hidden><div class="form-group"><label for="tdAddStart">Start date and time</label><input type="datetime-local" id="tdAddStart"></div><div class="field-grid"><div class="form-group"><label for="tdAddDays">Days</label><input type="number" id="tdAddDays" value="0" min="0" step="any"></div><div class="form-group"><label for="tdAddHours">Hours</label><input type="number" id="tdAddHours" value="8" min="0" step="any"></div><div class="form-group"><label for="tdAddMinutes">Minutes</label><input type="number" id="tdAddMinutes" value="0" min="0" step="any"></div><div class="form-group"><label for="tdAddDirection">Direction</label><select id="tdAddDirection"><option value="add" selected>Add to start</option><option value="subtract">Subtract from start</option></select></div></div></div></form>
+
+<div id="tdOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Use duration mode to find the time between a start and end, with an optional break deducted, which suits work shifts and timesheets. Use add mode to find what date and time you land on after adding or subtracting days, hours and minutes, which suits deadlines and SLA clocks.</p><p class="guide-callout">Example: 9:00 AM to 5:30 PM with a 30 minute break is 8 hours of work, 480 minutes in total.</p><p>Common mistakes:</p><ul><li>Forgetting the date on overnight shifts. If work ends after midnight, set the end date to the next day.</li><li>Mixing up 12 hour and 24 hour times when typing.</li><li>Counting a break twice, once in the end time and once in the break field.</li></ul></section>
+      <section class="note-section" id="guide-how-it-is-calculated"><h2>How it is calculated</h2><p>The difference between the two date-times is converted to days, hours, minutes and seconds, then the break is deducted. Totals in hours, minutes and seconds are shown for timesheets and billing. Times use your device time zone, so results match the clock you see. For durations across time zones, convert both times to one zone first with the World Clock.</p></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>How do I calculate an overnight shift?</h3><p>Set the start on the first date and the end on the next date. The duration then crosses midnight correctly.</p><h3>Can I deduct a lunch break?</h3><p>Yes. Enter break minutes and the net duration, total hours and total minutes all exclude it.</p><h3>What time zone is used?</h3><p>Your device time zone for both start and end.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="working-days-calculator.html">Working Days Calculator</a></li><li><a href="date-calculator.html">Date Calculator</a></li><li><a href="age-calculator.html">Age Calculator</a></li><li><a href="world-clock.html">World Clock</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-how-it-is-calculated">How it is calculated</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/pdf-documents.html">PDF and Documents</a><a href="../categories/image-photo.html">Image and Photo</a><a href="../categories/text-writing.html">Text and Writing</a><a href="../categories/developer-data.html">Developer and Data</a><a href="../categories/network-it.html">Network and IT</a><a href="../categories/windows-hardware.html">Windows and Hardware Tests</a><a href="../categories/security-privacy.html">Security and Privacy</a><a href="../categories/money-calculators.html">Money and Calculators</a><a href="../categories/date-time-everyday.html">Date, Time and Everyday</a><a href="../categories/generators-qr.html">Generators and QR</a></nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=30"></script>
+<script defer src="../tools.js?v=30"></script>
+<script defer src="../tools-v29.js?v=30"></script>
+<script defer src="../tools-v30.js?v=30"></script>
+</body>
+</html>

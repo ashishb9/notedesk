@@ -686,3 +686,5 @@ main[data-tool] .section{padding:36px 0 56px}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
+.cat-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.cat-jump a{border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:.9rem}.cat-group{margin:28px 0}.cat-group-head{font-size:1.35rem;margin:0 0 12px}.cat-group-head span{color:var(--muted);font-size:.95rem}
