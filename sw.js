@@ -8,7 +8,7 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v26";
+var CACHE_VERSION = "notedesk-v27";
 var CORE = [
   "/tools-v23.js",
   "/",

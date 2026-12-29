@@ -609,14 +609,42 @@ html[data-theme="light"] .tool-panel .form-warn{color:#92400e}
   #printSheet{position:absolute;inset:0;border:none;border-radius:0;margin:0}
 }
 
-/* Directory Index tool rows: solid teal header, bare large glyph. */
-.directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
-.tool-card[data-tool-card]{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto 1fr;padding:0;overflow:hidden;border-top:1px solid var(--border);border-radius:14px;min-height:104px}
-.tool-card[data-tool-card]:hover{transform:none;border-color:var(--teal-bright)}
-.tool-card[data-tool-card] .icon{grid-row:1/3;display:grid;place-items:center;color:var(--accent);background:var(--surface-2);font-size:2rem}
-.tool-card[data-tool-card] .icon svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tool-card[data-tool-card] h3{margin:0;padding:11px 16px;background:linear-gradient(90deg,#0b6b62,#0f766e);color:#fff;font-size:1.08rem;line-height:1.25}
-.tool-card[data-tool-card] p{padding:10px 16px 12px;color:var(--muted);align-self:start}
-html[data-theme="light"] .tool-card[data-tool-card] .icon{background:#e2f2ee;color:#0b6b62}
-@media(max-width:900px){.directory-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.tool-card[data-tool-card]{grid-template-columns:58px minmax(0,1fr);min-height:96px}.tool-card[data-tool-card] .icon svg{width:34px;height:34px}.tool-card[data-tool-card] h3{padding:10px 13px}.tool-card[data-tool-card] p{padding:9px 13px 11px}}
+/* Directory Index: one table-like list, solid teal header bar,
+   dark rows, bare large glyph, category pill. Matches approved mockup. */
+.directory{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#071312}
+.directory-head,.directory-row{display:grid;grid-template-columns:76px minmax(200px,1.05fr) minmax(260px,1.55fr) 176px;align-items:center;column-gap:28px;padding-left:30px;padding-right:30px}
+.directory-head{background:#0e7569;color:#fff;padding-top:17px;padding-bottom:17px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.directory-head-cat{text-align:right}
+.directory-row{padding-top:24px;padding-bottom:24px;border-bottom:1px solid #1b2f2c;color:#f2f7f6;background:#071312;border-radius:0;border-top:none;border-left:none;border-right:none}
+.directory-row:last-child{border-bottom:none}
+.directory-row:hover{text-decoration:none;background:#0a1a18;transform:none;box-shadow:none}
+.directory-row:focus-visible{outline-offset:-3px}
+.directory-row .icon{display:grid;place-items:center;width:auto;height:auto;margin:0;background:none;border:none;border-radius:0;color:#2dd4bf}
+.directory-row .icon svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.directory-row h3{margin:0;padding:0;background:none;color:#fff;font-size:1.18rem;font-weight:700;line-height:1.3}
+.directory-row p{margin:0;padding:0;color:#a7bab6;font-size:1rem;line-height:1.5}
+.cat-pill{justify-self:end;border:1.5px solid #159a8c;color:#2dd4bf;border-radius:999px;padding:7px 16px;font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.directory-sub{margin:-.2em 0 18px}
+html[data-theme="light"] .directory{background:#fff}
+html[data-theme="light"] .directory-row{background:#fff;color:#0c1a19;border-bottom-color:#d3dedb}
+html[data-theme="light"] .directory-row:hover{background:#eef6f3}
+html[data-theme="light"] .directory-row h3{color:#0c1a19}
+html[data-theme="light"] .directory-row p{color:#43564f}
+html[data-theme="light"] .directory-row .icon{color:#0b6b62}
+html[data-theme="light"] .cat-pill{border-color:#0b6b62;color:#0b6b62}
+@media(max-width:900px){
+  .directory-head,.directory-row{grid-template-columns:56px minmax(0,1fr) 150px;column-gap:18px;padding-left:20px;padding-right:20px}
+  .directory-head span:nth-child(3){display:none}
+  .directory-row{grid-template-areas:"icon title pill" "icon desc desc";row-gap:6px;padding-top:20px;padding-bottom:20px}
+  .directory-row .icon{grid-area:icon}
+  .directory-row h3{grid-area:title}
+  .directory-row p{grid-area:desc}
+  .cat-pill{grid-area:pill}
+}
+@media(max-width:560px){
+  .directory-head{display:none}
+  .directory-row{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"icon title" "icon desc" "icon pill";padding-left:16px;padding-right:16px}
+  .directory-row .icon svg{width:34px;height:34px}
+  .directory-row h3{font-size:1.05rem}
+  .cat-pill{justify-self:start;margin-top:4px}
+}
