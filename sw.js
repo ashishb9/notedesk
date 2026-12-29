@@ -8,8 +8,9 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v22";
+var CACHE_VERSION = "notedesk-v23";
 var CORE = [
+  "/tools-v23.js",
   "/",
   "/index.html",
   "/404.html",
@@ -61,6 +62,29 @@ var CORE = [
   "/tools/image-compressor.html",
   "/tools/image-resize-convert.html",
   "/tools/pdf-merge.html",
+  "/tools/pdf-to-word.html",
+  "/tools/word-to-pdf.html",
+  "/tools/html-text-to-pdf.html",
+  "/tools/pdf-repair.html",
+  "/tools/pdf-flatten.html",
+  "/tools/pdf-grayscale.html",
+  "/tools/pdf-alternate-mix.html",
+  "/tools/pdf-n-up.html",
+  "/tools/pdf-header-footer.html",
+  "/tools/pdf-add-text.html",
+  "/tools/pdf-sign.html",
+  "/tools/pdf-resize-pages.html",
+  "/tools/pdf-crop.html",
+  "/tools/pdf-metadata-editor.html",
+  "/tools/pdf-to-text.html",
+  "/tools/pdf-to-image.html",
+  "/tools/pdf-watermark.html",
+  "/tools/pdf-page-numbers.html",
+  "/tools/pdf-organize.html",
+  "/tools/pdf-delete-pages.html",
+  "/tools/pdf-extract-pages.html",
+  "/tools/pdf-rotate.html",
+  "/tools/pdf-compress.html",
   "/tools/pdf-split.html",
   "/tools/jpg-to-pdf.html",
   "/tools/exif-viewer-remover.html",
@@ -74,14 +98,14 @@ var CORE = [
   "/tools/refresh-rate-test.html",
   "/tools/printer-test-page.html",
   "/notes.json",
-  "/style.css?v=22",
-  "/script.js?v=22",
-  "/tools.js?v=22",
-  "/tools-v18.js?v=22",
-  "/tools-v19.js?v=22",
-  "/tools-v20.js?v=22",
-  "/tools-v22.js?v=22",
-  "/troubleshoot.js?v=22",
+  "/style.css?v=23",
+  "/script.js?v=23",
+  "/tools.js?v=23",
+  "/tools-v18.js?v=23",
+  "/tools-v19.js?v=23",
+  "/tools-v20.js?v=23",
+  "/tools-v22.js?v=23",
+  "/troubleshoot.js?v=23",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -146,7 +170,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Assets, including versioned ones such as style.css?v=22: ignoreSearch
+  /* Assets, including versioned ones such as style.css?v=23: ignoreSearch
      lets a versioned request hit the precached copy, and the background
      fetch stores the exact versioned URL for next time. */
   event.respondWith(
