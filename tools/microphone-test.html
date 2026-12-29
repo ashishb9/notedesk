@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Microphone Test | NoteDesk</title>
 <meta name="description" content="Test your microphone locally with a live level meter, waveform and a five second playback recording.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Microphone Test", "item": "https://notedeskapp.com/tools/microphone-test.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is audio uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The meter, waveform and recording stay in this tab. Reloading clears the recording."}}, {"@type": "Question", "name": "Why was permission denied?", "acceptedAnswer": {"@type": "Answer", "text": "The browser or Windows blocked it. The message on the page gives the settings path to check."}}, {"@type": "Question", "name": "What level should I aim for?", "acceptedAnswer": {"@type": "Answer", "text": "Normal speech should move the bar clearly without pinning it at maximum."}}]}</script>
 </head>
@@ -97,7 +99,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools-v18.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools-v18.js?v=24"></script>
 </body>
 </html>

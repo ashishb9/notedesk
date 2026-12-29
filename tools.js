@@ -2036,6 +2036,7 @@
     };
   }
   function qrSvgString(qr, fg, bg, scale) {
+    if (!/^#[0-9a-f]{6}$/i.test(fg)) fg = "#000000"; if (!/^#[0-9a-f]{6}$/i.test(bg)) bg = "#ffffff";
     scale = scale || 8;
     var border = 4;
     var dim = (qr.size + border * 2) * scale;
@@ -2751,6 +2752,7 @@
   /* ---------- JSON to CSV ---------- */
   function csvEscape(value, delimiter) {
     var s = value === null || value === undefined ? "" : String(value);
+    if (typeof value === "string" && /^\s*[=+\-@\t\r]/.test(s)) s = "'" + s;
     if (s.indexOf(delimiter) !== -1 || /["\n\r]/.test(s)) {
       return '"' + s.replace(/"/g, '""') + '"';
     }
@@ -3299,7 +3301,7 @@
 
   var tool = document.querySelector("[data-tool]");
   if (!tool) return;
-  var kind = tool.getAttribute("data-tool");
+  var kind = tool.getAttribute("data-tool"); document.querySelectorAll("form").forEach(function(f){if(f.id!=="contactForm"&&!f.classList.contains("search-box"))f.addEventListener("submit",function(e){e.preventDefault()})});
 
   if (kind === "subnet") {
     var run = function () {
@@ -4665,9 +4667,12 @@
   }
 
   if (kind === "regex") {
+    var rxSeq = 0;
     var runRegex = function () {
       var text = $("rxText").value, out = $("rxOut");
-      var r = regexTest($("rxPattern").value, $("rxFlags").value, text);
+      var seq = ++rxSeq;
+      var render = function (r) {
+      if (seq !== rxSeq) return;
       if (r.error) { out.innerHTML = '<p class="form-error">' + esc(r.error) + "</p>"; return; }
       if (!r.matches.length) {
         out.innerHTML = '<p class="muted">No matches in the test text. That is a result, not an error. Check the pattern or flags if you expected a match.</p>';
@@ -4699,6 +4704,15 @@
         })) +
         (r.matches.length > 50 ? '<p class="muted">Showing the first 50 matches in the list. All are highlighted above.</p>' : "") +
         '<p style="margin-top:14px">Copy all matches' + copyBtn(r.matches.map(function (m) { return m.match; }).join("\n"), "all regex matches") + "</p>";
+      };
+      try {
+        var src = "var regexTest=" + regexTest.toString() + ";onmessage=function(e){postMessage(regexTest(e.data[0],e.data[1],e.data[2]))}";
+        var worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+        var timer = setTimeout(function () { worker.terminate(); if (seq === rxSeq) out.innerHTML = '<p class="form-error">That pattern took too long and was stopped. It may cause catastrophic backtracking. Simplify nested quantifiers and try again.</p>'; }, 1500);
+        worker.onmessage = function (e) { clearTimeout(timer); worker.terminate(); render(e.data); };
+        worker.onerror = function () { clearTimeout(timer); worker.terminate(); render(regexTest($("rxPattern").value, $("rxFlags").value, text)); };
+        worker.postMessage([$("rxPattern").value, $("rxFlags").value, text]);
+      } catch (e) { render(regexTest($("rxPattern").value, $("rxFlags").value, text)); }
     };
     $("rxForm").addEventListener("submit", function (e) { e.preventDefault(); runRegex(); });
     var syncRxFlags = function () {

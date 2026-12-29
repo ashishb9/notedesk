@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificate Expiry Checker | NoteDesk</title>
 <meta name="description" content="Paste a PEM certificate to see its expiry date and days remaining, or generate OpenSSL commands to check a live site.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Certificate Expiry Checker", "item": "https://notedeskapp.com/tools/certificate-expiry-checker.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can this page not just check a website for me?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers do not expose another site's TLS certificate to page scripts; that is a security boundary. Use the OpenSSL commands in your terminal, then paste the PEM here."}}, {"@type": "Question", "name": "Where do I get the PEM text?", "acceptedAnswer": {"@type": "Answer", "text": "From your certificate files, hosting panel, or the OpenSSL fetch command here. A .crt or .pem file usually contains this block."}}, {"@type": "Question", "name": "How early should I renew?", "acceptedAnswer": {"@type": "Answer", "text": "Renew with two to three weeks to spare for validation delays, DNS changes or a failed attempt. Under 30 days needs a reminder today."}}]}</script>
 </head>
@@ -61,7 +63,7 @@
 
 <form id="certForm">
   <div class="form-group"><label for="certPem">PEM certificate</label>
-  <textarea id="certPem" rows="8" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;Paste the certificate text here&#10;-----END CERTIFICATE-----" autocapitalize="none" autocorrect="off"></textarea>
+  <textarea maxlength="2000000" id="certPem" rows="8" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;Paste the certificate text here&#10;-----END CERTIFICATE-----" autocapitalize="none" autocorrect="off"></textarea>
   <p class="muted">The certificate is read in your browser only. Nothing you paste is sent anywhere. You can paste a whole chain: every certificate block is parsed and listed in order.</p></div>
   <div class="form-group"><label for="certFile">Or choose a certificate file (.pem, .crt, .cer)</label><input id="certFile" type="file" accept=".pem,.crt,.cer,.txt"></div><button class="btn btn-primary" type="submit">Check expiry</button>
 </form>
@@ -102,7 +104,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools.js?v=24"></script>
 </body>
 </html>

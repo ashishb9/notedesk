@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy | NoteDesk</title>
 <meta name="description" content="How NoteDesk handles your information: tools run in your browser, what the DNS checkers send, fonts, contact form, analytics and future advertising.">
@@ -29,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy | NoteDesk", "description": "How NoteDesk handles your information: tools run in your browser, what the DNS checkers send, fonts, contact form, analytics and future advertising.", "url": "https://notedeskapp.com/privacy.html", "isPartOf": {"@type": "WebSite", "name": "NoteDesk", "url": "https://notedeskapp.com/"}}</script>
 </head>
@@ -62,7 +64,7 @@
       <p>The <a href="tools/what-is-my-ip.html">What Is My IP</a> tool asks ipify, a public IP echo service, which replies with the public address it saw for your browser. That is the point of the tool. NoteDesk does not store the result.</p>
       <p>The <a href="tools/whois-domain-lookup.html">WHOIS and Domain Lookup</a> tool sends the domain you enter to rdap.org, which forwards it to the official registry for that domain ending so it can return the public record. Only the domain you enter is sent.</p>
       <p>The <a href="tools/http-headers-checker.html">HTTP Headers Checker</a> in URL mode asks the address you enter directly from your browser. Browsers block reading most sites headers, so paste mode analyses curl output locally and sends nothing.</p>
-      <p>Image, PDF and EXIF tools process your files in your browser. They are not uploaded to NoteDesk. The PDF tools download the open source pdf-lib library code from cdnjs with an integrity hash so the browser can verify it, but your PDF and image files stay on your device. The speaker test only plays tones, it does not record.</p>
+      <p>Image, PDF and EXIF tools process your files in your browser. They are not uploaded to NoteDesk. The PDF and Word tools download open source library code (pdf-lib, pdf.js and mammoth from cdnjs, and the docx library from jsDelivr) with integrity hashes so the browser can verify it, but your PDF, Word and image files stay on your device. The WHOIS tool may also ask IANA for its public registry list. In the Markdown editor, images you link by web address are loaded from that address by your browser. The speaker test only plays tones, it does not record.</p>
       <p>Two tools need live DNS data: the <a href="tools/dns-lookup.html">DNS record checker</a> and the <a href="tools/email-authentication-checker.html">email authentication checker</a>. When you use them, the domain name you type is sent to Cloudflare's public DNS over HTTPS service so it can return the records. Only the domain you enter is sent. See Cloudflare's own privacy policy for how it handles DNS queries.</p>
       <h2>Fonts</h2>
       <p>Pages load fonts from Google Fonts. That means your browser contacts Google's servers to fetch the font files, and Google may receive standard technical information such as your IP address and browser type as part of that request.</p>
@@ -103,6 +105,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="script.js?v=23" defer></script>
+<script src="script.js?v=24" defer></script>
 </body>
 </html>

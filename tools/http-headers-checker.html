@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https:; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HTTP Headers Checker | NoteDesk</title>
 <meta name="description" content="Check response and security headers, with a paste mode that always works.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "HTTP Headers Checker", "item": "https://notedeskapp.com/tools/http-headers-checker.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can this page not fetch every site?", "acceptedAnswer": {"@type": "Answer", "text": "Browser security, called CORS. A static page cannot read another site headers unless that site allows it, and most do not. A server-side checker could, NoteDesk has no server, so paste mode is the honest workaround."}}, {"@type": "Question", "name": "Which headers matter most?", "acceptedAnswer": {"@type": "Answer", "text": "Strict-Transport-Security on HTTPS, X-Content-Type-Options nosniff, and a Content-Security-Policy tuned to the site."}}, {"@type": "Question", "name": "Is the address I enter stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. URL mode asks the site from your browser, paste mode never leaves the page."}}]}</script>
 </head>
@@ -61,7 +63,7 @@
 <form id="headersForm">
   <div class="form-group"><label for="headersMode">How do you want to check?</label><select id="headersMode"><option value="url">Check a URL from the browser</option><option value="paste">Paste headers from curl -I</option></select></div>
   <div class="form-group" id="headersUrlWrap"><label for="headersUrl">Web address</label><input type="url" id="headersUrl" value="https://example.com" autocomplete="off" spellcheck="false"><p class="muted">Browsers can only read headers when the site allows cross-origin access. If it cannot, you get the exact curl command instead.</p></div>
-  <div class="form-group" id="headersPasteWrap" hidden><label for="headersPaste">Paste header output</label><textarea id="headersPaste" rows="9" spellcheck="false" placeholder="HTTP/2 200&#10;content-type: text/html&#10;strict-transport-security: max-age=31536000"></textarea></div>
+  <div class="form-group" id="headersPasteWrap" hidden><label for="headersPaste">Paste header output</label><textarea maxlength="2000000" id="headersPaste" rows="9" spellcheck="false" placeholder="HTTP/2 200&#10;content-type: text/html&#10;strict-transport-security: max-age=31536000"></textarea></div>
   <button class="btn btn-primary" type="submit">Check headers</button></form>
 <div id="headersOut" class="tool-output" aria-live="polite"></div>
     </div>
@@ -93,7 +95,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools-v22.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools-v22.js?v=24"></script>
 </body>
 </html>

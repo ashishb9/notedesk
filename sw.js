@@ -8,7 +8,7 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v23";
+var CACHE_VERSION = "notedesk-v24";
 var CORE = [
   "/tools-v23.js",
   "/",
@@ -98,14 +98,14 @@ var CORE = [
   "/tools/refresh-rate-test.html",
   "/tools/printer-test-page.html",
   "/notes.json",
-  "/style.css?v=23",
-  "/script.js?v=23",
-  "/tools.js?v=23",
-  "/tools-v18.js?v=23",
-  "/tools-v19.js?v=23",
-  "/tools-v20.js?v=23",
-  "/tools-v22.js?v=23",
-  "/troubleshoot.js?v=23",
+  "/style.css?v=24",
+  "/script.js?v=24",
+  "/tools.js?v=24",
+  "/tools-v18.js?v=24",
+  "/tools-v19.js?v=24",
+  "/tools-v20.js?v=24",
+  "/tools-v22.js?v=24",
+  "/troubleshoot.js?v=24",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -144,7 +144,7 @@ self.addEventListener("fetch", function (event) {
   if (isHtml) {
     event.respondWith(
       fetch(request).then(function (response) {
-        if (response && response.ok) {
+        if (response && response.ok && !url.search) {
           var copy = response.clone();
           caches.open(CACHE_VERSION).then(function (cache) { cache.put(request, copy); });
         }
@@ -170,13 +170,13 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Assets, including versioned ones such as style.css?v=23: ignoreSearch
+  /* Assets, including versioned ones such as style.css?v=24: ignoreSearch
      lets a versioned request hit the precached copy, and the background
      fetch stores the exact versioned URL for next time. */
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then(function (cached) {
       var network = fetch(request).then(function (response) {
-        if (response && response.ok) {
+        if (response && response.ok && /\.(css|js|png|jpg|jpeg|webp|svg|ico|json)$/.test(url.pathname)) {
           var copy = response.clone();
           caches.open(CACHE_VERSION).then(function (cache) { cache.put(request, copy); });
         }

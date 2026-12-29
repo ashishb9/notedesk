@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Number Base Converter | NoteDesk</title>
 <meta name="description" content="Convert whole numbers between binary, octal, decimal and hexadecimal, with exact big integer support.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Number Base Converter", "item": "https://notedeskapp.com/tools/number-base-converter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are negative numbers supported?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add a minus sign before the value."}}, {"@type": "Question", "name": "Are fractions supported?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool converts whole numbers exactly."}}, {"@type": "Question", "name": "How large can the number be?", "acceptedAnswer": {"@type": "Answer", "text": "BigInt handles values far beyond normal JavaScript numbers, limited by your browser memory."}}]}</script>
 </head>
@@ -69,7 +71,7 @@
 <button class="chip" type="button" data-base-example="10:9007199254740993">Beyond safe integer</button></div></form>
 <h2 class="result-head">Converted values</h2><div id="baseOut" aria-live="polite"></div>
 <div class="form-group tool-output"><label for="baseCopy">Copy-ready values</label>
-<textarea id="baseCopy" rows="4" readonly autocapitalize="none" autocorrect="off"></textarea></div>
+<textarea maxlength="2000000" id="baseCopy" rows="4" readonly autocapitalize="none" autocorrect="off"></textarea></div>
 <p><button class="btn btn-ghost-dark" type="button" data-copy-target="baseCopy">Copy all values</button></p>
     </div>
     <article class="note-body">
@@ -102,7 +104,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools-v18.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools-v18.js?v=24"></script>
 </body>
 </html>

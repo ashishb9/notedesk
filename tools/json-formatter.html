@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JSON Formatter and Validator | NoteDesk</title>
 <meta name="description" content="Paste JSON to format it neatly, minify it, or find exactly where it breaks. Runs entirely in your browser.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "JSON Formatter and Validator", "item": "https://notedeskapp.com/tools/json-formatter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most common JSON errors?", "acceptedAnswer": {"@type": "Answer", "text": "Trailing commas, single quotes, unquoted keys and comments. JSON allows none of those."}}, {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing happens in your browser with the built in JSON parser."}}]}</script>
 </head>
@@ -59,9 +61,9 @@
     <div class="tool-panel">
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
 
-<form id="jsonForm" onsubmit="return false">
+<form id="jsonForm">
   <div class="form-group"><label for="jsonIn">JSON input</label>
-  <textarea id="jsonIn" rows="7" spellcheck="false" placeholder='{"name":"example","values":[1,2,3]}' autocapitalize="none" autocorrect="off">{"name":"NoteDesk","tools":["subnet","cron"],"free":true}</textarea></div>
+  <textarea maxlength="2000000" id="jsonIn" rows="7" spellcheck="false" placeholder='{"name":"example","values":[1,2,3]}' autocapitalize="none" autocorrect="off">{"name":"NoteDesk","tools":["subnet","cron"],"free":true}</textarea></div>
   <div class="field-grid"><div class="form-group"><label for="jsonIndent">Indent</label><select id="jsonIndent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div></div>
   <div class="tree-actions">
     <button class="btn btn-primary" type="button" id="jsonFormat">Format</button>
@@ -72,7 +74,7 @@
 </form>
 <p id="jsonMsg" aria-live="polite"></p>
 <div class="form-group"><label for="jsonOut">Result</label>
-<textarea id="jsonOut" rows="7" readonly spellcheck="false" autocapitalize="none" autocorrect="off"></textarea></div>
+<textarea maxlength="2000000" id="jsonOut" rows="7" readonly spellcheck="false" autocapitalize="none" autocorrect="off"></textarea></div>
 <button class="btn btn-primary" type="button" data-copy-target="jsonOut">Copy result</button>
     </div>
     <article class="note-body">
@@ -106,7 +108,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools.js?v=24"></script>
 </body>
 </html>

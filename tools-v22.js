@@ -156,7 +156,7 @@ function loadImage(file){
     if(!file||!/^image\//.test(file.type)){reject(new Error("Choose an image file (JPG, PNG, WebP or similar)."));return}
     if(file.size>30*1048576){reject(new Error("That image is over 30 MB. Pick a smaller file so your browser does not run out of memory."));return}
     var url=URL.createObjectURL(file),img=new Image();
-    img.onload=function(){resolve({img:img,url:url,width:img.naturalWidth,height:img.naturalHeight})};
+    img.onload=function(){if(img.naturalWidth*img.naturalHeight>50000000){URL.revokeObjectURL(url);reject(new Error("That image is over 50 megapixels. Resize it in a desktop editor first so the browser does not run out of memory."));return}resolve({img:img,url:url,width:img.naturalWidth,height:img.naturalHeight})};
     img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("That file could not be read as an image. It may be corrupt or in a format this browser cannot open, like HEIC on some systems."))};
     img.src=url;
   });
@@ -226,7 +226,7 @@ if(kind==="image-resize"){
     e.preventDefault();var file=$("imgResizeFile").files[0];
     if(!file){err(rout,"Choose an image first.");return}
     var w=Number($("imgResizeW").value),h=Number($("imgResizeH").value),format=$("imgResizeFormat").value;
-    if(!(w>=1&&w<=12000)||!(h>=1&&h<=12000)){err(rout,"Width and height must be between 1 and 12000 pixels.");return}
+    if(!(w>=1&&w<=12000)||!(h>=1&&h<=12000)||w*h>64000000){err(rout,"Width and height must be 1 to 12000 pixels and under 64 megapixels total.");return}
     rout.innerHTML='<p class="muted">Resizing on this device...</p>';
     loadImage(file).then(function(r){
       var canvas=drawToCanvas(r.img,w,h,format==="image/jpeg");
@@ -274,7 +274,7 @@ if(kind==="pdf-merge"){
   var mout=$("pdfMergeOut");clearOn(["pdfMergeFiles"],mout);
   $("pdfMergeForm").addEventListener("submit",function(e){
     e.preventDefault();var files=Array.prototype.slice.call($("pdfMergeFiles").files||[]);
-    if(files.length<2){err(mout,"Choose at least two PDF files. They merge in the order listed in the file picker.");return}
+    if(files.length>20){err(mout,"Merge up to 20 PDFs at a time.");return}if(files.reduce(function(a,f){return a+f.size},0)>150*1048576){err(mout,"Those PDFs total over 150 MB. Merge in smaller batches.");return}if(files.length<2){err(mout,"Choose at least two PDF files. They merge in the order listed in the file picker.");return}
     for(var i=0;i<files.length;i++){var p=checkPdf(files[i]);if(p){err(mout,p);return}}
     mout.innerHTML='<p class="muted">Merging '+files.length+" PDFs on this device...</p>";
     loadPdfLib().then(function(PDFLib){
@@ -282,7 +282,7 @@ if(kind==="pdf-merge"){
         var chain=Promise.resolve(),totalPages=0;
         files.forEach(function(f){
           chain=chain.then(function(){return f.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(doc){
-            totalPages+=doc.getPageCount();
+            totalPages+=doc.getPageCount();if(totalPages>2000)throw new Error("Merged total is over 2000 pages.");
             return merged.copyPages(doc,doc.getPageIndices()).then(function(pages){pages.forEach(function(pg){merged.addPage(pg)})});
           });
         });
@@ -355,7 +355,7 @@ if(kind==="jpg-to-pdf"){
   $("jpgPdfForm").addEventListener("submit",function(e){
     e.preventDefault();var files=Array.prototype.slice.call($("jpgPdfFiles").files||[]);
     if(!files.length){err(jout,"Choose at least one JPG or PNG image.");return}
-    if(files.length>40){err(jout,"Choose up to 40 images at a time.");return}
+    if(files.length>40){err(jout,"Choose up to 40 images at a time.");return}if(files.some(function(f){return f.size>30*1048576})){err(jout,"Each image must be under 30 MB.");return}if(files.reduce(function(a,f){return a+f.size},0)>100*1048576){err(jout,"Those images total over 100 MB.");return}
     var size=$("jpgPdfSize").value;
     jout.innerHTML='<p class="muted">Building the PDF on this device...</p>';
     loadPdfLib().then(function(PDFLib){
@@ -372,7 +372,7 @@ if(kind==="jpg-to-pdf"){
             });
           }).then(function(image){
             var pageW,pageH,margin=36;
-            if(size==="fit"){pageW=image.width;pageH=image.height;margin=0}
+            if(image.width>12000||image.height>12000||image.width*image.height>50000000)throw new Error("An image is over 50 megapixels.");if(size==="fit"){pageW=Math.min(image.width,1440);pageH=image.height*pageW/image.width;margin=0}
             else{var dims=size==="letter"?[612,792]:[595.28,841.89];var landscape=image.width>image.height;pageW=landscape?dims[1]:dims[0];pageH=landscape?dims[0]:dims[1]}
             var scale=Math.min((pageW-margin*2)/image.width,(pageH-margin*2)/image.height);
             var w=image.width*scale,h=image.height*scale;
@@ -394,7 +394,7 @@ if(kind==="jpg-to-pdf"){
 
 if(kind==="exif"){
   var eout=$("exifOut");clearOn(["exifFile","exifFormat"],eout,"Changed. Press View metadata or Remove metadata for a fresh result.");
-  function exifFile(){var f=$("exifFile").files[0];if(!f){err(eout,"Choose an image first, ideally a JPG from a phone or camera.");return null}return f}
+  function exifFile(){var f=$("exifFile").files[0];if(!f){err(eout,"Choose an image first, ideally a JPG from a phone or camera.");return null}if(f.size>30*1048576){err(eout,"That image is over 30 MB.");return null}return f}
   $("exifViewBtn").addEventListener("click",function(){
     var file=exifFile();if(!file)return;
     eout.innerHTML='<p class="muted">Reading metadata on this device...</p>';
@@ -462,7 +462,7 @@ if(kind==="http-headers"){
       var headers=[];res.headers.forEach(function(v,k){headers.push({name:k,value:v})});
       renderHeaders(res.status+" "+res.statusText,headers,"Only headers the site exposes to browsers are listed. That is a browser security rule, not a fault in the site.");
     }).catch(function(){
-      var cmd="curl -I "+url.href;
+      var cmd="curl -I '"+url.href.replace(/'/g,"'\\''")+"'";
       hout.innerHTML='<div class="result-box"><p class="form-error"><strong>The browser could not read headers for '+esc(url.hostname)+'.</strong></p>'+
       '<p>Most sites do not allow other websites to read their response headers (the CORS rule), so a static page like this cannot fetch them directly. That does not mean the site is down.</p>'+
       '<p>Run this in a terminal, then switch to Paste headers mode above:</p><p><code>'+esc(cmd)+"</code> "+copyBtn(cmd,"Copy command")+"</p></div>";

@@ -268,7 +268,7 @@
 
   /* ---------- Markdown, safe subset ---------- */
   function safeUrl(url) {
-    var u = String(url || "").trim();
+    var u = String(url || "").trim(); if (u.indexOf("\\") !== -1) return "";
     if (/^(https?:\/\/|mailto:)/i.test(u)) return u;
     if (/^(\/|\.\/|\.\.\/|#)/.test(u) && !/^\/\//.test(u)) return u;
     return "";
@@ -281,7 +281,7 @@
     });
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, url) {
       var safe = safeUrl(url.replace(/&amp;/g, "&"));
-      return safe ? '<img src="' + esc(safe) + '" alt="' + alt + '" loading="lazy">' : alt;
+      return safe ? '<img src="' + esc(safe) + '" alt="' + alt + '" loading="lazy" referrerpolicy="no-referrer">' : alt;
     });
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
       var safe = safeUrl(url.replace(/&amp;/g, "&"));

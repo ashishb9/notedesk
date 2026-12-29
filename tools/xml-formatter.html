@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>XML Formatter and Validator | NoteDesk</title>
 <meta name="description" content="Format, minify and validate XML structure with clear line errors for mismatched or unclosed tags.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "XML Formatter and Validator", "item": "https://notedeskapp.com/tools/xml-formatter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it check against XSD schema?", "acceptedAnswer": {"@type": "Answer", "text": "No. It checks XML structure, tag balance and quoted attributes."}}, {"@type": "Question", "name": "Are comments and CDATA kept?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, they are preserved in format and minify output."}}, {"@type": "Question", "name": "Is XML uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is processed locally."}}]}</script>
 </head>
@@ -59,13 +61,13 @@
     <div class="tool-panel">
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
 <form id="xmlForm"><div class="form-group"><label for="xmlInput">XML input</label>
-<textarea id="xmlInput" rows="9" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">&lt;servers&gt;&lt;server name="web01"&gt;&lt;ip&gt;10.0.0.5&lt;/ip&gt;&lt;role&gt;Web&lt;/role&gt;&lt;/server&gt;&lt;/servers&gt;</textarea></div>
+<textarea maxlength="2000000" id="xmlInput" rows="9" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">&lt;servers&gt;&lt;server name="web01"&gt;&lt;ip&gt;10.0.0.5&lt;/ip&gt;&lt;role&gt;Web&lt;/role&gt;&lt;/server&gt;&lt;/servers&gt;</textarea></div>
 <div class="field-grid"><div class="form-group"><label for="xmlMode">Mode</label>
 <select id="xmlMode"><option value="format" selected>Format</option><option value="minify">Minify</option><option value="validate">Validate only</option></select></div>
 <div class="form-group"><label for="xmlIndent">Indent</label>
 <select id="xmlIndent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div></div></form>
 <div class="form-group tool-output"><label for="xmlOutput">XML output</label>
-<textarea id="xmlOutput" rows="11" readonly autocapitalize="none" autocorrect="off"></textarea></div>
+<textarea maxlength="2000000" id="xmlOutput" rows="11" readonly autocapitalize="none" autocorrect="off"></textarea></div>
 <p id="xmlMsg" class="muted" aria-live="polite"></p>
 <p><button class="btn btn-ghost-dark" type="button" data-copy-target="xmlOutput">Copy XML</button>
 <button class="btn btn-primary" type="button" id="xmlDownload">Download XML</button></p>
@@ -100,7 +102,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools-v18.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools-v18.js?v=24"></script>
 </body>
 </html>

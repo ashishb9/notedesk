@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Base64 and URL Encoding Tools | NoteDesk</title>
 <meta name="description" content="Encode and decode Base64 or URL percent-encoding in your browser, with full support for non-English text.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Base64 and URL Encoding Tools", "item": "https://notedeskapp.com/tools/encoding-tools.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 encryption?", "acceptedAnswer": {"@type": "Answer", "text": "No, it writes bytes with safe characters. Anyone can decode it; never treat it as secret."}}, {"@type": "Question", "name": "Why does my decoded text look garbled?", "acceptedAnswer": {"@type": "Answer", "text": "The original bytes may not be UTF-8 text. Some systems Base64-encode files or data in another character set, and this tool expects text."}}, {"@type": "Question", "name": "What happens to a plus sign when decoding a URL?", "acceptedAnswer": {"@type": "Answer", "text": "It stays plus. Forms often use + for space, but URL paths/queries can contain real plus signs. For form values, replace plus with spaces first."}}, {"@type": "Question", "name": "Why did decoding fail?", "acceptedAnswer": {"@type": "Answer", "text": "Base64: invalid characters, or length 1 over a multiple of four. Missing padding is restored; Base64url - and _ replace + and /. URL: each % needs two hex digits."}}]}</script>
 </head>
@@ -65,7 +67,7 @@
 </div>
 <div id="encPanel" role="tabpanel" aria-labelledby="encTabBase64">
   <div class="form-group"><label for="encInput" id="encInputLabel">Text or Base64 to convert</label>
-  <textarea id="encInput" rows="6" spellcheck="false" placeholder="Type or paste here" autocapitalize="none" autocorrect="off">Hello NoteDesk</textarea></div>
+  <textarea maxlength="2000000" id="encInput" rows="6" spellcheck="false" placeholder="Type or paste here" autocapitalize="none" autocorrect="off">Hello NoteDesk</textarea></div>
   <div class="tree-actions">
     <button class="btn btn-primary" type="button" id="encEncode">Encode</button>
     <button class="btn btn-ghost-dark" type="button" id="encDecode">Decode</button>
@@ -75,7 +77,7 @@
   </div>
   <p id="encMsg" aria-live="polite"></p>
   <div class="form-group"><label for="encOutput">Result</label>
-  <textarea id="encOutput" rows="6" readonly spellcheck="false" autocapitalize="none" autocorrect="off"></textarea></div>
+  <textarea maxlength="2000000" id="encOutput" rows="6" readonly spellcheck="false" autocapitalize="none" autocorrect="off"></textarea></div>
 </div>
     </div>
     <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose Base64 or URL, paste text, Encode or Decode, then copy the result below with one button. Everything runs in your browser, so values from your own logs and configs stay local. Base64 uses UTF-8, handling any language and emoji; URL encoding follows query value rules.</p></section>
@@ -108,7 +110,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools.js?v=24"></script>
 </body>
 </html>

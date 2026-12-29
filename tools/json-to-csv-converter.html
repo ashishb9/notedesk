@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JSON to CSV Converter | NoteDesk</title>
 <meta name="description" content="Convert a JSON array of objects to CSV for Excel and Sheets, with nested flattening, delimiter choice and download.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "JSON to CSV Converter", "item": "https://notedeskapp.com/tools/json-to-csv-converter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What JSON shape works best?", "acceptedAnswer": {"@type": "Answer", "text": "An array of objects, one per row. A single object becomes one row."}}, {"@type": "Question", "name": "How are arrays inside records handled?", "acceptedAnswer": {"@type": "Answer", "text": "Joined with semicolons in one cell. Objects inside arrays become JSON text, so nothing is dropped."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Local conversion matters for user, asset and ticket data."}}]}</script>
 </head>
@@ -61,7 +63,7 @@
 
 <form id="jsonCsvForm">
   <div class="form-group"><label for="jsonCsvInput">JSON input</label>
-  <textarea id="jsonCsvInput" rows="8" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">[
+  <textarea maxlength="2000000" id="jsonCsvInput" rows="8" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">[
   {"name": "Web server", "ip": "10.0.0.5", "owner": {"team": "Infra"}},
   {"name": "DB server", "ip": "10.0.0.6", "owner": {"team": "Data"}}
 ]</textarea></div>
@@ -71,7 +73,7 @@
   <button class="btn btn-primary" type="submit">Convert to CSV</button>
 </form>
 <div class="form-group tool-output"><label for="jsonCsvOutput">CSV output</label>
-<textarea id="jsonCsvOutput" rows="8" readonly autocapitalize="none" autocorrect="off"></textarea></div>
+<textarea maxlength="2000000" id="jsonCsvOutput" rows="8" readonly autocapitalize="none" autocorrect="off"></textarea></div>
 <p id="jsonCsvMsg" class="muted" aria-live="polite"></p>
 <p><button class="btn btn-ghost-dark" type="button" data-copy-target="jsonCsvOutput">Copy CSV</button>
 <button class="btn btn-primary" type="button" id="jsonCsvDownload">Download CSV</button></p>
@@ -107,7 +109,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools.js?v=24"></script>
 </body>
 </html>

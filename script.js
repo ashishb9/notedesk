@@ -34,7 +34,7 @@
      While it is empty, nothing is loaded and no requests are made. */
   var GOATCOUNTER_CODE = "notedesk";
   if (GOATCOUNTER_CODE) {
-    var gc = document.createElement("script");
+    window.goatcounter = { path: location.pathname }; var gc = document.createElement("script");
     gc.async = true;
     gc.src = "https://gc.zgo.at/count.js";
     gc.setAttribute("data-goatcounter", "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count");
@@ -292,8 +292,8 @@
   document.querySelectorAll("[data-tool-card]").forEach(function (card) {
     var slug = toolSlug(card.getAttribute("href"));
     var icon = card.querySelector(".icon");
-    if (slug && icon && ICON_PATHS[slug]) {
-      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[slug] + "</svg>";
+    if (slug && icon && (Object.prototype.hasOwnProperty.call(ICON_PATHS,slug)?ICON_PATHS[slug]:"")) {
+      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (Object.prototype.hasOwnProperty.call(ICON_PATHS,slug)?ICON_PATHS[slug]:"") + "</svg>";
     }
   });
 
@@ -767,13 +767,9 @@
     function randomPassword() {
       var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*?";
       var out = "";
-      var buf = new Uint32Array(16);
-      if (window.crypto && crypto.getRandomValues) {
-        crypto.getRandomValues(buf);
-        for (var i = 0; i < 16; i++) out += chars[buf[i] % chars.length];
-      } else {
-        for (var j = 0; j < 16; j++) out += chars[Math.floor(Math.random() * chars.length)];
-      }
+      if (!(window.crypto && crypto.getRandomValues)) return "Unavailable in this browser";
+      var limit = Math.floor(4294967296 / chars.length) * chars.length;
+      while (out.length < 16) { var buf = new Uint32Array(1); crypto.getRandomValues(buf); if (buf[0] < limit) out += chars[buf[0] % chars.length]; }
       return out;
     }
     function passwordPreview() {
@@ -887,8 +883,8 @@
       descEl.textContent = tool.desc;
       openEl.href = "tools/" + slug + ".html";
       openEl.textContent = "Open " + tool.title;
-      iconEl.innerHTML = ICON_PATHS[slug]
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[slug] + "</svg>" : "";
+      iconEl.innerHTML = (Object.prototype.hasOwnProperty.call(ICON_PATHS,slug)?ICON_PATHS[slug]:"")
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + (Object.prototype.hasOwnProperty.call(ICON_PATHS,slug)?ICON_PATHS[slug]:"") + "</svg>" : "";
       if (slug === "subnet-calculator") subnetPreview();
       else if (slug === "password-generator") passwordPreview();
       else if (slug === "cron-expression-builder") cronPreview();
@@ -958,7 +954,7 @@
     if (search && qParam && !search.value) search.value = qParam;
     if (search && search.value.trim()) initial = bestMatch(search.value);
     var toolParam = (params.get("tool") || "").toLowerCase();
-    if (tools[toolParam]) initial = toolParam;
+    if (Object.prototype.hasOwnProperty.call(tools, toolParam)) initial = toolParam;
     if (!initial) initial = bestMatch(qParam);
     if (!initial && document.referrer) {
       var refSlug = toolSlug(document.referrer);
@@ -1018,7 +1014,7 @@
   function renderIndex(notes) {
     var params = new URLSearchParams(window.location.search);
     var activeCategory = params.get("category") || "all";
-    if (activeCategory !== "all" && !CATEGORIES[activeCategory]) {
+    if (activeCategory !== "all" && !Object.prototype.hasOwnProperty.call(CATEGORIES, activeCategory)) {
       activeCategory = "all";
       var cleanUrl = new URL(window.location.href);
       cleanUrl.searchParams.delete("category");

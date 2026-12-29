@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CSV to JSON Converter | NoteDesk</title>
 <meta name="description" content="Convert CSV to JSON with delimiter detection, header row control and optional type inference.">
@@ -29,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../style.css?v=24">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "CSV to JSON Converter", "item": "https://notedeskapp.com/tools/csv-to-json-converter.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it detect semicolon CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Automatic detection checks comma, semicolon, tab and pipe on the first line."}}, {"@type": "Question", "name": "What if there is no header row?", "acceptedAnswer": {"@type": "Answer", "text": "Untick the header option and columns become column1, column2 and so on."}}, {"@type": "Question", "name": "Is data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion is local."}}]}</script>
 </head>
@@ -59,7 +61,7 @@
     <div class="tool-panel">
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not.</p></noscript>
 <form id="csvForm"><div class="form-group"><label for="csvInput">CSV input</label>
-<textarea id="csvInput" rows="8" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">name,ip,active
+<textarea maxlength="2000000" id="csvInput" rows="8" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off">name,ip,active
 Web server,10.0.0.5,true
 DB server,10.0.0.6,false</textarea></div>
 <div class="field-grid"><div class="form-group"><label for="csvDelimiter">Delimiter</label>
@@ -67,7 +69,7 @@ DB server,10.0.0.6,false</textarea></div>
 <div class="form-group check-group"><label><input id="csvHeader" type="checkbox" checked> First row is headers</label>
 <label><input id="csvInfer" type="checkbox" checked> Infer numbers, booleans and null</label></div></div></form>
 <div class="form-group tool-output"><label for="csvOutput">JSON output</label>
-<textarea id="csvOutput" rows="10" readonly autocapitalize="none" autocorrect="off"></textarea></div>
+<textarea maxlength="2000000" id="csvOutput" rows="10" readonly autocapitalize="none" autocorrect="off"></textarea></div>
 <p id="csvMsg" class="muted" aria-live="polite"></p>
 <p><button class="btn btn-ghost-dark" type="button" data-copy-target="csvOutput">Copy JSON</button>
 <button class="btn btn-primary" type="button" id="csvDownload">Download JSON</button>
@@ -103,7 +105,7 @@ DB server,10.0.0.6,false</textarea></div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools-v18.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools-v18.js?v=24"></script>
 </body>
 </html>

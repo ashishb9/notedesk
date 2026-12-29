@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Text Diff Checker | NoteDesk</title>
 <meta name="description" content="Compare two blocks of text line by line and see what was added, removed or left unchanged.">
@@ -29,13 +31,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=23">
+<link rel="stylesheet" href="../style.css?v=24">
 <style>
 .diff-lines{font-family:var(--font-mono);font-size:.9rem;line-height:1.55;border:1px solid var(--border);border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
 .diff-add{background:rgba(34,197,94,.16)}
 .diff-remove{background:rgba(239,68,68,.16)}
 </style>
-<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Text Diff Checker", "item": "https://notedeskapp.com/tools/text-diff.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this compare word by word?", "acceptedAnswer": {"@type": "Answer", "text": "No, whole lines: one changed word shows as one removed plus one added line, like most config/code diffs."}}, {"@type": "Question", "name": "Why is there a line limit?", "acceptedAnswer": {"@type": "Answer", "text": "It runs in your browser; huge inputs would slow the page. Split bigger files into sections and compare those instead."}}, {"@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No, comparison stays on this device, so internal configs are fine."}}]}</script>
 </head>
@@ -65,11 +67,11 @@
 <noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it, but the interactive part will not. Enable JavaScript for this site, or use the equivalent command line tool mentioned in the text.</p></noscript>
 
 <div class="form-group"><label for="diffOriginal">Original text</label>
-<textarea id="diffOriginal" rows="6" spellcheck="false" placeholder="Paste the first version" autocapitalize="none" autocorrect="off">Server: web01
+<textarea maxlength="2000000" id="diffOriginal" rows="6" spellcheck="false" placeholder="Paste the first version" autocapitalize="none" autocorrect="off">Server: web01
 Status: running
 Port: 80</textarea></div>
 <div class="form-group"><label for="diffChanged">Changed text</label>
-<textarea id="diffChanged" rows="6" spellcheck="false" placeholder="Paste the second version" autocapitalize="none" autocorrect="off">Server: web01
+<textarea maxlength="2000000" id="diffChanged" rows="6" spellcheck="false" placeholder="Paste the second version" autocapitalize="none" autocorrect="off">Server: web01
 Status: stopped
 Port: 443
 Owner: infra</textarea></div>
@@ -111,7 +113,7 @@ Owner: infra</textarea></div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=23"></script>
-<script defer src="../tools.js?v=23"></script>
+<script defer src="../script.js?v=24"></script>
+<script defer src="../tools.js?v=24"></script>
 </body>
 </html>

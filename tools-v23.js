@@ -3,17 +3,17 @@
    pdf-lib and pdf.js library code loads from cdnjs with SRI hashes. */
 (function(){
 function $(id){return document.getElementById(id)}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){if(n<1024)return n+" B";if(n<1048576)return(n/1024).toFixed(1)+" KB";return(n/1048576).toFixed(2)+" MB"}
 function base(name){return String(name||"document").replace(/\.[^.]*$/,"").replace(/[^\w-]+/g,"-")||"document"}
 function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},900)}
 function parseRanges(text,total,allowDup){
- var s=String(text||"").trim();if(!s)return null;var out=[],seen={};
+ var s=String(text||"").trim();if(!s||s.length>10000)return null;var out=[],seen={};
  for(var part of s.split(",")){part=part.trim();var m=part.match(/^(\d+)\s*-\s*(\d+)$/),o=part.match(/^(\d+)$/);
   if(m){var a=+m[1],b=+m[2];if(a<1||b<a||b>total)return null;for(var n=a;n<=b;n++){if(allowDup||!seen[n]){seen[n]=1;out.push(n)}}}
   else if(o){var v=+o[1];if(v<1||v>total)return null;if(allowDup||!seen[v]){seen[v]=1;out.push(v)}}
   else return null}
- return out.length?out:null}
+ return out.length&&out.length<=2000?out:null}
 function parseOrder(text,total){return parseRanges(text,total,true)}
 window.NoteDeskV23={parseRanges:parseRanges,parseOrder:parseOrder,fmtBytes:fmt};
 var form=$("pdf23Form");if(!form)return;
@@ -27,12 +27,12 @@ function pdfLib(){if(window.PDFLib)return Promise.resolve(window.PDFLib);if(!lib
 function pdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(!jsP)jsP=loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==").then(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";return window.pdfjsLib});return jsP}
 function check(file){if(!file)return"Choose a PDF file first.";if(!/\.pdf$/i.test(file.name)&&file.type!=="application/pdf")return file.name+" does not look like a PDF.";if(file.size>60*1048576)return"File is over 60 MB. Split it first.";return null}
 function resultPdf(bytes,name,note){var blob=new Blob([bytes],{type:"application/pdf"});out.innerHTML='<p><strong>Done.</strong> '+esc(note||"")+' Size '+fmt(blob.size)+'.</p><p><button class="btn btn-primary" type="button" id="pdf23Dl">Download PDF</button></p>';$("pdf23Dl").onclick=function(){dl(blob,name)}}
-function pagesOrAll(text,total){if(!text)return Array.from({length:total},function(_,i){return i+1});return parseRanges(text,total)}
+function pagesOrAll(text,total){if(total>2000)return null;if(!text)return Array.from({length:total},function(_,i){return i+1});return parseRanges(text,total)}
 async function renderPages(file,scale,gray){
- var lib=await pdfJs(),buf=await file.arrayBuffer(),doc=await lib.getDocument({data:buf}).promise,pages=[];
- for(var i=1;i<=doc.numPages;i++){var page=await doc.getPage(i),vp=page.getViewport({scale:scale}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);await page.render({canvasContext:ctx,viewport:vp}).promise;
+ var lib=await pdfJs(),buf=await file.arrayBuffer(),doc=await lib.getDocument({data:buf,isEvalSupported:false,enableScripting:false}).promise,pages=[];if(doc.numPages>200)throw new Error("Raster tools are capped at 200 pages so the browser does not run out of memory. Split the PDF first.");
+ for(var i=1;i<=doc.numPages;i++){var page=await doc.getPage(i),baseVp=page.getViewport({scale:1}),fit=Math.min(scale,10000/Math.max(baseVp.width,baseVp.height),Math.sqrt(40000000/(baseVp.width*baseVp.height))),vp=page.getViewport({scale:fit}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);await page.render({canvasContext:ctx,viewport:vp}).promise;
   if(gray){var im=ctx.getImageData(0,0,c.width,c.height),d=im.data;for(var j=0;j<d.length;j+=4){var g=0.299*d[j]+0.587*d[j+1]+0.114*d[j+2];d[j]=d[j+1]=d[j+2]=g}ctx.putImageData(im,0,0)}
-  pages.push({canvas:c,width:vp.width/scale,height:vp.height/scale})}
+  pages.push({canvas:c,width:baseVp.width,height:baseVp.height})}
  return pages}
 function canvasBlob(c,type,q){return new Promise(function(r){c.toBlob(r,type,q)})}
 async function rebuildFromImages(file,scale,quality,gray){
@@ -47,6 +47,7 @@ if(sig){var sctx=sig.getContext("2d");sctx.lineWidth=3;sctx.lineCap="round";sctx
  sig.addEventListener("pointermove",function(e){if(!down)return;var p=pos(e);sctx.beginPath();sctx.moveTo(last.x,last.y);sctx.lineTo(p.x,p.y);sctx.stroke();last=p;sigDrawn=true});
  sig.addEventListener("pointerup",function(){down=false});
  $("pdf23SigClear").onclick=function(){sctx.clearRect(0,0,sig.width,sig.height);sigDrawn=false}}
+async function checkDocx(file){var buf=await file.arrayBuffer(),v=new DataView(buf),n=buf.byteLength;for(var i=n-22;i>=Math.max(0,n-66000);i--){if(v.getUint32(i,true)===0x06054b50){var count=v.getUint16(i+10,true),off=v.getUint32(i+16,true);if(count>2000)throw new Error("That DOCX has too many parts.");var total=0;for(var k=0;k<count;k++){if(off+46>n||v.getUint32(off,true)!==0x02014b50)break;total+=v.getUint32(off+24,true);if(total>100*1048576)throw new Error("That DOCX expands too large to process safely.");off+=46+v.getUint16(off+28,true)+v.getUint16(off+30,true)+v.getUint16(off+32,true)}return buf}}throw new Error("That file is not a valid DOCX (zip) file.")}
 form.addEventListener("submit",async function(e){e.preventDefault();out.innerHTML='<p class="muted">Working on this device...</p>';
  try{
 
@@ -54,9 +55,9 @@ form.addEventListener("submit",async function(e){e.preventDefault();out.innerHTM
    var wfile=$("pdf23File").files[0];if(!wfile)throw new Error("Choose a file first.");if(wfile.size>60*1048576)throw new Error("File is over 60 MB.");
    if(kind==="word-to-pdf"){
     if(!/\.docx$/i.test(wfile.name))throw new Error("Only .docx is supported. Old .doc files must be saved as .docx in Word first.");
-    if(!window.mammoth)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js","sha512-wuWo/cLB9W5BsZeyTYLuiTwr+FDlvjQC7C6atr+To7Jk92XHWI7WsImJZiruw7C9bnc8Zg7N0ncQI2Q/B4PQYw==");
-    var conv=await window.mammoth.convertToHtml({arrayBuffer:await wfile.arrayBuffer()});
-    var holder=document.createElement("div");holder.innerHTML=conv.value;
+    if(!window.mammoth)await loadScript("https://cdn.jsdelivr.net/npm/mammoth@1.12.0/mammoth.browser.min.js","sha512-5yXJREg8WYqqRUEg8GN4T3arZm8jvp3ETT2M7i6VQAELoXTComkRbK168NTCKlHWUjMh0KQ/xvM4Ruouy4Y/9A==");
+    var conv=await window.mammoth.convertToHtml({arrayBuffer:await checkDocx(wfile)},{convertImage:window.mammoth.images.imgElement(function(){return{src:""}})});if(conv.value.length>5000000)throw new Error("That document is too large to convert here.");
+    var holder=document.createElement("template");holder.innerHTML=conv.value;holder=holder.content;
     var blocks=[];holder.querySelectorAll("h1,h2,h3,p,li,tr").forEach(function(el){
       var txt=el.tagName==="TR"?Array.from(el.children).map(function(c){return c.textContent.trim()}).join(" | "):el.textContent.trim();
       if(txt)blocks.push({text:(el.tagName==="LI"?"- ":"")+txt,head:/^H[123]$/.test(el.tagName)})});
@@ -69,13 +70,13 @@ form.addEventListener("submit",async function(e){e.preventDefault();out.innerHTM
       yW-=bl.head?8:5}
     resultPdf(await docW.save(),base(wfile.name)+".pdf","Converted locally with simplified formatting. Check layout before sending.");return}
    if(!/\.pdf$/i.test(wfile.name))throw new Error("Choose a PDF file.");
-   var libW=await pdfJs(),pdfW=await libW.getDocument({data:await wfile.arrayBuffer()}).promise,paras=[];
+   var libW=await pdfJs(),pdfW=await libW.getDocument({data:await wfile.arrayBuffer(),isEvalSupported:false,enableScripting:false}).promise,paras=[];if(pdfW.numPages>2000)throw new Error("Capped at 2000 pages here.");
    for(var pi=1;pi<=pdfW.numPages;pi++){var pg=await pdfW.getPage(pi),tc=await pg.getTextContent(),rows={};
      tc.items.forEach(function(it){var y=Math.round(it.transform[5]/4)*4;(rows[y]=rows[y]||[]).push(it)});
      Object.keys(rows).map(Number).sort(function(a,b){return b-a}).forEach(function(y){var line=rows[y].sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(i){return i.str}).join(" ").replace(/\s+/g," ").trim();if(line)paras.push(line)});
      paras.push("")}
-   if(!paras.join("").trim())throw new Error("No selectable text found. This scanned PDF needs OCR, which this tool does not do.");
-   if(!window.docx)await loadScript("https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js","sha512-CYzxeDMCE81GSgrI9NONHOFYUKjMm6U2OQZrwUSfaYp/rJK9jjset83VeJSBkwgbMfMMRJEu+1vNNj9Jewv+dg==");
+   if(paras.join("").length>5000000)throw new Error("Extracted text is too large here.");if(!paras.join("").trim())throw new Error("No selectable text found. This scanned PDF needs OCR, which this tool does not do.");
+   if(!window.docx)await loadScript("https://cdn.jsdelivr.net/npm/docx@9.0.0/build/index.umd.min.js","sha512-NCFgKteJvtKU9+yzilZ3GnApJljyGyc1p46mFrt3qstcZcch15AxFQ7Bu2AR7N0I9Wbssw6sj5i2ryvHqStpsA==");
    var D=window.docx,docX=new D.Document({sections:[{children:paras.map(function(t){return new D.Paragraph({children:[new D.TextRun(t)]})})}]});
    var blobX=await D.Packer.toBlob(docX);
    out.innerHTML='<p><strong>Done.</strong> Editable DOCX created locally. Layout is simplified, check before sending.</p><p><button class="btn btn-primary" type="button" id="pdf23Dl">Download DOCX</button></p>';
@@ -83,14 +84,14 @@ form.addEventListener("submit",async function(e){e.preventDefault();out.innerHTM
   if(kind==="html-text-to-pdf"){
    var PDFLib0=await pdfLib(),doc0=await PDFLib0.PDFDocument.create(),font=await doc0.embedFont(PDFLib0.StandardFonts.Helvetica),bold=await doc0.embedFont(PDFLib0.StandardFonts.HelveticaBold);
    var content=val("content");if(!content)throw new Error("Type or paste some content first.");
-   if(val("mode")==="Simple HTML"){var tmp=document.createElement("div");tmp.innerHTML=content;content=tmp.innerText||tmp.textContent}
+   if(content.length>1000000)throw new Error("Content is capped at 1,000,000 characters here.");if(val("mode")==="Simple HTML"){var tmp=document.createElement("template");tmp.innerHTML=content;content=tmp.content.textContent}
    var lines=[];content.split(/\n/).forEach(function(par){var words=par.split(/\s+/),line="";words.forEach(function(w){if((line+" "+w).length>92){lines.push(line);line=w}else line=line?line+" "+w:w});lines.push(line)});
    var page=doc0.addPage([595,842]),y=790;page.drawText(val("title")||"Document",{x:50,y:y,size:18,font:bold});y-=36;
    for(var ln of lines){if(y<50){page=doc0.addPage([595,842]);y=790}page.drawText(ln.replace(/[^\x20-\x7E]/g,"?"),{x:50,y:y,size:11,font:font});y-=16}
    resultPdf(await doc0.save(),base(val("title")||"document")+".pdf","Created locally.");return}
   var file=$("pdf23File").files[0],bad=check(file);if(bad)throw new Error(bad);
   if(kind==="pdf-to-image"||kind==="pdf-to-text"){
-   var lib=await pdfJs(),docJs=await lib.getDocument({data:await file.arrayBuffer()}).promise,sel=pagesOrAll(val("pages"),docJs.numPages);
+   var lib=await pdfJs(),docJs=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,enableScripting:false}).promise,sel=pagesOrAll(val("pages"),docJs.numPages);
    if(!sel)throw new Error("Page list is invalid for a "+docJs.numPages+" page PDF. Example 1-3, 5.");
    if(kind==="pdf-to-text"){var text="";
     for(var pn of sel){var pg=await docJs.getPage(pn),tc=await pg.getTextContent();text+="\n\n--- Page "+pn+" ---\n"+tc.items.map(function(i){return i.str}).join(" ")}
@@ -111,7 +112,7 @@ form.addEventListener("submit",async function(e){e.preventDefault();out.innerHTM
   if(kind==="pdf-grayscale"){
    var dpiG=val("scale").indexOf("200")===0?200:val("scale").indexOf("110")===0?110:150;
    resultPdf(await rebuildFromImages(file,dpiG/72,0.85,true),base(file.name)+"-grayscale.pdf","Pages rebuilt in grayscale, selectable text is lost.");return}
-  var PDFLib=await pdfLib(),doc=await PDFLib.PDFDocument.load(await file.arrayBuffer()),total=doc.getPageCount();
+  var PDFLib=await pdfLib(),doc=await PDFLib.PDFDocument.load(await file.arrayBuffer()),total=doc.getPageCount();if(total>2000)throw new Error("This tool is capped at 2000 pages so the browser does not run out of memory.");
   if(kind==="pdf-compress"){doc.setTitle(doc.getTitle()||"");resultPdf(await doc.save({useObjectStreams:true}),base(file.name)+"-compressed.pdf","Original "+fmt(file.size)+". Structural mode keeps text selectable, savings vary.");return}
   if(kind==="pdf-repair"){var fresh=await PDFLib.PDFDocument.create(),copied=await fresh.copyPages(doc,doc.getPageIndices());copied.forEach(function(p){fresh.addPage(p)});resultPdf(await fresh.save({useObjectStreams:true}),base(file.name)+"-repaired.pdf","Rebuilt "+total+" page(s).");return}
   if(kind==="pdf-flatten"){try{doc.getForm().flatten()}catch(ex){}resultPdf(await doc.save(),base(file.name)+"-flattened.pdf","Form fields flattened where present.");return}
