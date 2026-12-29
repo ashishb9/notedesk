@@ -216,11 +216,11 @@
     "mac-address-tools": '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1.6"/>',
     "qr-code-generator": '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
     "wifi-qr-code-generator": '<path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.4"/><path d="M3 5h4v4H3zM17 5h4v4h-4z"/>',
-    "ip-address-converter": '<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>',
+    "ip-address-converter": '<rect x="3" y="7" width="7" height="10" rx="2"/><rect x="14" y="7" width="7" height="10" rx="2"/><path d="M10 10h4M12 8l2 2-2 2M14 15h-4M12 13l-2 2 2 2"/>',
     "ipv4-range-expander": '<path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/>',
     "mac-vendor-lookup": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17c1-2 5-2 6 0M14 9h4M14 13h4"/>',
     "yaml-json-converter": '<path d="M7 4L3 12l4 8M17 4l4 8-4 8M13 5l-2 14"/>',
-    "json-to-csv-converter": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16M16 4v16"/>',
+    "json-to-csv-converter": '<path d="M8 4c-2 0-3 1-3 3v3c0 1-1 2-2 2 1 0 2 1 2 2v3c0 2 1 3 3 3"/><path d="M13 5h8M13 10h8M13 15h8M17 5v15"/>',
     "list-converter": '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
     "url-parser": '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/>',
     "user-agent-parser": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M6 6h.01M9 6h.01M9 21h6M12 17v4"/>',
@@ -229,11 +229,11 @@
     "git-cheatsheet": '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-9 5"/>',
     "regex-cheatsheet": '<path d="M12 3v18M5 7l14 10M19 7L5 17"/>',
     "email-header-analyzer": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 6 9-6M7 21h10"/>',
-    "sql-formatter": '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 4 3 8 3s8-1 8-3V6M4 12c0 2 4 3 8 3s8-1 8-3"/>',
+    "sql-formatter": '<ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 2 3 3 7 3s7-1 7-3V5M8 17h8M8 20h5"/>',
     "xml-formatter": '<path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/>',
     "markdown-editor": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15V9l3 3 3-3v6M17 9v6M15 13l2 2 2-2"/>',
-    "number-base-converter": '<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>',
-    "csv-to-json-converter": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16M16 4v16"/>',
+    "number-base-converter": '<path d="M5 5h4l-2 14M13 5h6M16 5v14M5 12h6M13 19h6"/>',
+    "csv-to-json-converter": '<rect x="3" y="4" width="10" height="16" rx="2"/><path d="M3 9h10M3 14h10M8 4v16"/><path d="M18 7c-1 0-2 1-2 2v2l-1 1 1 1v2c0 1 1 2 2 2"/>',
     "keyboard-tester": '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01M7 15h10"/>',
     "mouse-tester": '<rect x="8" y="3" width="8" height="18" rx="4"/><path d="M12 7v4"/>',
     "dead-pixel-test": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4M8 8h.01M16 12h.01"/>',
@@ -241,7 +241,7 @@
     "webcam-test": '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
     "favicon-generator": '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/>',
     "gitignore-generator": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 13l6 6M15 13l-6 6"/>',
-    "nato-phonetic-alphabet": '<path d="M4 10v4h4l6 5V5l-6 5H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
+    "nato-phonetic-alphabet": '<path d="M4 5h16M4 5v4M20 5v4M7 12h10M7 12v7M17 12v7M7 19h10"/>',
     "gamepad-tester": '<path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5z"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/>',
     "what-is-my-ip": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
     "whois-domain-lookup": '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6M11 8v6"/>',
@@ -253,36 +253,36 @@
     "exif-viewer-remover": '<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
     "http-headers-checker": '<path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 16l2 2-2 2"/>',
     "color-contrast-checker": '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/>',
-    "unit-converter": '<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>',
+    "unit-converter": '<path d="M4 18V6M4 18h16M7 18v-4M11 18V9M15 18v-6M19 18V6"/>',
     "percentage-calculator": '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
     "emi-calculator": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
     "gst-calculator": '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>',
     "speaker-test": '<path d="M4 10v4h4l6 5V5l-6 5H4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
     "refresh-rate-test": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4M7 10h6M13 7l3 3-3 3"/>',
     "printer-test-page": '<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/>',
-    "pdf-compress": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-rotate": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-extract-pages": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-delete-pages": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-organize": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-page-numbers": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-watermark": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-to-image": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-to-text": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-metadata-editor": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-crop": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-resize-pages": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-sign": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-add-text": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-header-footer": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-n-up": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-alternate-mix": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-grayscale": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-flatten": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "pdf-repair": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "html-text-to-pdf": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/>',
-    "word-to-pdf": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 14h6"/>',
-    "pdf-to-word": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 14h6"/>',
+    "pdf-compress": '<path d="M8 3v18M16 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+    "pdf-rotate": '<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',
+    "pdf-extract-pages": '<rect x="3" y="5" width="12" height="14" rx="2"/><path d="M17 8h4M19 5v6M17 16h4"/>',
+    "pdf-delete-pages": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l6 6M15 9l-6 6"/>',
+    "pdf-organize": '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8M13 17h8"/>',
+    "pdf-page-numbers": '<path d="M6 3h12v18H6z"/><path d="M9 17h6M10 7h1v4M14 7h2l-2 4"/>',
+    "pdf-watermark": '<path d="M12 3l7 7-9 9H3v-7z"/><circle cx="8" cy="8" r="1.6"/><path d="M14 14l4 4"/>',
+    "pdf-to-image": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5 17l5-4 3 3 3-2 3 3"/>',
+    "pdf-to-text": '<path d="M5 5h14M12 5v14M8 19h8"/>',
+    "pdf-metadata-editor": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+    "pdf-crop": '<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
+    "pdf-resize-pages": '<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5M3 3l6 6M21 3l-6 6M3 21l6-6M21 21l-6-6"/>',
+    "pdf-sign": '<path d="M4 20c4-1 5-10 7-10 1 0 0 6 2 6 3 0 4-5 7-5"/><path d="M3 21h18"/>',
+    "pdf-add-text": '<path d="M5 6V4h14v2M12 4v16M9 20h6M18 15v6M15 18h6"/>',
+    "pdf-header-footer": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M5 16h14M9 12h6"/>',
+    "pdf-n-up": '<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>',
+    "pdf-alternate-mix": '<path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3"/>',
+    "pdf-grayscale": '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 1 0-18z"/>',
+    "pdf-flatten": '<path d="M4 8l8-4 8 4-8 4z"/><path d="M4 13l8 4 8-4M4 18l8 4 8-4"/>',
+    "pdf-repair": '<path d="M14 6a4 4 0 0 1 5-4l-3 3 2 2 3-3a4 4 0 0 1-5 5L7 18a2.1 2.1 0 0 1-3-3z"/>',
+    "html-text-to-pdf": '<path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/><path d="M18 18h4M20 16v4"/>',
+    "word-to-pdf": '<path d="M4 5l2 14 3-9 3 9 2-14"/><path d="M17 8h4M19 6v12M16 18h6"/>',
+    "pdf-to-word": '<path d="M5 4h14v16H5z"/><path d="M8 9l1.5 7L12 10l2.5 6L16 9"/>',
     "date-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>'
   };
   function toolSlug(href) {
@@ -297,169 +297,6 @@
     }
   });
 
-  /* Favourites and recently used tools. localStorage only, no account,
-     nothing leaves the browser. Clear button wipes both lists.
-     Wrapped in try/catch: corrupted storage or a DOM surprise here must
-     never stop the keyboard shortcut or notes search below. */
-  (function initPersonal() {
-  try {
-  var FAV_KEY = "notedesk-favourites", RECENT_KEY = "notedesk-recent";
-  var FAV_LIMIT = 12;
-  function readList(key) {
-    /* Validate every item: storage may hold anything (hand edited,
-       written by an older version, corrupted). Only known tool slugs
-       with a string title survive, de-duplicated and capped. */
-    try {
-      var v = JSON.parse(localStorage.getItem(key) || "[]");
-      if (!Array.isArray(v)) return [];
-      var seen = {}, out = [];
-      v.forEach(function (t) {
-        if (!t || typeof t !== "object" || Array.isArray(t)) return;
-        if (typeof t.slug !== "string" || !ICON_PATHS[t.slug]) return;
-        if (typeof t.title !== "string" || !t.title.trim()) return;
-        if (seen[t.slug]) return;
-        seen[t.slug] = true;
-        out.push({ slug: t.slug, title: t.title.trim().slice(0, 120) });
-      });
-      return out.slice(0, FAV_LIMIT);
-    } catch (e) { return []; }
-  }
-  function writeList(key, list) {
-    try { localStorage.setItem(key, JSON.stringify(list.slice(0, FAV_LIMIT))); } catch (e) {}
-  }
-  /* Record a visit when on a tool page. */
-  var currentSlug = toolSlug(window.location.pathname);
-  if (currentSlug && ICON_PATHS[currentSlug]) {
-    var titleEl = document.querySelector("h1");
-    var recent = readList(RECENT_KEY).filter(function (t) { return t.slug !== currentSlug; });
-    recent.unshift({ slug: currentSlug, title: titleEl ? titleEl.textContent.trim() : currentSlug });
-    writeList(RECENT_KEY, recent);
-  }
-  function isFav(slug) { return readList(FAV_KEY).some(function (t) { return t.slug === slug; }); }
-  var favMsgTimer = null;
-  function showFavMessage(text) {
-    var msg = document.querySelector("[data-fav-message]");
-    if (!msg) {
-      msg = document.createElement("div");
-      msg.className = "fav-message";
-      msg.setAttribute("data-fav-message", "");
-      msg.setAttribute("role", "status");
-      msg.setAttribute("aria-live", "polite");
-      document.body.appendChild(msg);
-    }
-    msg.hidden = false;
-    /* Set the text a tick after the live region exists so screen
-       readers announce it. */
-    msg.textContent = "";
-    setTimeout(function () { msg.textContent = text; }, 50);
-    if (favMsgTimer) clearTimeout(favMsgTimer);
-    favMsgTimer = setTimeout(function () { msg.hidden = true; }, 4500);
-  }
-  function toggleFav(slug, title) {
-    var favs = readList(FAV_KEY);
-    if (favs.some(function (t) { return t.slug === slug; })) {
-      favs = favs.filter(function (t) { return t.slug !== slug; });
-    } else if (favs.length >= FAV_LIMIT) {
-      /* Say so instead of silently dropping the oldest favourite. */
-      showFavMessage("Favourites is full (" + FAV_LIMIT + " tools). Remove one with its star to save another.");
-      syncFavButtons();
-      return;
-    } else {
-      favs.unshift({ slug: slug, title: title });
-    }
-    writeList(FAV_KEY, favs);
-    syncFavButtons(); renderPersonal();
-  }
-  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>';
-  function syncFavButtons() {
-    document.querySelectorAll("[data-fav-btn]").forEach(function (btn) {
-      var on = isFav(btn.getAttribute("data-fav-btn"));
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + btn.getAttribute("data-fav-title") + (on ? " from" : " to") + " favourites");
-    });
-  }
-  function makeFavButton(slug, title) {
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.className = "fav-btn";
-    btn.setAttribute("data-fav-btn", slug);
-    btn.setAttribute("data-fav-title", title);
-    btn.innerHTML = STAR;
-    btn.addEventListener("click", function (ev) {
-      ev.preventDefault(); ev.stopPropagation();
-      toggleFav(slug, btn.getAttribute("data-fav-title"));
-    });
-    return btn;
-  }
-  /* The star must not be nested inside the card link (a button inside
-     an anchor is invalid and breaks keyboard and screen reader use).
-     Wrap the card link in a wrapper div and put the button beside it;
-     CSS positions the star over the card corner. */
-  document.querySelectorAll("[data-tool-card]").forEach(function (card) {
-    var slug = toolSlug(card.getAttribute("href"));
-    if (!slug) return;
-    var parent = card.parentNode;
-    if (!parent) return;
-    var wrap = parent.classList && parent.classList.contains("tool-card-wrap") ? parent : null;
-    if (wrap && wrap.querySelector("[data-fav-btn]")) return;
-    var h = card.querySelector("h3");
-    var btn = makeFavButton(slug, h ? h.textContent.trim() : slug);
-    if (!wrap) {
-      wrap = document.createElement("div");
-      wrap.className = "tool-card-wrap";
-      parent.insertBefore(wrap, card);
-      wrap.appendChild(card);
-    }
-    wrap.appendChild(btn);
-  });
-  function personalCards(list, prefix) {
-    return '<div class="tool-grid">' + list.map(function (t) {
-      var icon = ICON_PATHS[t.slug] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON_PATHS[t.slug] + "</svg>" : "";
-      return '<div class="tool-card-wrap"><a class="tool-card" href="' + prefix + "tools/" + t.slug + '.html"><span class="icon" aria-hidden="true">' +
-        icon + "</span><h3>" + esc(t.title) + '</h3></a><button type="button" class="fav-btn" data-fav-btn="' + esc(t.slug) +
-        '" data-fav-title="' + esc(t.title) + '">' + STAR + "</button></div>";
-    }).join("") + "</div>";
-  }
-  function personalPrefix() {
-    /* The 404 page can be served at any URL depth, so its personal
-       cards need root-absolute links. Category pages sit one level down. */
-    if (document.querySelector("[data-root-absolute]")) return "/";
-    if (window.location.pathname.indexOf("/categories/") !== -1) return "../";
-    return "";
-  }
-  function renderPersonal() {
-    var favs = readList(FAV_KEY), rec = readList(RECENT_KEY);
-    document.querySelectorAll("[data-personal]").forEach(function (section) {
-      var prefix = personalPrefix();
-      var favBox = section.querySelector("[data-favourites]");
-      var recBox = section.querySelector("[data-recent]");
-      if (favBox) favBox.innerHTML = favs.length ? '<h3 class="personal-label">Favourites</h3>' + personalCards(favs, prefix) : "";
-      if (recBox) recBox.innerHTML = rec.length ? '<h3 class="personal-label">Recently used</h3>' + personalCards(rec.slice(0, 6), prefix) : "";
-      section.hidden = !(favs.length || rec.length);
-      /* Personal card stars are fresh DOM each render: bind them. */
-      section.querySelectorAll("[data-fav-btn]").forEach(function (btn) {
-        btn.addEventListener("click", function (ev) {
-          ev.preventDefault(); ev.stopPropagation();
-          toggleFav(btn.getAttribute("data-fav-btn"), btn.getAttribute("data-fav-title"));
-        });
-      });
-    });
-    syncFavButtons();
-    /* Lets the tools page search re-filter Your tools after a render. */
-    try { document.dispatchEvent(new Event("notedesk:personal-rendered")); } catch (e) {}
-  }
-  document.querySelectorAll("[data-clear-personal]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      try { localStorage.removeItem(FAV_KEY); localStorage.removeItem(RECENT_KEY); } catch (e) {}
-      syncFavButtons(); renderPersonal();
-    });
-  });
-  syncFavButtons(); renderPersonal();
-  window.addEventListener("storage", function (e) {
-    if (e.key === FAV_KEY || e.key === RECENT_KEY) { syncFavButtons(); renderPersonal(); }
-  });
-  window.addEventListener("pageshow", function () { syncFavButtons(); renderPersonal(); });
-  } catch (e) { /* Personal tools are an enhancement; never break the page. */ }
-  })();
   /* The footer promises press / to search. Only keep that promise on
      pages that actually have a search box. */
   if (!document.querySelector('input[type="search"]')) {
@@ -946,7 +783,7 @@
     }
 
     /* Arrival intent: explicit parameters first, then a tool slug in
-       the referrer path, then the visitor recent tool, then a daily
+       the referrer path, then a daily
        rotation among popular tools so the default is never fixed. */
     var params = new URLSearchParams(window.location.search);
     var initial = null;
@@ -959,12 +796,6 @@
     if (!initial && document.referrer) {
       var refSlug = toolSlug(document.referrer);
       if (refSlug && tools[refSlug]) initial = refSlug;
-    }
-    if (!initial) {
-      try {
-        var recent = JSON.parse(localStorage.getItem("notedesk-recent") || "[]");
-        if (Array.isArray(recent) && recent[0] && tools[recent[0].slug]) initial = recent[0].slug;
-      } catch (e) {}
     }
     if (!initial) {
       var popular = ["subnet-calculator", "password-generator", "cron-expression-builder", "dns-lookup", "qr-code-generator", "world-clock"];

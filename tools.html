@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-YY4rXVoYQvKJs435j3tEAY8salNpAvtzjh4+reMzhX4=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free IT Tools | NoteDesk</title>
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Free IT Tools | NoteDesk", "description": "Free browser based IT tools: subnet calculator, password generator, PowerShell and cron builders, chmod calculator, JSON formatter and DNS checker.", "url": "https://notedeskapp.com/tools.html", "isPartOf": {"@type": "WebSite", "name": "NoteDesk", "url": "https://notedeskapp.com/"}}</script>
 </head>
@@ -68,12 +68,7 @@
       </div>
       <p class="muted" data-tool-count aria-live="polite"></p>
       <h2 class="visually-hidden">All tools</h2>
-        <section class="section personal-section" data-personal hidden style="padding-bottom:0"><div class="wrap">
-      <div class="section-head"><div><h2>Your tools</h2><p>Saved in this browser only. No account, nothing sent anywhere.</p></div><button class="btn btn-ghost-dark" type="button" data-clear-personal>Clear saved tools</button></div>
-      <div data-favourites></div><div data-recent></div>
-  </div></section>
-<div class="chips chips-dark" id="categories" style="margin-bottom:22px"><a class="chip" href="categories/networking-tools.html">Networking Tools</a><a class="chip" href="categories/windows-tools.html">Windows and System Tools</a><a class="chip" href="categories/security-tools.html">Security Tools</a><a class="chip" href="categories/developer-tools.html">Developer Tools</a><a class="chip" href="categories/productivity-tools.html">Productivity Tools</a></div>
-      <div class="tool-grid" data-tool-grid>
+      <div class="tool-grid directory-grid" data-tool-grid>
         <a class="tool-card" href="tools/subnet-calculator.html" data-tool-card data-search="subnet calculator work out network, broadcast, usable hosts and binary for any ipv4 address and prefix."><span class="icon" aria-hidden="true">🧮</span><h3>Subnet Calculator</h3><p>Work out network, broadcast, usable hosts and binary for any IPv4 address and prefix.</p></a>
         <a class="tool-card" href="tools/password-generator.html" data-tool-card data-search="password generator strong random passwords generated on your device. nothing is sent anywhere."><span class="icon" aria-hidden="true">🔑</span><h3>Password Generator</h3><p>Strong random passwords generated on your device. Nothing is sent anywhere.</p></a>
         <a class="tool-card" href="tools/powershell-command-builder.html" data-tool-card data-search="powershell command builder pick a common admin task, fill one box, copy a ready to run command."><span class="icon" aria-hidden="true">💻</span><h3>PowerShell Command Builder</h3><p>Pick a common admin task, fill one box, copy a ready to run command.</p></a>
@@ -243,11 +238,7 @@
     return words.every(function (w) { return wordHit(w, tokens, joined); });
   }
   function setShown(card, hit) {
-    /* The favourite star sits in a wrapper around the card link, so
-       hide the wrapper or an empty grid cell is left behind. */
-    var wrap = card.closest ? card.closest(".tool-card-wrap") : null;
-    card.style.display = "";
-    (wrap || card).style.display = hit ? "" : "none";
+    card.style.display = hit ? "" : "none";
   }
   function filter() {
     /* Hyphens and spaces do not matter, and word order does not either:
@@ -259,24 +250,6 @@
       setShown(card, hit);
       if (hit) shown++;
     });
-    /* Your tools (favourites and recently used) filter too. Their cards
-       are rendered by script.js, so query them fresh on every filter. */
-    document.querySelectorAll("[data-personal]").forEach(function (section) {
-      var anyVisible = false;
-      ["[data-favourites]", "[data-recent]"].forEach(function (sel) {
-        var box = section.querySelector(sel);
-        if (!box) return;
-        var boxVisible = false;
-        box.querySelectorAll(".tool-card").forEach(function (card) {
-          var hit = cardHit(card, words);
-          setShown(card, hit);
-          if (hit) boxVisible = true;
-        });
-        box.style.display = boxVisible ? "" : "none";
-        if (boxVisible) anyVisible = true;
-      });
-      if (section.querySelector(".tool-card")) section.hidden = !anyVisible;
-    });
     if (count) count.textContent = shown + (shown === 1 ? " tool" : " tools") + " shown";
     if (empty) empty.hidden = shown !== 0;
   }
@@ -287,9 +260,6 @@
     window.history.replaceState(null, "", url);
     filter();
   });
-  /* Personal cards render after this inline script (script.js is
-     deferred), and re-render when a favourite changes. Re-filter then. */
-  document.addEventListener("notedesk:personal-rendered", filter);
   filter();
 })();
 </script>
@@ -314,6 +284,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="script.js?v=25" defer></script>
+<script src="script.js?v=26" defer></script>
 </body>
 </html>

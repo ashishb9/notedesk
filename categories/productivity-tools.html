@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=25">
+<link rel="stylesheet" href="../style.css?v=26">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Productivity Tools","description":"Free productivity tools for time zones, timestamps, text comparison, passwords and UUIDs. Quick everyday helpers with nothing to install.","url":"https://notedeskapp.com/categories/productivity-tools.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"World Clock and Time Zone Converter","item":"https://notedeskapp.com/tools/world-clock.html"}, {"@type":"ListItem","position":2,"name":"Unix Timestamp Converter","item":"https://notedeskapp.com/tools/timestamp-converter.html"}, {"@type":"ListItem","position":3,"name":"Text Diff Checker","item":"https://notedeskapp.com/tools/text-diff.html"}, {"@type":"ListItem","position":4,"name":"Bandwidth and Transfer Time Calculator","item":"https://notedeskapp.com/tools/bandwidth-calculator.html"}, {"@type":"ListItem","position":5,"name":"Password Generator","item":"https://notedeskapp.com/tools/password-generator.html"}, {"@type":"ListItem","position":6,"name":"UUID Generator","item":"https://notedeskapp.com/tools/uuid-generator.html"}]}}</script>
 </head>
@@ -54,13 +54,9 @@
     <form class="search-box" action="../tools.html" method="get" role="search"><label for="catSearch">Find a tool</label>
     <div class="search-row"><input id="catSearch" name="search" type="search" placeholder="Search all tools (press /)"><button class="btn btn-primary" type="submit">Search</button></div></form>
   </div></section>
-  <section class="section personal-section" data-personal hidden style="padding-bottom:0"><div class="wrap">
-      <div class="section-head"><div><h2>Your tools</h2><p>Saved in this browser only. No account, nothing sent anywhere.</p></div><button class="btn btn-ghost-dark" type="button" data-clear-personal>Clear saved tools</button></div>
-      <div data-favourites></div><div data-recent></div>
-  </div></section>
   <section class="section"><div class="wrap">
     <h2 class="visually-hidden">Tools in this category</h2>
-    <div class="tool-grid">
+    <div class="tool-grid directory-grid">
         <a class="tool-card" href="../tools/world-clock.html" data-tool-card data-search="world clock and time zone converter live clocks for major cities, plus convert a time between any two zones."><span class="icon" aria-hidden="true"></span><h3>World Clock and Time Zone Converter</h3><p>Live clocks for major cities, plus convert a time between any two zones.</p></a>
         <a class="tool-card" href="../tools/timestamp-converter.html" data-tool-card data-search="unix timestamp converter convert epoch seconds or milliseconds to a readable date, and back again."><span class="icon" aria-hidden="true"></span><h3>Unix Timestamp Converter</h3><p>Convert epoch seconds or milliseconds to a readable date, and back again.</p></a>
         <a class="tool-card" href="../tools/text-diff.html" data-tool-card data-search="text diff checker compare two blocks of text line by line and see what was added or removed."><span class="icon" aria-hidden="true"></span><h3>Text Diff Checker</h3><p>Compare two blocks of text line by line and see what was added or removed.</p></a>
@@ -142,6 +138,6 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top" tabindex="-1" aria-hidden="true">Top</button>
-<script src="../script.js?v=25" defer></script>
+<script src="../script.js?v=26" defer></script>
 </body>
 </html>
