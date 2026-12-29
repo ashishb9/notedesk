@@ -655,3 +655,34 @@ html[data-theme="light"] .cat-pill{border-color:#0b6b62;color:#0b6b62}
 .binary-octets{white-space:normal}
 .binary-octets .octet{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
 .result-table td.binary-cell{word-break:normal;overflow-wrap:normal}
+
+/* Version 29: compact tool hero, contrast, handoff, guided flow */
+html[data-theme="dark"]{--muted:#b9cdc8}
+html[data-theme="light"]{--muted:#385047}
+.page-hero .wrap{padding:34px 22px 30px}
+.page-hero h1{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.page-hero .lede{margin:.2em 0 0}
+main[data-tool] .section{padding:36px 0 56px}
+.muted{font-size:.98em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.handoff-box{margin-top:26px;border-top:1px solid var(--border);padding-top:18px}
+.handoff-title{font-size:1.05rem;margin:.2em 0 .4em}
+.handoff-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.handoff-row select{flex:1;min-width:180px}
+.handoff-banner{margin-bottom:18px}
+.tree-progress-text{color:var(--muted);font-weight:600;margin:.4em 0}
+.tree-next{font-weight:600}
+.os-steps{margin:14px 0}
+.os-steps details{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface)}
+.os-steps summary{cursor:pointer;font-weight:600;min-height:24px}
+.json-error-context{background:var(--code-bg);color:#fda4af;border-radius:10px;padding:12px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.json-error-context mark{background:#f43f5e;color:#fff;padding:0 2px;border-radius:3px}
+@media (max-width:640px){
+  .page-hero .wrap{padding:26px 18px 22px}
+  .handoff-row .btn{width:100%}
+  .tree-actions .btn{min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}

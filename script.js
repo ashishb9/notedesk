@@ -283,6 +283,9 @@
     "html-text-to-pdf": '<path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/><path d="M18 18h4M20 16v4"/>',
     "word-to-pdf": '<path d="M4 5l2 14 3-9 3 9 2-14"/><path d="M17 8h4M19 6v12M16 18h6"/>',
     "pdf-to-word": '<path d="M5 4h14v16H5z"/><path d="M8 9l1.5 7L12 10l2.5 6L16 9"/>',
+    "ipv6-subnet-planner": '<path d="M12 3v18M5 8c2 2 12 2 14 0M5 16c2-2 12-2 14 0"/><circle cx="12" cy="12" r="2.5"/>',
+    "json-diff": '<path d="M8 4c-2 0-3 1-3 3v3c0 1-1 2-2 2 1 0 2 1 2 2v3c0 2 1 3 3 3"/><path d="M14 6h7M14 12h7M14 18h4M17 9l3 3-3 3"/>',
+    "json-schema-validator": '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
     "date-calculator": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>'
   };
   function toolSlug(href) {
@@ -367,7 +370,7 @@
       "yml": "yaml-json-converter", "excel": "json-to-csv-converter", "csv": "json-to-csv-converter",
       "safelink": "url-parser", "phishing": "url-parser",
       "oui": "mac-vendor-lookup", "vendor": "mac-vendor-lookup",
-      "cidr": "subnet-calculator", "netmask": "subnet-calculator",
+      "cidr": "subnet-calculator", "ipv6": "ipv6-subnet-planner", "ipv6 subnet": "ipv6-subnet-planner", "json diff": "json-diff", "compare json": "json-diff", "json schema": "json-schema-validator", "schema": "json-schema-validator", "netmask": "subnet-calculator",
       "schedule": "cron-expression-builder", "crontab": "cron-expression-builder",
       "timezone": "world-clock", "time zone": "world-clock", "clock": "world-clock",
       "hash": "hash-generator", "sha256": "hash-generator", "sha": "hash-generator",
@@ -737,12 +740,48 @@
       if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
       titleEl.textContent = "No tool matches that yet";
       descEl.textContent = "Try a shorter word, like subnet, password, cron or DNS. Or browse all tools.";
-      bodyEl.innerHTML = '<div class="preview-result"><p>Nothing matches "' + esc(query) + '". The search button still checks the full tool list.</p></div>';
+      var words = query.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; });
+      var scored = order.map(function (slug) {
+        var tokens = (tools[slug].title.toLowerCase() + " " + slug.replace(/-/g, " ")).split(/[^a-z0-9]+/).filter(Boolean);
+        var score = 0;
+        words.forEach(function (w) {
+          tokens.forEach(function (t) { score = Math.max(score, 10 - editDistance(w, t)); });
+        });
+        return { slug: slug, score: score };
+      }).filter(function (x) { return x.score >= 7; })
+        .sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+      var suggest = scored.length
+        ? "<p>Did you mean " + scored.map(function (x) {
+            return '<a href="tools/' + x.slug + '.html">' + esc(tools[x.slug].title) + "</a>";
+          }).join(", ") + "?</p>"
+        : "<p>Try subnet, password, cron, DNS, PDF or JSON.</p>";
+      bodyEl.innerHTML = '<div class="preview-result"><p>Nothing matches "' + esc(query) + '".</p>' + suggest + "</div>";
       openEl.href = "tools.html?search=" + encodeURIComponent(query);
       openEl.textContent = "Search all tools";
       iconEl.innerHTML = "";
     }
 
+    function editDistance(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 99;
+      var prev = [], i, j;
+      for (j = 0; j <= b.length; j++) prev[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        var cur = [i];
+        for (j = 1; j <= b.length; j++) {
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+            prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = cur;
+      }
+      return prev[b.length];
+    }
+    function fuzzyHit(word, tokens) {
+      if (word.length < 5) return false;
+      var limit = word.length >= 8 ? 2 : 1;
+      return tokens.some(function (t) {
+        return Math.abs(t.length - word.length) <= limit && editDistance(word, t) <= limit;
+      });
+    }
     function bestMatch(query) {
       var q = String(query || "").toLowerCase().trim();
       if (!q || q.length < 2) return null;
@@ -762,8 +801,9 @@
           if (SYNONYMS[w] === slug) { score += 30; return; }
           var exact = tokens.indexOf(w) !== -1;
           var prefix = w.length >= 3 && tokens.some(function (t) { return t.indexOf(w) === 0; });
-          if (!exact && !prefix) { allHit = false; return; }
-          score += exact ? 12 : 6;
+          var fuzzy = !exact && !prefix && fuzzyHit(w, tokens);
+          if (!exact && !prefix && !fuzzy) { allHit = false; return; }
+          score += exact ? 12 : prefix ? 6 : 3;
           if (tool.title.toLowerCase().split(/[^a-z0-9]+/).indexOf(w) !== -1) score += 8;
         });
         if (allHit && score > bestScore) { bestScore = score; best = slug; }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Schema Validator | NoteDesk</title>
+<meta name="description" content="Check JSON data against a JSON Schema, with plain error paths. Runs entirely in your browser.">
+<link rel="canonical" href="https://notedeskapp.com/tools/json-schema-validator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="JSON Schema Validator | NoteDesk">
+<meta property="og:description" content="Check JSON data against a JSON Schema, with plain error paths. Runs entirely in your browser.">
+<meta property="og:url" content="https://notedeskapp.com/tools/json-schema-validator.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JSON Schema Validator | NoteDesk">
+<meta name="twitter:description" content="Check JSON data against a JSON Schema, with plain error paths. Runs entirely in your browser.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=29">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "JSON Schema Validator", "item": "https://notedeskapp.com/tools/json-schema-validator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a full JSON Schema implementation?", "acceptedAnswer": {"@type": "Answer", "text": "No, it is a subset covering common checks. Remote references are reported plainly."}}, {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Validation runs in your browser."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="jsonschema">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>JSON Schema Validator</h1>
+    <p class="lede">Check JSON data against a JSON Schema, with plain error paths. Runs entirely in your browser.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="schemaForm">
+  <div class="form-group"><label for="schemaData">JSON data</label>
+  <textarea maxlength="2000000" id="schemaData" rows="6" spellcheck="false" autocapitalize="none" autocorrect="off">{"name":"NoteDesk","tools":97}</textarea></div>
+  <div class="form-group"><label for="schemaInput">JSON Schema</label>
+  <textarea maxlength="2000000" id="schemaInput" rows="8" spellcheck="false" autocapitalize="none" autocorrect="off">{"type":"object","required":["name","tools"],"properties":{"name":{"type":"string","minLength":1},"tools":{"type":"integer","minimum":1}},"additionalProperties":false}</textarea></div>
+  <div class="tree-actions"><button class="btn btn-primary" type="button" id="schemaRun">Validate</button></div>
+</form>
+<p id="schemaMsg" aria-live="polite"></p>
+<div class="form-group"><label for="schemaOut">Result</label>
+<textarea maxlength="2000000" id="schemaOut" rows="6" readonly spellcheck="false"></textarea></div>
+<button class="btn btn-primary" type="button" data-copy-target="schemaOut">Copy result</button>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-0"><h2>How to use it</h2><p>Paste the data and the schema. Errors name the exact path, like <code>$.tools</code>, so you can find the failing value quickly.</p></section><section class="note-section" id="guide-1"><h2>What is supported</h2><p>Types, required, properties, additionalProperties, items, enum, const, numeric and string limits, pattern, common formats, allOf, anyOf, oneOf, not, and local <code>$defs</code> references. Remote references and full draft 2020-12 features are not fetched or claimed.</p></section><section class="note-section" id="guide-2"><h2>Common questions</h2><h3>Is this a full JSON Schema implementation?</h3><p>No, it is an honest subset covering the checks most schemas use day to day. Unsupported remote references are reported plainly instead of silently passing.</p><h3>Is my data sent anywhere?</h3><p>No. Validation runs in your browser.</p></section></article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-0">How to use it</a></li><li><a href="#guide-1">What is supported</a></li><li><a href="#guide-2">Common questions</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=29"></script>
+<script defer src="../tools.js?v=29"></script>
+<script defer src="../tools-v29.js?v=29"></script>
+</body>
+</html>

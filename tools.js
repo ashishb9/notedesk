@@ -3744,9 +3744,28 @@
         var where = result.location
           ? " Near line " + result.location.line + ", column " + result.location.column + "."
           : "";
+        var contextHtml = "";
+        if (result.location && typeof result.location.position === "number") {
+          var pos = result.location.position;
+          var lineStart = input.lastIndexOf("\n", Math.max(0, pos - 1)) + 1;
+          var lineEnd = input.indexOf("\n", pos);
+          if (lineEnd === -1) lineEnd = input.length;
+          var lineText = input.slice(lineStart, lineEnd);
+          var col = Math.min(pos - lineStart, lineText.length);
+          var before = lineText.slice(Math.max(0, col - 40), col);
+          var bad = lineText.slice(col, col + 1) || " ";
+          var after = lineText.slice(col + 1, col + 41);
+          contextHtml = '<pre class="json-error-context" aria-label="JSON error context">' +
+            esc(before) + "<mark>" + esc(bad) + "</mark>" + esc(after) + "</pre>";
+          try {
+            var ta = $("jsonIn");
+            ta.setSelectionRange(pos, Math.min(pos + 1, input.length));
+          } catch (e) {}
+        }
         msg.innerHTML = "Invalid JSON: " + esc(cleanError) + esc(where) +
           " Check that spot for a trailing comma, single quotes, an unquoted key or a missing comma or bracket." +
-          ' <a href="#guide-why-json-breaks">Why JSON breaks</a> and the common errors below explain the usual causes.';
+          ' <a href="#guide-why-json-breaks">Why JSON breaks</a>, <a href="json-diff.html">compare two JSON documents</a>, or <a href="json-schema-validator.html">validate against a schema</a>.' +
+          contextHtml;
         msg.className = "form-error";
         return;
       }
