@@ -5,7 +5,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function copyBtn(text,label){return '<button class="btn" type="button" data-copy="'+esc(text)+'">'+esc(label||"Copy")+'</button>'}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;var t=b.getAttribute("data-copy");function done(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){b.textContent="Copy failed"})}else{b.textContent="Copy failed"}});
 function isV4(ip){var p=String(ip).split(".");return p.length===4&&p.every(function(x){return /^\d{1,3}$/.test(x)&&Number(x)<=255&&String(Number(x))===String(x).replace(/^0+(?=\d)/,"")})}
-function isV6(ip){return /^[0-9a-fA-F:]+$/.test(ip)&&ip.indexOf(":")>-1&&ip.split("::").length<=2}
+function isV6(ip){if(typeof ip!=="string"||ip.indexOf(":")<0)return false;var halves=ip.split("::");if(halves.length>2)return false;function groups(part){return part===""?[]:part.split(":")}var left=groups(halves[0]),right=halves.length===2?groups(halves[1]):[];var all=left.concat(right);if(halves.length===1&&all.length!==8)return false;if(halves.length===2&&all.length>7)return false;return all.every(function(g){return /^[0-9a-fA-F]{1,4}$/.test(g)})}
 function cleanDomain(raw){
  var s=String(raw||"").trim().toLowerCase();
  s=s.replace(/^https?:\/\//,"").split("/")[0].split("?")[0].split("#")[0].split("@").pop().split(":")[0].replace(/\.$/,"");
@@ -35,13 +35,13 @@ if(kind==="my-ip"){
   var urls=[];
   if(mode==="both"||mode==="ipv4")urls.push(["IPv4","https://api.ipify.org?format=json"]);
   if(mode==="both"||mode==="ipv6")urls.push(["IPv6","https://api64.ipify.org?format=json"]);
-  Promise.all(urls.map(function(u){return fetch(u[1]).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){return{label:u[0],ip:d.ip,ok:isV4(d.ip)||isV6(d.ip)}}).catch(function(){return{label:u[0],ip:null,ok:false}})}))
+  Promise.all(urls.map(function(u){return fetch(u[1]).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){return{label:u[0],ip:d.ip,ok:u[0]==="IPv4"?isV4(d.ip):isV6(d.ip)}}).catch(function(){return{label:u[0],ip:null,ok:false}})}))
   .then(function(rows){
    if(my!==seq)return;btn.disabled=false;btn.textContent="Check again";
    var html='<div class="result-box">';
    rows.forEach(function(r){
-     if(r.ok){var type=isV4(r.ip)?"IPv4":"IPv6";html+='<p><strong>'+esc(r.label)+' public address:</strong> <code>'+esc(r.ip)+'</code> ('+type+') '+copyBtn(r.ip,"Copy "+r.label)+'</p>'}
-     else html+='<p><strong>'+esc(r.label)+':</strong> no answer. Your network may not offer '+esc(r.label)+', or the lookup service is unreachable right now.</p>';
+     if(r.ok){html+='<p><strong>'+esc(r.label)+' public address:</strong> <code>'+esc(r.ip)+'</code> '+copyBtn(r.ip,"Copy "+r.label)+'</p>'}
+     else html+='<p><strong>'+esc(r.label)+' public address:</strong> No public '+esc(r.label)+' address detected on this connection.</p>';
    });
    html+='<p class="muted">This is the address websites see, usually your router or VPN exit. It is not your private address inside your home network, like 192.168.1.10. No city or ISP is shown, this tool only reports the address.</p></div>';
    out.innerHTML=html;
