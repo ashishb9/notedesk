@@ -603,3 +603,16 @@ html[data-theme="light"] .tool-panel .form-warn{color:#92400e}
 .gp-sticks figure{margin:0;text-align:center}
 .gp-sticks canvas{max-width:100%;height:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px}
 .gp-sticks figcaption{font-weight:600;margin-top:6px}
+
+/* Version 22 tools */
+.tool-panel input[type="file"]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--input-border);background:var(--bg);color:var(--text);font:inherit}
+.tool-panel input[type="range"]{width:100%;accent-color:var(--teal)}
+.tool-preview{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--border);margin:10px 0}
+.contrast-preview{border:1px solid var(--border);border-radius:12px;padding:18px;margin:12px 0}
+.print-sheet{background:#fff;color:#000;border:1px solid var(--border);border-radius:8px;padding:22px;margin:10px 0;overflow-wrap:break-word}
+.print-sheet h2{color:#000}
+@media print{
+  body *{visibility:hidden}
+  #printSheet,#printSheet *{visibility:visible}
+  #printSheet{position:absolute;inset:0;border:none;border-radius:0;margin:0}
+}

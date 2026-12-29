@@ -8,7 +8,7 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v21";
+var CACHE_VERSION = "notedesk-v22";
 var CORE = [
   "/",
   "/index.html",
@@ -58,14 +58,30 @@ var CORE = [
   "/tools/gamepad-tester.html",
   "/tools/what-is-my-ip.html",
   "/tools/whois-domain-lookup.html",
+  "/tools/image-compressor.html",
+  "/tools/image-resize-convert.html",
+  "/tools/pdf-merge.html",
+  "/tools/pdf-split.html",
+  "/tools/jpg-to-pdf.html",
+  "/tools/exif-viewer-remover.html",
+  "/tools/http-headers-checker.html",
+  "/tools/color-contrast-checker.html",
+  "/tools/unit-converter.html",
+  "/tools/percentage-calculator.html",
+  "/tools/emi-calculator.html",
+  "/tools/gst-calculator.html",
+  "/tools/speaker-test.html",
+  "/tools/refresh-rate-test.html",
+  "/tools/printer-test-page.html",
   "/notes.json",
-  "/style.css?v=21",
-  "/script.js?v=21",
-  "/tools.js?v=21",
-  "/tools-v18.js?v=21",
-  "/tools-v19.js?v=21",
-  "/tools-v20.js?v=21",
-  "/troubleshoot.js?v=21",
+  "/style.css?v=22",
+  "/script.js?v=22",
+  "/tools.js?v=22",
+  "/tools-v18.js?v=22",
+  "/tools-v19.js?v=22",
+  "/tools-v20.js?v=22",
+  "/tools-v22.js?v=22",
+  "/troubleshoot.js?v=22",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -130,7 +146,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Assets, including versioned ones such as style.css?v=21: ignoreSearch
+  /* Assets, including versioned ones such as style.css?v=22: ignoreSearch
      lets a versioned request hit the precached copy, and the background
      fetch stores the exact versioned URL for next time. */
   event.respondWith(

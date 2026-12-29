@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Resize and Convert | NoteDesk</title>
+<meta name="description" content="Resize images to exact pixels and convert between JPG, PNG and WebP, locally.">
+<link rel="canonical" href="https://notedeskapp.com/tools/image-resize-convert.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Image Resize and Convert | NoteDesk">
+<meta property="og:description" content="Resize images to exact pixels and convert between JPG, PNG and WebP, locally.">
+<meta property="og:url" content="https://notedeskapp.com/tools/image-resize-convert.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image Resize and Convert | NoteDesk">
+<meta name="twitter:description" content="Resize images to exact pixels and convert between JPG, PNG and WebP, locally.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=22">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Image Resize and Convert", "item": "https://notedeskapp.com/tools/image-resize-convert.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does converting keep transparency?", "acceptedAnswer": {"@type": "Answer", "text": "PNG and WebP keep it. JPG has no transparency, so clear areas become white."}}, {"@type": "Question", "name": "Are images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, resizing runs in your browser."}}, {"@type": "Question", "name": "Why does the file size change so much?", "acceptedAnswer": {"@type": "Answer", "text": "Pixel count and format both matter. Fewer pixels and JPG or WebP usually mean a much smaller file."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="image-resize">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Image Resize and Convert</h1>
+    <p class="lede">Resize images to exact pixels and convert between JPG, PNG and WebP, locally.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="imgResizeForm">
+  <div class="form-group"><label for="imgResizeFile">Choose an image</label><input type="file" id="imgResizeFile" accept="image/*"><p class="muted">Runs on this device. Nothing is uploaded.</p></div>
+  <div class="form-group"><label for="imgResizePreset">Preset size</label><select id="imgResizePreset"><option value="custom">Custom, type below</option><option value="1920x1080">1920 x 1080, full HD</option><option value="1280x720">1280 x 720, HD</option><option value="1080x1080">1080 x 1080, square post</option><option value="800x600">800 x 600</option><option value="400x400">400 x 400, profile photo</option></select></div>
+  <div class="form-group"><label for="imgResizeW">Width (pixels)</label><input type="number" id="imgResizeW" min="1" max="12000" value="1280"></div>
+  <div class="form-group"><label for="imgResizeH">Height (pixels)</label><input type="number" id="imgResizeH" min="1" max="12000" value="720"></div>
+  <div class="form-group check-group"><label><input type="checkbox" id="imgResizeKeep" checked> Keep aspect ratio while typing</label></div>
+  <div class="form-group"><label for="imgResizeFormat">Output format</label><select id="imgResizeFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+  <button class="btn btn-primary" type="submit">Resize image</button></form>
+<div id="imgResizeOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Load an image and its real size fills the boxes. Pick a preset or type exact pixels. Keep aspect ratio on to avoid stretching, turn it off only when a form demands exact dimensions.</p><p class="guide-callout">Example: a passport or profile upload asking for 400 x 400, use the preset, export JPG.</p><p>Common mistakes:</p><ul><li>Stretching a photo by forcing both sides with aspect ratio off.</li><li>Upscaling a small image and expecting sharpness. Bigger pixels do not add detail.</li><li>Saving a logo with transparency as JPG, which fills the background white. Use PNG.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Does converting keep transparency?</h3><p>PNG and WebP keep it. JPG has no transparency, so clear areas become white.</p><h3>Are images uploaded?</h3><p>No, resizing runs in your browser.</p><h3>Why does the file size change so much?</h3><p>Pixel count and format both matter. Fewer pixels and JPG or WebP usually mean a much smaller file.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="image-compressor.html">Image Compressor</a></li><li><a href="favicon-generator.html">Favicon Generator</a></li><li><a href="exif-viewer-remover.html">EXIF Viewer and Remover</a></li><li><a href="jpg-to-pdf.html">JPG to PDF</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=22"></script>
+<script defer src="../tools-v22.js?v=22"></script>
+</body>
+</html>

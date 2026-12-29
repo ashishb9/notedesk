@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaker and Headphone Test | NoteDesk</title>
+<meta name="description" content="Play left, right and both-channel test tones to check speakers and headphones.">
+<link rel="canonical" href="https://notedeskapp.com/tools/speaker-test.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteDesk">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Speaker and Headphone Test | NoteDesk">
+<meta property="og:description" content="Play left, right and both-channel test tones to check speakers and headphones.">
+<meta property="og:url" content="https://notedeskapp.com/tools/speaker-test.html">
+<meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="NoteDesk logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Speaker and Headphone Test | NoteDesk">
+<meta name="twitter:description" content="Play left, right and both-channel test tones to check speakers and headphones.">
+<meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
+<meta name="twitter:image:alt" content="NoteDesk logo">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#062a2a">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f5">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=22">
+<script>try{var t=localStorage.getItem('notedesk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Speaker and Headphone Test", "item": "https://notedeskapp.com/tools/speaker-test.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do left and right sound the same?", "acceptedAnswer": {"@type": "Answer", "text": "Mono audio may be on in system settings, or the device is a single speaker. Check Settings, Accessibility, Audio on Windows."}}, {"@type": "Question", "name": "No sound at all?", "acceptedAnswer": {"@type": "Answer", "text": "Check the output device, mute, and that this tab is not muted. Then try the microphone test to confirm audio works at all."}}, {"@type": "Question", "name": "Is anything recorded?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool only plays tones generated in your browser."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38"> NoteDesk</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../tools.html" aria-current="page" class="active">Tools</a>
+      <a href="../troubleshoot.html">Troubleshoot</a>
+      <a href="../tools.html#categories">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main id="main" data-tool="speaker-test">
+  <section class="page-hero"><div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a></nav>
+    <h1>Speaker and Headphone Test</h1>
+    <p class="lede">Play left, right and both-channel test tones to check speakers and headphones.</p>
+  </div></section>
+  <section class="section"><div class="wrap tool-layout">
+    <div class="tool-panel">
+<noscript><p class="form-error">This tool needs JavaScript to run. The explanations on this page still work without it.</p></noscript>
+<form id="speakerForm">
+  <div class="form-group"><label for="speakerChannel">Channel</label><select id="speakerChannel"><option value="both">Both channels</option><option value="left">Left only</option><option value="right">Right only</option></select></div>
+  <div class="form-group"><label for="speakerTone">Tone</label><select id="speakerTone"><option value="440">440 Hz, standard reference</option><option value="1000">1000 Hz, clear and piercing</option><option value="100">100 Hz, low and bassy</option><option value="sweep">Sweep 100 Hz to 8 kHz</option></select></div>
+  <div class="form-group"><label for="speakerVolume">Volume: <span id="speakerVolumeVal">40%</span></label><input type="range" id="speakerVolume" min="5" max="100" value="40"><p class="muted">Start low. Test tones are louder than they look, especially on headphones.</p></div>
+  <div class="tool-actions"><button class="btn btn-primary" type="button" id="speakerPlay">Play tone</button><button class="btn" type="button" id="speakerStop">Stop</button></div></form>
+<div id="speakerOut" class="tool-output" aria-live="polite"></div>
+    </div>
+    <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Play both channels, then left, then right. Each side should sound only on its own side. A sweep helps spot rattles and dead ranges in a speaker.</p><p class="guide-callout">Example: left-only tone heard on the right means channels are swapped or the headset is on backwards. Heard equally on both usually means mono audio is on.</p><p>Common mistakes:</p><ul><li>Testing at full volume on headphones. Start low, 440 Hz at full blast hurts.</li><li>Blaming the speaker when mono audio is enabled in accessibility settings.</li><li>Testing in a noisy room and missing a weak channel.</li></ul></section>
+      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why do left and right sound the same?</h3><p>Mono audio may be on in system settings, or the device is a single speaker. Check Settings, Accessibility, Audio on Windows.</p><h3>No sound at all?</h3><p>Check the output device, mute, and that this tab is not muted. Then try the microphone test to confirm audio works at all.</p><h3>Is anything recorded?</h3><p>No. This tool only plays tones generated in your browser.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="microphone-test.html">Microphone Test</a></li><li><a href="webcam-test.html">Webcam Test</a></li><li><a href="dead-pixel-test.html">Dead Pixel Test</a></li><li><a href="keyboard-tester.html">Keyboard Tester</a></li></ul></section>
+    </article>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+  </div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner footer-cols">
+    <div>
+      <p class="footer-brand"><img class="brand-logo" src="../img/favicon.png" alt="" width="38" height="38" loading="lazy"> NoteDesk</p>
+      <p class="muted">Free IT tools and step by step troubleshooters for everyday IT problems. No sign up. Press <kbd>/</kbd> to search.</p>
+    </div>
+    <nav aria-label="Footer tools"><h2 class="footer-head">Tools</h2>
+      <a href="../tools.html">All tools</a><a href="../categories/networking-tools.html">Networking Tools</a><a href="../categories/windows-tools.html">Windows and System Tools</a><a href="../categories/security-tools.html">Security Tools</a><a href="../categories/developer-tools.html">Developer Tools</a><a href="../categories/productivity-tools.html">Productivity Tools</a>
+    </nav>
+    <nav aria-label="Footer site"><h2 class="footer-head">Site</h2>
+      <a href="../troubleshoot.html">Troubleshoot</a><a href="../notes.html">Notes</a><a href="../changelog.html">Changelog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
+      <a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+      <a href="mailto:b9.ashish@gmail.com">b9.ashish@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
+</footer>
+<button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
+<script defer src="../script.js?v=22"></script>
+<script defer src="../tools-v22.js?v=22"></script>
+</body>
+</html>
