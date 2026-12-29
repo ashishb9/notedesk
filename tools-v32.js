@@ -6,6 +6,32 @@
    never innerHTML. Inputs are capped to keep the tab responsive. */
 (function () {
   "use strict";
+  /* Shared page guard (Version 38): tool forms never submit to a server,
+     and copy buttons work without loading the full tools.js bundle. */
+  if (typeof document !== "undefined") {
+    document.querySelectorAll("form").forEach(function (f) {
+      if (f.id !== "contactForm" && !f.classList.contains("search-box")) {
+        f.addEventListener("submit", function (e) { e.preventDefault(); });
+      }
+    });
+    document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+      if (btn.dataset.ndCopyBound) return;
+      btn.dataset.ndCopyBound = "1";
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!el) return;
+        var text = el.value !== undefined && el.tagName !== "DIV" ? el.value : el.textContent.trim();
+        var done = function () {
+          var old = btn.textContent; btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        }
+      });
+    });
+  }
+
   if (typeof window !== "undefined" && window.NoteDeskV32) return;
 
   var MAX_TEXT = 1000000;

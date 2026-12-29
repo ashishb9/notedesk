@@ -8,10 +8,10 @@
    keep the ?v= asset version in pages in step with it. */
 "use strict";
 
-var CACHE_VERSION = "notedesk-v35";
+var CACHE_VERSION = "notedesk-v38";
 var CORE = [
-  "/tools-v23.js",
-  "/tools-v29.js",
+  "/tools-v23.js?v=38",
+  "/tools-v29.js?v=38",
   "/",
   "/index.html",
   "/404.html",
@@ -23,11 +23,16 @@ var CORE = [
   "/privacy.html",
   "/terms.html",
   "/changelog.html",
-  "/categories/networking-tools.html",
-  "/categories/windows-tools.html",
-  "/categories/security-tools.html",
-  "/categories/developer-tools.html",
-  "/categories/productivity-tools.html",
+  "/categories/pdf-documents.html",
+  "/categories/image-photo.html",
+  "/categories/text-writing.html",
+  "/categories/developer-data.html",
+  "/categories/network-it.html",
+  "/categories/windows-hardware.html",
+  "/categories/security-privacy.html",
+  "/categories/money-calculators.html",
+  "/categories/date-time-everyday.html",
+  "/categories/generators-qr.html",
   "/tools/qr-code-generator.html",
   "/tools/wifi-qr-code-generator.html",
   "/tools/ip-address-converter.html",
@@ -99,14 +104,14 @@ var CORE = [
   "/tools/refresh-rate-test.html",
   "/tools/printer-test-page.html",
   "/notes.json",
-  "/style.css?v=33",
-  "/script.js?v=33",
-  "/tools.js?v=33",
-  "/tools-v18.js?v=33",
-  "/tools-v19.js?v=33",
-  "/tools-v20.js?v=33",
-  "/tools-v22.js?v=33",
-  "/troubleshoot.js?v=33",
+  "/style.css?v=38",
+  "/script.js?v=38",
+  "/tools.js?v=38",
+  "/tools-v18.js?v=38",
+  "/tools-v19.js?v=38",
+  "/tools-v20.js?v=38",
+  "/tools-v22.js?v=38",
+  "/troubleshoot.js?v=38",
   "/manifest.json",
   "/img/favicon.png"
 ];
@@ -171,7 +176,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Assets, including versioned ones such as style.css?v=33: ignoreSearch
+  /* Assets, including versioned ones such as style.css?v=38: ignoreSearch
      lets a versioned request hit the precached copy, and the background
      fetch stores the exact versioned URL for next time. */
   event.respondWith(

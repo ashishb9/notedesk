@@ -5,6 +5,34 @@
    visitor presses Load. Nothing is sent to a server. */
 (function () {
   "use strict";
+  /* Shared page guard (Version 38): tool forms never submit to a server,
+     and copy buttons work without loading the full tools.js bundle. */
+  if (typeof document !== "undefined") {
+    document.querySelectorAll("form").forEach(function (f) {
+      if (f.id !== "contactForm" && !f.classList.contains("search-box")) {
+        f.addEventListener("submit", function (e) { e.preventDefault(); });
+      }
+    });
+    var ndMain = document.querySelector("main[data-tool]");
+    var ndKind = ndMain ? ndMain.getAttribute("data-tool") : "";
+    (ndKind === "jsondiff" || ndKind === "jsonschema" ? document.querySelectorAll("[data-copy-target]") : []).forEach(function (btn) {
+      if (btn.dataset.ndCopyBound) return;
+      btn.dataset.ndCopyBound = "1";
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!el) return;
+        var text = el.value !== undefined && el.tagName !== "DIV" ? el.value : el.textContent.trim();
+        var done = function () {
+          var old = btn.textContent; btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        }
+      });
+    });
+  }
+
 
   /* ---------- IPv6 ---------- */
   function parseIPv6(text) {
