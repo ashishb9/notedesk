@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=39">
+<link rel="stylesheet" href="../style.css?v=40">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "Merge PDF Files", "item": "https://notedeskapp.com/tools/pdf-merge.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my PDFs uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Merging runs in your browser. Only the pdf-lib library code is downloaded from cdnjs with an integrity check, your files never leave the device."}}, {"@type": "Question", "name": "Can I reorder pages inside one PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Use Split PDF to extract ranges, then merge them back in the order you want."}}, {"@type": "Question", "name": "Why did a file fail?", "acceptedAnswer": {"@type": "Answer", "text": "Encrypted or corrupt PDFs cannot be read here. Open it in your PDF app, remove protection, and try again."}}]}</script>
@@ -65,10 +65,10 @@
 <div id="pdfMergeOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Choose the PDFs in the order you want them, merge, and download one file. Handy for joining scanned pages, invoices or a cover letter with a resume.</p><p class="guide-callout">Example: select part1.pdf then part2.pdf, the merged file keeps that order page by page.</p><p>Common mistakes:</p><ul><li>Selecting files in the wrong order. Check the order line in the result before sending.</li><li>Trying a password protected PDF. Remove the password first, this tool cannot open encrypted files.</li><li>Merging huge scans in a phone browser. Very large files can run out of memory, split first.</li></ul></section>
-      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Are my PDFs uploaded?</h3><p>No. Merging runs in your browser. Only the pdf-lib library code is downloaded from cdnjs with an integrity check, your files never leave the device.</p><h3>Can I reorder pages inside one PDF?</h3><p>Use Split PDF to extract ranges, then merge them back in the order you want.</p><h3>Why did a file fail?</h3><p>Encrypted or corrupt PDFs cannot be read here. Open it in your PDF app, remove protection, and try again.</p></section>
-      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="pdf-split.html">Split PDF</a></li><li><a href="jpg-to-pdf.html">JPG to PDF</a></li><li><a href="image-compressor.html">Image Compressor</a></li><li><a href="hash-generator.html">Hash Generator</a></li></ul></section>
+      <section class="note-section" id="guide-example"><h2>Example: one PDF for an application</h2><p>Application portals often accept a single PDF, while your documents arrive as separate files: ID proof, mark sheet, resume and a signed form. Add them in the order the reviewer should read, merge, then scroll through the result to confirm no page is missing or duplicated. Merging happens on your device, which suits personal documents. If one file is password protected, unlock it first or the merge can fail.</p></section><section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Are my PDFs uploaded?</h3><p>No. Merging runs in your browser. Only the pdf-lib library code is downloaded from cdnjs with an integrity check, your files never leave the device.</p><h3>Can I reorder pages inside one PDF?</h3><p>Use Split PDF to extract ranges, then merge them back in the order you want.</p><h3>Why did a file fail?</h3><p>Encrypted or corrupt PDFs cannot be read here. Open it in your PDF app, remove protection, and try again.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="pdf-split.html">Split PDF</a></li><li><a href="pdf-compress.html">Compress PDF</a></li><li><a href="jpg-to-pdf.html">JPG to PDF</a></li><li><a href="word-to-pdf.html">Word to PDF</a></li><li><a href="pdf-to-word.html">PDF to Word</a></li><li><a href="image-compressor.html">Image Compressor</a></li></ul></section>
     </article>
-    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-example">Example: one PDF for an application</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -91,7 +91,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=39"></script>
-<script defer src="../tools-v22.js?v=39"></script>
+<script defer src="../script.js?v=40"></script>
+<script defer src="../tools-v22.js?v=40"></script>
 </body>
 </html>

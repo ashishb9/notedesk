@@ -5,22 +5,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' https://gc.zgo.at https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-Q60fEE+/ZpyG31atydmG8sRXGiqboL9XRkpvwFvK5Ho=' 'sha256-slyU/7unoJ1s4dQhkSwFkSCgFwnQRgBl12Qjc/DKnJk=' 'sha256-xMgSo4t13iWheMfEoiSV80DdKmfr4EFyBDAZ42mj5Hs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' https://notedesk.goatcounter.com https://api.web3forms.com https://cloudflare-dns.com https://api.ipify.org https://api64.ipify.org https://rdap.org https://data.iana.org; form-action 'self' https://api.web3forms.com; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What Is My IP Address, IPv4 and IPv6 | NoteDesk</title>
-<meta name="description" content="See your public IPv4 and IPv6 address, the address websites see, with one tap copy. Free, no sign up.">
+<title>What Is My IP Address Free, IPv4 and IPv6 | NoteDesk</title>
+<meta name="description" content="See your public IP address, IPv4 and IPv6, free with no sign up. One tap copy, useful for VPN, router and remote access checks.">
 <link rel="canonical" href="https://notedeskapp.com/tools/what-is-my-ip.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NoteDesk">
 <meta property="og:locale" content="en_IN">
-<meta property="og:title" content="What Is My IP Address, IPv4 and IPv6 | NoteDesk">
-<meta property="og:description" content="See your public IPv4 and IPv6 address, the address websites see, with one tap copy. Free, no sign up.">
+<meta property="og:title" content="What Is My IP Address Free, IPv4 and IPv6 | NoteDesk">
+<meta property="og:description" content="See your public IP address, IPv4 and IPv6, free with no sign up. One tap copy, useful for VPN, router and remote access checks.">
 <meta property="og:url" content="https://notedeskapp.com/tools/what-is-my-ip.html">
 <meta property="og:image" content="https://notedeskapp.com/img/favicon.png">
 <meta property="og:image:width" content="960">
 <meta property="og:image:height" content="960">
 <meta property="og:image:alt" content="NoteDesk logo">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="What Is My IP Address, IPv4 and IPv6 | NoteDesk">
-<meta name="twitter:description" content="See your public IPv4 and IPv6 address, the address websites see, with one tap copy. Free, no sign up.">
+<meta name="twitter:title" content="What Is My IP Address Free, IPv4 and IPv6 | NoteDesk">
+<meta name="twitter:description" content="See your public IP address, IPv4 and IPv6, free with no sign up. One tap copy, useful for VPN, router and remote access checks.">
 <meta name="twitter:image" content="https://notedeskapp.com/img/favicon.png">
 <meta name="twitter:image:alt" content="NoteDesk logo">
 <link rel="apple-touch-icon" href="../img/favicon.png">
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=39">
+<link rel="stylesheet" href="../style.css?v=40">
 <script>try{var t=localStorage.getItem('notedesk-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notedeskapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://notedeskapp.com/tools.html"}, {"@type": "ListItem", "position": 3, "name": "What Is My IP Address", "item": "https://notedeskapp.com/tools/what-is-my-ip.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is this different from the address in my settings?", "acceptedAnswer": {"@type": "Answer", "text": "Settings usually show your private address inside your home network. This page shows your public address on the internet, shared by your router or VPN."}}, {"@type": "Question", "name": "Why does my address keep changing?", "acceptedAnswer": {"@type": "Answer", "text": "Most home connections get a dynamic address from the provider, so it can change after a router restart or over time. A static address is usually a paid add on."}}, {"@type": "Question", "name": "Does this show my city or ISP?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool only reports the address itself, on purpose. Location guesses from an IP are often wrong anyway."}}]}</script>
@@ -68,10 +68,10 @@
 <div id="myIpOut" class="tool-output" aria-live="polite"></div>
     </div>
     <article class="note-body"><section class="note-section" id="guide-how-to-use-it"><h2>How to use it</h2><p>Your public IP is the address websites see when you visit them. Pick IPv4, IPv6, or both, then copy the result for a firewall allowlist, a support ticket, or checking whether your VPN is really on.</p><p class="guide-callout">Example: turn your VPN on and check again. If the address changed, traffic is leaving through the VPN.</p><p>Common mistakes:</p><ul><li>Sharing your private address, like <code>192.168.1.10</code>, which only works inside your home.</li><li>Expecting the address to stay fixed. Many home connections change it over time.</li><li>Reading a city or ISP into the address. This tool reports the address only.</li></ul><p>Privacy: your browser asks ipify, a public IP echo service, which replies with the address it saw. NoteDesk stores nothing.</p></section>
-      <section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why is this different from the address in my settings?</h3><p>Settings usually show your private address inside your home network. This page shows your public address on the internet, shared by your router or VPN.</p><h3>Why does my address keep changing?</h3><p>Most home connections get a dynamic address from the provider, so it can change after a router restart or over time. A static address is usually a paid add on.</p><h3>Does this show my city or ISP?</h3><p>No. This tool only reports the address itself, on purpose. Location guesses from an IP are often wrong anyway.</p></section>
-      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="whois-domain-lookup.html">WHOIS and Domain Lookup</a></li><li><a href="dns-lookup.html">DNS Record Checker</a></li><li><a href="ip-address-converter.html">IP Address Converter</a></li><li><a href="subnet-calculator.html">Subnet Calculator</a></li></ul></section>
+      <section class="note-section" id="guide-example"><h2>Public IP versus private IP</h2><p>Your router gives phones and laptops private addresses such as 192.168.1.5, which only work inside your home network. Websites see the public address shown here, assigned by your internet provider or VPN. That public address is what you share for firewall allowlists and remote access checks. It can change when the router reconnects, and a VPN replaces it with the VPN server address.</p></section><section class="note-section" id="guide-common-questions"><h2>Common questions</h2><h3>Why is this different from the address in my settings?</h3><p>Settings usually show your private address inside your home network. This page shows your public address on the internet, shared by your router or VPN.</p><h3>Why does my address keep changing?</h3><p>Most home connections get a dynamic address from the provider, so it can change after a router restart or over time. A static address is usually a paid add on.</p><h3>Does this show my city or ISP?</h3><p>No. This tool only reports the address itself, on purpose. Location guesses from an IP are often wrong anyway.</p></section>
+      <section class="note-section" id="guide-related-tools"><h2>Related tools</h2><ul class="plain-list"><li><a href="whois-domain-lookup.html">WHOIS Lookup</a></li><li><a href="dns-lookup.html">DNS Record Checker</a></li><li><a href="subnet-calculator.html">Subnet Calculator</a></li><li><a href="ip-address-converter.html">IP Address Converter</a></li><li><a href="email-authentication-checker.html">Email Authentication Checker</a></li><li><a href="common-ports.html">Common Ports Reference</a></li></ul></section>
     </article>
-    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
+    <nav class="guide-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#guide-how-to-use-it">How to use it</a></li><li><a href="#guide-example">Public IP versus private IP</a></li><li><a href="#guide-common-questions">Common questions</a></li><li><a href="#guide-related-tools">Related tools</a></li></ul></nav>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -94,7 +94,7 @@
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>
 </footer>
 <button class="back-top" type="button" data-back-top aria-label="Back to top">Top</button>
-<script defer src="../script.js?v=39"></script>
-<script defer src="../tools-v20.js?v=39"></script>
+<script defer src="../script.js?v=40"></script>
+<script defer src="../tools-v20.js?v=40"></script>
 </body>
 </html>

@@ -712,3 +712,6 @@ html[data-theme="light"] .cat-card-count{color:#43564f}
 }
 @media(max-width:640px){.cat-cards{grid-template-columns:repeat(2,1fr);gap:10px}.cat-card{padding:14px 12px}}
 @media(max-width:560px){.directory-row{grid-template-areas:"icon title" "icon desc"}}
+
+/* Common task links (SEO internal linking, compact) */
+.common-tasks{margin-top:34px}.common-tasks h2{font-size:1.25rem;margin-bottom:12px}.common-task-links{display:flex;flex-wrap:wrap;gap:8px}.common-task-links a{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;font-size:.92rem}.common-task-links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
