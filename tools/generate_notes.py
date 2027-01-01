@@ -249,7 +249,6 @@ def footer(prefix):
     <nav aria-label="Footer legal"><h2 class="footer-head">Legal</h2>
       <a href="{prefix}privacy.html">Privacy</a><a href="{prefix}terms.html">Terms</a>
       <a href="mailto:notedesk.tech@gmail.com">notedesk.tech@gmail.com</a>
-      <a href="https://www.linkedin.com/in/ashishb9" rel="noopener">LinkedIn</a>
     </nav>
   </div>
   <div class="wrap footer-base"><p>&copy; <span data-year>2026</span> NoteDesk.</p></div>

@@ -722,7 +722,7 @@
     }
     var clockTimer = null;
     function clockPreview() {
-      var zones = [["Hyderabad", "Asia/Kolkata"], ["London", "Europe/London"], ["New York", "America/New_York"], ["Sydney", "Australia/Sydney"]];
+      var zones = [["Mumbai", "Asia/Kolkata"], ["London", "Europe/London"], ["New York", "America/New_York"], ["Sydney", "Australia/Sydney"]];
       bodyEl.innerHTML = '<div class="preview-clocks">' + zones.map(function (z) {
         return '<div class="preview-clock"><span>' + z[0] + '</span><strong data-zone="' + z[1] + '">--:--</strong></div>';
       }).join("") + "</div>" +

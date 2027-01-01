@@ -1532,9 +1532,9 @@
     };
     $("xlMode").addEventListener("change", function () {
       var samples = {
-        "csv-json": "name,city,visits\nAsha,Hyderabad,12\nRavi,Kochi,7",
-        "json-csv": "[{\"name\":\"Asha\",\"city\":\"Hyderabad\",\"visits\":12},{\"name\":\"Ravi\",\"city\":\"Kochi\",\"visits\":7}]",
-        "csv-csv": "name;city;visits\nAsha;Hyderabad;12\nRavi;Kochi;7"
+        "csv-json": "name,city,visits\nAsha,Pune,12\nRavi,Kochi,7",
+        "json-csv": "[{\"name\":\"Asha\",\"city\":\"Pune\",\"visits\":12},{\"name\":\"Ravi\",\"city\":\"Kochi\",\"visits\":7}]",
+        "csv-csv": "name;city;visits\nAsha;Pune;12\nRavi;Kochi;7"
       };
       var current = val("xlInput").trim();
       var known = Object.keys(samples).some(function (k) { return samples[k] === current; });
